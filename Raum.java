@@ -1,8 +1,3 @@
- 
-
-import java.util.HashMap;
-import java.util.Set;
-
 /**
  * Diese Klasse modelliert Räume in der Welt von Zuul.
  * 
@@ -15,76 +10,56 @@ import java.util.Set;
  * @author  Michael Kölling und David J. Barnes
  * @version 31.07.2011
  */
-public class Raum {
-	private String beschreibung;
-	private HashMap<String, Raum> ausgaenge;
+public class Raum 
+{
+    public String beschreibung;
+    public Raum nordausgang;
+    public Raum suedausgang;
+    public Raum ostausgang;
+    public Raum westausgang;
 
-	/**
-	 * Erzeuge einen Raum mit einer Beschreibung. Ein Raum hat anfangs keine
-	 * Ausgänge.
-	 * 
-	 * @param beschreibung
-	 *            enthält eine Beschreibung in der Form "in einer Küche" oder
-	 *            "auf einem Sportplatz".
-	 */
-	public Raum(String beschreibung) {
-		this.beschreibung = beschreibung;
-		this.ausgaenge = new HashMap<>();
-	}
+    /**
+     * Erzeuge einen Raum mit einer Beschreibung. Ein Raum
+     * hat anfangs keine Ausgänge.
+     * @param beschreibung enthält eine Beschreibung in der Form
+     *        "in einer Küche" oder "auf einem Sportplatz".
+     */
+    public Raum(String beschreibung) 
+    {
+        this.beschreibung = beschreibung;
+    }
 
-	/**
-	 * Definiert die Ausgänge dieses Raums.
-	 * 
-	 * @param richtung
-	 *            Die Richtung (north, east, south, west)
-	 * @param raum
-	 *            Der nächste Raum
-	 */
-	public void setzeAusgaenge(String richtung, Raum raum) {
-		ausgaenge.put(richtung, raum);
-	}
+    /**
+     * Definiere die Ausgänge dieses Raums. Jede Richtung
+     * führt entweder in einen anderen Raum oder ist 'null'
+     * (kein Ausgang).
+     * @param norden Der Nordausgang.
+     * @param osten Der Ostausgang.
+     * @param sueden Der Südausgang.
+     * @param westen Der Westausgang.
+     */
+    public void setzeAusgaenge(Raum norden, Raum osten,
+                               Raum sueden, Raum westen) 
+    {
+        if(norden != null) {
+            nordausgang = norden;
+        }
+        if(osten != null) {
+            ostausgang = osten;
+        }
+        if(sueden != null) {
+            suedausgang = sueden;
+        }
+        if(westen != null) {
+            westausgang = westen;
+        }
+    }
 
-	/**
-	 * Gibt den Raum für eine Richtung zurück
-	 * 
-	 * @param richtung
-	 *            Die Richtung (north, east, south, west)
-	 * @return Der nächste Raum
-	 */
-	public Raum gibAusgang(String richtung) {
-		return ausgaenge.get(richtung);
-	}
-
-	/**
-	 * @return die Beschreibung dieses Raums.
-	 */
-	public String gibBeschreibung() {
-		return beschreibung;
-	}
-
-	/**
-	 * Liefert eine Beschreibung der Ausgänge dieses Raumes, bespielsweise
-	 * "Ausgänge: north west".
-	 * 
-	 * @return eine Beschreibung der verfügbaren Ausgänge
-	 */
-	public String gibAusgaengeAlsString() {
-		String resultat = "Ausgänge:";
-		Set<String> ausgaengeSet = ausgaenge.keySet();
-		for (String ausgang : ausgaengeSet) {
-			resultat += " " + ausgang;
-		}
-		return resultat;
-	}
-
-	/**
-	 * Liefert eine lange Beschreibung dieses Raumes, in der Form 
-	 * Sie sind in der Küche
-	 * Ausgänge: north west
-	 * 
-	 * @return eine lange Beschreibung dieses Raumes.
-	 */
-	public String gibLangeBeschreibung() {
-		return "Sie sind " + beschreibung + ".\n" + gibAusgaengeAlsString();
-	}
+    /**
+     * @return die Beschreibung dieses Raums.
+     */
+    public String gibBeschreibung()
+    {
+        return beschreibung;
+    }
 }
