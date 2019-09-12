@@ -8,8 +8,8 @@ public class Tuer {
 
   /**
    * Konstruiert eine Tuer mit Standort
-   * bei den angegebenen Koordinaten. 
-   * 
+   * bei den angegebenen Koordinaten.
+   *
    * @param x x-Koordinate der Tuer
    * @param y y-Koordinate der Tuer
    */
@@ -19,7 +19,7 @@ public class Tuer {
 
   /**
    * Prueft, ob die Tuer am bezeichneten Standort ist
-   * 
+   *
    * @param standort
    * @return wahr, falls die Tuer am bezeichneten Standort ist
    */

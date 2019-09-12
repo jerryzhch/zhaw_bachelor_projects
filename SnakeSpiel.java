@@ -3,10 +3,10 @@ import java.util.Scanner;
 
 /**
  * Spielklasse des Spiels Snake.
- *
- * Ziel dieses Spiels ist es alle Goldstuecke einzusammeln und 
- * die Tuer zu erreichen, ohne sich selber zu beissen oder in 
- * die Spielfeldbegrenzung reinzukriechen. 
+ * <p>
+ * Ziel dieses Spiels ist es alle Goldstuecke einzusammeln und
+ * die Tuer zu erreichen, ohne sich selber zu beissen oder in
+ * die Spielfeldbegrenzung reinzukriechen.
  */
 public class SnakeSpiel {
   private Schlange schlange;
@@ -14,21 +14,24 @@ public class SnakeSpiel {
   private Spielfeld spielfeld;
   private Point goldStueck;
   private boolean spielLaeuft = true;
+  private Scanner scanner;
+
+  public static void main(String[] args) {
+    new SnakeSpiel().spielen();
+  }
 
   /**
    * Startet das Spiel.
    */
   public void spielen() {
+    scanner = new Scanner(System.in);
     spielInitialisieren();
     while (spielLaeuft) {
       zeichneSpielfeld();
       ueberpruefeSpielstatus();
       fuehreSpielzugAus();
-    }   
-  }
-  
-  public static void main(String[] args) {
-    new SnakeSpiel().spielen();
+    }
+    scanner.close();
   }
 
   private void spielInitialisieren() {
@@ -50,53 +53,52 @@ public class SnakeSpiel {
           ausgabeZeichen = '$';
         } else if (tuer.istAufPunkt(punkt)) {
           ausgabeZeichen = '#';
-        } 
-        if(schlange.istKopfAufPunkt(punkt)) {
-          ausgabeZeichen = 'S';         
+        }
+        if (schlange.istKopfAufPunkt(punkt)) {
+          ausgabeZeichen = 'S';
         }
         System.out.print(ausgabeZeichen);
       }
       System.out.println();
     }
   }
-  
+
   private boolean istEinGoldstueckAufPunkt(Point punkt) {
     return goldStueck != null && goldStueck.equals(punkt);
   }
-  
+
   private void ueberpruefeSpielstatus() {
     if (istEinGoldstueckAufPunkt(schlange.gibPosition())) {
       goldStueck = null;
       schlange.wachsen();
       System.out.println("Goldstueck eingesammelt.");
     }
-    if (istVerloren()){
+    if (istVerloren()) {
       System.out.println("Verloren!");
       spielLaeuft = false;
     }
-    if (istGewonnen()){
+    if (istGewonnen()) {
       System.out.println("Gewonnen!");
       spielLaeuft = false;
     }
   }
-  
+
   private boolean istGewonnen() {
-    return goldStueck == null && 
+    return goldStueck == null &&
       tuer.istAufPunkt(schlange.gibPosition());
   }
 
   private boolean istVerloren() {
-    return schlange.istKopfAufKoerper() || 
-         !spielfeld.istPunktInSpielfeld(schlange.gibPosition());
+    return schlange.istKopfAufKoerper() ||
+      !spielfeld.istPunktInSpielfeld(schlange.gibPosition());
   }
-  
+
   private void fuehreSpielzugAus() {
     char eingabe = liesZeichenVonTastatur();
     schlange.bewege(eingabe);
   }
 
   private char liesZeichenVonTastatur() {
-    Scanner scanner = new Scanner(System.in);
     char konsolenEingabe = scanner.next().charAt(0);
     return konsolenEingabe;
   }
