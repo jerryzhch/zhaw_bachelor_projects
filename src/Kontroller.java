@@ -1,6 +1,6 @@
 /**
  * Diese Klasse verarbeitet Befehle vom Typ
- * {@link Befehl Befehl} und lösst die dazu 
+ * {@link Befehl Befehl} und löst die dazu 
  * passenden Aktionen aus.
  * 
  * @author tebe
