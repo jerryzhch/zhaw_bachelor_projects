@@ -6,7 +6,7 @@ import java.util.Random;
  * Simuliert Pruefungsergebnisse zum Testen der Pruefungsverwaltung.
  */
 public class ZufaelligeNotengebung {
-
+	Random zufallszahlengenerator = new Random();
 	/**
 	 * Fuehrt die Simulation aus.
 	 */
@@ -24,8 +24,7 @@ public class ZufaelligeNotengebung {
 		pruefungsverwaltung.druckeAntworttexte();
 	}
 
-	private double generiereZufaelligePruefungsnote() {
-		Random zufallszahlengenerator = new Random();
+	private double generiereZufaelligePruefungsnote() {		
 		zufallszahlengenerator.setSeed(zufallszahlengenerator.nextLong());
 		double zufallszahl = zufallszahlengenerator.nextDouble();
 		return zufallszahl * 5 + 1;
