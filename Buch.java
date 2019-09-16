@@ -16,8 +16,8 @@ public class Buch {
 	 * @param buchTitel Der Buchtitel.
 	 */
 	public Buch(String buchTitel) {
-		titel = buchTitel
-		isbn = buchISBN;
+		titel = buchTitel;
+		isbn = 0;
 	}
 	
 	/**
@@ -32,7 +32,7 @@ public class Buch {
 	 * Veraendert den Bestand um den angegebenen Wert.
 	 * @param veraenderung Die Veraenderung des Bestands.
 	 */
-	public void veraendereBestand(int veraenderung) {
+	public int veraendereBestand(int veraenderung) {
 		b = b + veraenderung;
 		return b;
 	}
@@ -40,7 +40,7 @@ public class Buch {
 	/**
 	 * Gibt die Informationen eines Buches aus.
 	 */
-	public String output() {
+	public void output() {
 		System.out.println("Titel: " + titel);
 		System.out.println("ISBN-13: " + isbn);
 		System.out.println("Bestand: " + b);
