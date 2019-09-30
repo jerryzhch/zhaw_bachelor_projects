@@ -17,6 +17,7 @@ public class Uhrenanzeige
 {
   private Nummernanzeige stunden;
   private Nummernanzeige minuten;
+  private Nummernanzeige sekunden;
   private String zeitanzeige;    // simuliert die tatsächliche Anzeige
 
   /**
@@ -27,6 +28,7 @@ public class Uhrenanzeige
   {
     stunden = new Nummernanzeige(24);
     minuten = new Nummernanzeige(60);
+    sekunden = new Nummernanzeige(60);
     anzeigeAktualisieren();
   }
 
@@ -36,11 +38,12 @@ public class Uhrenanzeige
    * initialisiert, der durch 'stunde' und 'minute' 
    * definiert ist.
    */
-  public Uhrenanzeige(int stunde, int minute)
+  public Uhrenanzeige(int stunde, int minute, int sekunde)
   {
     stunden = new Nummernanzeige(24);
     minuten = new Nummernanzeige(60);
-    setzeUhrzeit(stunde, minute);
+    sekunden = new Nummernanzeige(60);
+    setzeUhrzeit(stunde, minute, sekunde);
   }
 
   /**
@@ -50,9 +53,9 @@ public class Uhrenanzeige
    */
   public void taktsignalGeben()
   {
-    minuten.erhoehen();
-    if(minuten.gibWert() == 0) {  // Limit wurde erreicht!
-      stunden.erhoehen();
+    sekunden.erhoehen();
+    if(sekunden.gibWert() == 0) {  // Limit wurde erreicht!
+      minuten.erhoehen();
     }
     anzeigeAktualisieren();
   }
@@ -61,10 +64,11 @@ public class Uhrenanzeige
    * Setze die Uhrzeit dieser Anzeige auf die gegebene 'stunde' und
    * 'minute'.
    */
-  public void setzeUhrzeit(int stunde, int minute)
+  public void setzeUhrzeit(int stunde, int minute, int sekunde)
   {
     stunden.setzeWert(stunde);
     minuten.setzeWert(minute);
+    sekunden.setzeWert(sekunde);
     anzeigeAktualisieren();
   }
 
@@ -82,6 +86,6 @@ public class Uhrenanzeige
   private void anzeigeAktualisieren()
   {
     zeitanzeige = stunden.gibAnzeigewert() + ":"
-        + minuten.gibAnzeigewert();
+        + minuten.gibAnzeigewert() + ":"+ sekunden.gibAnzeigewert();
   }
 }
