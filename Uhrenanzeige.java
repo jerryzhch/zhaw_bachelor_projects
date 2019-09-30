@@ -57,6 +57,10 @@ public class Uhrenanzeige
     if(sekunden.gibWert() == 0) {  // Limit wurde erreicht!
       minuten.erhoehen();
     }
+    if(minuten.gibWert() == 0) {  // Limit wurde erreicht!
+      stunden.erhoehen();
+    }
+    
     anzeigeAktualisieren();
   }
 
