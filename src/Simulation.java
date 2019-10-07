@@ -1,9 +1,10 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Simulation
 {
   Fahrzeugverwaltung fahrzeugverwaltung;
-  ArrayList<Kunde> kunden;
+  List<Kunde> kunden;
   
   public Simulation()
   {

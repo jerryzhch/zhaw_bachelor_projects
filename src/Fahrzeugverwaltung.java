@@ -60,11 +60,10 @@ public class Fahrzeugverwaltung
   } 
 
   /**
-   * Kauft ein Fahrrad in der gewuenschten Stueckzahl.
+   * Kauft ein Fahrrad in der gewuenschten Stueckzahl und gibt Informationen über das Ergebnis auf die Konsole aus.
    * @param Modell Das gewuenschte Modell
    * @param stueckzahl Die gewuenschte Stueckzahl
    * @param kunde Der Kunde
-   * @return Informationen ueber das Ergebnis des Kaufs
    */
   public void kaufeFahrrad(String modell, int stueckzahl, Kunde kunde) {
     for (Fahrrad fahrrad : fahrraeder) {
@@ -78,11 +77,10 @@ public class Fahrzeugverwaltung
   }
 
   /**
-   * Kauft ein Motorrad in der gewuenschten Stueckzahl.
+   * Kauft ein Motorrad in der gewuenschten Stueckzahl und gibt Informationen über das Ergebnis auf die Konsole aus.
    * @param Modell Das gewuenschte Modell
    * @param stueckzahl Die gewuenschte Stueckzahl
    * @param kunde Der Kunde
-   * @return Informationen ueber das Ergebnis des Kaufs
    */
   public void kaufeMotorrad(String modell, int stueckzahl, Kunde kunde) {
     for (Motorrad motorrad : motorraeder) {
@@ -96,11 +94,10 @@ public class Fahrzeugverwaltung
   }
 
   /**
-   * Kauft ein Auto in der gewuenschten Stueckzahl.
+   * Kauft ein Auto in der gewuenschten Stueckzahl und gibt Informationen über das Ergebnis auf die Konsole aus..
    * @param Modell Das gewuenschte Modell
    * @param stueckzahl Die gewuenschte Stueckzahl
    * @param kunde Der Kunde
-   * @return Informationen ueber das Ergebnis des Kaufs
    */
   public void kaufeAuto(String modell, int stueckzahl, Kunde kunde) {
     for (Auto auto : autos) {

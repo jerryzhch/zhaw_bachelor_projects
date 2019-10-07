@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Diese Klasse speichert Informationen eines Autos.
@@ -12,7 +13,7 @@ public class Auto
   private int leistung;
   private int plaetze;
   private boolean vierradantrieb;
-  ArrayList<Verkauf> verkaeufe;
+  private List<Verkauf> verkaeufe;
   
   /**
    * Konstruktor, um ein Auto zu erzeugen.
@@ -36,21 +37,20 @@ public class Auto
   
   /**
    * Kaufe das Auto in der gewuenschten Stueckzahl.
-   * @param stueckzahlKaufen Die gewuenschte Stueckzahl
+   * @param anzahl Die gewuenschte Stueckzahl
    * @param kunde Der Kunde
    * @return Informationen ueber das Ergebnis des Kaufs
    */
-  public String kaufen(int stueckzahlKaufen, Kunde kunde)
+  public String kaufen(int anzahl, Kunde kunde)
   {
-    if (stueckzahlKaufen <= stueckzahl) {
-      stueckzahl -= stueckzahlKaufen;
-      Verkauf verkauf = new Verkauf(kunde, stueckzahlKaufen, stueckzahlKaufen * preis);
+    if (anzahl <= stueckzahl) {
+      stueckzahl -= anzahl;
+      Verkauf verkauf = new Verkauf(kunde, anzahl, anzahl * preis);
       verkaeufe.add(verkauf);
-      return kunde.gibInfo() + " hat " + stueckzahlKaufen + " Stueck des Modells " + modell +
-             " zu insgesamt CHF " + (stueckzahlKaufen * preis) + " gekauft";
+      return String.format("%s hat %d Stueck des Modells %s zu insgesamt CHF %d gekauft", kunde.gibInfo(), anzahl, modell, (anzahl * preis));
       
     } else {
-      return "Es hat leider nur noch " + stueckzahl + " Stueck des Modells " + modell + " an Lager";
+      return String.format("Es hat leider nur noch %d Stueck des Modells %s an Lager", stueckzahl, modell);
     }
   }
   
@@ -117,7 +117,7 @@ public class Auto
    * @return Informationen des Verkaufs
    */
   public String gibInfo() {
-    String resultat = "Modell " + modell + ", " + stueckzahl + " Fahrzeuge zu je CHF " + preis + " an Lager.\n";
+    String resultat = String.format("Modell %s, %d Fahrzeuge zu je CHF %d an Lager\n", modell, stueckzahl, preis);
     resultat += "Bereits erfolgte Verkaeufe:\n";
     for (Verkauf verkauf : verkaeufe) {
       resultat += verkauf.gibInfo() + "\n";

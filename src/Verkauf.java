@@ -27,6 +27,6 @@ public class Verkauf
    * @return Informationen des Verkaufs
    */
   public String gibInfo() {
-    return "Kunde: " + kunde.gibInfo() + ": " + stueckzahl + " Stueck zu total CHF " + gesamtpreis;
+    return String.format("Kunde: %s: %d Stueck zu total CHF", kunde.gibInfo(), stueckzahl, gesamtpreis);
   }
 }
