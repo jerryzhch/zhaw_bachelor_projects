@@ -1,10 +1,10 @@
 import java.util.HashSet;
 
 /**
- * Diese Klasse haelt eine Aufzaehlung der akzeptierten Befehlswoerter.
- * Mit ihrer Hilfe werden eingetippte Befehle erkannt.
+ * Diese Klasse haelt eine Aufzaehlung der akzeptierten Befehlswoerter. Mit
+ * ihrer Hilfe werden eingetippte Befehle erkannt.
  *
- * @author  tebe
+ * @author tebe
  * @version 1.0
  */
 public class Befehlswort {
@@ -20,20 +20,17 @@ public class Befehlswort {
 	/**
 	 * Konstruktor - initialisiere die Befehlswörter.
 	 */
-	public Befehlswort()
-	{
+	public Befehlswort() {
 		// tut momentan nichts
 	}
 
 	/**
-	 * Pruefe, ob eine gegebene Zeichenkette ein gueltiger
-	 * Befehl ist.
+	 * Pruefe, ob eine gegebene Zeichenkette ein gueltiger Befehl ist.
 	 * 
-	 * @return 'true', wenn die gegebene Zeichenkette ein gueltiger
-	 *         Befehl ist, 'false' sonst.
+	 * @return 'true', wenn die gegebene Zeichenkette ein gueltiger Befehl ist,
+	 *         'false' sonst.
 	 */
-	public static boolean istBefehl(String eingabe)
-	{
+	public static boolean istBefehl(String eingabe) {
 		return gueltigeBefehle.contains(eingabe);
 	}
 
