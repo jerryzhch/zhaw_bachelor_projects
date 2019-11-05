@@ -6,17 +6,21 @@ import java.util.Scanner;
  * Befehl aus bis zu zwei Woertern zu interpretieren. Er liefert den Befehl als
  * ein Objekt der Klasse Befehl zurueck.
  * 
- * Der Parser verfuegt ueber einen Satz an bekannten Befehlen. Er
- * vergleicht die Eingabe mit diesen Befehlen. Wenn die Eingabe
- * keinen bekannten Befehl enthaelt, dann liefert der Parser ein als 
- * unbekannter Befehl gekennzeichnetes Objekt zurueck.
+ * Der Parser verfuegt ueber einen Satz an bekannten Befehlen. Er vergleicht die
+ * Eingabe mit diesen Befehlen. Wenn die Eingabe keinen bekannten Befehl
+ * enthaelt, dann liefert der Parser ein als unbekannter Befehl gekennzeichnetes
+ * Objekt zurueck.
  * 
  * @author tebe
  * @version 18.10.2013
  */
 class Parser {
     // Lieferant fuer eingegebene Befehle
-    private Scanner leser = new Scanner(System.in);
+    private Scanner leser;
+
+    public Parser(Scanner sc) {
+        leser = sc;
+    }
 
     /**
      * @return Der naechste Befehl des Benutzers.
@@ -27,6 +31,7 @@ class Parser {
 
         System.out.print("> "); // Eingabeaufforderung
         eingabezeile = leser.nextLine();
+        System.out.println(eingabezeile);
         String[] woerter = eingabezeile.split(" ");
 
         if (woerter.length >= 2) {
