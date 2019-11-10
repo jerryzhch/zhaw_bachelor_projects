@@ -2,6 +2,8 @@
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Bietet Funktionalitaeten zum Speichern von Pruefungsergebnissen von einer
