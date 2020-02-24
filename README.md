@@ -2,8 +2,8 @@
 Racetrack project of the module PM02.
 
 # Branching Modell
-We use a Master Branch as latest stable version, master can only be merged into from Development after quality control and team approval. 
-Development Branch collects merges from the Feature Branches of which we have one for each open development task. Feature branches are devided between contributers to avoid on-branch conflicts. 
-Feature Branches can be merged into Development after quality control but without need for a full team approval.
+The Master branch contains the latest stable version. Merges into Master are only allowed from the Development branch after quality control and team approval.
+The Development branch collects merges from the Feature branches. A Feature branch is created for one open development task and is overseen and commited to by one contributer to avoid in-branch conflicts. 
+Feature branches can be merged into Development after quality control but without need for a full team approval.
 
-Pull Requests are added to Project Board for Review before beeing merged and Moved to Done.
+Pull requests are added to the Project board for review before being merged and moved to Done.
