@@ -120,7 +120,7 @@ public class Game {
      */
     public void doCarTurn(Direction acceleration) {
 
-        int carIndex = getCurrentCarIndex()
+        int carIndex = getCurrentCarIndex();
         Car car  = cars.get(carIndex);
 
         PositionVector newCarPosition = car.getPosition().add(acceleration);
@@ -143,7 +143,7 @@ public class Game {
                 }
 
                 if(aliveCars.size() == 1){
-                    winner = aliveCars.get(0)
+                    winner = aliveCars.get(0);
                 }
 
             }else if(willCarWin(carIndex, position)){
@@ -165,7 +165,7 @@ public class Game {
      * Switches to the next car who is still in the game. Skips crashed cars.
      */
     public void switchToNextActiveCar() {
-        
+
         currentCarIdex ++;
 
         if (currentCarIdex == cars.size()){
