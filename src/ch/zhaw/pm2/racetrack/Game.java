@@ -2,6 +2,8 @@ package ch.zhaw.pm2.racetrack;
 
 import java.util.*;
 
+import javax.swing.text.Position;
+
 import static ch.zhaw.pm2.racetrack.PositionVector.*;
 import static ch.zhaw.pm2.racetrack.Track.*;
 import static ch.zhaw.pm2.racetrack.Car.*;
@@ -19,6 +21,7 @@ public class Game {
     private final List<Car> cars;
 
     private final Map<Car,Boolean> isAlive;
+    private final Map<Car,Integer> inverseCrosses;
 
     private int currentCarIdex;
 
@@ -146,7 +149,7 @@ public class Game {
                     winner = aliveCars.get(0);
                 }
 
-            }else if(willCarWin(carIndex, position)){
+            }else if(willCarWin(carIndex, position, carPath)){
 
                 canMove = false;
                 car.setPosition(position);
@@ -191,9 +194,66 @@ public class Game {
      * @return Intervening grid positions as a List of PositionVector's, including the starting and ending positions.
      */
     public List<PositionVector> calculatePath(PositionVector startPosition, PositionVector endPosition) {
-        // todo
+   
+        int diffX = endPosition.getX() - startPosition.getX();
+        int diffY = endPosition.getY() - startPosition.getY();
+        
+        int distX = Math.abs(diffX);
+        int distY = Math.abs(diffY);
+        
+        int dirX = Integer.signum(diffX);
+        int dirY = Integer.signum(diffY);
+        
+        int parallelStepX, parallelStepY;
+        int diagonalStepX, diagonalStepY;
+        int distanceSlowAxis, distanceFastAxis;
 
-        return new ArrayList<PositionVector>();
+        if (distX > distY) {
+
+                parallelStepX = dirX; parallelStepY = 0; 
+                diagonalStepX = dirX; diagonalStepY = dirY;
+                distanceSlowAxis = distY;
+                distanceFastAxis = distX;
+
+        } else {
+
+            parallelStepX = 0; parallelStepY = dirY; 
+            diagonalStepX = dirX; diagonalStepY = dirY;
+            distanceSlowAxis = distX;
+            distanceFastAxis = distY;
+        }
+
+        // initialize path loop
+        int x = startPosition.getX();
+        int y = startPosition.getY();
+        int error = distanceFastAxis/2;
+
+        List<PositionVector> path = new ArrayList<PositionVector>();
+
+        for (int step = 0; step < distanceFastAxis; step++) {
+
+            error -= distanceSlowAxis; // update error value
+
+            if (error < 0) {
+
+                error += distanceFastAxis; // correct error value to be positive again
+                // step into slow direction; diagonal step
+                x += diagonalStepX;
+                y += diagonalStepY;
+
+            } else {
+
+                // step into fast direction; parallel step
+                x += parallelStepX;
+                y += parallelStepY;
+
+            }
+
+            path.add(new PositionVector(x,y));
+
+        }
+           
+        return path;
     }
 
     /**
@@ -203,10 +263,15 @@ public class Game {
      * @return A boolean indicator if the car would crash with a WALL or another car.
      */
     public boolean willCarCrash(int carIndex, PositionVector position) {
+
         PositionVector carPosition = getCarPosition(carIndex);
-        if (track.getSpaceType(carPosition) == Config.SpaceType.WALL){
+
+        if (track.getSpaceType(position) == Config.SpaceType.WALL){
+
             return true;
+
         }else{
+
             for(Car car: cars){
                 if(! car.getId().equals(getCarId(carIndex))){
                     if(car.getPosition() == carPosition){
@@ -214,25 +279,77 @@ public class Game {
                     }
                 }
             }
+
         }
         return false;
     }
 
     /**
-     * Does indicate if a car would win the game given position.
+     * Does indicate if a car would win the game given a position.
      * @param carIndex The zero-based carIndex number
      * @param position A PositionVector of the intendedn destination
      * @return A boolean indicator if the car would win or not
      */
-    public boolean willCarWin(int carIndex, PositionVector position) {
+    public boolean willCarWin(int carIndex, PositionVector position, List<PositionVector> path) {
+        
         PositionVector carPosition = getCarPosition(carIndex);
+        Car car = cars.get(carIndex);
+
         // check for direction as well base on what type the finish line is,
         // if its down for eg. check that y start is smaller than y end
+        
+        if (track.getSpaceType(position) == Config.SpaceType.FINISH_UP) {
 
-        // check if car went over the line before in th other direction to see if its cheating
-        return false;           
+            if(path.get(0).getY() > position.getY()){ //if the car is traveling upwards
+                if( inverseCrosses.get(car) == 0){ //if he never crosses reverse
+                    return true;
+                } else { //now he can win he if goes right way
+                    inverseCrosses.put(car, 0);
+                }
+            }else{ // if he crosses the line inversly
+                inverseCrosses.put(car, 1);
+            }
+
+        }else if (track.getSpaceType(position) == Config.SpaceType.FINISH_DOWN) {
+
+            if(path.get(0).getY() < position.getY()){ //if the car is traveling upwards
+                if( inverseCrosses.get(car) == 0){ //if he never crosses reverse
+                    return true;
+                } else { //now he can win he if goes right way
+                    inverseCrosses.put(car, 0);
+                }
+            }else{ // if he crosses the line inversly
+                inverseCrosses.put(car, 1);
+            }
+
+        }else if (track.getSpaceType(position) == Config.SpaceType.FINISH_LEFT) {
+
+            if(path.get(0).getX() > position.getX()){ //if the car is traveling upwards
+                if( inverseCrosses.get(car) == 0){ //if he never crosses reverse
+                    return true;
+                } else { //now he can win he if goes right way
+                    inverseCrosses.put(car, 0);
+                }
+            }else{ // if he crosses the line inversly
+                inverseCrosses.put(car, 1);
+            }
+
+        }else if (track.getSpaceType(position) == Config.SpaceType.FINISH_RIGHT) {
+
+            if(path.get(0).getX() < position.getX()){ //if the car is traveling upwards
+                if( inverseCrosses.get(car) == 0){ //if he never crosses reverse
+                    return true;
+                } else { //now he can win he if goes right way
+                    inverseCrosses.put(car, 0);
+                }
+            }else{ // if he crosses the line inversly
+                inverseCrosses.put(car, 1);
+            }
+
+        }  
+              
+        return false;   
     
     }
-
 
 }
