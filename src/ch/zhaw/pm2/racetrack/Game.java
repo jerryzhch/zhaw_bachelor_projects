@@ -20,8 +20,8 @@ public class Game {
     private final Track track;
     private final List<Car> cars;
 
-    private final Map<Car,Boolean> isAlive;
-    private final Map<Car,Integer> inverseCrosses;
+    private Map<Car,Boolean> isAlive;
+    private Map<Car,Integer> inverseCrosses;
 
     private int currentCarIdex;
 
@@ -43,6 +43,7 @@ public class Game {
 
         for(Car car: cars){
             isAlive.put(car, true);
+            inverseCrosses.put(car,0);
         }
 
         this.currentCarIdex = 0;
@@ -347,7 +348,7 @@ public class Game {
             }
 
         }  
-              
+
         return false;   
     
     }
