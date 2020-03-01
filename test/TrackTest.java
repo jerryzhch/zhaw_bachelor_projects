@@ -35,8 +35,8 @@ class TrackTest {
     }
 
     @Test
-    void testGetCarId() {
-	assertEquals('a', track.getCarId(1));
+    void testGetCarId() {	
+	assertAll(assertEquals('a', track.getCarId(0)), assertEquals('b', track.getCarId(1)));
     }
 
     @Test
