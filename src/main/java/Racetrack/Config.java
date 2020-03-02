@@ -25,6 +25,28 @@ public class Config {
 		SpaceType(final char c) {
 			value = c;
 		}
+
+		public char getValue() {
+			return this.value;
+		}
+
+		public static SpaceType valueOf(char spaceTypeChar) {
+			for (SpaceType spaceType : SpaceType.values()) {
+				if (spaceType.getValue() == spaceTypeChar) {
+					return spaceType;
+				}
+			}
+			return null;
+		}
+
+		public static boolean isSpaceType(char spaceTypeChar) {
+			for (SpaceType spaceType : SpaceType.values()) {
+				if (spaceType.getValue() == spaceTypeChar) {
+					return true;
+				}
+			}
+			return false;
+		}
 	}
 
 	public File getTrackDirectory() {
