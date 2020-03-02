@@ -79,7 +79,7 @@ public class Track {
 	private final int width;
 	private final int height;
 	private ArrayList<Car> cars;
-	private final ArrayList<PositionVector> startLinePosition;
+	private final ArrayList<PositionVector> finishLinePosition;
 	private final ArrayList<PositionVector> startPositions;
 	private final char startLineSymbol;
 
@@ -98,7 +98,7 @@ public class Track {
 			throw new IllegalArgumentException("Trackfile cannot be null.");
 		}
 		this.startLineSymbol = '^';
-		this.startLinePosition = new ArrayList<PositionVector>();
+		this.finishLinePosition = new ArrayList<PositionVector>();
 		this.startPositions = new ArrayList<PositionVector>();
 
 		if (!trackFile.isFile() || !trackFile.canRead()) {
@@ -122,14 +122,21 @@ public class Track {
 			}
 		}
 
-		this.width = biggestWidth;
+		this.width = this.grid[0].length;
 		this.height = mapList.size();
 
 		if (!checkIfTrackContentIsValid()) {
 			// throw new InvalidTrackFormatException;
 			throw new IllegalArgumentException("Trackfile content invalid.");
 		}
-		System.out.println(this.grid[5][8]);
+
+		System.out.println(Config.SpaceType.FINISH_DOWN);
+//		for (int y = 0; y < height; y++) {
+//			for (int x = 0; x < width; x++) {
+//				System.out.println(grid[y][x]);
+//				
+//			}
+//		}
 	}
 
 	public SpaceType getSpaceType(PositionVector pos) {
@@ -169,7 +176,7 @@ public class Track {
 	}
 
 	public ArrayList<PositionVector> getStartLinePosition() {
-		return this.startLinePosition;
+		return this.finishLinePosition;
 	}
 
 	public ArrayList<PositionVector> getStartPositions() {
@@ -193,8 +200,7 @@ public class Track {
 
 	public static void main(String[] args) {
 		try {
-			Track track = new Track(
-					new File("C:\\Users\\lulu\\Desktop\\IT19tb_ZH-PM2-Gruppe10-Racetrack\\tracks\\oval-clock-up.txt"));
+			Track track = new Track(new File("tracks\\oval-clock-up.txt"));
 
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
