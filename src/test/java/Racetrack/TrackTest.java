@@ -53,7 +53,7 @@ class TrackTest {
 
 	@Test
 	void testGetStartLineSymbol() {
-		assertEquals('^', track.getStartLineSymbol());
+		assertEquals('^', track.getFinishLineSymbol());
 	}
 
 	@Test
