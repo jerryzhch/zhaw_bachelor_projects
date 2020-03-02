@@ -1,7 +1,12 @@
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.junit.Before;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import ch.zhaw.pm2.racetrack.Car;
+import ch.zhaw.pm2.racetrack.PositionVector;
 
 /**
  * @author Agboola, Jeremiah (agboojer)
@@ -9,11 +14,15 @@ import org.junit.jupiter.api.Test;
  */
 class CarTest {
 
+	static Car carOne;
+	static Car carTwo;
 	/**
 	 * @throws java.lang.Exception
 	 */
-	@BeforeEach
-	void setUp() throws Exception {
+	@BeforeAll
+	static void setUp() throws Exception {
+		carOne = new Car();
+		carTwo = new Car();
 	}
 
 	/**
@@ -47,13 +56,13 @@ class CarTest {
 	void testCrash() {
 		fail("Not yet implemented");
 	}
-
 	/**
-	 * Test method for {@link ch.zhaw.pm2.racetrack.Car#isCrashed()}.
+	 * Test method for {@link ch.zhaw.pm2.racetrack.Car#getId()}.
 	 */
 	@Test
-	void testIsCrashed() {
-		fail("Not yet implemented");
+	void testGetId() {
+		assertEquals(carOne.getId(), 'a');
+		assertEquals(carTwo.getId(), 'b');
 	}
 
 }

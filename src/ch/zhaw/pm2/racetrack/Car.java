@@ -12,19 +12,55 @@ import ch.zhaw.pm2.racetrack.PositionVector.Direction;
  * The car is able to calculate the endpoint of its next position and on request moves to it.
  */
 public class Car {
+	private static int numberId = 1;
     private char id;
     private PositionVector position;
     private PositionVector velocity;
     private boolean isCrashed;
+  
+    public Car() {
+    	id = getCarIdFromNumber(numberId);
+    	numberId++;
+    	velocity = new PositionVector(0,0);
+	}
 
-    public PositionVector nextPosition(){return null;}
+	public PositionVector nextPosition(){
+    	return PositionVector.add(position, velocity);
+    }
 
-    public void accelerate(Direction d){}
+    public void accelerate(Direction d) throws Exception{
+    	if (!isCrashed) velocity = PositionVector.add(velocity, d.vector);
+    	else throw new Exception();
+    }
     
-    public void move(){}
+    public void move() throws Exception{
+    	if(!isCrashed) {
+    		position = nextPosition();
+    	}
+    	else {
+    		throw new Exception();
+    	}
+    }
 
-    public void crash(){}
+    public void crash(){
+    	isCrashed = true;    	
+    }
+    
+    public boolean isCrashed(){return isCrashed;}
+    
+    public static char getCarIdFromNumber(int i) {
+        if (i > 0 && i < 27) {
+        	System.out.println((char)(i + 96));
+        	return (char)(i + 96);
+        }
+        else {
+        	return '?';
+        }
+    }
+    
+    public char getId() {
+    	return id;
+    }
 
-    public boolean isCrashed(){return false;}
 
 }
