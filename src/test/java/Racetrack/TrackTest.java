@@ -1,13 +1,17 @@
-import static org.junit.jupiter.api.Assertions.*;
+package test.java.Racetrack;
+
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import ch.zhaw.pm2.racetrack.PositionVector;
-import ch.zhaw.pm2.racetrack.Track;
-import ch.zhaw.pm2.racetrack.Config.SpaceType;
+import main.java.Racetrack.Config.SpaceType;
+import main.java.Racetrack.PositionVector;
+import main.java.Racetrack.Track;
 
 class TrackTest {
     

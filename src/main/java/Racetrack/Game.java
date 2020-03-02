@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack;
+package main.java.Racetrack;
 
 import java.util.*;
 

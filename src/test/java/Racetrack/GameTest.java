@@ -1,7 +1,14 @@
-package ch.zhaw.pm2;
+package test.java.Racetrack;
 
-import ch.zhaw.pm2.racetrack.Game;
-import ch.zhaw.pm2.racetrack.PositionVector;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.Before;
+import org.junit.Test;
+
+import main.java.Racetrack.Car;
+import main.java.Racetrack.Game;
+import main.java.Racetrack.PositionVector;
 
 public class GameTest{
 
@@ -9,14 +16,14 @@ public class GameTest{
     Game game ;
 
     @Before
-    public setupGame() {
+    void setupGame() {
         this.cars = new ArrayList<Cars>();
         
         this.game =  new Game(null,cars);
     }
 
     @Test 
-    public getCurrentCarIndexTest(){
+    void getCurrentCarIndexTest(){
         assertEquals(0,game.getCurrentCarIndex());
         game.switchToNextActiveCar();
         assertEquals(1,game.getCurrentCarIndex());
@@ -24,29 +31,29 @@ public class GameTest{
     }
 
     @Test 
-    public getCarIdTest(){
+    void getCarIdTest(){
         assertEquals("a",game.getCarId(cars.get(0)));
         game.switchToNextActiveCar();
         assertEquals("b",game.getCurrentCarIndex());
     }
 
     @Test 
-    public getCarPositionTest(){
+    void getCarPositionTest(){
         assertEquals(new PositionVector(0,0), game.getCarPosition(cars.get(0)));
     }
 
     @Test 
-    public getCarVelocityTest(){
+    void getCarVelocityTest(){
         assertEquals(new PositionVector(0,0),game.getCarVelocity(cars.get(0) ));
     }
 
     @Test 
-    public getWinnerTest(){
+    void getWinnerTest(){
         assertEquals(-1,game.getCarVgetWinnerelocity());
     }
 
     @Test 
-    public calculatePathTest(){
+    void calculatePathTest(){
         assertEquals(new List<PositionVector>(),game.calculatePath(new PositionVector(0,0),new PositionVector(1,1)));
     }
 
