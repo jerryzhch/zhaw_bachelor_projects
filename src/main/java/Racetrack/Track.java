@@ -81,7 +81,7 @@ public class Track {
 	private ArrayList<Car> cars;
 	private final ArrayList<PositionVector> finishLinePosition;
 	private final ArrayList<PositionVector> startPositions;
-	private final char startLineSymbol;
+	private char finishLineSymbol;
 
 	/**
 	 * Initialize a Track from the given track file.
@@ -97,9 +97,10 @@ public class Track {
 		if (trackFile == null) {
 			throw new IllegalArgumentException("Trackfile cannot be null.");
 		}
-		this.startLineSymbol = '^';
+		this.finishLineSymbol = '^';
 		this.finishLinePosition = new ArrayList<PositionVector>();
 		this.startPositions = new ArrayList<PositionVector>();
+		this.cars = new ArrayList<Car>();
 
 		if (!trackFile.isFile() || !trackFile.canRead()) {
 			throw new FileNotFoundException(trackFile.getName());
@@ -130,17 +131,47 @@ public class Track {
 			throw new IllegalArgumentException("Trackfile content invalid.");
 		}
 
-		System.out.println(Config.SpaceType.FINISH_DOWN);
-//		for (int y = 0; y < height; y++) {
-//			for (int x = 0; x < width; x++) {
-//				System.out.println(grid[y][x]);
-//				
-//			}
-//		}
+		for (int y = 0; y < height; y++) {
+			for (int x = 0; x < width; x++) {
+				char currentPos = grid[y][x];
+
+				if (Config.SpaceType.isSpaceType(currentPos)) {
+					switch (Config.SpaceType.valueOf(currentPos)) {
+					case FINISH_UP:
+					case FINISH_DOWN:
+					case FINISH_LEFT:
+					case FINISH_RIGHT:
+						this.finishLinePosition.add(new PositionVector(x, y));
+						this.finishLineSymbol = currentPos;
+						break;
+					case TRACK:
+						break;
+					case WALL:
+						break;
+					default:
+						break;
+					}
+				} else {
+					PositionVector currentPosition = new PositionVector(x, y);
+					this.startPositions.add(currentPosition);
+					// TODO fix this after car has position vector within constructor
+					// this.cars.add(new Car());
+					this.grid[y][x] = ' ';
+				}
+			}
+		}
+		System.out.println(this.toString());
 	}
 
 	public SpaceType getSpaceType(PositionVector pos) {
-		return SpaceType.WALL;
+		return Config.SpaceType.valueOf(getCharFromMatrix(pos));
+	}
+
+	private char getCharFromMatrix(PositionVector pos) {
+		if (pos.getX() > this.width || pos.getY() > this.height) {
+			throw new IllegalArgumentException("Position out of boundary.");
+		}
+		return this.grid[pos.getY()][pos.getX()];
 	}
 
 	public int getCarCount() {
@@ -148,18 +179,18 @@ public class Track {
 	}
 
 	public char getCarId(int index) {
-		Car car = this.cars.get(index);
-		if (car == null) {
+		if (index < 0 || index >= this.getCarCount()) {
 			throw new IllegalArgumentException("Index does not exist.");
 		}
-		return 'a';
+		return this.cars.get(index).getId();
 	}
 
 	public PositionVector getCarPos(int index) {
-		Car car = this.cars.get(index);
-		if (car == null) {
+		if (index < 0 || index >= this.getCarCount()) {
 			throw new IllegalArgumentException("Index does not exist.");
 		}
+		Car car = this.cars.get(index);
+		// TODO get car position when it's fixed
 		return new PositionVector();
 	}
 
@@ -171,11 +202,11 @@ public class Track {
 		return new PositionVector();
 	}
 
-	public char getStartLineSymbol() {
-		return this.startLineSymbol;
+	public char getFinishLineSymbol() {
+		return this.finishLineSymbol;
 	}
 
-	public ArrayList<PositionVector> getStartLinePosition() {
+	public ArrayList<PositionVector> getFinishLinePosition() {
 		return this.finishLinePosition;
 	}
 
@@ -190,12 +221,42 @@ public class Track {
 	 * @return true if all criteria are met.
 	 */
 	private boolean checkIfTrackContentIsValid() {
+		// check if the grid has consistent width
+		for (int y = 0; y < this.grid.length; y++) {
+			if (this.grid[y].length != this.width) {
+				return false;
+			}
+		}
+
+		if (this.getStartPositions().size() <= 0) {
+			return false;
+		}
+
+		if (this.finishLineSymbol == '\u0000') {
+			return false;
+		}
+
+		if (this.toString().indexOf(Config.SpaceType.WALL.getValue()) < 0) {
+			return false;
+		}
 		return true;
 	}
 
 	@Override
 	public String toString() {
-		return "";
+		String gridString = "";
+		char[][] gridCopy = this.grid.clone();
+
+		for (Car car : this.cars) {
+			// get position object from car and set values to the grid
+		}
+		for (int y = 0; y < this.height; y++) {
+			for (int x = 0; x < this.width; x++) {
+				gridString += gridCopy[y][x];
+			}
+			gridString += "\n";
+		}
+		return gridString;
 	}
 
 	public static void main(String[] args) {
