@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack;
+package Racetrack;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import ch.zhaw.pm2.racetrack.Config.SpaceType;
+import Racetrack.Config.SpaceType;
 
 /**
  * This class represents the racetrack board.
@@ -78,7 +78,7 @@ public class Track {
     private char[][] grid;
     private final int width;
     private final int height;
-    private ArrayList<Car> cars;
+    private static List<Car> cars;
     private final ArrayList<PositionVector> startLinePosition;
     private final ArrayList<PositionVector> startPositions;
     private final char startLineSymbol;
@@ -199,6 +199,13 @@ public class Track {
 	} catch (FileNotFoundException e) {
 	    e.printStackTrace();
 	}
-    }
+	}
+	
+	public List<Car> getCars(){
+		return cars;
+	}
 
+	public void setCars(List<Car> cars){
+		this.cars = cars;
+	}
 }

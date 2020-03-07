@@ -1,6 +1,6 @@
-package ch.zhaw.pm2.racetrack;
+package Racetrack;
 
-import ch.zhaw.pm2.racetrack.PositionVector.Direction;
+import Racetrack.PositionVector.Direction;
 
 /**
  * @author: Agboola, Jeremiah (agboojer)
@@ -60,6 +60,10 @@ public class Car {
     
     public char getId() {
     	return id;
+    }
+
+    public PositionVector getPosition() {
+    	return position;
     }
 
 
