@@ -17,6 +17,7 @@ class TrackTest {
 	@BeforeAll
 	static void setUp() throws Exception {
 		track = new Track(new File("tracks\\oval-clock-up.txt"));
+
 	}
 
 	@Test
