@@ -62,6 +62,9 @@ public class Car {
     public char getId() {
     	return id;
     }
-
+    
+    public PositionVector getPosition() {
+    	return position;
+    }
 
 }
