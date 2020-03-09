@@ -97,7 +97,6 @@ public class Track {
 		if (trackFile == null) {
 			throw new IllegalArgumentException("Trackfile cannot be null.");
 		}
-		this.finishLineSymbol = '^';
 		this.finishLinePosition = new ArrayList<PositionVector>();
 		this.startPositions = new ArrayList<PositionVector>();
 		this.cars = new ArrayList<Car>();
