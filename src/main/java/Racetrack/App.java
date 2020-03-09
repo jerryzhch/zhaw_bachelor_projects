@@ -3,12 +3,68 @@
  */
 package Racetrack;
 
+import Racetrack.Config.StrategyType;
+import Racetrack.PositionVector.*;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+
+import java.util.Map;
+
+
 public class App {
-    public String getGreeting() {
-        return "Hello world.";
-    }
+    
+    static Track track;
+    static Game game;
+    static Map<Car,Config.StrategyType> strategies;
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        setup();
+        run();
+    }
+
+    public static void setup(){
+
+        //get track from user Interface
+        String trackName = "challange.txt"; //ask user
+
+        //generate track object
+        try{
+            track = new Track(new File(new Config().getTrackDirectory(),trackName));
+        }catch (FileNotFoundException e){
+            //ask user for another track
+        }
+
+        game = new Game(track);
+        
+        //for every car get move startegy from user Interface
+        for (Car car: track.getCars()){
+            Config.StrategyType strategy = StrategyType.DO_NOT_MOVE; //ask User
+            strategies.put(car, strategy );
+        }
+
+    }
+
+    public static void run(){
+
+        while (game.getWinner() == -1){
+
+            Car car = track.getCars().get(game.getCurrentCarIndex());
+
+            if(strategies.get(car) == StrategyType.DO_NOT_MOVE){
+                //game.doCarTurn(DoNotMove.nextMove);
+            }else if(strategies.get(car) == StrategyType.USER){
+                //game.doCarTurn(User.nextMove);
+            }else if(strategies.get(car) == StrategyType.MOVE_LIST){
+                //game.doCarTurn(MoveList.nextMove);
+            }
+
+            game.switchToNextActiveCar();
+        
+        }
+
+        //winner was found
+
+
     }
 }
