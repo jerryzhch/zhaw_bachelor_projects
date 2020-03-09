@@ -159,6 +159,10 @@ public class Track {
 				}
 			}
 		}
+
+		if (this.getStartPositions().size() <= 0) {
+			throw new IllegalArgumentException("Trackfile content invalid. No cars found.");
+		}
 		System.out.println(this.toString());
 	}
 
@@ -219,15 +223,10 @@ public class Track {
 	 * @return true if all criteria are met.
 	 */
 	private boolean checkIfTrackContentIsValid() {
-		// check if the grid has consistent width
 		for (int y = 0; y < this.grid.length; y++) {
 			if (this.grid[y].length != this.width) {
 				return false;
 			}
-		}
-
-		if (this.getStartPositions().size() <= 0) {
-			return false;
 		}
 
 		if (this.finishLineSymbol == '\u0000') {
