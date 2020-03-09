@@ -1,9 +1,9 @@
-import static org.junit.jupiter.api.Assertions.assertEquals;
+package Racetrack;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import ch.zhaw.pm2.racetrack.Car;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * @author Agboola, Jeremiah (agboojer)
@@ -18,10 +18,10 @@ class CarTest {
 	 */
 	@BeforeAll
 	static void setUp() throws Exception {
-		carOne = new Car();
-		carTwo = new Car();
+		carOne = new Car(null);
+		carTwo = new Car(null);
 	}
-	
+
 	@Test
 	void testGetId() {
 		assertEquals(carOne.getId(), 'a');

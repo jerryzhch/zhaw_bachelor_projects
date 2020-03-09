@@ -1,4 +1,4 @@
-package main.java.Racetrack;
+package Racetrack;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import ch.zhaw.pm2.racetrack.Config.SpaceType;
+import Racetrack.Config.SpaceType;
 
 /**
  * This class represents the racetrack board.

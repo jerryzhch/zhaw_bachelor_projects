@@ -1,4 +1,4 @@
-package test.java.Racetrack;
+package Racetrack;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -9,9 +9,8 @@ import java.io.File;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import main.java.Racetrack.Config.SpaceType;
-import main.java.Racetrack.PositionVector;
-import main.java.Racetrack.Track;
+import Racetrack.Config.SpaceType;
+import Racetrack.PositionVector;
 
 class TrackTest {
     

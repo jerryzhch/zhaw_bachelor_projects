@@ -1,13 +1,9 @@
-package main.java.Racetrack;
+package Racetrack;
 
-import java.util.*;
-
-import javax.swing.text.Position;
-
-import static ch.zhaw.pm2.racetrack.PositionVector.*;
-import static ch.zhaw.pm2.racetrack.Track.*;
-import static ch.zhaw.pm2.racetrack.Car.*;
-import static ch.zhaw.pm2.racetrack.Config.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Game controller class, performing all actions to modify the game state.

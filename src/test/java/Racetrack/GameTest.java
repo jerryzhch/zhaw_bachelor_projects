@@ -1,4 +1,4 @@
-package test.java.Racetrack;
+package Racetrack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -6,9 +6,9 @@ import java.util.List;
 import org.junit.Before;
 import org.junit.Test;
 
-import main.java.Racetrack.Car;
-import main.java.Racetrack.Game;
-import main.java.Racetrack.PositionVector;
+import Racetrack.Car;
+import Racetrack.Game;
+import Racetrack.PositionVector;
 
 public class GameTest{
 

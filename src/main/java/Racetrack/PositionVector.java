@@ -1,4 +1,4 @@
-package main.java.Racetrack;
+package Racetrack;
 
 /**
  * Holds a position (vector to x,y-position of the car on the track grid)

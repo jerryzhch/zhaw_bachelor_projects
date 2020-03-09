@@ -1,4 +1,4 @@
-package main.java.Racetrack;
+package Racetrack;
 
 import java.io.File;
 
