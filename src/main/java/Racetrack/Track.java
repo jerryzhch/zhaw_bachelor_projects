@@ -125,11 +125,6 @@ public class Track {
 		this.width = this.grid[0].length;
 		this.height = mapList.size();
 
-		if (!checkIfTrackContentIsValid()) {
-			// throw new InvalidTrackFormatException;
-			throw new IllegalArgumentException("Trackfile content invalid.");
-		}
-
 		for (int y = 0; y < height; y++) {
 			for (int x = 0; x < width; x++) {
 				char currentPos = grid[y][x];
@@ -159,8 +154,9 @@ public class Track {
 			}
 		}
 
-		if (this.getStartPositions().size() <= 0) {
-			throw new IllegalArgumentException("Trackfile content invalid. No cars found.");
+		if (!checkIfTrackContentIsValid()) {
+			// throw new InvalidTrackFormatException;
+			throw new IllegalArgumentException("Trackfile content invalid.");
 		}
 		System.out.println(this.toString());
 	}
@@ -235,6 +231,10 @@ public class Track {
 		if (this.toString().indexOf(Config.SpaceType.WALL.getValue()) < 0) {
 			return false;
 		}
+
+		if (this.getStartPositions().size() <= 0) {
+			return false;
+		}
 		return true;
 	}
 
@@ -257,7 +257,7 @@ public class Track {
 
 	public static void main(String[] args) {
 		try {
-			Track track = new Track(new File("tracks\\oval-clock-up.txt"));
+			Track track = new Track(new File("tracks\\challenge.txt"));
 
 		} catch (FileNotFoundException e) {
 			e.printStackTrace();
