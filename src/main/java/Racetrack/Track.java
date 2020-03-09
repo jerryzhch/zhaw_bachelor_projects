@@ -154,8 +154,7 @@ public class Track {
 				} else {
 					PositionVector currentPosition = new PositionVector(x, y);
 					this.startPositions.add(currentPosition);
-					// TODO fix this after car has position vector within constructor
-					// this.cars.add(new Car());
+					this.cars.add(new Car(currentPosition));
 					this.grid[y][x] = ' ';
 				}
 			}
@@ -190,8 +189,7 @@ public class Track {
 			throw new IllegalArgumentException("Index does not exist.");
 		}
 		Car car = this.cars.get(index);
-		// TODO get car position when it's fixed
-		return new PositionVector();
+		return car.getPosition();
 	}
 
 	public PositionVector getCarVelocity(int index) {
@@ -248,7 +246,7 @@ public class Track {
 		char[][] gridCopy = this.grid.clone();
 
 		for (Car car : this.cars) {
-			// get position object from car and set values to the grid
+			gridCopy[car.getPosition().getY()][car.getPosition().getX()] = car.getId();
 		}
 		for (int y = 0; y < this.height; y++) {
 			for (int x = 0; x < this.width; x++) {
