@@ -34,6 +34,7 @@ public class Game {
     public Game(Track track){
         this.track = track;
         this.cars = track.getCars();
+        System.out.println(this.cars.size());
 
         this.winner = NO_WINNER;
 
