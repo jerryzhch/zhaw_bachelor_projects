@@ -1,6 +1,6 @@
-package ch.zhaw.pm2.racetrack;
+package Racetrack;
 
-import ch.zhaw.pm2.racetrack.PositionVector.Direction;
+import Racetrack.PositionVector.Direction;
 
 /**
  * @author: Agboola, Jeremiah (agboojer)
@@ -17,11 +17,12 @@ public class Car {
     private PositionVector position;
     private PositionVector velocity;
     private boolean isCrashed;
-  
-    public Car() {
+
+    public Car(PositionVector position) {
     	id = getCarIdFromNumber(numberId);
-    	numberId++;
     	velocity = new PositionVector(0,0);
+    	this.position = position;
+        numberId++;
 	}
 
 	public PositionVector nextPosition(){
@@ -32,7 +33,7 @@ public class Car {
     	if (!isCrashed) velocity = PositionVector.add(velocity, d.vector);
     	else throw new Exception();
     }
-    
+
     public void move() throws Exception{
     	if(!isCrashed) {
     		position = nextPosition();
@@ -43,12 +44,12 @@ public class Car {
     }
 
     public void crash(){
-    	isCrashed = true;    	
+    	isCrashed = true;
     }
-    
+
     public boolean isCrashed(){return isCrashed;}
-    
-    public static char getCarIdFromNumber(int i) {
+
+    private static char getCarIdFromNumber(int i) {
         if (i > 0 && i < 27) {
         	System.out.println((char)(i + 96));
         	return (char)(i + 96);
@@ -57,9 +58,13 @@ public class Car {
         	return '?';
         }
     }
-    
+
     public char getId() {
     	return id;
+    }
+
+    public PositionVector getPosition() {
+    	return position;
     }
 
 

@@ -1,6 +1,6 @@
-package ch.zhaw.pm2.racetrack.strategy;
+package Racetrack.strategy;
 
-import static ch.zhaw.pm2.racetrack.PositionVector.Direction;
+import static Racetrack.PositionVector.Direction;
 
 public interface MoveStrategy {
     public Direction nextMove();

@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack;
+package Racetrack;
 
 import java.io.File;
 

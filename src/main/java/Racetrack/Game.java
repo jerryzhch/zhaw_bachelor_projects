@@ -1,13 +1,11 @@
-package ch.zhaw.pm2.racetrack;
+package Racetrack;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-import javax.swing.text.Position;
-
-import static ch.zhaw.pm2.racetrack.PositionVector.*;
-import static ch.zhaw.pm2.racetrack.Track.*;
-import static ch.zhaw.pm2.racetrack.Car.*;
-import static ch.zhaw.pm2.racetrack.Config.*;
+import Racetrack.PositionVector.Direction;
 
 /**
  * Game controller class, performing all actions to modify the game state.
@@ -33,13 +31,14 @@ public class Game {
      * TODO: think about generating the Carobjects outside this class
      * @param track the track on which the game is played
      */
-    public Game(Track track, List<Car> cars){
+    public Game(Track track){
         this.track = track;
-        this.cars = cars;
+        this.cars = track.getCars();
 
         this.winner = NO_WINNER;
 
         this.isAlive = new HashMap<Car,Boolean>();
+        this.inverseCrosses = new HashMap<Car,Integer>();
 
         for(Car car: cars){
             isAlive.put(car, true);
@@ -75,7 +74,7 @@ public class Game {
      * @return A PositionVector containing the car's current position
      */
     public PositionVector getCarPosition(int carIndex) {
-        return cars.get(carIndex).getPosition(); 
+        return track.getCarPos(carIndex); 
     }
 
     /**
@@ -84,7 +83,7 @@ public class Game {
      * @return A PositionVector containing the car's current velocity
      */
     public PositionVector getCarVelocity(int carIndex) {
-        return cars.get(carIndex).getVelocity(); 
+        return track.getCarVelocity(carIndex); 
     }
 
     /**
@@ -93,7 +92,7 @@ public class Game {
      */
     public int getWinner() {
         //todo
-        return 0;
+        return winner;
     }
 
     /**
@@ -127,16 +126,22 @@ public class Game {
         int carIndex = getCurrentCarIndex();
         Car car  = cars.get(carIndex);
 
-        PositionVector newCarPosition = car.getPosition().add(acceleration);
+        PositionVector newCarPosition = PositionVector.add(getCarPosition(carIndex),acceleration.vector);
 
-        List<PositionVector> carPath = calculatePath(car.getPosition(),newCarPosition);
+        List<PositionVector> carPath = calculatePath(getCarPosition(carIndex),newCarPosition);
 
         boolean canMove = true;
         for(PositionVector position: carPath){
             if(willCarCrash(carIndex, position)){
 
                 canMove = false;
-                car.setPosition(position);
+                try{
+                    car.accelerate(acceleration); 
+                }catch (Exception e){
+
+                }
+                car.nextPosition();
+                car.crash();
                 isAlive.put(car,false);
 
                 List<Integer> aliveCars = new ArrayList<Integer>();
@@ -153,13 +158,23 @@ public class Game {
             }else if(willCarWin(carIndex, position, carPath)){
 
                 canMove = false;
-                car.setPosition(position);
+                try{
+                    car.accelerate(acceleration); 
+                }catch (Exception e){
+
+                }
+                car.nextPosition();
                 winner = carIndex;
             }
         }
 
         if(canMove){
-            car.setPosition(newCarPosition);
+            try{
+                car.accelerate(acceleration); 
+            }catch (Exception e){
+
+            }
+            car.nextPosition();
         }
 
 
@@ -274,7 +289,7 @@ public class Game {
         }else{
 
             for(Car car: cars){
-                if(! car.getId().equals(getCarId(carIndex))){
+                if(car.getId() != getCarId(carIndex)){
                     if(car.getPosition() == carPosition){
                         return true;
                     }
@@ -293,7 +308,6 @@ public class Game {
      */
     public boolean willCarWin(int carIndex, PositionVector position, List<PositionVector> path) {
         
-        PositionVector carPosition = getCarPosition(carIndex);
         Car car = cars.get(carIndex);
 
         // check for direction as well base on what type the finish line is,

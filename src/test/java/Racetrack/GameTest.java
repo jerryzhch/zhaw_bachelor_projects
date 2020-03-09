@@ -1,53 +1,74 @@
-package ch.zhaw.pm2;
+package Racetrack;
 
-import ch.zhaw.pm2.racetrack.Game;
-import ch.zhaw.pm2.racetrack.PositionVector;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.*;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import Racetrack.Game;
+import Racetrack.PositionVector;
+import Racetrack.Track;
 
 public class GameTest{
 
-    List<Car> cars;
-    Game game ;
+	List<Car> cars;
+	Game game ;
 
-    @Before
-    public setupGame() {
-        this.cars = new ArrayList<Cars>();
-        
-        this.game =  new Game(null,cars);
-    }
+	@BeforeEach
+	public void setupGame() throws FileNotFoundException{
 
-    @Test 
-    public getCurrentCarIndexTest(){
-        assertEquals(0,game.getCurrentCarIndex());
-        game.switchToNextActiveCar();
-        assertEquals(1,game.getCurrentCarIndex());
+		this.cars = new ArrayList<Car>();
+		cars.add(new Car(new PositionVector(0,0)));
+		cars.add(new Car(new PositionVector(0,0)));
 
-    }
+		Track track = new Track(
+				new File("tracks\\oval-anticlock-right.txt"));
 
-    @Test 
-    public getCarIdTest(){
-        assertEquals("a",game.getCarId(cars.get(0)));
-        game.switchToNextActiveCar();
-        assertEquals("b",game.getCurrentCarIndex());
-    }
+		track.setCars(cars);
 
-    @Test 
-    public getCarPositionTest(){
-        assertEquals(new PositionVector(0,0), game.getCarPosition(cars.get(0)));
-    }
+		this.game = new Game(track);
+	}
 
-    @Test 
-    public getCarVelocityTest(){
-        assertEquals(new PositionVector(0,0),game.getCarVelocity(cars.get(0) ));
-    }
+	@Test 
+	public void getCurrentCarIndexTest(){
+		assertEquals(0,game.getCurrentCarIndex());
+		game.switchToNextActiveCar();
+		assertEquals(1,game.getCurrentCarIndex());
 
-    @Test 
-    public getWinnerTest(){
-        assertEquals(-1,game.getCarVgetWinnerelocity());
-    }
+	}
 
-    @Test 
-    public calculatePathTest(){
-        assertEquals(new List<PositionVector>(),game.calculatePath(new PositionVector(0,0),new PositionVector(1,1)));
-    }
+	@Test 
+	public void getCarIdTest(){
+		assertEquals((char) 'a', game.getCarId(0));
+		game.switchToNextActiveCar();
+		assertEquals((char) 'b', game.getCarId(game.getCurrentCarIndex()));
+	}
+
+	@Test 
+	public void getCarPositionTest(){
+		assertEquals(new PositionVector(0,0), game.getCarPosition(0));
+	}
+
+	@Test 
+	public void getCarVelocityTest(){
+		assertEquals(new PositionVector(0,0),game.getCarVelocity(0));
+	}
+
+	@Test 
+	public void getWinnerTest(){
+		assertEquals(-1,game.getWinner());
+	}
+
+	@Test 
+	public void calculatePathTest(){
+		List<PositionVector> path = new ArrayList<PositionVector>();
+		path.add(new PositionVector(0,1));
+		path.add(new PositionVector(1,2));
+		assertEquals(path,game.calculatePath(new PositionVector(0,0),new PositionVector(1,2)));
+	}
 
 }

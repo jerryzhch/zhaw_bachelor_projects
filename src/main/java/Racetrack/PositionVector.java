@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack;
+package Racetrack;
 
 /**
  * Holds a position (vector to x,y-position of the car on the track grid)
