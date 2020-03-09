@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.racetrack;
+package main.java.Racetrack;
 
 import ch.zhaw.pm2.racetrack.PositionVector.Direction;
 
