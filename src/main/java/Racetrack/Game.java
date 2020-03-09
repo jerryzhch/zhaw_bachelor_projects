@@ -5,6 +5,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import Racetrack.PositionVector.Direction;
+
 /**
  * Game controller class, performing all actions to modify the game state.
  * It contains the logic to move the cars, detect if they are crashed
