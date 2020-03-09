@@ -1,13 +1,10 @@
 package Racetrack;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-import javax.swing.text.Position;
-
-import Racetrack.PositionVector.*;
-import Racetrack.Car.*;
-import Racetrack.Track.*;
-import Racetrack.Config.*;
 /**
  * Game controller class, performing all actions to modify the game state.
  * It contains the logic to move the cars, detect if they are crashed

@@ -1,17 +1,14 @@
 package Racetrack;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import java.util.ArrayList;
+import java.util.List;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.*;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import Racetrack.Car;
 import Racetrack.Game;
 import Racetrack.PositionVector;
-import Racetrack.Track;
 
 public class GameTest{
 
@@ -27,14 +24,13 @@ public class GameTest{
 
         Track track = new Track(
                 new File("tracks\\oval-anticlock-right.txt"));
-       
         track.setCars(cars);
 
         this.game = new Game(track);
-    }
-
-    @Test 
+    void getCurrentCarIndexTest(){
+=======
     public void getCurrentCarIndexTest(){
+>>>>>>> Refactored-Game
         assertEquals(0,game.getCurrentCarIndex());
         game.switchToNextActiveCar();
         assertEquals(1,game.getCurrentCarIndex());
