@@ -19,8 +19,8 @@ class CarTest {
 	 */
 	@BeforeAll
 	static void setUp() throws Exception {
-		carOne = new Car(null);
-		carTwo = new Car(null);
+		carOne = new Car(new PositionVector(0,0));
+		carTwo = new Car(new PositionVector(0,0));
 	}
 
 	@Test
