@@ -1,6 +1,6 @@
 package Racetrack.strategy;
 
-import Racetrack.PositionVector.Direction;
+import static Racetrack.PositionVector.Direction;
 
 public interface MoveStrategy {
     public Direction nextMove();

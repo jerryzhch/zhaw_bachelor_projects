@@ -78,7 +78,7 @@ public class Track {
     private char[][] grid;
     private final int width;
     private final int height;
-    private ArrayList<Car> cars;
+    private static List<Car> cars;
     private final ArrayList<PositionVector> startLinePosition;
     private final ArrayList<PositionVector> startPositions;
     private final char startLineSymbol;
@@ -199,6 +199,13 @@ public class Track {
 	} catch (FileNotFoundException e) {
 	    e.printStackTrace();
 	}
-    }
+	}
+	
+	public List<Car> getCars(){
+		return cars;
+	}
 
+	public void setCars(List<Car> cars){
+		this.cars = cars;
+	}
 }

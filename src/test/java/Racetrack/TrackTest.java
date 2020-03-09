@@ -1,16 +1,15 @@
 package Racetrack;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import Racetrack.Config.SpaceType;
 import Racetrack.PositionVector;
+import Racetrack.Track;
+import Racetrack.Config.SpaceType;
 
 class TrackTest {
     
@@ -18,8 +17,8 @@ class TrackTest {
 
     @BeforeEach
     void setUp() throws Exception {
-	this.track = new Track(
-		    new File("C:\\Users\\lulu\\Desktop\\IT19tb_ZH-PM2-Gruppe10-Racetrack\\tracks\\oval-clock-up.txt"));
+        this.track = new Track(
+                new File("C:\\Users\\lulu\\Desktop\\IT19tb_ZH-PM2-Gruppe10-Racetrack\\tracks\\oval-clock-up.txt"));
     }
 
     @Test
@@ -29,7 +28,7 @@ class TrackTest {
 
     @Test
     void testGetSpaceType() {
-	assertAll(assertEquals(SpaceType.WALL, track.getSpaceType(new PositionVector(1,1))));
+	assertEquals(SpaceType.WALL, track.getSpaceType(new PositionVector(1,1)));
     }
 
     @Test
@@ -39,12 +38,14 @@ class TrackTest {
 
     @Test
     void testGetCarId() {	
-	assertAll(assertEquals('a', track.getCarId(0)), assertEquals('b', track.getCarId(1)));
+    assertEquals('a', track.getCarId(0));
+    assertEquals('b', track.getCarId(1));
     }
 
     @Test
     void testGetCarPos() {
-	assertAll(assertEquals(8, track.getCarPos(0).getX()), assertEquals(5, track.getCarPos(0).getY()));
+    assertEquals(8, track.getCarPos(0).getX());
+    assertEquals(5, track.getCarPos(0).getY());
     }
 
     @Test
