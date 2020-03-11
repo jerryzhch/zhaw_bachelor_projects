@@ -1,10 +1,9 @@
 package Racetrack.strategy;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 import Racetrack.PositionVector.Direction;
 
@@ -12,27 +11,20 @@ public class StrategyMoveList implements MoveStrategy {
 
 	private ArrayList<Direction> listOfDirections;
 
-	public StrategyMoveList(String filenamefileName) {
+	public StrategyMoveList(File moveListFile) {
 		listOfDirections = new ArrayList<Direction>();
 
-		// parse file
-
-	}
-
-	private void parseFile(File moveListFile) throws IOException {
-		if (moveListFile.canRead()) {
-			BufferedReader br = new BufferedReader(new FileReader(moveListFile));
-
-			String st;
-			while ((st = br.readLine()) != null) {
-				listOfDirections.add(Direction.valueOf(st));
+		try (Scanner sc = new Scanner(moveListFile)) {
+			while (sc.hasNext()) {
+				String direction = sc.nextLine();
+				this.listOfDirections.add(Direction.valueOf(direction));
 			}
+		} catch (FileNotFoundException e) {
 		}
 	}
 
 	@Override
 	public Direction nextMove() {
-		return listOfDirections.size() > 0 ? listOfDirections.remove(0) : null;
+		return listOfDirections.size() > 0 ? listOfDirections.remove(0) : Direction.NONE;
 	}
-
 }
