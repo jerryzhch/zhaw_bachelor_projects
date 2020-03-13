@@ -4,10 +4,9 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 import Racetrack.Config.SpaceType;
-import Racetrack.Exceptions.InvalidTrackFormatException;
+import Racetrack.utility.TrackFileUtility;
 
 /**
  * This class represents the racetrack board.
@@ -72,16 +71,16 @@ import Racetrack.Exceptions.InvalidTrackFormatException;
  *
  * <p>
  * The Track can return a String representing the current state of the race
- * (including car positons)
+ * (including car positions)
  * </p>
  */
 public class Track {
 	private char[][] grid;
 	private final int width;
 	private final int height;
-	private ArrayList<Car> cars;
-	private final ArrayList<PositionVector> finishLinePosition;
-	private final ArrayList<PositionVector> startPositions;
+	private List<Car> cars;
+	private final List<PositionVector> finishLinePosition;
+	private final List<PositionVector> startPositions;
 	private char finishLineSymbol;
 
 	/**
@@ -93,76 +92,50 @@ public class Track {
 	 * @throws InvalidTrackFormatException if the track file contains invalid data
 	 *                                     (no tracklines, no
 	 */
-	public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException {
+	public Track(File trackFile) throws FileNotFoundException// , InvalidTrackFormatException
+	{
 		if (trackFile == null) {
-			throw new IllegalArgumentException("Trackfile cannot be null.");
+			throw new IllegalArgumentException("Track-file cannot be null.");
 		}
 		this.finishLinePosition = new ArrayList<PositionVector>();
 		this.startPositions = new ArrayList<PositionVector>();
 		this.cars = new ArrayList<Car>();
 
-		if (!trackFile.isFile() || !trackFile.canRead()) {
-			throw new FileNotFoundException(trackFile.getName());
-		}
+		this.grid = TrackFileUtility.generateMap(trackFile);
 
-		Scanner trackReader = new Scanner(trackFile);
-		List<String> mapList = new ArrayList<String>();
+		this.width = this.grid[0].length;
+		this.height = this.grid.length;
 
-		while (trackReader.hasNextLine()) {
-			mapList.add(trackReader.nextLine());
-		}
-		trackReader.close();
+		for (int y = 0; y < height; y++) {
+			for (int x = 0; x < width; x++) {
+				char currentPos = grid[y][x];
 
-		int biggestWidth = 0;
-		try {
-			this.grid = new char[mapList.size()][];
-			for (int i = 0; i < mapList.size(); i++) {
-				this.grid[i] = mapList.get(i).toCharArray();
-				if (mapList.get(i).length() > biggestWidth) {
-					biggestWidth = mapList.get(i).length();
-				}
-			}
-
-			this.width = this.grid[0].length;
-			this.height = mapList.size();
-
-			for (int y = 0; y < height; y++) {
-				for (int x = 0; x < width; x++) {
-					char currentPos = grid[y][x];
-
-					if (Config.SpaceType.isSpaceType(currentPos)) {
-						switch (Config.SpaceType.valueOf(currentPos)) {
-						case FINISH_UP:
-						case FINISH_DOWN:
-						case FINISH_LEFT:
-						case FINISH_RIGHT:
-							this.finishLinePosition.add(new PositionVector(x, y));
-							this.finishLineSymbol = currentPos;
-							break;
-						case TRACK:
-							break;
-						case WALL:
-							break;
-						default:
-							break;
-						}
-					} else {
-						PositionVector currentPosition = new PositionVector(x, y);
-						this.startPositions.add(currentPosition);
-						this.cars.add(new Car(currentPosition));
-						this.grid[y][x] = ' ';
+				if (Config.SpaceType.isSpaceType(currentPos)) {
+					switch (Config.SpaceType.valueOf(currentPos)) {
+					case FINISH_UP:
+					case FINISH_DOWN:
+					case FINISH_LEFT:
+					case FINISH_RIGHT:
+						this.finishLinePosition.add(new PositionVector(x, y));
+						this.finishLineSymbol = currentPos;
+						break;
+					default:
+						break;
 					}
+				} else {
+					PositionVector currentPosition = new PositionVector(x, y);
+					this.startPositions.add(currentPosition);
+					this.cars.add(new Car(currentPosition));
+					this.grid[y][x] = ' ';
 				}
 			}
-
-		} catch (Exception e) {
-			throw new InvalidTrackFormatException("Invalid track format.", e);
 		}
 
 		if (!checkIfTrackContentIsValid()) {
-			throw new InvalidTrackFormatException("Invalid track format.");
+			// throw new InvalidTrackFormatException;
+			throw new IllegalArgumentException("Track-file content invalid.");
 		}
-
+		System.out.println(this.toString());
 	}
 
 	public SpaceType getSpaceType(PositionVector pos) {
@@ -208,11 +181,11 @@ public class Track {
 	}
 
 	public ArrayList<PositionVector> getFinishLinePosition() {
-		return this.finishLinePosition;
+		return (ArrayList<PositionVector>) this.finishLinePosition;
 	}
 
 	public ArrayList<PositionVector> getStartPositions() {
-		return this.startPositions;
+		return (ArrayList<PositionVector>) this.startPositions;
 	}
 
 	/***
@@ -259,8 +232,13 @@ public class Track {
 		return gridString;
 	}
 
-	public List<Car> getCars() {
-		return cars;
+	public static void main(String[] args) {
+		try {
+			Track track = new Track(new File("tracks\\challenge.txt"));
+
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
 	}
 
 }
