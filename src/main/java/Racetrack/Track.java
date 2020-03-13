@@ -70,7 +70,7 @@ import Racetrack.utility.TrackFileUtility;
  *
  * <p>
  * The Track can return a String representing the current state of the race
- * (including car positons)
+ * (including car positions)
  * </p>
  */
 public class Track {
