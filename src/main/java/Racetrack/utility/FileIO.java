@@ -11,10 +11,20 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Stream;
 
+/**
+ * FileIO class that handles reading of files.
+ */
 public class FileIO {
 	
 	private static final Logger LOGGER = Logger.getLogger(FileIO.class.getName()); 
 
+    
+    /** 
+     * Reads file from given path and returns a content String.
+     * @param filePath
+     * @return String
+     * @throws FileNotFoundException
+     */
     static String getFileContents(String filePath) throws FileNotFoundException {
 
         StringBuilder contentBuilder = new StringBuilder();
@@ -29,6 +39,12 @@ public class FileIO {
         return contentBuilder.toString();
     }
 
+    
+    /** 
+     * @param file
+     * @return String
+     * @throws FileNotFoundException
+     */
     static String getFileContents(File file) throws FileNotFoundException {
         StringBuilder contentBuilder = new StringBuilder();
         try {

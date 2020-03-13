@@ -3,6 +3,7 @@ package Racetrack;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.List;
 
 import Racetrack.Config.SpaceType;
 import Racetrack.utility.TrackFileUtility;
@@ -77,9 +78,9 @@ public class Track {
 	private char[][] grid;
 	private final int width;
 	private final int height;
-	private ArrayList<Car> cars;
-	private final ArrayList<PositionVector> finishLinePosition;
-	private final ArrayList<PositionVector> startPositions;
+	private List<Car> cars;
+	private final List<PositionVector> finishLinePosition;
+	private final List<PositionVector> startPositions;
 	private char finishLineSymbol;
 
 	/**
@@ -180,11 +181,11 @@ public class Track {
 	}
 
 	public ArrayList<PositionVector> getFinishLinePosition() {
-		return this.finishLinePosition;
+		return (ArrayList<PositionVector>) this.finishLinePosition;
 	}
 
 	public ArrayList<PositionVector> getStartPositions() {
-		return this.startPositions;
+		return (ArrayList<PositionVector>) this.startPositions;
 	}
 
 	/***
