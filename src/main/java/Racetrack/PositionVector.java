@@ -21,6 +21,10 @@ public final class PositionVector implements Cloneable {
 
 		public final PositionVector vector;
 
+		public PositionVector getPositionVector() {
+			return vector;
+		}
+
 		Direction(final PositionVector v) {
 			vector = v;
 		}
