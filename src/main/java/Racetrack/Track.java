@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import Racetrack.Config.SpaceType;
+import Racetrack.Exceptions.InvalidTrackFormatException;
 import Racetrack.utility.TrackFileUtility;
 
 /**
@@ -92,7 +93,7 @@ public class Track {
 	 * @throws InvalidTrackFormatException if the track file contains invalid data
 	 *                                     (no tracklines, no
 	 */
-	public Track(File trackFile) throws FileNotFoundException// , InvalidTrackFormatException
+	public Track(File trackFile) throws FileNotFoundException, InvalidTrackFormatException
 	{
 		if (trackFile == null) {
 			throw new IllegalArgumentException("Track-file cannot be null.");
@@ -132,10 +133,8 @@ public class Track {
 		}
 
 		if (!checkIfTrackContentIsValid()) {
-			// throw new InvalidTrackFormatException;
-			throw new IllegalArgumentException("Track-file content invalid.");
+			throw new InvalidTrackFormatException("Invalid track format.");
 		}
-		System.out.println(this.toString());
 	}
 
 	public SpaceType getSpaceType(PositionVector pos) {
@@ -235,8 +234,12 @@ public class Track {
 	public static void main(String[] args) {
 		try {
 			Track track = new Track(new File("tracks\\challenge.txt"));
+			System.out.println(track.toString());
 
 		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		} catch (InvalidTrackFormatException e) {
+			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
