@@ -1,4 +1,4 @@
-package Racetrack;
+package Racetrack.strategy;
 
 import java.io.File; // Import the File class
 import java.io.FileNotFoundException; // Import this class to handle errors
@@ -6,10 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner; // Import the Scanner class to read text files
 
+import Racetrack.PositionVector;
+
 /**
  * PathFollowing
  */
-public class PathFollowing {
+public class PathFollowingStrategy {
     public static void main(String[] args) {
         ArrayList<PositionVector> pointsList = new ArrayList<PositionVector>();
       try {
