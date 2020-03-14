@@ -1,97 +1,112 @@
 package Racetrack.strategy;
 
 import java.io.File; // Import the File class
-import java.io.FileNotFoundException; // Import this class to handle errors
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner; // Import the Scanner class to read text files
 
+import Racetrack.Car;
 import Racetrack.PositionVector;
+import Racetrack.PositionVector.Direction;
 
 /**
  * PathFollowing
  */
-public class PathFollowingStrategy {
-    public static void main(String[] args) {
-        ArrayList<PositionVector> pointsList = new ArrayList<PositionVector>();
-      try {
-        File myObj = new File("C:\\Users\\jerry\\Desktop\\filename.txt");
-        Scanner myReader = new Scanner(myObj);
-        while (myReader.hasNextLine()) {
-          String data = myReader.nextLine();
-          String[] dataSplitted = data.split(" ");
-          int x = Integer.parseInt(dataSplitted[0]);
-          System.out.println(x);
-          // System.out.println(y);
-          // pointsList.add(new PositionVector(x, y));
-        }
-        myReader.close();
-      } catch (FileNotFoundException e) {
-        System.out.println("An error occurred.");
-        e.printStackTrace();
+public class PathFollowingStrategy implements MoveStrategy {
+
+  private ArrayList<PositionVector> positionsList;
+  private Car car;
+  private PositionVector initPosition;
+  private PositionVector nextPosition;
+  private int counter;
+
+  public PathFollowingStrategy(Car car, File coordFile) throws IllegalAccessException {
+    positionsList = new ArrayList<PositionVector>();
+    this.car = car;
+    this.initPosition = car.getPosition();
+
+    try {
+      Scanner myReader = new Scanner(coordFile);
+
+      while (myReader.hasNextLine()) {
+        String data = myReader.nextLine();
+        String[] dataSplitted = data.split(" ");
+        int x = Integer.parseInt(dataSplitted[0].trim());
+        int y = Integer.parseInt(dataSplitted[1].trim());
+        positionsList.add(new PositionVector(x, y));
       }
-      // System.err.println(pointsList);
+
+      myReader.close();
+
+      if (positionsList != null)
+        nextPosition = positionsList.get(counter++);
+      else {
+        throw new IllegalArgumentException("Path Follower: No coordinates are present");
+      }
+
+    } catch (Exception e) {
+      throw new IllegalArgumentException("Path Follower: No file present");
     }
-
-    // Get points from file
-
-    // Get start point of car
-
-    // Check each point for validity
-
-    public List<PositionVector> getPositionsBetween(PositionVector startVec, PositionVector endVec) {
-      List<PositionVector> positions = new ArrayList<>();
-
-      int deltaX = endVec.getX() - startVec.getX();
-      int deltaY = endVec.getY() - startVec.getY();
-
-      int distX = Math.abs(deltaX);
-      int distY = Math.abs(deltaY);
-
-      int dirX = Integer.signum(deltaX);
-      int dirY = Integer.signum(deltaY);
-
-      int parallelStepX, parallelStepY;
-      int diagonalStepX, diagonalStepY;
-      int distanceSlowAxis, distanceFastAxis;
-      if (distX > distY) {
-          parallelStepX = dirX;
-          parallelStepY = 0;
-          diagonalStepX = dirX;
-          diagonalStepY = dirY;
-          distanceSlowAxis = distY;
-          distanceFastAxis = distX;
-      } else {
-          parallelStepX = 0;
-          parallelStepY = dirY;
-          diagonalStepX = dirX;
-          diagonalStepY = dirY;
-          distanceSlowAxis = distX;
-          distanceFastAxis = distY;
-      }
-
-      int x = startVec.getX();
-      int y = startVec.getY();
-
-      int error = distanceFastAxis / 2;
-      for (int step = 0; step < distanceFastAxis; ++step) {
-          error -= distanceSlowAxis;
-          if (error < 0) {
-              error += distanceFastAxis;
-              x += diagonalStepX;
-              y += diagonalStepY;
-          } else {
-              x += parallelStepX;
-              y += parallelStepY;
-          }
-          positions.add(new PositionVector(x, y));
-      }
-
-      return positions;
   }
 
-  public boolean crashAhead(){
-    // TODO
-    return false;
+  @Override
+  public Direction nextMove() /** Has to throw Exception at second return statement */
+  {
+    PositionVector vector = getAcceleration();
+
+    for (Direction dir : Direction.values()) {
+      if (dir.vector.equals(vector)) {
+        if (getDistance(car.getPosition().getX(), initPosition.getX()) >= getDistance(nextPosition.getX(),
+            initPosition.getX())
+            && getDistance(car.getPosition().getY(), initPosition.getY()) >= getDistance(nextPosition.getY(),
+                initPosition.getY())) {
+          nextPosition = positionsList.get(counter++);
+          initPosition = car.getPosition();
+        }
+        return dir;
+      }
+    }
+    return null; // here...
+  }
+
+  private PositionVector getAcceleration() {
+    int xAcceleration = Integer.compare(nextPosition.getX(), car.getPosition().getX());
+    int yAcceleration = Integer.compare(nextPosition.getY(), car.getPosition().getY());
+    int carVelocityX = car.getVelocity().getX();
+    int carVelocityY = car.getVelocity().getY();
+    int carPositionX = car.getPosition().getX();
+    int carPositionY = car.getPosition().getY();
+
+    if (Math.abs(carVelocityX) >= 1 && correctVectorVelocityDirection(carVelocityX, xAcceleration)) {
+      if (Math.abs(carVelocityX) > getDistance(nextPosition.getX(), carPositionX)) {
+
+        if (xAcceleration == 0)
+          xAcceleration = -carVelocityY;
+        else
+          xAcceleration = -xAcceleration;
+
+      } else
+        xAcceleration = 0;
+    }
+
+    if (Math.abs(carVelocityY) >= 1 && correctVectorVelocityDirection(carVelocityY, yAcceleration)) {
+      if (Math.abs(carVelocityY) > getDistance(nextPosition.getY(), carPositionY)) {
+
+        if (yAcceleration == 0)
+          yAcceleration = -carVelocityY;
+        else
+          yAcceleration = -yAcceleration;
+
+      } else
+        yAcceleration = 0;
+    }
+    return new PositionVector(xAcceleration, yAcceleration);
+  }
+
+  private int getDistance(int targetPosition, int currentPosition) {
+    return Math.abs(targetPosition - currentPosition);
+  }
+
+  private boolean correctVectorVelocityDirection(int velocity, int acceleration) {
+    return velocity * acceleration >= 0;
   }
 }
