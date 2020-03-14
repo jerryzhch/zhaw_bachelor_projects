@@ -67,5 +67,8 @@ public class Car {
     	return position;
     }
 
+    public PositionVector getVelocity(){
+        return velocity;
+    }
 
 }
