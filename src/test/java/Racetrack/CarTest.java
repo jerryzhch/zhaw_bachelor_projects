@@ -28,5 +28,15 @@ class CarTest {
 		//assertEquals(carOne.getId(), 'm');
 		//assertEquals(carTwo.getId(), 'n');
 	}
+	
+	@Test
+	void testInitialVelocity() {
+		assertEquals(carTwo.getVelocity(), new PositionVector(0,0));
+	}
+
+	@Test
+	void testInitialPosition() {
+		assertEquals(carTwo.getPosition(), new PositionVector(0,0));
+	}
 
 }
