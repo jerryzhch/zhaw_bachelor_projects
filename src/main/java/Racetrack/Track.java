@@ -231,6 +231,10 @@ public class Track {
 		return gridString;
 	}
 
+	public List<Car> getCars(){
+		return cars;
+	}
+
 	public static void main(String[] args) {
 		try {
 			Track track = new Track(new File("tracks\\challenge.txt"));

@@ -6,7 +6,7 @@ import java.io.File;
 import java.util.*;
 
 import java.io.FileNotFoundException;
-
+import Racetrack.Exceptions.InvalidTrackFormatException;
 /**
  * The App class coordinates all the operations in the setup and run phase
  *
@@ -52,6 +52,8 @@ public class App {
             track = new Track(new File(new File("tracks"), trackName));
         } catch (FileNotFoundException e) {
             System.out.println("THAT DID NOT WORK");
+        }catch (InvalidTrackFormatException e) {
+            System.out.println("THAT DID NOT WORK INVALID TRACK");
         }
 
         game = new Game(track);
