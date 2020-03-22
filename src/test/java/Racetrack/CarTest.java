@@ -88,16 +88,6 @@ class CarTest {
 		carTwo.move();
 		assertEquals(carTwo.getPosition(), new PositionVector(-7, -2));
 	}
-	
-	@Test
-	void testInitialVelocity() {
-		assertEquals(carTwo.getVelocity(), new PositionVector(0,0));
-	}
-
-	@Test
-	void testInitialPosition() {
-		assertEquals(carTwo.getPosition(), new PositionVector(0,0));
-	}
 
 	@Test
     @Order(4)
