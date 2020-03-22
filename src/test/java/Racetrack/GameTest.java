@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import Racetrack.Game;
 import Racetrack.PositionVector;
 import Racetrack.Track;
+import Racetrack.Exceptions.InvalidTrackFormatException;
 
 public class GameTest{
 
@@ -21,7 +22,7 @@ public class GameTest{
 	static Track track;
 
 	@BeforeEach
-	public void setupGame() throws FileNotFoundException{
+	public void setupGame() throws FileNotFoundException, InvalidTrackFormatException{
 
 		track = new Track(new File("tracks\\oval-clock-up.txt"));
 
