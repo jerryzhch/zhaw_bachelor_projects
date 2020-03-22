@@ -6,6 +6,7 @@ import java.util.Scanner; // Import the Scanner class to read text files
 
 import Racetrack.Car;
 import Racetrack.PositionVector;
+import Racetrack.Exceptions.NoNextMoveException;
 import Racetrack.PositionVector.Direction;
 
 /**
@@ -53,7 +54,7 @@ public class PathFollowingStrategy implements MoveStrategy {
 	}
 
 	@Override
-	public Direction nextMove() /** Has to throw Exception at second return statement */ {
+	public Direction nextMove() throws NoNextMoveException {
 		if (getDistance(car.getPosition().getX(), initPosition.getX()) >= getDistance(nextPosition.getX(), initPosition.getX()) && 
 				getDistance(car.getPosition().getY(), initPosition.getY()) >= getDistance(nextPosition.getY(), initPosition.getY())) {
 			nextPosition = positionsList.get(counter++);
@@ -66,7 +67,7 @@ public class PathFollowingStrategy implements MoveStrategy {
 				return d;
 			}
 		}
-		return null; // here...
+		throw new NoNextMoveException("For " + this.getClass() + " no direction was found for "+vector);
 	}
 
 	private PositionVector getAcceleration() {
