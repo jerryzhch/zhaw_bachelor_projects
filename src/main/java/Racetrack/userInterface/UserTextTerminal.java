@@ -1,6 +1,8 @@
 package Racetrack.userInterface;
 
 import java.util.List;
+
+import Racetrack.Car;
 import org.beryx.textio.TextIO;
 import org.beryx.textio.TextIoFactory;
 import org.beryx.textio.TextTerminal;
@@ -34,4 +36,12 @@ public class UserTextTerminal {
             .read("Select a track file:");
         return trackName;
     }
+
+    public String chooseStrategy(Car car, List<String> availableMoves) {
+        String strategy = textIO.newStringInputReader()
+            .withNumberedPossibleValues(availableMoves)
+            .read("Select strategy for car " + car.getId() + ":");
+        return strategy;
+    }
+
 }
