@@ -36,9 +36,7 @@ public class Car {
 	}
 
 	public void move() throws CarIsCrashedExcepttion{
-		if(!isCrashed) {
-			position = nextPosition();
-		}
+		if(!isCrashed) position = nextPosition();
 		else throw new CarIsCrashedExcepttion("Car " + this.getId() +" has crashed");
 	}
 
@@ -49,13 +47,8 @@ public class Car {
 	public boolean isCrashed(){return isCrashed;}
 
 	private static char getCarIdFromNumber(int i) {
-		if (i > 0 && i < 27) {
-			System.out.println((char)(i + 96));
-			return (char)(i + 96);
-		}
-		else {
-			return '?';
-		}
+		if (i > 0 && i < 27) return (char)(i + 96);
+		else return '?';
 	}
 
 	public char getId() {
