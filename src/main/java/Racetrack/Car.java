@@ -1,6 +1,6 @@
 package Racetrack;
 
-import Racetrack.Exceptions.CarIsCrashedExcepttion;
+import Racetrack.Exceptions.CarIsCrashedException;
 import Racetrack.PositionVector.Direction;
 
 /**
@@ -30,14 +30,14 @@ public class Car {
 		return PositionVector.add(position, velocity);
 	}
 
-	public void accelerate(Direction d) throws CarIsCrashedExcepttion{
+	public void accelerate(Direction d) throws CarIsCrashedException{
 		if (!isCrashed) velocity = PositionVector.add(velocity, d.vector);
-		else throw new CarIsCrashedExcepttion("Car " + this.getId() +" has crashed");
+		else throw new CarIsCrashedException("Car " + this.getId() +" has crashed");
 	}
 
-	public void move() throws CarIsCrashedExcepttion{
+	public void move() throws CarIsCrashedException{
 		if(!isCrashed) position = nextPosition();
-		else throw new CarIsCrashedExcepttion("Car " + this.getId() +" has crashed");
+		else throw new CarIsCrashedException("Car " + this.getId() +" has crashed");
 	}
 
 	public void crash(){

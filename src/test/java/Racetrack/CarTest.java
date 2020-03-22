@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import Racetrack.Exceptions.CarIsCrashedExcepttion;
+import Racetrack.Exceptions.CarIsCrashedException;
 
 /**
  * @author Agboola, Jeremiah (agboojer)
@@ -35,7 +35,7 @@ class CarTest {
 
 	@Test
     @Order(1)
-	void nextPosition() throws CarIsCrashedExcepttion {
+	void nextPosition() throws CarIsCrashedException {
 		carOne.accelerate(PositionVector.Direction.UP_LEFT);
 		assertEquals(carOne.nextPosition(), new PositionVector(-1, -1));
 		carOne.accelerate(PositionVector.Direction.DOWN_RIGHT);
@@ -54,7 +54,7 @@ class CarTest {
 
 	@Test
     @Order(2)
-	void accelerate() throws CarIsCrashedExcepttion {
+	void accelerate() throws CarIsCrashedException {
 		carOne.accelerate(PositionVector.Direction.UP_LEFT);
 		assertEquals(carOne.getVelocity(), new PositionVector(0, -1));
 		carOne.accelerate(PositionVector.Direction.DOWN);
@@ -72,7 +72,7 @@ class CarTest {
 
 	@Test
     @Order(3)
-	void move() throws CarIsCrashedExcepttion {
+	void move() throws CarIsCrashedException {
 		carOne.accelerate(PositionVector.Direction.DOWN_RIGHT);
 		carOne.move();
 		assertEquals(carOne.getPosition(), new PositionVector(0, 0));
