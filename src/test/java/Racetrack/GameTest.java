@@ -62,6 +62,7 @@ public class GameTest{
 	@Test 
 	public void calculatePathTest(){
 		List<PositionVector> path = new ArrayList<PositionVector>();
+		path.add(new PositionVector(0,0));
 		path.add(new PositionVector(0,1));
 		path.add(new PositionVector(1,2));
 		assertEquals(path,game.calculatePath(new PositionVector(0,0),new PositionVector(1,2)));

@@ -168,6 +168,7 @@ public class Game {
                 canMove = false;
                 car.nextPosition();
                 winner = carIndex;
+                car.setPosition(position);
             }
         }
 
