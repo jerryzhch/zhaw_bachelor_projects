@@ -86,27 +86,19 @@ public class App {
     }
 
     private void run() {
-        //TODO: Create a seperate instance for each car
-//        StrategyDoNothing strategyDoNothing = new StrategyDoNothing();
-//        StrategyUser strategyUser = new StrategyUser();
-//        strategyMoveList = new StrategyMoveList();
-
         List<String> moveLists = getMoveListsFromSpecificFolder(new File("src/main/java/Racetrack/movelists"));
 
         while (game.getWinner() == -1) {
-
             Car car = track.getCars().get(game.getCurrentCarIndex());
 
             userTextTerminal.printTrack(track.toString());
 
             if  (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
 //                game.doCarTurn(strategyDoNothing.nextMove());
-                System.out.println("DO NOT MOVE");
             } else if (strategies.get(car) == Config.StrategyType.USER) {
-                game.doCarTurn(new StrategyUser().nextMove());
+                game.doCarTurn(new StrategyUser(userTextTerminal).nextMove());
+                System.out.println(car.getPosition());
             } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
-                //TODO: Wait until MoveLists are available
-                System.out.println("MOVE LIST");
             }
 
             game.switchToNextActiveCar();
@@ -149,35 +141,6 @@ public class App {
         } catch (NullPointerException e) {
             System.out.println("No strategry selected");
         }
-    }
-
-    private void accelerationSelection() {
-        List<String> availableAccelerations = getAccelerations();
-
-        String acceleration = userTextTerminal.chooseAcceleration(availableAccelerations);
-
-        if (acceleration.equals("h")) {
-            helpMessage();
-        } else if (acceleration.equals("t")) {
-            //TODO: Print track here and re-call the accelerationSelection method!
-        } else if (acceleration.equals("q")) {
-            //TODO: Terminate the game without a winner
-        }
-
-        switch (Integer.parseInt(acceleration)) {
-            case 1:
-                System.out.println("AAAAAAAAAAAAAAAAAAAAAAAA");
-                break;
-            case 9:
-                System.out.println("BBBBBBBBBBBBBBBBBBBBBBBBB");
-        }
-
-    }
-
-    //TODO: Sind solche querverweise in ordnung?
-    private void helpMessage() {
-        userTextTerminal.printHelp();
-        accelerationSelection();
     }
 
     private List<String> getFilesFromSpecificFolder(File folder) {
