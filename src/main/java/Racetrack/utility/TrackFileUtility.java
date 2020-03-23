@@ -6,19 +6,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Utility class to handle track reading and map generation.
+ * The TrackFileUtility class handles the parses the track file and creates a map based on it
+ *
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class TrackFileUtility extends FileIO {
-    
-    /** 
-     * Reads form given map-file and generates a 2d char array of the map.
-     * @param trackFile
-     * @return char[][]
-     * @throws FileNotFoundException
+
+    /**
+     * Reads from a given track file and generates a 2D char array map.
+     *
+     * @param trackFile is a {@link File} object instance
+     * @return A 2D char array map (char[][])
+     * @throws FileNotFoundException if the file was not found in the path
      */
     public static char[][] generateMap(File trackFile) throws FileNotFoundException{
         String trackFileContent = getFileContents(trackFile);
-        List<String> mapList = new ArrayList<String>();        
+        List<String> mapList = new ArrayList<String>();
         for (String line : trackFileContent.split("\n")) {
             mapList.add(line);
         }

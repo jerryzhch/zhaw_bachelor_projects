@@ -86,7 +86,7 @@ public class Track {
     private final char finishLineSymbol;
 
     /**
-     * Initialize a Track from the given track file.
+     * Initialize a Track based on the provided track file.
      *
      * @param trackFile Reference to a file containing the track data
      * @throws FileNotFoundException       if the given track file could not be
@@ -210,6 +210,12 @@ public class Track {
 	return true;
     }
 
+
+    /**
+     * Converts the matrix to a string that can be printed into the user text terminal
+     *
+     * @return track as a string
+     */
     @Override
     public String toString() {
 	StringBuilder stringBuilder = new StringBuilder();
