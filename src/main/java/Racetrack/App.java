@@ -2,13 +2,16 @@ package Racetrack;
 import Racetrack.exceptions.NoNextMoveException;
 import Racetrack.strategy.*;
 import Racetrack.userInterface.UserTextTerminal;
-//import jdk.internal.jline.Terminal;
 import Racetrack.exceptions.InvalidTrackFormatException;
 
 import java.io.File;
-import java.util.*;
 
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * The App class coordinates all the operations in the setup and run phase
@@ -17,36 +20,22 @@ import java.io.FileNotFoundException;
  */
 public class App {
 
-    /**
-     * The {@link UserTextTerminal} object instance.
-     */
     private UserTextTerminal userTextTerminal;
-
-    /**
-     * The {@link Track} object instance.
-     */
     private Track track;
-
-    /**
-     * The {@link Game} object instance.
-     */
     private Game game;
-
-    /**
-     * The {@link Map} object instance that stores all strategies of the cars.
-     */
     private Map<Car, Config.StrategyType> strategies;
-
-
-    Map<Car, MoveStrategy> moveStrategies;
-
+    private Map<Car, MoveStrategy> moveStrategies;
     private String trackName;
 
     public App(UserTextTerminal userTextTerminal) {
         this.userTextTerminal = userTextTerminal;
-        strategies = new HashMap<>();
-        setup();
-        run();
+        this.strategies = new HashMap<>();
+        setupGame();
+        try {
+            runGame();
+        } catch (NoNextMoveException e) {
+           System.out.println(String.format(this.getClass() + "reports following error: %E", e));
+        }
     }
 
     //TODO: Create a main class for this!
@@ -54,7 +43,7 @@ public class App {
         App app = new App(new UserTextTerminal());
     }
 
-    private void setup() {
+    private void setupGame() {
         trackName = selectTrack();
         moveStrategies = new HashMap<>();
 
@@ -72,46 +61,30 @@ public class App {
         }
     }
 
-    private void run() {
-
+    private void runGame() throws NoNextMoveException {
         while (game.getWinner() == -1) {
-            Car car = track.getCars().get(game.getCurrentCarIndex());
+            Car currentCar = track.getCars().get(game.getCurrentCarIndex());
 
             userTextTerminal.printTrack(track.toString());
 
-            if  (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
-                try {
-                    game.doCarTurn(moveStrategies.get(car).nextMove());
-                } catch (NoNextMoveException e) {
-                    System.out.println("ERROR: " + e);
-                }
-            } else if (strategies.get(car) == Config.StrategyType.USER) {
+            if (strategies.get(currentCar) == Config.StrategyType.DO_NOT_MOVE) {
+                game.doCarTurn(moveStrategies.get(currentCar).nextMove());
+            } else if (strategies.get(currentCar) == Config.StrategyType.USER) {
                 game.doCarTurn(new StrategyUser(userTextTerminal).nextMove());
-            } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
-                try {
-                    game.doCarTurn(moveStrategies.get(car).nextMove());
-                } catch (NoNextMoveException e) {
-                    System.out.println("ERROR: " + e);
-                }
-
-            } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
-                try {
-                    game.doCarTurn(moveStrategies.get(car).nextMove());
-                } catch (NoNextMoveException e) {
-                    System.out.println("ERROR: " + e);
-                }
+            } else if (strategies.get(currentCar) == Config.StrategyType.MOVE_LIST) {
+                game.doCarTurn(moveStrategies.get(currentCar).nextMove());
+            } else if (strategies.get(currentCar) == Config.StrategyType.PATH_FOLLOW) {
+                game.doCarTurn(moveStrategies.get(currentCar).nextMove());
             }
 
             game.switchToNextActiveCar();
 
-            //TODO: For debug reasons
             try {
                 Thread.sleep(50);
             } catch (InterruptedException e) {
-                System.out.println("ERROR: " + e);
+                System.out.println(this.getClass() + "reports following error:" + e);
             }
         }
-
 
         userTextTerminal.printTrack(track.toString());
         userTextTerminal.printWinner(""+track.getCars().get(game.getWinner()).getId());
@@ -124,7 +97,7 @@ public class App {
 
     private void selectStrategy(Car car) {
         //TODO: Is this the right way to avaid not initialized error
-        Config.StrategyType strategy = null;
+        Config.StrategyType strategy = Config.StrategyType.NOTHING;
 
         List<String> availableMoves = getMoves();
         String selectedMove = userTextTerminal.chooseStrategy(car, availableMoves);
@@ -141,47 +114,47 @@ public class App {
         try {
             this.strategies.put(car, strategy);
         } catch (NullPointerException e) {
-            System.out.println("ERROR: " + e);
+            System.out.println(this.getClass() + "reports following error:" + e);
         }
     }
 
-    private void createStrategy(Car car) {
-        if (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
-            moveStrategies.put(car, new StrategyDoNothing());
-        } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
-            moveStrategies.put(car, new PathFollowingStrategy(car, new File("src/main/java/Racetrack/pathFollower/PATH_COORDINATES.txt")) );
-        }else if(strategies.get(car) == Config.StrategyType.MOVE_LIST){
+    private void createStrategy(Car currentCar) {
+        if (strategies.get(currentCar) == Config.StrategyType.DO_NOT_MOVE) {
+            moveStrategies.put(currentCar, new StrategyDoNothing());
+        } else if (strategies.get(currentCar) == Config.StrategyType.PATH_FOLLOW) {
+            moveStrategies.put(currentCar, new PathFollowingStrategy(currentCar, new File("src/main/java/Racetrack/pathFollower/PATH_COORDINATES.txt")) );
+        } else if(strategies.get(currentCar) == Config.StrategyType.MOVE_LIST){
             if (trackName.equals("challenge.txt")){
-                if(car.getId() == 'a'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_CHALLENGE.txt")) );
+                if(currentCar.getId() == 'a'){
+                    moveStrategies.put(currentCar, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_CHALLENGE.txt")) );
                 }
-                if(car.getId() == 'b'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_CHALLENGE.txt")) );
-                }
-            }else if(trackName.equals("oval-anticlock-right.txt")){
-                if(car.getId() == 'a'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_ANTICLOCK.txt")) );
-                }
-                if(car.getId() == 'b'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_ANTICLOCK.txt")) );
+                if(currentCar.getId() == 'b'){
+                    moveStrategies.put(currentCar, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_CHALLENGE.txt")) );
                 }
 
-            }else if(trackName.equals("oval-clock-up.txt")){
-                if(car.getId() == 'a'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_UP.txt")) );
+            } else if(trackName.equals("oval-anticlock-right.txt")){
+                if(currentCar.getId() == 'a'){
+                    moveStrategies.put(currentCar, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_ANTICLOCK.txt")) );
                 }
-                if(car.getId() == 'b'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_UP.txt")) );
-                }
-
-            }else if(trackName.equals("quarter-mile.txt")){
-                if(car.getId() == 'a'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_QUARTER.txt")) );
-                }
-                if(car.getId() == 'b'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_QUARTER.txt")) );
+                if(currentCar.getId() == 'b'){
+                    moveStrategies.put(currentCar, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_ANTICLOCK.txt")) );
                 }
 
+            } else if(trackName.equals("oval-clock-up.txt")){
+                if(currentCar.getId() == 'a'){
+                    moveStrategies.put(currentCar, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_UP.txt")) );
+                }
+                if(currentCar.getId() == 'b'){
+                    moveStrategies.put(currentCar, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_UP.txt")) );
+                }
+
+            } else if(trackName.equals("quarter-mile.txt")){
+                if(currentCar.getId() == 'a'){
+                    moveStrategies.put(currentCar, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_QUARTER.txt")) );
+                }
+                if(currentCar.getId() == 'b'){
+                    moveStrategies.put(currentCar, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_QUARTER.txt")) );
+                }
             }
         }
     }
