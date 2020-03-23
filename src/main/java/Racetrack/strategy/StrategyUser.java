@@ -5,15 +5,15 @@ import Racetrack.PositionVector.Direction;
 import Racetrack.userInterface.UserTextTerminal;
 public class StrategyUser implements MoveStrategy {
 
-    private UserTextTerminal terminal;
+    private UserTextTerminal userTextTerminal;
 
-    public StrategyUser(){
-        this.terminal = new UserTextTerminal();
+    public StrategyUser(UserTextTerminal userTextTerminal){
+        this.userTextTerminal = userTextTerminal;
     }
 
     @Override
     public Direction nextMove() {
-        return terminal.askAcceleration();
+        return userTextTerminal.askAcceleration();
     }
 
 }
