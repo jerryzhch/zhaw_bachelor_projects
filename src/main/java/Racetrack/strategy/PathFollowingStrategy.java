@@ -25,9 +25,7 @@ public class PathFollowingStrategy implements MoveStrategy {
 		this.car = car;
 		this.initPosition = car.getPosition();
 
-		try {
-			Scanner myReader = new Scanner(coordFile);
-
+		try (Scanner myReader = new Scanner(coordFile)){
 			while (myReader.hasNextLine()) {
 				String data = myReader.nextLine();
 				String[] dataSplitted = data.split(", ");
@@ -35,8 +33,6 @@ public class PathFollowingStrategy implements MoveStrategy {
 				int y = Integer.parseInt(dataSplitted[1].trim());
 				positionsList.add(new PositionVector(x, y));
 			}
-
-			myReader.close();
 
 			if (positionsList != null) {
 				if(!(counter >= positionsList.size())) {
