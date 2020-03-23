@@ -16,7 +16,7 @@ import java.util.Map;
 /**
  * The App class coordinates all the operations in the setup and run phase
  *
- * @author Egolf, Marc (egolfmar)
+ * @author: Egolf, Marc (egolfmar)
  */
 public class App {
 
