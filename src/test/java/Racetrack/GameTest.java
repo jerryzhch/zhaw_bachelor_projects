@@ -2,22 +2,26 @@ package Racetrack;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.*;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 import Racetrack.exceptions.InvalidTrackFormatException;
 
 public class GameTest{
 
 	List<Car> cars;
+
 	Game game ;
 
 	static Track track;
 
+
+	/*
+		Tests are dependend on the track, start positions can differ
+	**/
 	@BeforeEach
 	public void setupGame() throws FileNotFoundException, InvalidTrackFormatException{
 
@@ -26,7 +30,10 @@ public class GameTest{
 		this.game = new Game(track);
 	}
 
-	@Test
+	/*
+		Test that car idex can change every turn
+	**/
+	@Test 
 	public void getCurrentCarIndexTest(){
 		assertEquals(0, game.getCurrentCarIndex());
 		game.switchToNextActiveCar();
@@ -34,29 +41,34 @@ public class GameTest{
 
 	}
 
-	@Test
-	public void getCarIdTest(){
-		//assertEquals((char) 'a', game.getCarId(0));
-		//game.switchToNextActiveCar();
-		//assertEquals((char) 'b', game.getCarId(game.getCurrentCarIndex()));
-	}
-
-	@Test
+	/*
+		Test that car position can be returned correctly
+	**/
+	@Test 
 	public void getCarPositionTest(){
 		assertEquals(new PositionVector(8,5), game.getCarPosition(0));
 	}
 
-	@Test
+	/*
+		Test that car veolocity can be returned correctly
+	**/
+	@Test 
 	public void getCarVelocityTest(){
 		assertEquals(new PositionVector(0,0),game.getCarVelocity(0));
 	}
 
-	@Test
+	/*
+		Test that winner can be returned correctly
+	**/
+	@Test 
 	public void getWinnerTest(){
 		assertEquals(-1, game.getWinner());
 	}
 
-	@Test
+	/*
+		Test that path is calculated correctly
+	**/
+	@Test 
 	public void calculatePathTest(){
 		List<PositionVector> path = new ArrayList<PositionVector>();
 		path.add(new PositionVector(0,0));
