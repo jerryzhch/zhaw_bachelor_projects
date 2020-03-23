@@ -35,10 +35,7 @@ public class PathFollowingStrategy implements MoveStrategy {
 			}
 
 			if (positionsList != null) {
-				if(!(counter >= positionsList.size())) {
-					nextPosition = positionsList.get(counter++);
-				}
-
+                setNextPosition();
 			}
 			else {
 				throw new IllegalArgumentException("Path Follower: No coordinates are present");
@@ -53,7 +50,8 @@ public class PathFollowingStrategy implements MoveStrategy {
 	public Direction nextMove() throws NoNextMoveException {
 		if (getDistance(car.getPosition().getX(), initPosition.getX()) >= getDistance(nextPosition.getX(), initPosition.getX()) &&
 				getDistance(car.getPosition().getY(), initPosition.getY()) >= getDistance(nextPosition.getY(), initPosition.getY())) {
-			nextPosition = positionsList.get(counter++);
+
+            setNextPosition();
 			initPosition = car.getPosition();
 		}
 		PositionVector vector = getAcceleration();
@@ -111,4 +109,10 @@ public class PathFollowingStrategy implements MoveStrategy {
 	private boolean correctVectorVelocityDirection(int velocity, int acceleration) {
 		return velocity * acceleration >= 0;
 	}
+
+	private void setNextPosition(){
+        if(!(counter >= positionsList.size())) {
+            nextPosition = positionsList.get(counter++);
+        }
+    }
 }
