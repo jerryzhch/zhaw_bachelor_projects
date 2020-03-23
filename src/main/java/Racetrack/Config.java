@@ -9,7 +9,7 @@ public class Config {
 	private File trackDirectory = new File("tracks");
 
 	public enum StrategyType {
-		DO_NOT_MOVE, USER, MOVE_LIST, PATH_FOLLOW
+		DO_NOT_MOVE, USER, MOVE_LIST, PATH_FOLLOW, NOTHING
 	}
 
 	/**
