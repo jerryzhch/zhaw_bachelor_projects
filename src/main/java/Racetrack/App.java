@@ -1,9 +1,6 @@
 package Racetrack;
 import Racetrack.Exceptions.NoNextMoveException;
-import Racetrack.strategy.PathFollowingStrategy;
-import Racetrack.strategy.StrategyDoNothing;
-import Racetrack.strategy.StrategyMoveList;
-import Racetrack.strategy.StrategyUser;
+import Racetrack.strategy.*;
 import Racetrack.userInterface.UserTextTerminal;
 //import jdk.internal.jline.Terminal;
 import Racetrack.Exceptions.InvalidTrackFormatException;
@@ -76,15 +73,16 @@ public class App {
         List<String> moveLists = getFilesFromSpecificFolder(new File("src/main/java/Racetrack/movelists"));
         List<String> pathFollowCoordFolder = getFilesFromSpecificFolder(new File("src/main/java/Racetrack/pathfollow"));
         File pathFollowCoordFile = createFile(new File("src/main/java/Racetrack/pathfollow"), pathFollowCoordFolder.get(0));
+
+        Map<Car, MoveStrategy> moveStrategies = new HashMap<>();
+
         List<Car> cars = track.getCars();
-        PathFollowingStrategy pathFollowingStrategy = null;
-        StrategyDoNothing doNothing = null;
 
         for (Car car: cars) {
             if (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
-                doNothing = new StrategyDoNothing();
+                moveStrategies.put(car, new StrategyDoNothing());
             } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
-                pathFollowingStrategy = new PathFollowingStrategy(car, pathFollowCoordFile);
+                moveStrategies.put(car, new PathFollowingStrategy(car, pathFollowCoordFile));
             }
         }
 
@@ -94,14 +92,18 @@ public class App {
             userTextTerminal.printTrack(track.toString());
 
             if  (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
-                game.doCarTurn(doNothing.nextMove());
+                try {
+                    game.doCarTurn(moveStrategies.get(car).nextMove());
+                } catch (NoNextMoveException e) {
+                    System.out.println("JERRY BECHUM DIN SCHEISS IN GRIFF 2");
+                }
             } else if (strategies.get(car) == Config.StrategyType.USER) {
                 game.doCarTurn(new StrategyUser(userTextTerminal).nextMove());
             } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
 
             } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
                 try {
-                    game.doCarTurn(pathFollowingStrategy.nextMove());
+                    game.doCarTurn(moveStrategies.get(car).nextMove());
                 } catch (NoNextMoveException e) {
                     System.out.println("JERRY BECHUM DIN SCHEISS IN GRIFF");
                 }
