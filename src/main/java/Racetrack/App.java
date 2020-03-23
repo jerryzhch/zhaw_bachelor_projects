@@ -1,14 +1,15 @@
 package Racetrack;
+
+import Racetrack.exceptions.InvalidTrackFormatException;
 import Racetrack.exceptions.NoNextMoveException;
 import Racetrack.strategy.*;
 import Racetrack.userInterface.UserTextTerminal;
-//import jdk.internal.jline.Terminal;
-import Racetrack.exceptions.InvalidTrackFormatException;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.*;
 
-import java.io.FileNotFoundException;
+//import jdk.internal.jline.Terminal;
 
 /**
  * The App class coordinates all the operations in the setup and run phase
@@ -66,7 +67,7 @@ public class App {
 
         game = new Game(track);
 
-        for (Car car: track.getCars()) {
+        for (Car car : track.getCars()) {
             selectStrategy(car);
             createStrategy(car);
         }
@@ -79,7 +80,7 @@ public class App {
 
             userTextTerminal.printTrack(track.toString());
 
-            if  (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
+            if (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
                 try {
                     game.doCarTurn(moveStrategies.get(car).nextMove());
                 } catch (NoNextMoveException e) {
@@ -114,7 +115,7 @@ public class App {
 
 
         userTextTerminal.printTrack(track.toString());
-        userTextTerminal.printWinner(""+track.getCars().get(game.getWinner()).getId());
+        userTextTerminal.printWinner("" + track.getCars().get(game.getWinner()).getId());
     }
 
     private String selectTrack() {
@@ -149,37 +150,41 @@ public class App {
         if (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
             moveStrategies.put(car, new StrategyDoNothing());
         } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
-            moveStrategies.put(car, new PathFollowingStrategy(car, new File("src/main/java/Racetrack/pathFollower/PATH_COORDINATES.txt")) );
-        }else if(strategies.get(car) == Config.StrategyType.MOVE_LIST){
-            if (trackName.equals("challenge.txt")){
-                if(car.getId() == 'a'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_CHALLENGE.txt")) );
+            try {
+                moveStrategies.put(car, new PathFollowingStrategy(car, new File("src/main/java/Racetrack/pathFollower/PATH_COORDINATES.txt")));
+            } catch (FileNotFoundException e) {
+                System.out.println(this.getClass() + "reports following Error: " + e);
+            }
+        } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
+            if (trackName.equals("challenge.txt")) {
+                if (car.getId() == 'a') {
+                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_CHALLENGE.txt")));
                 }
-                if(car.getId() == 'b'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_CHALLENGE.txt")) );
+                if (car.getId() == 'b') {
+                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_CHALLENGE.txt")));
                 }
-            }else if(trackName.equals("oval-anticlock-right.txt")){
-                if(car.getId() == 'a'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_ANTICLOCK.txt")) );
+            } else if (trackName.equals("oval-anticlock-right.txt")) {
+                if (car.getId() == 'a') {
+                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_ANTICLOCK.txt")));
                 }
-                if(car.getId() == 'b'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_ANTICLOCK.txt")) );
-                }
-
-            }else if(trackName.equals("oval-clock-up.txt")){
-                if(car.getId() == 'a'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_UP.txt")) );
-                }
-                if(car.getId() == 'b'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_UP.txt")) );
+                if (car.getId() == 'b') {
+                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_ANTICLOCK.txt")));
                 }
 
-            }else if(trackName.equals("quarter-mile.txt")){
-                if(car.getId() == 'a'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_QUARTER.txt")) );
+            } else if (trackName.equals("oval-clock-up.txt")) {
+                if (car.getId() == 'a') {
+                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_UP.txt")));
                 }
-                if(car.getId() == 'b'){
-                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_QUARTER.txt")) );
+                if (car.getId() == 'b') {
+                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_UP.txt")));
+                }
+
+            } else if (trackName.equals("quarter-mile.txt")) {
+                if (car.getId() == 'a') {
+                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_QUARTER.txt")));
+                }
+                if (car.getId() == 'b') {
+                    moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_QUARTER.txt")));
                 }
 
             }

@@ -6,6 +6,7 @@ import Racetrack.PositionVector.Direction;
 import Racetrack.exceptions.NoNextMoveException;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -22,7 +23,7 @@ public class PathFollowingStrategy implements MoveStrategy {
     private PositionVector nextPosition;
     private int counter;
 
-    public PathFollowingStrategy(Car car, File coordinatesFile) throws IllegalArgumentException {
+    public PathFollowingStrategy(Car car, File coordinatesFile) throws IllegalArgumentException, FileNotFoundException {
         positionsList = new ArrayList<>();
         this.car = car;
         this.initPosition = car.getPosition();
@@ -41,9 +42,6 @@ public class PathFollowingStrategy implements MoveStrategy {
             } else {
                 throw new IllegalArgumentException("Path Follower: No coordinates are present");
             }
-
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Path Follower: No file present");
         }
     }
 
@@ -63,7 +61,7 @@ public class PathFollowingStrategy implements MoveStrategy {
             }
         }
 
-        throw new NoNextMoveException("For " + this.getClass() + " no direction was found for " + vector);
+        throw new NoNextMoveException(this.getClass() + ": No direction was found for " + vector);
     }
 
     private PositionVector getAcceleration() {
