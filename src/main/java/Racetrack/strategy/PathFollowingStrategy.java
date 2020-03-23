@@ -30,7 +30,7 @@ public class PathFollowingStrategy implements MoveStrategy {
 
 			while (myReader.hasNextLine()) {
 				String data = myReader.nextLine();
-				String[] dataSplitted = data.split(" ");
+				String[] dataSplitted = data.split(", ");
 				int x = Integer.parseInt(dataSplitted[0].trim());
 				int y = Integer.parseInt(dataSplitted[1].trim());
 				positionsList.add(new PositionVector(x, y));
@@ -55,7 +55,7 @@ public class PathFollowingStrategy implements MoveStrategy {
 
 	@Override
 	public Direction nextMove() throws NoNextMoveException {
-		if (getDistance(car.getPosition().getX(), initPosition.getX()) >= getDistance(nextPosition.getX(), initPosition.getX()) && 
+		if (getDistance(car.getPosition().getX(), initPosition.getX()) >= getDistance(nextPosition.getX(), initPosition.getX()) &&
 				getDistance(car.getPosition().getY(), initPosition.getY()) >= getDistance(nextPosition.getY(), initPosition.getY())) {
 			nextPosition = positionsList.get(counter++);
 			initPosition = car.getPosition();
@@ -76,7 +76,7 @@ public class PathFollowingStrategy implements MoveStrategy {
 		int yAcceleration = Integer.compare(nextPosition.getY(), car.getPosition().getY());
 
 		// Accelerate to target directly if velocity is 0
-		if(car.getVelocity().equals(Direction.NONE.vector)) return new PositionVector(xAcceleration, yAcceleration); 
+		if(car.getVelocity().equals(Direction.NONE.vector)) return new PositionVector(xAcceleration, yAcceleration);
 		int carVelocityX = car.getVelocity().getX();
 		int carVelocityY = car.getVelocity().getY();
 		int carPositionX = car.getPosition().getX();
