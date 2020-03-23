@@ -32,9 +32,7 @@ public class Car {
 		numberId++;
 	}
 
-	public PositionVector nextPosition(){
-		return PositionVector.add(position, velocity);
-	}
+	public PositionVector nextPosition(){ return PositionVector.add(position, velocity); }
 
     /**
      * Calculates the new velocity of the car
@@ -61,16 +59,14 @@ public class Car {
 		isCrashed = true;
 	}
 
-	public boolean isCrashed(){return isCrashed;}
+	public boolean isCrashed(){ return isCrashed; }
 
 	private static char getCarIdFromNumber(int i) {
 		if (i > 0 && i < 27) return (char)(i + 96);
 		else return '?';
 	}
 
-	public char getId() {
-		return id;
-	}
+	public char getId() { return id; }
 
 	public PositionVector getPosition() {
 		return position;
