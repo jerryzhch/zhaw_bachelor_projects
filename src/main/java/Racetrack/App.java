@@ -86,16 +86,34 @@ public class App {
             }else if(strategies.get(car) == Config.StrategyType.MOVE_LIST){
                 if (trackName.equals("challenge.txt")){
                     if(car.getId() == 'a'){
-                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelist/CAR_A_CHALLENGE.txt")) );
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_CHALLENGE.txt")) );
                     }
                     if(car.getId() == 'b'){
-                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelist/CAR_B_CHALLENGE.txt")) );
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_CHALLENGE.txt")) );
                     }
                 }else if(trackName.equals("oval-anticlock-right.txt")){
+                    if(car.getId() == 'a'){
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_ANTICLOCK.txt")) );
+                    }
+                    if(car.getId() == 'b'){
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_ANTICLOCK.txt")) );
+                    }
 
                 }else if(trackName.equals("oval-clock-up.txt")){
+                    if(car.getId() == 'a'){
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_OVAL_UP.txt")) );
+                    }
+                    if(car.getId() == 'b'){
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_OVAL_UP.txt")) );
+                    }
                     
                 }else if(trackName.equals("quarter-mile.txt")){
+                    if(car.getId() == 'a'){
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_A_QUARTER.txt")) );
+                    }
+                    if(car.getId() == 'b'){
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelists/CAR_B_QUARTER.txt")) );
+                    }
                     
                 }
             }
@@ -117,6 +135,11 @@ public class App {
             } else if (strategies.get(car) == Config.StrategyType.USER) {
                 game.doCarTurn(new StrategyUser(userTextTerminal).nextMove());
             } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
+                try {
+                    game.doCarTurn(moveStrategies.get(car).nextMove());
+                } catch (NoNextMoveException e) {
+                    System.out.println("JERRY BECHUM DIN SCHEISS IN GRIFF");
+                }
 
             } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
                 try {
