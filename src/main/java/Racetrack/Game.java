@@ -39,7 +39,6 @@ public class Game {
     public Game(Track track){
         this.track = track;
         this.cars = track.getCars();
-        System.out.println(this.cars.size());
 
         this.winner = NO_WINNER;
 
@@ -275,7 +274,6 @@ public class Game {
             path.add(new PositionVector(x,y));
 
         }
-        System.out.println("path: " + path);
         return path;
     }
 
@@ -286,8 +284,6 @@ public class Game {
      * @return A boolean indicator if the car would crash with a WALL or another car.
      */
     public boolean willCarCrash(int carIndex, PositionVector position) {
-
-        System.out.println(position +": "+track.getSpaceType(position));
 
         if (track.getSpaceType(position) == Config.SpaceType.WALL){
 

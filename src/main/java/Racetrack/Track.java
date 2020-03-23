@@ -234,19 +234,4 @@ public class Track {
 
 	public List<Car> getCars(){
 		return cars;
-	}
-
-	public static void main(String[] args) {
-		try {
-			Track track = new Track(new File("tracks\\challenge.txt"));
-			System.out.println(track.toString());
-
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		} catch (InvalidTrackFormatException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
-
 }
