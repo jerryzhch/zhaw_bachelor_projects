@@ -3,7 +3,7 @@ import Racetrack.strategy.StrategyDoNothing;
 import Racetrack.strategy.StrategyMoveList;
 import Racetrack.strategy.StrategyUser;
 import Racetrack.userInterface.UserTextTerminal;
-
+//import jdk.internal.jline.Terminal;
 import Racetrack.Exceptions.InvalidTrackFormatException;
 
 import java.io.File;
@@ -94,14 +94,18 @@ public class App {
         List<String> moveLists = getMoveListsFromSpecificFolder(new File("src/main/java/Racetrack/movelists"));
 
         while (game.getWinner() == -1) {
+
             Car car = track.getCars().get(game.getCurrentCarIndex());
+
+            userTextTerminal.printTrack(track.toString());
 
             if  (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
 //                game.doCarTurn(strategyDoNothing.nextMove());
                 System.out.println("DO NOT MOVE");
             } else if (strategies.get(car) == Config.StrategyType.USER) {
-                //TODO: Wait until user strategy is finished
+                game.doCarTurn(new StrategyUser().nextMove());
                 System.out.println("USER");
+                System.out.println(car.getPosition());
             } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
                 //TODO: Wait until MoveLists are available
                 System.out.println("MOVE LIST");
@@ -116,6 +120,8 @@ public class App {
                 System.out.println("COULD NOT SLEEP");
             }
         }
+
+        userTextTerminal.printWinner(""+track.getCars().get(game.getWinner()).getId());
     }
 
     private String trackSelection() {

@@ -1,5 +1,7 @@
 package Racetrack.userInterface;
 
+import Racetrack.PositionVector.Direction;
+
 import java.util.List;
 
 import Racetrack.Car;
@@ -42,10 +44,26 @@ public class UserTextTerminal {
             .read("Select strategy for car (" + car.getId() + "):");
     }
 
-    public String chooseAcceleration(List<String> availableAccelerations) {
+    public Direction askAcceleration() {
+        return getEnumValue(textIO, Direction.class, "How should the car move?");
+    }
+
+    public String chooseAcceleration(List<String> availableAccelleration) {
         return textIO.newStringInputReader()
-            .withInlinePossibleValues(availableAccelerations)
+            .withInlinePossibleValues(availableAccelleration)
             .read("Select an acceleration direction (h for help)");
+    }
+
+    public void printTrack(String track){
+        textTerminal.println(track);
+    }
+
+    public void printCrash(String carName){
+        textTerminal.println("Car " +carName+ " crashed!" );
+    }
+
+    public void printWinner(String carName){
+        textTerminal.println("Car " +carName+ " has Won!" );
     }
 
     public void printHelp() {
@@ -56,6 +74,13 @@ public class UserTextTerminal {
         textTerminal.println("h for help");
         textTerminal.println("t for track");
         textTerminal.println("q for quit");
+    }
+
+    /*
+     * Prompt the user with a string to choose one option off the Enum
+     */
+    private <T extends Enum<T>> T getEnumValue(TextIO textIO, Class<T> Directions, String prompt) {
+        return textIO.newEnumInputReader(Directions).read(prompt);
     }
 
 }

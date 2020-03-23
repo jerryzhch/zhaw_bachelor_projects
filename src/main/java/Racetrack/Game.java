@@ -7,6 +7,8 @@ import java.util.Map;
 
 import Racetrack.PositionVector.Direction;
 
+import Racetrack.userInterface.UserTextTerminal;
+
 /**
  * Game controller class, performing all actions to modify the game state.
  * It contains the logic to move the cars, detect if they are crashed
@@ -25,6 +27,8 @@ public class Game {
 
     private int winner;
 
+    private UserTextTerminal terminal;
+
 
     /**
      * Constructs the Game Object and creates the cars
@@ -37,6 +41,8 @@ public class Game {
         System.out.println(this.cars.size());
 
         this.winner = NO_WINNER;
+
+        this.terminal = new UserTextTerminal();
 
         this.isAlive = new HashMap<Car,Boolean>();
         this.inverseCrosses = new HashMap<Car,Integer>();
@@ -135,6 +141,8 @@ public class Game {
         for(PositionVector position: carPath){
             if(willCarCrash(carIndex, position)){
 
+                terminal.printCrash(""+car.getId());
+
                 canMove = false;
                 try{
                     car.accelerate(acceleration); 
@@ -172,10 +180,10 @@ public class Game {
         if(canMove){
             try{
                 car.accelerate(acceleration); 
+                car.move();;
             }catch (Exception e){
 
             }
-            car.nextPosition();
         }
 
 
@@ -352,12 +360,15 @@ public class Game {
 
         }else if (track.getSpaceType(position) == Config.SpaceType.FINISH_RIGHT) {
 
-            if(path.get(0).getX() < position.getX()){ //if the car is traveling upwards
+            if(path.get(0).getX() <= position.getX()){ //if the car is traveling upwards
+                System.out.println("Passed Right");
+                return true;
+                /*
                 if( inverseCrosses.get(car) == 0){ //if he never crosses reverse
                     return true;
                 } else { //now he can win he if goes right way
                     inverseCrosses.put(car, 0);
-                }
+                }*/
             }else{ // if he crosses the line inversly
                 inverseCrosses.put(car, 1);
             }
