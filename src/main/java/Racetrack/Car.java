@@ -1,5 +1,6 @@
 package Racetrack;
 
+import Racetrack.exceptions.CarIsCrashedException;
 import Racetrack.PositionVector.Direction;
 
 /**
@@ -13,62 +14,57 @@ import Racetrack.PositionVector.Direction;
  */
 public class Car {
 	private static int numberId = 1;
-    private char id;
-    private PositionVector position;
-    private PositionVector velocity;
-    private boolean isCrashed;
+	private char id;
+	private PositionVector position;
+	private PositionVector velocity;
+	private boolean isCrashed;
 
-    public Car(PositionVector position) {
-    	id = getCarIdFromNumber(numberId);
-    	velocity = new PositionVector(0,0);
-    	this.position = position;
-        numberId++;
+	public Car(PositionVector position) {
+		id = getCarIdFromNumber(numberId);
+		velocity = new PositionVector(0,0);
+		this.position = position;
+		numberId++;
 	}
 
 	public PositionVector nextPosition(){
-    	return PositionVector.add(position, velocity);
-    }
+		return PositionVector.add(position, velocity);
+	}
 
-    public void accelerate(Direction d) throws Exception{
-    	if (!isCrashed) velocity = PositionVector.add(velocity, d.vector);
-    	else throw new Exception();
-    }
+	public void accelerate(Direction d) throws CarIsCrashedException{
+		if (!isCrashed) velocity = PositionVector.add(velocity, d.vector);
+		else throw new CarIsCrashedException("Car " + this.getId() +" has crashed");
+	}
 
-    public void move() throws Exception{
-    	if(!isCrashed) {
-    		position = nextPosition();
-    	}
-    	else {
-    		throw new Exception();
-    	}
-    }
+	public void move() throws CarIsCrashedException{
+		if(!isCrashed) position = nextPosition();
+		else throw new CarIsCrashedException("Car " + this.getId() +" has crashed");
+	}
 
-    public void crash(){
-    	isCrashed = true;
-    }
+	public void crash(){
+		isCrashed = true;
+	}
 
-    public boolean isCrashed(){return isCrashed;}
+	public boolean isCrashed(){return isCrashed;}
 
-    private static char getCarIdFromNumber(int i) {
-        if (i > 0 && i < 27) {
-        	System.out.println((char)(i + 96));
-        	return (char)(i + 96);
-        }
-        else {
-        	return '?';
-        }
-    }
+	private static char getCarIdFromNumber(int i) {
+		if (i > 0 && i < 27) return (char)(i + 96);
+		else return '?';
+	}
 
-    public char getId() {
-    	return id;
-    }
+	public char getId() {
+		return id;
+	}
 
-    public PositionVector getPosition() {
-    	return position;
-    }
+	public PositionVector getPosition() {
+		return position;
+	}
 
-    public PositionVector getVelocity(){
-        return velocity;
-    }
+	public PositionVector getVelocity(){
+		return velocity;
+	}
+
+	public void setPosition(PositionVector pos){
+		position = pos;
+	}
 
 }

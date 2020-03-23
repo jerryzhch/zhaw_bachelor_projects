@@ -15,11 +15,11 @@ import java.util.stream.Stream;
  * FileIO class that handles reading of files.
  */
 public class FileIO {
-	
-	private static final Logger LOGGER = Logger.getLogger(FileIO.class.getName()); 
 
-    
-    /** 
+	private static final Logger LOGGER = Logger.getLogger(FileIO.class.getName());
+
+
+    /**
      * Reads file from given path and returns a content String.
      * @param filePath
      * @return String
@@ -28,7 +28,7 @@ public class FileIO {
     static String getFileContents(String filePath) throws FileNotFoundException {
 
         StringBuilder contentBuilder = new StringBuilder();
-        LOGGER.info("Trying to open and read file."); 
+        LOGGER.info("Trying to open and read file.");
         try (Stream<String> stream = Files.lines(Paths.get(filePath), StandardCharsets.UTF_8)) {
             stream.forEach(s -> contentBuilder.append(s).append("\n"));
         } catch (FileNotFoundException e) {
@@ -39,8 +39,8 @@ public class FileIO {
         return contentBuilder.toString();
     }
 
-    
-    /** 
+
+    /**
      * @param file
      * @return String
      * @throws FileNotFoundException
@@ -48,8 +48,8 @@ public class FileIO {
     static String getFileContents(File file) throws FileNotFoundException {
         StringBuilder contentBuilder = new StringBuilder();
         try {
-            Scanner fileReader = new Scanner(file);
-            LOGGER.info("Trying to read file."); 
+            Scanner fileReader = new Scanner(file, "UTF-8");
+            LOGGER.info("Trying to read file.");
             while (fileReader.hasNextLine()) {
                 contentBuilder.append(fileReader.nextLine()).append("\n");
             }

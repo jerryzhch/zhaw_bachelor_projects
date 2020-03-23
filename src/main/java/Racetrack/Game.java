@@ -7,10 +7,16 @@ import java.util.Map;
 
 import Racetrack.PositionVector.Direction;
 
+import Racetrack.userInterface.UserTextTerminal;
+
+import Racetrack.exceptions.CarIsCrashedException;
+
 /**
  * Game controller class, performing all actions to modify the game state.
  * It contains the logic to move the cars, detect if they are crashed
  * and if we have a winner.
+
+ * @author: Buser, Alessandro (buserale)
  */
 public class Game {
     public static final int NO_WINNER = -1;
@@ -18,12 +24,13 @@ public class Game {
     private final Track track;
     private final List<Car> cars;
 
-    private Map<Car,Boolean> isAlive;
     private Map<Car,Integer> inverseCrosses;
 
     private int currentCarIdex;
 
     private int winner;
+
+    private UserTextTerminal terminal;
 
 
     /**
@@ -34,15 +41,14 @@ public class Game {
     public Game(Track track){
         this.track = track;
         this.cars = track.getCars();
-        System.out.println(this.cars.size());
 
         this.winner = NO_WINNER;
 
-        this.isAlive = new HashMap<Car,Boolean>();
+        this.terminal = new UserTextTerminal();
+
         this.inverseCrosses = new HashMap<Car,Integer>();
 
         for(Car car: cars){
-            isAlive.put(car, true);
             inverseCrosses.put(car,0);
         }
 
@@ -66,7 +72,7 @@ public class Game {
      * @return A char containing the id of the car
      */
     public char getCarId(int carIndex) {
-        return cars.get(carIndex).getId();        
+        return cars.get(carIndex).getId();
     }
 
     /**
@@ -75,7 +81,7 @@ public class Game {
      * @return A PositionVector containing the car's current position
      */
     public PositionVector getCarPosition(int carIndex) {
-        return track.getCarPos(carIndex); 
+        return track.getCarPos(carIndex);
     }
 
     /**
@@ -84,7 +90,7 @@ public class Game {
      * @return A PositionVector containing the car's current velocity
      */
     public PositionVector getCarVelocity(int carIndex) {
-        return track.getCarVelocity(carIndex); 
+        return track.getCarVelocity(carIndex);
     }
 
     /**
@@ -127,27 +133,28 @@ public class Game {
         int carIndex = getCurrentCarIndex();
         Car car  = cars.get(carIndex);
 
-        PositionVector newCarPosition = PositionVector.add(getCarPosition(carIndex),acceleration.vector);
 
-        List<PositionVector> carPath = calculatePath(getCarPosition(carIndex),newCarPosition);
+        try{
+            car.accelerate(acceleration);
+        }catch (CarIsCrashedException e){
+            System.out.println("Cant accellerate a crashed car");
+        }
+
+        List<PositionVector> carPath = calculatePath(car.getPosition(), car.nextPosition());
 
         boolean canMove = true;
         for(PositionVector position: carPath){
             if(willCarCrash(carIndex, position)){
 
-                canMove = false;
-                try{
-                    car.accelerate(acceleration); 
-                }catch (Exception e){
+                terminal.printCrash(""+car.getId());
 
-                }
-                car.nextPosition();
+                canMove = false;
+                car.setPosition(position);
                 car.crash();
-                isAlive.put(car,false);
 
                 List<Integer> aliveCars = new ArrayList<Integer>();
                 for(int i = 0; i < cars.size(); i++){
-                    if(isAlive.get(cars.get(i))){
+                    if(!cars.get(i).isCrashed()){
                         aliveCars.add(i);
                     }
                 }
@@ -156,26 +163,23 @@ public class Game {
                     winner = aliveCars.get(0);
                 }
 
+                break;
+
             }else if(willCarWin(carIndex, position, carPath)){
 
                 canMove = false;
-                try{
-                    car.accelerate(acceleration); 
-                }catch (Exception e){
-
-                }
                 car.nextPosition();
                 winner = carIndex;
+                car.setPosition(position);
             }
         }
 
         if(canMove){
             try{
-                car.accelerate(acceleration); 
-            }catch (Exception e){
-
+                car.move();
+            }catch (CarIsCrashedException e){
+                System.out.println("Can't move a crashed car");
             }
-            car.nextPosition();
         }
 
 
@@ -192,7 +196,7 @@ public class Game {
             currentCarIdex = 0;
         }
 
-        if(! isAlive.get(cars.get(currentCarIdex))){
+        if(cars.get(currentCarIdex).isCrashed()){
             switchToNextActiveCar();
         }
     }
@@ -211,31 +215,38 @@ public class Game {
      * @return Intervening grid positions as a List of PositionVector's, including the starting and ending positions.
      */
     public List<PositionVector> calculatePath(PositionVector startPosition, PositionVector endPosition) {
-   
+
+        List<PositionVector> path = new ArrayList<PositionVector>();
+        path.add(startPosition);
+
         int diffX = endPosition.getX() - startPosition.getX();
         int diffY = endPosition.getY() - startPosition.getY();
-        
+
         int distX = Math.abs(diffX);
         int distY = Math.abs(diffY);
-        
+
         int dirX = Integer.signum(diffX);
         int dirY = Integer.signum(diffY);
-        
+
         int parallelStepX, parallelStepY;
         int diagonalStepX, diagonalStepY;
         int distanceSlowAxis, distanceFastAxis;
 
         if (distX > distY) {
 
-                parallelStepX = dirX; parallelStepY = 0; 
-                diagonalStepX = dirX; diagonalStepY = dirY;
-                distanceSlowAxis = distY;
-                distanceFastAxis = distX;
+            parallelStepX = dirX;
+            parallelStepY = 0;
+            diagonalStepX = dirX;
+            diagonalStepY = dirY;
+            distanceSlowAxis = distY;
+            distanceFastAxis = distX;
 
         } else {
 
-            parallelStepX = 0; parallelStepY = dirY; 
-            diagonalStepX = dirX; diagonalStepY = dirY;
+            parallelStepX = 0;
+            parallelStepY = dirY;
+            diagonalStepX = dirX;
+            diagonalStepY = dirY;
             distanceSlowAxis = distX;
             distanceFastAxis = distY;
         }
@@ -244,8 +255,6 @@ public class Game {
         int x = startPosition.getX();
         int y = startPosition.getY();
         int error = distanceFastAxis/2;
-
-        List<PositionVector> path = new ArrayList<PositionVector>();
 
         for (int step = 0; step < distanceFastAxis; step++) {
 
@@ -265,11 +274,9 @@ public class Game {
                 y += parallelStepY;
 
             }
-
             path.add(new PositionVector(x,y));
 
         }
-           
         return path;
     }
 
@@ -281,8 +288,6 @@ public class Game {
      */
     public boolean willCarCrash(int carIndex, PositionVector position) {
 
-        PositionVector carPosition = getCarPosition(carIndex);
-
         if (track.getSpaceType(position) == Config.SpaceType.WALL){
 
             return true;
@@ -291,7 +296,7 @@ public class Game {
 
             for(Car car: cars){
                 if(car.getId() != getCarId(carIndex)){
-                    if(car.getPosition() == carPosition){
+                    if(car.getPosition().equals(position)){
                         return true;
                     }
                 }
@@ -308,12 +313,12 @@ public class Game {
      * @return A boolean indicator if the car would win or not
      */
     public boolean willCarWin(int carIndex, PositionVector position, List<PositionVector> path) {
-        
+
         Car car = cars.get(carIndex);
 
         // check for direction as well base on what type the finish line is,
         // if its down for eg. check that y start is smaller than y end
-        
+
         if (track.getSpaceType(position) == Config.SpaceType.FINISH_UP) {
 
             if(path.get(0).getY() > position.getY()){ //if the car is traveling upwards
@@ -352,7 +357,7 @@ public class Game {
 
         }else if (track.getSpaceType(position) == Config.SpaceType.FINISH_RIGHT) {
 
-            if(path.get(0).getX() < position.getX()){ //if the car is traveling upwards
+            if(path.get(0).getX() < position.getX() && path.get(path.size()-1).getX() >= position.getX()){ //if the car is traveling upwards
                 if( inverseCrosses.get(car) == 0){ //if he never crosses reverse
                     return true;
                 } else { //now he can win he if goes right way
@@ -362,10 +367,10 @@ public class Game {
                 inverseCrosses.put(car, 1);
             }
 
-        }  
+        }
 
-        return false;   
-    
+        return false;
+
     }
 
 }

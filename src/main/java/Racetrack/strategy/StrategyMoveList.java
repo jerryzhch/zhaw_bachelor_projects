@@ -17,14 +17,17 @@ public class StrategyMoveList implements MoveStrategy {
 		try (Scanner sc = new Scanner(moveListFile)) {
 			while (sc.hasNext()) {
 				String direction = sc.nextLine();
+
 				this.listOfDirections.add(Direction.valueOf(direction));
 			}
 		} catch (FileNotFoundException e) {
+			System.out.println("File not Found");
 		}
 	}
 
 	@Override
 	public Direction nextMove() {
-		return listOfDirections.size() > 0 ? listOfDirections.remove(0) : Direction.NONE;
+		Direction dir = listOfDirections.remove(0);
+		return dir;
 	}
 }
