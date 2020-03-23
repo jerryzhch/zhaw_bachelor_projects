@@ -359,19 +359,16 @@ public class Game {
         }else if (track.getSpaceType(position) == Config.SpaceType.FINISH_RIGHT) {
 
             if(path.get(0).getX() < position.getX() && path.get(path.size()-1).getX() >= position.getX()){ //if the car is traveling upwards
-                System.out.println("Passed Right");
-                return true;
-                /*
                 if( inverseCrosses.get(car) == 0){ //if he never crosses reverse
                     return true;
                 } else { //now he can win he if goes right way
                     inverseCrosses.put(car, 0);
-                }*/
+                }
             }else{ // if he crosses the line inversly
                 inverseCrosses.put(car, 1);
             }
 
-        }  
+        } 
 
         return false;   
     
