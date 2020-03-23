@@ -146,9 +146,4 @@ public class App {
     private List<String> getMoves() {
         return new ArrayList<String>(Arrays.asList("Do Nothing", "Move list", "User input", "Follow path"));
     }
-
-    private List<String> getAccelerations() {
-//        return new ArrayList<String>(Arrays.asList("down-left", "down", "down-right", "left", "no acceleration", "right", "up-left", "up", "up-right"));
-        return new ArrayList<String>(Arrays.asList("1", "2", "3", "4", "5", "6", "7", "8", "9", "h", "t", "q"));
-    }
 }
