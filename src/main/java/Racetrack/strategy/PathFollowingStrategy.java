@@ -12,8 +12,7 @@ import Racetrack.PositionVector.Direction;
 import Racetrack.exceptions.NoNextMoveException;
 
 /**
- * The StrategyPathFollow class is a special move strategy that is based on an
- * algorithm
+ * Path Following strategy implementation
  *
  * @author Agboola, Jeremiah (agboojer)
  */
@@ -46,12 +45,6 @@ public class PathFollowingStrategy implements MoveStrategy {
 	}
     }
 
-    /**
-     * Calculates the next move of the car
-     *
-     * @return the calculated direction
-     * @throws NoNextMoveException if no direction was found for a vector
-     */
     @Override
     public Direction nextMove() throws NoNextMoveException {
 	if (getDistance(car.getPosition().getX(), initPosition.getX()) >= getDistance(nextPosition.getX(),
@@ -69,7 +62,8 @@ public class PathFollowingStrategy implements MoveStrategy {
 		return d;
 	    }
 	}
-	throw new NoNextMoveException("For " + this.getClass() + " no direction was found for " + vector);
+
+	throw new NoNextMoveException(this.getClass() + ": No direction was found for " + vector);
     }
 
     private PositionVector getAcceleration() {
@@ -87,24 +81,20 @@ public class PathFollowingStrategy implements MoveStrategy {
 
 	if (Math.abs(carVelocityX) >= 1 && correctVectorVelocityDirection(carVelocityX, xAcceleration)) {
 	    if (Math.abs(carVelocityX) > getDistance(nextPosition.getX(), carPositionX)) {
-
 		if (xAcceleration == 0)
 		    xAcceleration = -carVelocityY;
 		else
 		    xAcceleration = -xAcceleration;
-
 	    } else
 		xAcceleration = 0;
 	}
 
 	if (Math.abs(carVelocityY) >= 1 && correctVectorVelocityDirection(carVelocityY, yAcceleration)) {
 	    if (Math.abs(carVelocityY) > getDistance(nextPosition.getY(), carPositionY)) {
-
 		if (yAcceleration == 0)
 		    yAcceleration = -carVelocityY;
 		else
 		    yAcceleration = -yAcceleration;
-
 	    } else
 		yAcceleration = 0;
 	}
