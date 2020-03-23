@@ -37,6 +37,9 @@ public class App {
      */
     private Map<Car, Config.StrategyType> strategies;
 
+    
+    Map<Car, MoveStrategy> moveStrategies;
+
     private String trackName;
 
     public App(UserTextTerminal userTextTerminal) {
@@ -67,14 +70,13 @@ public class App {
         for (Car car: track.getCars()) {
             moveSelection(car);
         }
-    }
 
-    private void run() {
+        
         List<String> moveLists = getFilesFromSpecificFolder(new File("src/main/java/Racetrack/movelists"));
         List<String> pathFollowCoordFolder = getFilesFromSpecificFolder(new File("src/main/java/Racetrack/pathfollow"));
         File pathFollowCoordFile = createFile(new File("src/main/java/Racetrack/pathfollow"), pathFollowCoordFolder.get(0));
 
-        Map<Car, MoveStrategy> moveStrategies = new HashMap<>();
+        moveStrategies = new HashMap<>();
 
         List<Car> cars = track.getCars();
 
@@ -120,6 +122,9 @@ public class App {
 
             
         }
+    }
+
+    private void run() {
 
         while (game.getWinner() == -1) {
             Car car = track.getCars().get(game.getCurrentCarIndex());
