@@ -33,21 +33,6 @@ public class App {
      */
     private Game game;
 
-//    /**
-//     * The {@link StrategyDoNothing} object instance.
-//     */
-//    private StrategyDoNothing strategyDoNothing;
-//
-//    /**
-//     * The {@link StrategyUser} object instance.
-//     */
-//    private StrategyUser strategyUser;
-//
-//    /**
-//     * The {@link StrategyMoveList} object instance.
-//     */
-//    private StrategyMoveList strategyMoveList;
-
     /**
      * The {@link Map} object instance that stores all strategies of the cars.
      */
@@ -94,10 +79,9 @@ public class App {
             userTextTerminal.printTrack(track.toString());
 
             if  (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
-//                game.doCarTurn(strategyDoNothing.nextMove());
+                game.doCarTurn(new StrategyDoNothing().nextMove());
             } else if (strategies.get(car) == Config.StrategyType.USER) {
                 game.doCarTurn(new StrategyUser(userTextTerminal).nextMove());
-                System.out.println(car.getPosition());
             } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
             }
 
