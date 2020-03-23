@@ -89,7 +89,7 @@ public class App {
 
             //TODO: For debug reasons
             try {
-                Thread.sleep(2000);
+                Thread.sleep(500);
             } catch (InterruptedException e) {
                 System.out.println("COULD NOT SLEEP");
             }
