@@ -66,16 +66,6 @@ public class UserTextTerminal {
         textTerminal.println("Car " +carName+ " has Won!" );
     }
 
-    public void printHelp() {
-        textTerminal.println("7 8 9 7=up-left 8=up 9=up-right");
-        textTerminal.println("4 5 6 4=left 5=no acceleration 6=right");
-        textTerminal.println("1 2 3 1=down-left 2=down 3=down-right");
-        textTerminal.println("");
-        textTerminal.println("h for help");
-        textTerminal.println("t for track");
-        textTerminal.println("q for quit");
-    }
-
     /*
      * Prompt the user with a string to choose one option off the Enum
      */
