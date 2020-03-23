@@ -104,8 +104,6 @@ public class App {
                 System.out.println("DO NOT MOVE");
             } else if (strategies.get(car) == Config.StrategyType.USER) {
                 game.doCarTurn(new StrategyUser().nextMove());
-                System.out.println("USER");
-                System.out.println(car.getPosition());
             } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
                 //TODO: Wait until MoveLists are available
                 System.out.println("MOVE LIST");
@@ -121,6 +119,8 @@ public class App {
             }
         }
 
+
+        userTextTerminal.printTrack(track.toString());
         userTextTerminal.printWinner(""+track.getCars().get(game.getWinner()).getId());
     }
 

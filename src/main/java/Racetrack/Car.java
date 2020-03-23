@@ -63,4 +63,8 @@ public class Car {
 		return velocity;
 	}
 
+	public void setPosition(PositionVector pos){
+		position = pos;
+	}
+
 }
