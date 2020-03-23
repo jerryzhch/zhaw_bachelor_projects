@@ -15,6 +15,8 @@ import Racetrack.Exceptions.CarIsCrashedException;
  * Game controller class, performing all actions to modify the game state.
  * It contains the logic to move the cars, detect if they are crashed
  * and if we have a winner.
+
+ * @author: Buser, Alessandro (buserale)
  */
 public class Game {
     public static final int NO_WINNER = -1;

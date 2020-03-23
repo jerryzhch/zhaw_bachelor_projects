@@ -72,7 +72,6 @@ public class App {
         }
 
         
-        List<String> moveLists = getFilesFromSpecificFolder(new File("src/main/java/Racetrack/movelists"));
         List<String> pathFollowCoordFolder = getFilesFromSpecificFolder(new File("src/main/java/Racetrack/pathfollow"));
         File pathFollowCoordFile = createFile(new File("src/main/java/Racetrack/pathfollow"), pathFollowCoordFolder.get(0));
 
