@@ -28,7 +28,7 @@ public class PathFollowingStrategy implements MoveStrategy {
 		try (Scanner myReader = new Scanner(coordFile)){
 			while (myReader.hasNextLine()) {
 				String data = myReader.nextLine();
-				String[] dataSplitted = data.split(", ");
+				String[] dataSplitted = data.split(",");
 				int x = Integer.parseInt(dataSplitted[0].trim());
 				int y = Integer.parseInt(dataSplitted[1].trim());
 				positionsList.add(new PositionVector(x, y));

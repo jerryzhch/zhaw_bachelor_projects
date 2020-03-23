@@ -1,4 +1,6 @@
 package Racetrack;
+import Racetrack.Exceptions.NoNextMoveException;
+import Racetrack.strategy.PathFollowingStrategy;
 import Racetrack.strategy.StrategyDoNothing;
 import Racetrack.strategy.StrategyMoveList;
 import Racetrack.strategy.StrategyUser;
@@ -71,7 +73,20 @@ public class App {
     }
 
     private void run() {
-        List<String> moveLists = getMoveListsFromSpecificFolder(new File("src/main/java/Racetrack/movelists"));
+        List<String> moveLists = getFilesFromSpecificFolder(new File("src/main/java/Racetrack/movelists"));
+        List<String> pathFollowCoordFolder = getFilesFromSpecificFolder(new File("src/main/java/Racetrack/pathfollow"));
+        File pathFollowCoordFile = createFile(new File("src/main/java/Racetrack/pathfollow"), pathFollowCoordFolder.get(0));
+        List<Car> cars = track.getCars();
+        PathFollowingStrategy pathFollowingStrategy = null;
+        StrategyDoNothing doNothing = null;
+
+        for (Car car: cars) {
+            if (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
+                doNothing = new StrategyDoNothing();
+            } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
+                pathFollowingStrategy = new PathFollowingStrategy(car, pathFollowCoordFile);
+            }
+        }
 
         while (game.getWinner() == -1) {
             Car car = track.getCars().get(game.getCurrentCarIndex());
@@ -79,17 +94,24 @@ public class App {
             userTextTerminal.printTrack(track.toString());
 
             if  (strategies.get(car) == Config.StrategyType.DO_NOT_MOVE) {
-                game.doCarTurn(new StrategyDoNothing().nextMove());
+                game.doCarTurn(doNothing.nextMove());
             } else if (strategies.get(car) == Config.StrategyType.USER) {
                 game.doCarTurn(new StrategyUser(userTextTerminal).nextMove());
             } else if (strategies.get(car) == Config.StrategyType.MOVE_LIST) {
+
+            } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
+                try {
+                    game.doCarTurn(pathFollowingStrategy.nextMove());
+                } catch (NoNextMoveException e) {
+                    System.out.println("JERRY BECHUM DIN SCHEISS IN GRIFF");
+                }
             }
 
             game.switchToNextActiveCar();
 
             //TODO: For debug reasons
             try {
-                Thread.sleep(500);
+                Thread.sleep(50);
             } catch (InterruptedException e) {
                 System.out.println("COULD NOT SLEEP");
             }
@@ -118,8 +140,9 @@ public class App {
             strategy = Config.StrategyType.MOVE_LIST;
         } else if (selectedMove.equals("User input")) {
             strategy = Config.StrategyType.USER;
+        } else if (selectedMove.equals("Follow path")) {
+            strategy = Config.StrategyType.PATH_FOLLOW;
         }
-
         try {
             this.strategies.put(car, strategy);
         } catch (NullPointerException e) {
@@ -135,12 +158,8 @@ public class App {
         return new ArrayList<>();
     }
 
-    private List<String> getMoveListsFromSpecificFolder(File folder) {
-        if (folder.exists()) {
-            String[] fileNames = folder.list();
-            return new ArrayList<String>(Arrays.asList(fileNames));
-        }
-        return new ArrayList<>();
+    private File createFile(File folder, String fileName) {
+        return new File(folder, fileName);
     }
 
     private List<String> getMoves() {
