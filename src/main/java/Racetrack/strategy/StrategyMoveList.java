@@ -7,10 +7,20 @@ import java.util.Scanner;
 
 import Racetrack.PositionVector.Direction;
 
+/**
+ * The Strategy MoveList class is a move strategy that is based on a list with pre-defined moves
+ *
+ * @author Tirabassi, Luca (tirabluc)
+ */
 public class StrategyMoveList implements MoveStrategy {
 
 	private ArrayList<Direction> listOfDirections;
 
+    /**
+     * Get the move directions from a provided move list
+     *
+     * @param moveListFile is a {@link File} object instance
+     */
 	public StrategyMoveList(File moveListFile) {
 		listOfDirections = new ArrayList<Direction>();
 

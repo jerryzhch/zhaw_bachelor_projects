@@ -11,7 +11,7 @@ import Racetrack.PositionVector.Direction;
  * The velocity is changed by providing an acceleration vector.
  * The car is able to calculate the endpoint of its next position and on request moves to it.
  *
- * @author: Agboola, Jeremiah (agboojer)
+ * @author Agboola, Jeremiah (agboojer)
  */
 public class Car {
 	private static int numberId = 1;
@@ -40,7 +40,7 @@ public class Car {
      * Calculates the new velocity of the car
      *
      * @param d The {@link Direction} object instance
-     * @throws CarIsCrashedException
+     * @throws CarIsCrashedException if car hits the wall or another car
      */
 	public void accelerate(Direction d) throws CarIsCrashedException{
 		if (!isCrashed) velocity = PositionVector.add(velocity, d.vector);
@@ -50,7 +50,7 @@ public class Car {
     /**
      * Moves the care to the next position on the racetrack
      *
-     * @throws CarIsCrashedException
+     * @throws CarIsCrashedException if car hits the wall or another car
      */
 	public void move() throws CarIsCrashedException{
 		if(!isCrashed) position = nextPosition();

@@ -10,7 +10,9 @@ import Racetrack.exceptions.NoNextMoveException;
 import Racetrack.PositionVector.Direction;
 
 /**
- * PathFollowing
+ * The StrategyPathFollow class is a special move strategy that is based on an algorithm
+ *
+ * @author Agboola, Jeremiah (agboojer)
  */
 public class PathFollowingStrategy implements MoveStrategy {
 
@@ -20,6 +22,12 @@ public class PathFollowingStrategy implements MoveStrategy {
 	private PositionVector nextPosition;
 	private int counter;
 
+    /**
+     *
+     * @param car is a {@link Car} object instance
+     * @param coordFile is a {@link File} object instance
+     * @throws IllegalArgumentException
+     */
 	public PathFollowingStrategy(Car car, File coordFile) throws IllegalArgumentException {
 		positionsList = new ArrayList<PositionVector>();
 		this.car = car;
@@ -46,6 +54,12 @@ public class PathFollowingStrategy implements MoveStrategy {
 		}
 	}
 
+    /**
+     * Calculates the next move of the car
+     *
+     * @return the calculated direction
+     * @throws NoNextMoveException if no direction was found for a vector
+     */
 	@Override
 	public Direction nextMove() throws NoNextMoveException {
 		if (getDistance(car.getPosition().getX(), initPosition.getX()) >= getDistance(nextPosition.getX(), initPosition.getX()) &&

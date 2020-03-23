@@ -12,7 +12,9 @@ import java.util.logging.Logger;
 import java.util.stream.Stream;
 
 /**
- * FileIO class that handles reading of files.
+ * The FileIO class is a generic method to read the content of a file
+ *
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class FileIO {
 
@@ -20,10 +22,11 @@ public class FileIO {
 
 
     /**
-     * Reads file from given path and returns a content String.
-     * @param filePath
-     * @return String
-     * @throws FileNotFoundException
+     * Parses a file based on a provided path and returns a content String.
+     *
+     * @param filePath is a {@link String} instance that leads to a file
+     * @return the content of the file
+     * @throws FileNotFoundException if the file was not found in the path
      */
     static String getFileContents(String filePath) throws FileNotFoundException {
 
@@ -41,9 +44,11 @@ public class FileIO {
 
 
     /**
-     * @param file
-     * @return String
-     * @throws FileNotFoundException
+     * Parses a provided file and returns a content String.
+     *
+     * @param file is a {@link File} object instance
+     * @return the content of the file
+     * @throws FileNotFoundException if the file was not found in the path
      */
     static String getFileContents(File file) throws FileNotFoundException {
         StringBuilder contentBuilder = new StringBuilder();
