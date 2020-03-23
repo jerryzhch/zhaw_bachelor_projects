@@ -31,17 +31,31 @@ public class UserTextTerminal {
     }
 
     public String chooseTrack(List<String> availableTracks) {
-        String trackName = textIO.newStringInputReader()
+        return textIO.newStringInputReader()
             .withNumberedPossibleValues(availableTracks)
             .read("Select a track file:");
-        return trackName;
     }
 
     public String chooseStrategy(Car car, List<String> availableMoves) {
-        String strategy = textIO.newStringInputReader()
+        return textIO.newStringInputReader()
             .withNumberedPossibleValues(availableMoves)
-            .read("Select strategy for car " + car.getId() + ":");
-        return strategy;
+            .read("Select strategy for car (" + car.getId() + "):");
+    }
+
+    public String chooseAcceleration(List<String> availableAccelerations) {
+        return textIO.newStringInputReader()
+            .withInlinePossibleValues(availableAccelerations)
+            .read("Select an acceleration direction (h for help)");
+    }
+
+    public void printHelp() {
+        textTerminal.println("7 8 9 7=up-left 8=up 9=up-right");
+        textTerminal.println("4 5 6 4=left 5=no acceleration 6=right");
+        textTerminal.println("1 2 3 1=down-left 2=down 3=down-right");
+        textTerminal.println("");
+        textTerminal.println("h for help");
+        textTerminal.println("t for track");
+        textTerminal.println("q for quit");
     }
 
 }
