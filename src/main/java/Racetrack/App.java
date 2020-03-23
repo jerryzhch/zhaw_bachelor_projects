@@ -4,6 +4,8 @@ import Racetrack.strategy.StrategyMoveList;
 import Racetrack.strategy.StrategyUser;
 import Racetrack.userInterface.UserTextTerminal;
 
+import Racetrack.Exceptions.InvalidTrackFormatException;
+
 import java.io.File;
 import java.util.*;
 
@@ -72,6 +74,8 @@ public class App {
             track = new Track(new File(new File("tracks"), trackName));
         } catch (FileNotFoundException e) {
             System.out.println("THAT DID NOT WORK");
+        } catch (InvalidTrackFormatException e) {
+            System.out.println("THAT DID NOT WORK EITHER");
         }
 
         game = new Game(track);
