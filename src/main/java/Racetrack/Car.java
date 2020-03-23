@@ -4,13 +4,14 @@ import Racetrack.exceptions.CarIsCrashedException;
 import Racetrack.PositionVector.Direction;
 
 /**
- * @author: Agboola, Jeremiah (agboojer)
  * Class representing a car on the racetrack.
  * Uses {@link PositionVector} to store current position on the track grid and current velocity vector.
  * Each car has an identifier character which represents the car on the race track board.
  * Also keeps the state, if the car is crashed (not active anymore). The state can not be changed back to uncrashed.
  * The velocity is changed by providing an acceleration vector.
  * The car is able to calculate the endpoint of its next position and on request moves to it.
+ *
+ * @author: Agboola, Jeremiah (agboojer)
  */
 public class Car {
 	private static int numberId = 1;
@@ -19,6 +20,11 @@ public class Car {
 	private PositionVector velocity;
 	private boolean isCrashed;
 
+    /**
+     * Creates a car instance with the given {@code position}
+     *
+     * @param position The {@link PositionVector} object instance.
+     */
 	public Car(PositionVector position) {
 		id = getCarIdFromNumber(numberId);
 		velocity = new PositionVector(0,0);
@@ -30,11 +36,22 @@ public class Car {
 		return PositionVector.add(position, velocity);
 	}
 
+    /**
+     * Calculates the new velocity of the car
+     *
+     * @param d The {@link Direction} object instance
+     * @throws CarIsCrashedException
+     */
 	public void accelerate(Direction d) throws CarIsCrashedException{
 		if (!isCrashed) velocity = PositionVector.add(velocity, d.vector);
 		else throw new CarIsCrashedException("Car " + this.getId() +" has crashed");
 	}
 
+    /**
+     * Moves the care to the next position on the racetrack
+     *
+     * @throws CarIsCrashedException
+     */
 	public void move() throws CarIsCrashedException{
 		if(!isCrashed) position = nextPosition();
 		else throw new CarIsCrashedException("Car " + this.getId() +" has crashed");

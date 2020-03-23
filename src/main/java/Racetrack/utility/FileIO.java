@@ -16,29 +16,28 @@ import java.util.stream.Stream;
  */
 public class FileIO {
 
-	private static final Logger LOGGER = Logger.getLogger(FileIO.class.getName());
-
+    private static final Logger LOGGER = Logger.getLogger(FileIO.class.getName());
 
     /**
      * Reads file from given path and returns a content String.
+     * 
      * @param filePath
      * @return String
      * @throws FileNotFoundException
      */
     static String getFileContents(String filePath) throws FileNotFoundException {
 
-        StringBuilder contentBuilder = new StringBuilder();
-        LOGGER.info("Trying to open and read file.");
-        try (Stream<String> stream = Files.lines(Paths.get(filePath), StandardCharsets.UTF_8)) {
-            stream.forEach(s -> contentBuilder.append(s).append("\n"));
-        } catch (FileNotFoundException e) {
-            throw e;
-        } catch (IOException e) {
-            LOGGER.log(Level.SEVERE, "Could not read file.", e);
-        }
-        return contentBuilder.toString();
+	StringBuilder contentBuilder = new StringBuilder();
+	LOGGER.info("Trying to open and read file.");
+	try (Stream<String> stream = Files.lines(Paths.get(filePath), StandardCharsets.UTF_8)) {
+	    stream.forEach(s -> contentBuilder.append(s).append("\n"));
+	} catch (FileNotFoundException e) {
+	    throw e;
+	} catch (IOException e) {
+	    LOGGER.log(Level.SEVERE, "Could not read file.", e);
+	}
+	return contentBuilder.toString();
     }
-
 
     /**
      * @param file
@@ -46,17 +45,16 @@ public class FileIO {
      * @throws FileNotFoundException
      */
     static String getFileContents(File file) throws FileNotFoundException {
-        StringBuilder contentBuilder = new StringBuilder();
-        try {
-            Scanner fileReader = new Scanner(file, "UTF-8");
-            LOGGER.info("Trying to read file.");
-            while (fileReader.hasNextLine()) {
-                contentBuilder.append(fileReader.nextLine()).append("\n");
-            }
-            fileReader.close();
-        } catch (FileNotFoundException e) {
-            throw e;
-        }
-        return contentBuilder.toString();
+	StringBuilder contentBuilder = new StringBuilder();
+	try (Scanner fileReader = new Scanner(file, "UTF-8")) {
+	    LOGGER.info("Trying to read file.");
+	    while (fileReader.hasNextLine()) {
+		contentBuilder.append(fileReader.nextLine()).append("\n");
+	    }
+	} catch (FileNotFoundException e) {
+	    LOGGER.log(Level.SEVERE, "Could not read file.", e);
+	    throw e;
+	}
+	return contentBuilder.toString();
     }
 }
