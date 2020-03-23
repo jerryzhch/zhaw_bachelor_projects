@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import Racetrack.Config.SpaceType;
-import Racetrack.Exceptions.InvalidTrackFormatException;
+import Racetrack.exceptions.InvalidTrackFormatException;
 import Racetrack.utility.TrackFileUtility;
 
 /**
@@ -187,12 +187,7 @@ public class Track {
         return (ArrayList<PositionVector>) this.startPositions;
     }
 
-    /***
-     * Checks for wall, track, start symbol and at least one different symbol for
-     * the vehicles.
-     *
-     * @return true if all criteria are met.
-     */
+
     private boolean checkIfTrackContentIsValid() {
         for (int y = 0; y < this.grid.length; y++) {
             if (this.grid[y].length != this.width) {

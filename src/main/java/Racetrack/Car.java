@@ -1,6 +1,6 @@
 package Racetrack;
 
-import Racetrack.Exceptions.CarIsCrashedException;
+import Racetrack.exceptions.CarIsCrashedException;
 import Racetrack.PositionVector.Direction;
 
 /**

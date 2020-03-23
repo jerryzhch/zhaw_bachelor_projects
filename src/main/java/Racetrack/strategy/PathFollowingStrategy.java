@@ -6,7 +6,7 @@ import java.util.Scanner; // Import the Scanner class to read text files
 
 import Racetrack.Car;
 import Racetrack.PositionVector;
-import Racetrack.Exceptions.NoNextMoveException;
+import Racetrack.exceptions.NoNextMoveException;
 import Racetrack.PositionVector.Direction;
 
 /**

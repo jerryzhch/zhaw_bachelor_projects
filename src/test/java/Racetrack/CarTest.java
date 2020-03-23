@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 
-import Racetrack.Exceptions.CarIsCrashedException;
+import Racetrack.exceptions.CarIsCrashedException;
 
 /**
  * @author Agboola, Jeremiah (agboojer)
@@ -42,7 +42,7 @@ class CarTest {
 		assertEquals(carOne.nextPosition(), new PositionVector(0, 0));
 		carOne.accelerate(PositionVector.Direction.RIGHT);
 		assertEquals(carOne.nextPosition(), new PositionVector(1, 0));
-		
+
 
 		carTwo.accelerate(PositionVector.Direction.UP);
 		assertEquals(carTwo.nextPosition(), new PositionVector(0, -1));
@@ -61,7 +61,7 @@ class CarTest {
 		assertEquals(carOne.getVelocity(), new PositionVector(0, 0));
 		carOne.accelerate(PositionVector.Direction.UP_LEFT);
 		assertEquals(carOne.getVelocity(), new PositionVector(-1, -1));
-		
+
 		carTwo.accelerate(PositionVector.Direction.NONE);
 		assertEquals(carTwo.getVelocity(), new PositionVector(0, 0));
 		carTwo.accelerate(PositionVector.Direction.LEFT);
@@ -79,8 +79,8 @@ class CarTest {
 		carOne.accelerate(PositionVector.Direction.RIGHT);
 		carOne.move();
 		assertEquals(carOne.getPosition(), new PositionVector(1, 0));
-		
-		
+
+
 		carTwo.accelerate(PositionVector.Direction.LEFT);
 		carTwo.move();
 		assertEquals(carTwo.getPosition(), new PositionVector(-3, -1));
@@ -94,13 +94,13 @@ class CarTest {
 	void isCrashed() {
 		assertFalse(carOne.isCrashed());
 		assertFalse(carTwo.isCrashed());
-		
+
 		carOne.crash();
 		assertTrue(carOne.isCrashed());
-		
+
 		carTwo.crash();
 		assertTrue(carTwo.isCrashed());
-		
+
 
 	}
 }

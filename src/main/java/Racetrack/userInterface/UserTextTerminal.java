@@ -48,22 +48,16 @@ public class UserTextTerminal {
         return getEnumValue(textIO, Direction.class, "How should the car move?");
     }
 
-    public String chooseAcceleration(List<String> availableAccelleration) {
-        return textIO.newStringInputReader()
-            .withInlinePossibleValues(availableAccelleration)
-            .read("Select an acceleration direction (h for help)");
-    }
-
     public void printTrack(String track){
         textTerminal.println(track);
     }
 
     public void printCrash(String carName){
-        textTerminal.println("Car " +carName+ " crashed!" );
+        textTerminal.println("Car " + carName + " crashed!" );
     }
 
     public void printWinner(String carName){
-        textTerminal.println("Car " +carName+ " has Won!" );
+        textTerminal.println("Car " + carName + " has Won!" );
     }
 
     /*

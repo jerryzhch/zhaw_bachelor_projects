@@ -1,4 +1,4 @@
-package Racetrack.Exceptions;
+package Racetrack.exceptions;
 
 public class InvalidTrackFormatException extends Exception {
     private static final long serialVersionUID = 1L;

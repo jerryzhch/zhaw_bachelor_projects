@@ -2,7 +2,7 @@ package Racetrack.strategy;
 
 import static Racetrack.PositionVector.Direction;
 
-import Racetrack.Exceptions.NoNextMoveException;
+import Racetrack.exceptions.NoNextMoveException;
 
 public interface MoveStrategy {
     public Direction nextMove() throws NoNextMoveException;

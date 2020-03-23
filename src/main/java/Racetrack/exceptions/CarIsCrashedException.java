@@ -1,4 +1,4 @@
-package Racetrack.Exceptions;
+package Racetrack.exceptions;
 
 public class CarIsCrashedException extends Exception {
 	private static final long serialVersionUID = 1L;
