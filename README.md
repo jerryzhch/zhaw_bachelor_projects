@@ -1,15 +1,15 @@
 # IT19tb_ZH-Racetrack
 Racetrack project of the module PM02.
 
-# Get Started
+## Get Started
 To install dependencies:
 `gradle build`
 
-# To Run 
+## To Run 
 To Start the game: 
 `gradle run`
 
-# To Test 
+## To Test 
 To run the test: 
 `gradle test`
 
