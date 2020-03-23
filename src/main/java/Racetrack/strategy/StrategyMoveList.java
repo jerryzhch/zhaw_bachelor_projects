@@ -18,6 +18,7 @@ public class StrategyMoveList implements MoveStrategy {
 			while (sc.hasNext()) {
 				String direction = sc.nextLine();
 				this.listOfDirections.add(Direction.valueOf(direction));
+				System.out.println(listOfDirections);
 			}
 		} catch (FileNotFoundException e) {
 		}

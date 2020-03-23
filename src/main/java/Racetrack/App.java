@@ -83,7 +83,24 @@ public class App {
                 moveStrategies.put(car, new StrategyDoNothing());
             } else if (strategies.get(car) == Config.StrategyType.PATH_FOLLOW) {
                 moveStrategies.put(car, new PathFollowingStrategy(car, pathFollowCoordFile));
+            }else if(strategies.get(car) == Config.StrategyType.MOVE_LIST){
+                if (trackName.equals("challenge.txt")){
+                    if(car.getId() == 'a'){
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelist/CAR_A_CHALLENGE.txt")) );
+                    }
+                    if(car.getId() == 'b'){
+                        moveStrategies.put(car, new StrategyMoveList(new File("src/main/java/Racetrack/movelist/CAR_B_CHALLENGE.txt")) );
+                    }
+                }else if(trackName.equals("oval-anticlock-right.txt")){
+
+                }else if(trackName.equals("oval-clock-up.txt")){
+                    
+                }else if(trackName.equals("quarter-mile.txt")){
+                    
+                }
             }
+
+            
         }
 
         while (game.getWinner() == -1) {
