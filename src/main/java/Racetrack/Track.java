@@ -3,6 +3,7 @@ package Racetrack;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import Racetrack.Config.SpaceType;
@@ -217,7 +218,7 @@ public class Track {
 	@Override
 	public String toString() {
 		String gridString = "";
-		char[][] gridCopy = this.grid.clone();
+		char[][] gridCopy = Arrays.stream(this.grid).map(char[]::clone).toArray(char[][]::new);
 
 		for (Car car : this.cars) {
 			gridCopy[car.getPosition().getY()][car.getPosition().getX()] = car.getId();
