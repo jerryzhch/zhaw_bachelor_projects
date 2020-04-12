@@ -45,20 +45,17 @@ public class Server {
             final Server server = new Server(port);
 
             // This adds a shutdown hook running a cleanup task if the JVM is terminated (kill -HUP, Ctrl-C,...)
-            Runtime.getRuntime().addShutdownHook(new Thread() {
-                @Override
-                public void run() {
-                    try {
-                        Thread.sleep(200);
-                        logger.info("Shutdown initiated...");
-                        server.terminate();
-                    } catch (InterruptedException e) {
-                        logger.log(Level.WARNING, "Shutdown interrupted.", e);
-                    } finally {
-                        logger.info("Shutdown complete.");
-                    }
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                try {
+                    Thread.sleep(200);
+                    logger.info("Shutdown initiated...");
+                    server.terminate();
+                } catch (InterruptedException e) {
+                    logger.log(Level.WARNING, "Shutdown interrupted.", e);
+                } finally {
+                    logger.info("Shutdown complete.");
                 }
-            });
+            }));
 
             // Start server
             server.start();

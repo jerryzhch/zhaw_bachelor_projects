@@ -22,19 +22,27 @@ import static ch.zhaw.pm2.multichat.client.ClientConnectionHandler.State.*;
 
 public class ChatWindowController {
     private static final Logger logger = Logger.getLogger(ChatWindowController.class.getCanonicalName());
-    private final Pattern messagePattern = Pattern.compile( "^(?:@(\\w*))?\\s*(.*)$" );
+    private final Pattern messagePattern = Pattern.compile("^(?:@(\\w*))?\\s*(.*)$");
     private ClientConnectionHandler connectionHandler;
 
     private WindowCloseHandler windowCloseHandler = new WindowCloseHandler();
 
-    @FXML private Pane rootPane;
-    @FXML private TextField serverAddressField;
-    @FXML private TextField serverPortField;
-    @FXML private TextField userNameField;
-    @FXML private TextField messageField;
-    @FXML private TextArea messageArea;
-    @FXML private Button connectButton;
-    @FXML private Button sendButton;
+    @FXML
+    private Pane rootPane;
+    @FXML
+    private TextField serverAddressField;
+    @FXML
+    private TextField serverPortField;
+    @FXML
+    private TextField userNameField;
+    @FXML
+    private TextField messageField;
+    @FXML
+    private TextArea messageArea;
+    @FXML
+    private Button connectButton;
+    @FXML
+    private Button sendButton;
 
     public ChatWindowController() {
         logger.setLevel(Level.ALL);
@@ -44,7 +52,44 @@ public class ChatWindowController {
     public void initialize() {
         serverAddressField.setText(NetworkHandler.DEFAULT_ADDRESS.getCanonicalHostName());
         serverPortField.setText(String.valueOf(NetworkHandler.DEFAULT_PORT));
+        disableSendButton(true);
         stateChanged(NEW);
+    }
+
+    public void stateChanged(State newState) {
+        // update UI (need to be run in UI thread: see Platform.runLater())
+        Platform.runLater(() -> connectButton.setText((newState == CONNECTED || newState == CONFIRM_DISCONNECT) ? "Disconnect" : "Connect"));
+        if (newState == DISCONNECTED) {
+            terminateConnectionHandler();
+        }
+    }
+
+    public void setUserName(String userName) {
+        Platform.runLater(() -> userNameField.setText(userName));
+    }
+
+    public void setServerAddress(String serverAddress) {
+        Platform.runLater(() -> serverAddressField.setText(serverAddress));
+    }
+
+    public void setServerPort(int serverPort) {
+        Platform.runLater(() -> serverPortField.setText(Integer.toString(serverPort)));
+    }
+
+    public void disableSendButton(boolean prop){
+        sendButton.setDisable(prop);
+    }
+
+    public void writeError(String message) {
+        this.messageArea.appendText(String.format("[ERROR] %s\n", message));
+    }
+
+    public void writeInfo(String message) {
+        this.messageArea.appendText(String.format("[INFO] %s\n", message));
+    }
+
+    public void writeMessage(String sender, String reciever, String payload) {
+        this.messageArea.appendText(String.format("[%s -> %s] %s\n", sender, reciever, payload));
     }
 
     private void applicationClose() {
@@ -52,7 +97,7 @@ public class ChatWindowController {
     }
 
     @FXML
-    private void toggleConnection () {
+    private void toggleConnection() {
         if (connectionHandler == null || connectionHandler.getState() != CONNECTED) {
             connect();
         } else {
@@ -64,7 +109,7 @@ public class ChatWindowController {
         try {
             startConnectionHandler();
             connectionHandler.connect();
-        } catch(ChatProtocolException | IOException e) {
+        } catch (ChatProtocolException | IOException e) {
             writeError(e.getMessage());
         }
     }
@@ -108,8 +153,8 @@ public class ChatWindowController {
         String serverAddress = serverAddressField.getText();
         int serverPort = Integer.parseInt(serverPortField.getText());
         connectionHandler = new ClientConnectionHandler(
-            NetworkHandler.openConnection(serverAddress, serverPort), userName,
-            this);
+                NetworkHandler.openConnection(serverAddress, serverPort), userName,
+                this);
         connectionHandler.startReceiving();
         // register window close handler
         rootPane.getScene().getWindow().addEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, windowCloseHandler);
@@ -124,66 +169,12 @@ public class ChatWindowController {
         }
     }
 
-    public void stateChanged(State newState) {
-        // update UI (need to be run in UI thread: see Platform.runLater())
-        Platform.runLater(new Runnable() {
-            @Override
-            public void run() {
-                connectButton.setText((newState == CONNECTED || newState == CONFIRM_DISCONNECT) ? "Disconnect" : "Connect");
-            }
-        });
-        if (newState == DISCONNECTED) {
-            terminateConnectionHandler();
-        }
-    }
-
-    public void setUserName(String userName) {
-        Platform.runLater(new Runnable() {
-            @Override
-            public void run() {
-                userNameField.setText(userName);
-            }
-        });
-    }
-
-    public void setServerAddress(String serverAddress) {
-        Platform.runLater(new Runnable() {
-            @Override
-            public void run() {
-                serverAddressField.setText(serverAddress);
-            }
-        });
-    }
-
-    public void setServerPort(int serverPort) {
-        Platform.runLater(new Runnable() {
-            @Override
-            public void run() {
-                serverPortField.setText(Integer.toString(serverPort));
-            }
-        });
-    }
-
-    public void writeError(String message) {
-        this.messageArea.appendText(String.format("[ERROR] %s\n", message));
-    }
-
-    public void writeInfo(String message) {
-        this.messageArea.appendText(String.format("[INFO] %s\n", message));
-    }
-
-    public void writeMessage(String sender, String reciever, String payload) {
-        this.messageArea.appendText(String.format("[%s -> %s] %s\n", sender, reciever, payload));
-    }
-
     class WindowCloseHandler implements EventHandler<WindowEvent> {
         public void handle(WindowEvent event) {
             applicationClose();
         }
 
     }
-
-
 
 
 }
