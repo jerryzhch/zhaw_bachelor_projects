@@ -56,7 +56,7 @@ public class ServerConnectionHandler {
                 String data = connection.receive();
                 processData(data);
             }
-            System.out.println("Stopped recieving data");
+            System.out.println("Stopped receiving data");
         } catch (SocketException e) {
             System.out.println("Connection terminated locally");
             connectionRegistry.remove(userName);
@@ -90,7 +90,7 @@ public class ServerConnectionHandler {
             // parse data content
             Scanner scanner = new Scanner(data);
             String sender = null;
-            String reciever = null;
+            String receiver = null;
             String type = null;
             String payload = null;
             if (scanner.hasNextLine()) {
@@ -99,7 +99,7 @@ public class ServerConnectionHandler {
                 throw new ChatProtocolException("No Sender found");
             }
             if (scanner.hasNextLine()) {
-                reciever = scanner.nextLine();
+                receiver = scanner.nextLine();
             } else {
                 throw new ChatProtocolException("No Reciever found");
             }
@@ -120,7 +120,7 @@ public class ServerConnectionHandler {
                     throw new ChatProtocolException("User name already taken: " + sender);
                 this.userName = sender;
                 connectionRegistry.put(userName, this);
-                sendData(USER_NONE, userName, DATA_TYPE_CONFIRM, "Registration successfull for " + userName);
+                sendData(USER_NONE, userName, DATA_TYPE_CONFIRM, "Registration successful for " + userName);
                 this.state = CONNECTED;
             } else if (type.equals(DATA_TYPE_CONFIRM)) {
                 System.out.println("Not expecting to receive a CONFIRM request from client");
@@ -135,16 +135,16 @@ public class ServerConnectionHandler {
                 this.stopReceiving();
             } else if (type.equals(DATA_TYPE_MESSAGE)) {
                 if (state != CONNECTED) throw new ChatProtocolException("Illegal state for message request: " + state);
-                if (USER_ALL.equals(reciever)) {
+                if (USER_ALL.equals(receiver)) {
                     for (ServerConnectionHandler handler : connectionRegistry.values()) {
-                        handler.sendData(sender, reciever, type, payload);
+                        handler.sendData(sender, receiver, type, payload);
                     }
                 } else {
-                    ServerConnectionHandler handler = connectionRegistry.get(reciever);
+                    ServerConnectionHandler handler = connectionRegistry.get(receiver);
                     if (handler != null) {
-                        handler.sendData(sender, reciever, type, payload);
+                        handler.sendData(sender, receiver, type, payload);
                     } else {
-                        this.sendData(USER_NONE, userName, DATA_TYPE_ERROR, "Unknown User: " + reciever);
+                        this.sendData(USER_NONE, userName, DATA_TYPE_ERROR, "Unknown User: " + receiver);
                     }
                 }
             } else if (type.equals(DATA_TYPE_ERROR)) {

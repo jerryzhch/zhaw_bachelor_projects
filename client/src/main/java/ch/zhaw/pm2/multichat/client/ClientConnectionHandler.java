@@ -26,7 +26,7 @@ public class ClientConnectionHandler {
     public static final String USER_NONE = "";
     public static final String USER_ALL = "*";
 
-    private String userName = USER_NONE;
+    private String userName;
     private State state = NEW;
 
     enum State {
@@ -58,7 +58,7 @@ public class ClientConnectionHandler {
                 String data = connection.receive();
                 processData(data);
             }
-            System.out.println("Stopped recieving data");
+            System.out.println("Stopped receiving data");
         } catch (SocketException e) {
             System.out.println("Connection terminated locally");
             this.setState(DISCONNECTED);
@@ -91,9 +91,9 @@ public class ClientConnectionHandler {
         try {
             // parse data content
             Scanner scanner = new Scanner(data);
-            String sender = null;
-            String reciever = null;
-            String type = null;
+            String sender;
+            String receiver;
+            String type;
             String payload = null;
             if (scanner.hasNextLine()) {
                 sender = scanner.nextLine();
@@ -101,9 +101,9 @@ public class ClientConnectionHandler {
                 throw new ChatProtocolException("No Sender found");
             }
             if (scanner.hasNextLine()) {
-                reciever = scanner.nextLine();
+                receiver = scanner.nextLine();
             } else {
-                throw new ChatProtocolException("No Reciever found");
+                throw new ChatProtocolException("No Receiver found");
             }
             if (scanner.hasNextLine()) {
                 type = scanner.nextLine();
@@ -118,7 +118,7 @@ public class ClientConnectionHandler {
                 System.err.println("Illegal connect request from server");
             } else if (type.equals(DATA_TYPE_CONFIRM)) {
                 if (state == CONFIRM_CONNECT) {
-                    this.userName = reciever;
+                    this.userName = receiver;
                     controller.setUserName(userName);
                     controller.setServerPort(connection.getRemotePort());
                     controller.setServerAddress(connection.getRemoteHost());
@@ -145,8 +145,8 @@ public class ClientConnectionHandler {
                     System.out.println("MESSAGE: Illegal state " + state + " for message: " + payload);
                     return;
                 }
-                controller.writeMessage(sender, reciever, payload);
-                System.out.println("MESSAGE: From " + sender + " to " + reciever + ": "+  payload);
+                controller.writeMessage(sender, receiver, payload);
+                System.out.println("MESSAGE: From " + sender + " to " + receiver + ": "+  payload);
             } else if (type.equals(DATA_TYPE_ERROR)) {
                 controller.writeError(payload);
                 System.out.println("ERROR: " + payload);
