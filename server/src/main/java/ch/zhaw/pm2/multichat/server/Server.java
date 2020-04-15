@@ -12,10 +12,8 @@ import java.util.logging.Logger;
 
 public class Server {
     private static final Logger logger = Logger.getLogger(Server.class.getCanonicalName());
-
     // Server connection
     private NetworkHandler.NetworkServer<String> networkServer;
-
     // Connection registry
     private HashMap<String,ServerConnectionHandler> connections = new HashMap<>();
 
@@ -72,13 +70,22 @@ public class Server {
         logger.info("Listening on " + networkServer.getHostAddress() + ":" + networkServer.getHostPort());
     }
 
+    public void terminate() {
+        try {
+            logger.info("Close server port.");
+            networkServer.close();
+        } catch (IOException e) {
+            logger.log(Level.SEVERE, "Failed to close server connection", e);
+        }
+    }
+
     private void start() {
         logger.info("Server started.");
         try {
             while (true) {
                  NetworkHandler.NetworkConnection<String> connection = networkServer.waitForConnection();
                  ServerConnectionHandler connectionHandler = new ServerConnectionHandler(connection, connections);
-                 connectionHandler.startReceiving();
+                new Thread(connectionHandler).start();
                  logger.info(String.format("Connected new Client %s with IP:Port <%s:%d>",
                      connectionHandler.getUserName(),
                      connection.getRemoteHost(),
@@ -93,15 +100,6 @@ public class Server {
         }
         // close server
         logger.info("Server Stopped.");
-    }
-
-    public void terminate() {
-        try {
-            logger.info("Close server port.");
-            networkServer.close();
-        } catch (IOException e) {
-            logger.log(Level.SEVERE, "Failed to close server connection", e);
-        }
     }
 
 }

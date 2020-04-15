@@ -1,47 +1,44 @@
 package ch.zhaw.pm2.multichat.server;
 
 import ch.zhaw.pm2.multichat.protocol.ChatProtocolException;
+import ch.zhaw.pm2.multichat.protocol.ConnectionHandler;
 import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
 
 import java.io.EOFException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.SocketException;
 import java.util.HashMap;
 import java.util.Objects;
 import java.util.Scanner;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Level;
+import java.util.logging.LogManager;
+import java.util.logging.Logger;
 
-import static ch.zhaw.pm2.multichat.server.ServerConnectionHandler.State.*;
+import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
 
-public class ServerConnectionHandler {
+public class ServerConnectionHandler extends ConnectionHandler {
+    private static final Logger LOGGER = Logger.getLogger(ServerConnectionHandler.class.getCanonicalName());
+
     private static final AtomicInteger connectionCounter = new AtomicInteger(0);
     private final int connectionId = connectionCounter.incrementAndGet();
-    private final NetworkHandler.NetworkConnection<String> connection;
     private final HashMap<String, ServerConnectionHandler> connectionRegistry;
-
-    // Data types used for the Chat Protocol
-    private static final String DATA_TYPE_CONNECT = "CONNECT";
-    private static final String DATA_TYPE_CONFIRM = "CONFIRM";
-    private static final String DATA_TYPE_DISCONNECT = "DISCONNECT";
-    private static final String DATA_TYPE_MESSAGE = "MESSAGE";
-    private static final String DATA_TYPE_ERROR = "ERROR";
-
-    private static final String USER_NONE = "";
-    private static final String USER_ALL = "*";
-
-    private String userName = "Anonymous-" + connectionId;
     private State state = NEW;
 
-    enum State {
-        NEW, CONNECTED, DISCONNECTED
-    }
-
     public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection,
-                                   HashMap<String, ServerConnectionHandler> registry) {
-        Objects.requireNonNull(connection, "Connection must not be null");
+            HashMap<String, ServerConnectionHandler> registry) {
+        super(connection);
         Objects.requireNonNull(registry, "Registry must not be null");
-        this.connection = connection;
         this.connectionRegistry = registry;
+        this.userName = "Anonymous-" + connectionId;
+
+        try {
+            InputStream config = Server.class.getClassLoader().getResourceAsStream("log.properties");
+            LogManager.getLogManager().readConfiguration(config);
+        } catch (IOException e) {
+            LOGGER.log(Level.CONFIG, "No log.properties", e);
+        }
     }
 
     public String getUserName() {
@@ -49,53 +46,45 @@ public class ServerConnectionHandler {
     }
 
     public void startReceiving() {
-        Thread tServer = new Thread(() -> {
-            System.out.println("Starting Connection Handler for " + userName);
-            try {
-                System.out.println("Start receiving data...");
-                while (connection.isAvailable()) {
-                    String data = connection.receive();
-                    processData(data);
-                }
-                System.out.println("Stopped receiving data");
-            } catch (
-                    SocketException e) {
-                System.out.println("Connection terminated locally");
-                connectionRegistry.remove(userName);
-                System.out.println("Unregistered because client connection terminated: " + userName + " " + e.getMessage());
-            } catch (
-                    EOFException e) {
-                System.out.println("Connection terminated by remote");
-                connectionRegistry.remove(userName);
-                System.out.println("Unregistered because client connection terminated: " + userName + " " + e.getMessage());
-            } catch (
-                    IOException e) {
-                System.err.println("Communication error: " + e);
-            } catch (
-                    ClassNotFoundException e) {
-                System.err.println("Received object of unknown type: " + e.getMessage());
+        LOGGER.info("Starting Connection Handler for " + userName);
+        try {
+            LOGGER.info("Start receiving data...");
+            while (connection.isAvailable()) {
+                String data = connection.receive();
+                processData(data);
             }
-            System.out.println("Stopping Connection Handler for " + userName);
-        });
-        tServer.start();
+            LOGGER.info("Stopped receiving data");
+        } catch (SocketException e) {
+            LOGGER.info("Connection terminated locally");
+            connectionRegistry.remove(userName);
+            LOGGER.info("Unregistered because client connection terminated: " + userName + " " + e.getMessage());
+        } catch (EOFException e) {
+            LOGGER.info("Connection terminated by remote");
+            connectionRegistry.remove(userName);
+            LOGGER.info("Unregistered because client connection terminated: " + userName + " " + e.getMessage());
+        } catch (IOException e) {
+            System.err.println("Communication error: " + e);
+        } catch (ClassNotFoundException e) {
+            System.err.println("Received object of unknown type: " + e.getMessage());
+        }
+        LOGGER.info("Stopping Connection Handler for " + userName);
     }
 
     public void stopReceiving() {
-        System.out.println("Closing Connection Handler for " + userName);
+        LOGGER.info("Closing Connection Handler for " + userName);
         try {
-            System.out.println("Stop receiving data...");
+            LOGGER.info("Stop receiving data...");
             connection.close();
-            System.out.println("Stopped receiving data.");
+            LOGGER.info("Stopped receiving data.");
         } catch (IOException e) {
             System.err.println("Failed to close connection." + e);
         }
-        System.out.println("Closed Connection Handler for " + userName);
+        LOGGER.info("Closed Connection Handler for " + userName);
     }
 
     private void processData(String data) {
-        try {
+        try (Scanner scanner = new Scanner(data)) {
             // parse data content
-            Scanner scanner = new Scanner(data);
             String sender;
             String receiver;
             String type;
@@ -124,7 +113,8 @@ public class ServerConnectionHandler {
                 case DATA_TYPE_CONNECT:
                     if (this.state != NEW)
                         throw new ChatProtocolException("Illegal state for connect request: " + state);
-                    if (sender == null || sender.isBlank()) sender = this.userName;
+                    if (sender == null || sender.isBlank())
+                        sender = this.userName;
                     if (connectionRegistry.containsKey(sender))
                         throw new ChatProtocolException("User name already taken: " + sender);
                     this.userName = sender;
@@ -133,7 +123,7 @@ public class ServerConnectionHandler {
                     this.state = CONNECTED;
                     break;
                 case DATA_TYPE_CONFIRM:
-                    System.out.println("Not expecting to receive a CONFIRM request from client");
+                    LOGGER.info("Not expecting to receive a CONFIRM request from client");
                     break;
                 case DATA_TYPE_DISCONNECT:
                     if (state == DISCONNECTED)
@@ -170,27 +160,8 @@ public class ServerConnectionHandler {
                     break;
             }
         } catch (ChatProtocolException e) {
-            System.out.println("Error while processing data" + e.getMessage());
+            LOGGER.info("Error while processing data" + e.getMessage());
             sendData(USER_NONE, userName, DATA_TYPE_ERROR, e.getMessage());
-        }
-    }
-
-    public void sendData(String sender, String receiver, String type, String payload) {
-        if (connection.isAvailable()) {
-            new StringBuilder();
-            String data = sender + "\n" +
-                    receiver + "\n" +
-                    type + "\n" +
-                    payload + "\n";
-            try {
-                connection.send(data);
-            } catch (SocketException e) {
-                System.out.println("Connection closed: " + e.getMessage());
-            } catch (EOFException e) {
-                System.out.println("Connection terminated by remote");
-            } catch (IOException e) {
-                System.out.println("Communication error: " + e.getMessage());
-            }
         }
     }
 }
