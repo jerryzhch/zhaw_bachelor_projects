@@ -27,14 +27,14 @@ public class ServerConnectionHandler extends ConnectionHandler {
     private State state = NEW;
 
     public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection,
-            HashMap<String, ServerConnectionHandler> registry) {
+                                   HashMap<String, ServerConnectionHandler> registry) {
         super(connection);
         Objects.requireNonNull(registry, "Registry must not be null");
         this.connectionRegistry = registry;
         this.userName = "Anonymous-" + connectionId;
 
         try {
-            InputStream config = Server.class.getClassLoader().getResourceAsStream("log.properties");
+            InputStream config = ServerConnectionHandler.class.getClassLoader().getResourceAsStream("log.properties");
             LogManager.getLogManager().readConfiguration(config);
         } catch (IOException e) {
             LOGGER.log(Level.CONFIG, "No log.properties", e);
@@ -57,15 +57,15 @@ public class ServerConnectionHandler extends ConnectionHandler {
         } catch (SocketException e) {
             LOGGER.info("Connection terminated locally");
             connectionRegistry.remove(userName);
-            LOGGER.info("Unregistered because client connection terminated: " + userName + " " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Unregistered because client connection terminated: " + userName + " " + e.getMessage());
         } catch (EOFException e) {
             LOGGER.info("Connection terminated by remote");
             connectionRegistry.remove(userName);
-            LOGGER.info("Unregistered because client connection terminated: " + userName + " " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Unregistered because client connection terminated: " + userName + " " + e.getMessage());
         } catch (IOException e) {
-            System.err.println("Communication error: " + e);
+            LOGGER.log(Level.SEVERE, "Communication error: ", e);
         } catch (ClassNotFoundException e) {
-            System.err.println("Received object of unknown type: " + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Received object of unknown type: " + e.getMessage());
         }
         LOGGER.info("Stopping Connection Handler for " + userName);
     }
@@ -77,7 +77,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
             connection.close();
             LOGGER.info("Stopped receiving data.");
         } catch (IOException e) {
-            System.err.println("Failed to close connection." + e);
+            LOGGER.log(Level.SEVERE, "Failed to close connection." + e);
         }
         LOGGER.info("Closed Connection Handler for " + userName);
     }
@@ -152,15 +152,15 @@ public class ServerConnectionHandler extends ConnectionHandler {
                     }
                     break;
                 case DATA_TYPE_ERROR:
-                    System.err.println("Received error from client (" + sender + "): " + payload);
+                    LOGGER.log(Level.SEVERE, "Received error from client (" + sender + "): " + payload);
                     break;
                 default:
-                    System.err.println("Unknown data type received: " + type);
+                    LOGGER.log(Level.SEVERE, "Unknown data type received: " + type);
 
                     break;
             }
         } catch (ChatProtocolException e) {
-            LOGGER.info("Error while processing data" + e.getMessage());
+            LOGGER.log(Level.SEVERE, "Error while processing data" + e.getMessage());
             sendData(USER_NONE, userName, DATA_TYPE_ERROR, e.getMessage());
         }
     }

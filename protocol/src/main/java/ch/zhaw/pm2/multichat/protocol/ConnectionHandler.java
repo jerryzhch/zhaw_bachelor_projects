@@ -7,7 +7,6 @@ import java.util.Objects;
 
 public abstract class ConnectionHandler implements Runnable {
     protected final NetworkHandler.NetworkConnection<String> connection;
-
     // Data types used for the Chat Protocol
     protected static final String DATA_TYPE_CONNECT = "CONNECT";
     protected static final String DATA_TYPE_CONFIRM = "CONFIRM";
@@ -53,7 +52,7 @@ public abstract class ConnectionHandler implements Runnable {
                 System.out.println("Connection closed: " + e.getMessage());
             } catch (EOFException e) {
                 System.out.println("Connection terminated by remote");
-            } catch(IOException e) {
+            } catch (IOException e) {
                 System.out.println("Communication error: " + e.getMessage());
             }
         }
