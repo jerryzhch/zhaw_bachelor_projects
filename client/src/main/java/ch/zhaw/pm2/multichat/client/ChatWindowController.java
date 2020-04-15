@@ -1,7 +1,7 @@
 package ch.zhaw.pm2.multichat.client;
 
-import ch.zhaw.pm2.multichat.client.ClientConnectionHandler.State;
 import ch.zhaw.pm2.multichat.protocol.ChatProtocolException;
+import ch.zhaw.pm2.multichat.protocol.ConnectionHandler;
 import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
@@ -13,17 +13,20 @@ import javafx.scene.layout.Pane;
 import javafx.stage.WindowEvent;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.logging.Level;
+import java.util.logging.LogManager;
 import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static ch.zhaw.pm2.multichat.client.ClientConnectionHandler.State.*;
+import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
 
 public class ChatWindowController {
-    private static final Logger logger = Logger.getLogger(ChatWindowController.class.getCanonicalName());
+    private static final Logger LOGGER = Logger.getLogger(ChatWindowController.class.getCanonicalName());
     private final Pattern messagePattern = Pattern.compile("^(?:@(\\w*))?\\s*(.*)$");
     private ClientConnectionHandler connectionHandler;
+    private Thread connectionThread;
 
     private WindowCloseHandler windowCloseHandler = new WindowCloseHandler();
 
@@ -44,8 +47,22 @@ public class ChatWindowController {
     @FXML
     private Button sendButton;
 
+    class WindowCloseHandler implements EventHandler<WindowEvent> {
+        public void handle(WindowEvent event) {
+            applicationClose();
+        }
+
+    }
+
     public ChatWindowController() {
-        logger.setLevel(Level.ALL);
+        LOGGER.setLevel(Level.ALL);
+        // Initialize LogManager: must only be done once at application startup
+        try {
+            InputStream config = ChatWindowController.class.getClassLoader().getResourceAsStream("log.properties");
+            LogManager.getLogManager().readConfiguration(config);
+        } catch (IOException e) {
+            LOGGER.log(Level.CONFIG, "No log.properties", e);
+        }
     }
 
     @FXML
@@ -56,7 +73,7 @@ public class ChatWindowController {
         stateChanged(NEW);
     }
 
-    public void stateChanged(State newState) {
+    public void stateChanged(ConnectionHandler.State newState) {
         // update UI (need to be run in UI thread: see Platform.runLater())
         Platform.runLater(() -> connectButton.setText((newState == CONNECTED || newState == CONFIRM_DISCONNECT) ? "Disconnect" : "Connect"));
         if (newState == DISCONNECTED) {
@@ -76,7 +93,7 @@ public class ChatWindowController {
         Platform.runLater(() -> serverPortField.setText(Integer.toString(serverPort)));
     }
 
-    public void disableSendButton(boolean prop){
+    public void disableSendButton(boolean prop) {
         sendButton.setDisable(prop);
     }
 
@@ -88,8 +105,8 @@ public class ChatWindowController {
         this.messageArea.appendText(String.format("[INFO] %s\n", message));
     }
 
-    public void writeMessage(String sender, String reciever, String payload) {
-        this.messageArea.appendText(String.format("[%s -> %s] %s\n", sender, reciever, payload));
+    public void writeMessage(String sender, String receiver, String payload) {
+        this.messageArea.appendText(String.format("[%s -> %s] %s\n", sender, receiver, payload));
     }
 
     private void applicationClose() {
@@ -99,18 +116,14 @@ public class ChatWindowController {
     @FXML
     private void toggleConnection() {
         if (connectionHandler == null || connectionHandler.getState() != CONNECTED) {
-            connect();
+            try {
+                startConnectionHandler();
+                connectionHandler.connect();
+            } catch (ChatProtocolException | IOException e) {
+                writeError(e.getMessage());
+            }
         } else {
             disconnect();
-        }
-    }
-
-    private void connect() {
-        try {
-            startConnectionHandler();
-            connectionHandler.connect();
-        } catch (ChatProtocolException | IOException e) {
-            writeError(e.getMessage());
         }
     }
 
@@ -155,26 +168,24 @@ public class ChatWindowController {
         connectionHandler = new ClientConnectionHandler(
                 NetworkHandler.openConnection(serverAddress, serverPort), userName,
                 this);
-        connectionHandler.startReceiving();
+        connectionThread = new Thread(connectionHandler);
+        connectionThread.start();
         // register window close handler
         rootPane.getScene().getWindow().addEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, windowCloseHandler);
     }
 
     private void terminateConnectionHandler() {
         // unregister window close handler
+        // TODO: Fix termination of Thread
         rootPane.getScene().getWindow().removeEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, windowCloseHandler);
         if (connectionHandler != null) {
             connectionHandler.stopReceiving();
+            // connectionHandler.terminate();
             connectionHandler = null;
         }
     }
-
-    class WindowCloseHandler implements EventHandler<WindowEvent> {
-        public void handle(WindowEvent event) {
-            applicationClose();
-        }
-
-    }
-
+/*
+*
+* */
 
 }
