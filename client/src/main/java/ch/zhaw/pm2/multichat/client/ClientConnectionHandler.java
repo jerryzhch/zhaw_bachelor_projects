@@ -56,12 +56,10 @@ public class ClientConnectionHandler extends ConnectionHandler {
         } catch (SocketException e) {
             LOGGER.info("Connection terminated locally");
             this.setState(DISCONNECTED);
-            controller.disableSendButton(true);
             LOGGER.log(Level.SEVERE, "Unregistered because connection terminated" + e.getMessage());
         } catch (EOFException e) {
             LOGGER.info("Connection terminated by remote");
             this.setState(DISCONNECTED);
-            controller.disableSendButton(true);
             LOGGER.log(Level.SEVERE, "Unregistered because connection terminated" + e.getMessage());
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "Communication error" + e);
@@ -143,12 +141,10 @@ public class ClientConnectionHandler extends ConnectionHandler {
                         controller.writeInfo(payload);
                         LOGGER.info("CONFIRM: " + payload);
                         this.setState(CONNECTED);
-                        controller.disableSendButton(false);
                     } else if (state == CONFIRM_DISCONNECT) {
                         controller.writeInfo(payload);
                         LOGGER.info("CONFIRM: " + payload);
                         this.setState(DISCONNECTED);
-                        controller.disableSendButton(true);
                     } else {
                         LOGGER.log(Level.SEVERE, "Got unexpected confirm message: " + payload);
                     }
@@ -161,7 +157,6 @@ public class ClientConnectionHandler extends ConnectionHandler {
                     controller.writeInfo(payload);
                     LOGGER.info("DISCONNECT: " + payload);
                     this.setState(DISCONNECTED);
-                    controller.disableSendButton(true);
                     break;
                 case DATA_TYPE_MESSAGE:
                     if (state != CONNECTED) {

@@ -15,20 +15,21 @@ public class Server {
     // Server connection
     private NetworkHandler.NetworkServer<String> networkServer;
     // Connection registry
-    private HashMap<String,ServerConnectionHandler> connections = new HashMap<>();
+    private HashMap<String, ServerConnectionHandler> connections = new HashMap<>();
 
+    // TODO: gradle run doesnt start Server --> FIX!
     public static void main(String[] args) {
         // Initialize LogManager: must only be done once at application startup
         try {
             InputStream config = Server.class.getClassLoader().getResourceAsStream("log.properties");
             LogManager.getLogManager().readConfiguration(config);
         } catch (IOException e) {
-            logger.log(Level.CONFIG,"No log.properties", e);
+            logger.log(Level.CONFIG, "No log.properties", e);
         }
         // Parse arguments for server port.
         try {
             int port;
-            switch(args.length) {
+            switch (args.length) {
                 case 0:
                     port = NetworkHandler.DEFAULT_PORT;
                     break;
@@ -83,19 +84,18 @@ public class Server {
         logger.info("Server started.");
         try {
             while (true) {
-                 NetworkHandler.NetworkConnection<String> connection = networkServer.waitForConnection();
-                 ServerConnectionHandler connectionHandler = new ServerConnectionHandler(connection, connections);
-                new Thread(connectionHandler).start();
-                 logger.info(String.format("Connected new Client %s with IP:Port <%s:%d>",
-                     connectionHandler.getUserName(),
-                     connection.getRemoteHost(),
-                     connection.getRemotePort()
-                 ));
+                NetworkHandler.NetworkConnection<String> connection = networkServer.waitForConnection();
+                ServerConnectionHandler connectionHandler = new ServerConnectionHandler(connection, connections);
+                connectionHandler.start();
+                logger.info(String.format("Connected new Client %s with IP:Port <%s:%d>",
+                        connectionHandler.getUserName(),
+                        connection.getRemoteHost(),
+                        connection.getRemotePort()
+                ));
             }
-        } catch(SocketException e) {
+        } catch (SocketException e) {
             logger.log(Level.FINE, "Server connection terminated");
-        }
-        catch (IOException e) {
+        } catch (IOException e) {
             logger.log(Level.SEVERE, "Communication error", e);
         }
         // close server
