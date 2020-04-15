@@ -18,13 +18,13 @@ public class ClientUI extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("ChatWindow.fxml"));
             Pane rootPane = loader.load();
 
-            ChatWindowController controller = loader.getController();
-            ChatModel model = new ChatModel();
-            controller.initializeModel(model);
 
             // fill in scene and stage setup
             Scene scene = new Scene(rootPane);
             //scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
+            ChatWindowController controller = loader.getController();
+            ChatModel model = new ChatModel();
+            controller.initializeModel(model);
 
             // configure and show stage
             primaryStage.setScene(scene);

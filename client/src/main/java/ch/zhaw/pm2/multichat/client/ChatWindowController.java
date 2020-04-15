@@ -91,8 +91,6 @@ public class ChatWindowController {
 
     @FXML
     public void initialize() {
-        model.setServerAddress(NetworkHandler.DEFAULT_ADDRESS.getCanonicalHostName());
-        model.setServerPort(String.valueOf(NetworkHandler.DEFAULT_PORT));
         stateChanged(NEW);
     }
 
@@ -121,7 +119,7 @@ public class ChatWindowController {
     }
 
     public void writeError(String message) {
-        model.setMessage(String.format("[ERROR] %s\n", message));
+        model.addNewMessage(String.format("[ERROR] %s\n", message));
     }
 
     public void writeInfo(String message) {
