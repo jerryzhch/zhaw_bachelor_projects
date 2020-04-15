@@ -115,7 +115,7 @@ public class ChatWindowController {
 
     @FXML
     private void toggleConnection() {
-        if (connectionHandler == null || connectionHandler.getState() != CONNECTED) {
+        if (connectionHandler == null || connectionHandler.getConnectionState() != CONNECTED) {
             try {
                 startConnectionHandler();
                 connectionHandler.connect();

@@ -19,6 +19,7 @@ import java.util.logging.Logger;
 import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
 
 public class ServerConnectionHandler extends ConnectionHandler {
+    private volatile boolean doContinue = true;
     private static final Logger LOGGER = Logger.getLogger(ServerConnectionHandler.class.getCanonicalName());
 
     private static final AtomicInteger connectionCounter = new AtomicInteger(0);
@@ -45,11 +46,11 @@ public class ServerConnectionHandler extends ConnectionHandler {
         return this.userName;
     }
 
-    public void startReceiving() {
+    public void run() {
         LOGGER.info("Starting Connection Handler for " + userName);
         try {
             LOGGER.info("Start receiving data...");
-            while (connection.isAvailable()) {
+            while (connection.isAvailable() && doContinue) {
                 String data = connection.receive();
                 processData(data);
             }
@@ -75,11 +76,17 @@ public class ServerConnectionHandler extends ConnectionHandler {
         try {
             LOGGER.info("Stop receiving data...");
             connection.close();
+            terminateThread();
             LOGGER.info("Stopped receiving data.");
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "Failed to close connection." + e);
         }
         LOGGER.info("Closed Connection Handler for " + userName);
+    }
+
+    private void terminateThread() {
+        doContinue = false;
+        this.interrupt();
     }
 
     private void processData(String data) {

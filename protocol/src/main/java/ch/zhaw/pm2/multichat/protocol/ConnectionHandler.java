@@ -5,7 +5,7 @@ import java.io.IOException;
 import java.net.SocketException;
 import java.util.Objects;
 
-public abstract class ConnectionHandler implements Runnable {
+public abstract class ConnectionHandler extends Thread {
     protected final NetworkHandler.NetworkConnection<String> connection;
     // Data types used for the Chat Protocol
     protected static final String DATA_TYPE_CONNECT = "CONNECT";
@@ -31,15 +31,11 @@ public abstract class ConnectionHandler implements Runnable {
     }
 
     @Override
-    public void run() {
-        startReceiving();
-    }
+    public abstract void run();
 
     public String getUserName() {
         return this.userName;
     }
-
-    public abstract void startReceiving();
 
     public abstract void stopReceiving();
 

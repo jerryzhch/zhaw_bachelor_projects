@@ -35,7 +35,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
         }
     }
 
-    public State getState() {
+    public State getConnectionState() {
         return this.state;
     }
 
@@ -44,7 +44,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
         controller.stateChanged(newState);
     }
 
-    public void startReceiving() {
+    public void run() {
         LOGGER.info("Starting Connection Handler");
         try {
             LOGGER.info("Start receiving data...");
