@@ -7,6 +7,11 @@ import java.util.HashMap;
 import java.util.Objects;
 import java.util.Scanner;
 
+/**
+ * author: agboojer (Agboola, Jeremiah)
+ * This class implements the common methods used to communicate on the Multichat program. The abstract methods
+ * are ought to be implemented in the subclasses depending on their task.
+ */
 public abstract class ConnectionHandler extends Thread {
     protected final NetworkHandler.NetworkConnection<String> connection;
     // Data types used for the Chat Protocol
