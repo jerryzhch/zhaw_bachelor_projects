@@ -8,7 +8,7 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.SocketException;
-import java.util.HashMap;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
@@ -26,13 +26,11 @@ public class ClientConnectionHandler extends ConnectionHandler {
     private static final Logger LOGGER = Logger.getLogger(ClientConnectionHandler.class.getCanonicalName());
     private final ChatWindowController controller;
 
-    private State state = NEW;
-
     /**
      * Creates a {@link ClientConnectionHandler} instance with the given arguments
      *
      * @param connection The connection of the network handler
-     * @param userName The name of the user
+     * @param userName   The name of the user
      * @param controller the instance of the {@link ChatWindowController}
      */
     public ClientConnectionHandler(NetworkHandler.NetworkConnection<String> connection, String userName,
@@ -53,16 +51,10 @@ public class ClientConnectionHandler extends ConnectionHandler {
         return this.state == CONNECTED;
     }
 
-    protected void setState(State newState) {
-        this.state = newState;
-        controller.stateChanged(newState);
-    }
-
-    //TODO: Is it smart to integrate startReceiving() into the run method of the thread?
     /**
-     * {@inheritDoc}
+     * {@inheritDoc} // TODO: JavaDoc must be updated here
      */
-    public void run() {
+    public void startReceiving() {
         LOGGER.info("Starting Connection Handler");
         try {
             LOGGER.info("Start receiving data...");
@@ -95,7 +87,6 @@ public class ClientConnectionHandler extends ConnectionHandler {
         try {
             LOGGER.info("Stop receiving data...");
             connection.close();
-            // super.terminate();
             LOGGER.info("Stopped receiving data.");
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "Failed to close connection." + e.getMessage());
@@ -104,7 +95,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
     }
 
     /**
-     * Establishes the connection to the server and changes the connection state
+     * Establishes the connection to the server and changes the connection state accordingly
      *
      * @throws ChatProtocolException If the current state is not equals NEW
      */
@@ -116,7 +107,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
     }
 
     /**
-     * Terminates the connection to the server and changes the connection state
+     * Terminates the connection to the server and changes the connection state accordingly
      *
      * @throws ChatProtocolException If the current state is not equals NEW
      */
@@ -131,7 +122,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
      * Sends a message to the server
      *
      * @param receiver is the name of the receiver(s)
-     * @param message is the message string
+     * @param message  is the message string
      */
     public void message(String receiver, String message) throws ChatProtocolException {
         if (state != CONNECTED)
@@ -143,7 +134,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerConnect(HashMap<String, String> messageStore) {
+    protected void caseHandlerConnect(Map<String, String> messageStore) {
         LOGGER.log(Level.WARNING, "Illegal connect request from server");
     }
 
@@ -151,7 +142,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerConfirm(HashMap<String, String> messageStore) {
+    protected void caseHandlerConfirm(Map<String, String> messageStore) {
         String payload = messageStore.get("payload");
         if (state == CONFIRM_CONNECT) {
             this.userName = messageStore.get("receiver");
@@ -174,7 +165,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerDisconnect(HashMap<String, String> messageStore) {
+    protected void caseHandlerDisconnect(Map<String, String> messageStore) {
         String payload = messageStore.get("payload");
         if (state == DISCONNECTED) {
             LOGGER.info("DISCONNECT: Already in disconnected: " + payload);
@@ -189,7 +180,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerMessage(HashMap<String, String> messageStore) {
+    protected void caseHandlerMessage(Map<String, String> messageStore) {
         String payload = messageStore.get("payload");
         String sender = messageStore.get("sender");
         String receiver = messageStore.get("receiver");
@@ -205,7 +196,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerError(HashMap<String, String> messageStore) {
+    protected void caseHandlerError(Map<String, String> messageStore) {
         String payload = messageStore.get("payload");
         controller.writeError(payload);
         LOGGER.log(Level.SEVERE, "ERROR: " + payload);
@@ -215,7 +206,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerDefault(HashMap<String, String> messageStore) {
+    protected void caseHandlerDefault(Map<String, String> messageStore) {
         String type = messageStore.get("type");
         LOGGER.info("Unknown data type received: " + type);
     }
@@ -225,6 +216,11 @@ public class ClientConnectionHandler extends ConnectionHandler {
     protected void caseHandlerCatchChatProtocolException(ChatProtocolException e) {
         LOGGER.log(Level.SEVERE, "Error while processing data: " + e.getMessage());
         sendData(USER_NONE, userName, DATA_TYPE_ERROR, e.getMessage());
+    }
+
+    protected void setState(State newState) {
+        this.state = newState;
+        controller.stateChanged(newState);
     }
 
 }

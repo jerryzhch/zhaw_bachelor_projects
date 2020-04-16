@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.SocketException;
 import java.util.HashMap;
-import java.util.Objects;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
@@ -30,23 +30,17 @@ public class ServerConnectionHandler extends ConnectionHandler {
     private volatile boolean doContinue = true;
 
     private static final AtomicInteger connectionCounter = new AtomicInteger(0);
-    private final int connectionId = connectionCounter.incrementAndGet();
-    private final HashMap<String, ServerConnectionHandler> connectionRegistry;
-
-    private State state = NEW;
+    private final Map<String, ServerConnectionHandler> connectionRegistry;
 
     /**
      * Creates a {@link ServerConnectionHandler} instance with the given arguments
      *
      * @param connection The connection of the network handler
-     * @param registry ????
      */
-    public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection,
-                                   HashMap<String, ServerConnectionHandler> registry) {
+    public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection) {
         super(connection);
-        Objects.requireNonNull(registry, "Registry must not be null");
-        this.connectionRegistry = registry;
-        this.userName = "Anonymous-" + connectionId;
+        this.connectionRegistry = new HashMap<>();
+        this.userName = "Anonymous-" + connectionCounter.incrementAndGet();
 
         try {
             InputStream config = ServerConnectionHandler.class.getClassLoader().getResourceAsStream("log.properties");
@@ -56,14 +50,10 @@ public class ServerConnectionHandler extends ConnectionHandler {
         }
     }
 
-    protected String getUserName() {
-        return this.userName;
-    }
-
     /**
      * {@inheritDoc}
      */
-    public void run() {
+    public void startReceiving() {
         LOGGER.info("Starting Connection Handler for " + userName);
         try {
             LOGGER.info("Start receiving data...");
@@ -91,7 +81,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
     /**
      * {@inheritDoc}
      */
-    public void stopReceiving() {
+    protected void stopReceiving() {
         LOGGER.info("Closing Connection Handler for " + userName);
         try {
             LOGGER.info("Stop receiving data...");
@@ -105,19 +95,10 @@ public class ServerConnectionHandler extends ConnectionHandler {
     }
 
     /**
-     * Terminates the current thread to release the resources
-     *
-     */
-    private void terminateThread() {
-        doContinue = false;
-        this.interrupt();
-    }
-
-    /**
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerConnect(HashMap<String, String> messageStore) throws ChatProtocolException {
+    protected void caseHandlerConnect(Map<String, String> messageStore) throws ChatProtocolException {
         String sender = messageStore.get("sender");
         if (this.state != NEW)
             throw new ChatProtocolException("Illegal state for connect request: " + state);
@@ -135,7 +116,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerConfirm(HashMap<String, String> messageStore) {
+    protected void caseHandlerConfirm(Map<String, String> messageStore) {
         LOGGER.info("Not expecting to receive a CONFIRM request from client");
     }
 
@@ -143,7 +124,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerDisconnect(HashMap<String, String> messageStore) throws ChatProtocolException {
+    protected void caseHandlerDisconnect(Map<String, String> messageStore) throws ChatProtocolException {
         if (state == DISCONNECTED)
             throw new ChatProtocolException("Illegal state for disconnect request: " + state);
         if (state == CONNECTED) {
@@ -158,7 +139,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerMessage(HashMap<String, String> messageStore) throws ChatProtocolException {
+    protected void caseHandlerMessage(Map<String, String> messageStore) throws ChatProtocolException {
         String sender = messageStore.get("sender");
         String receiver = messageStore.get("receiver");
         String type = messageStore.get("type");
@@ -183,7 +164,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerError(HashMap<String, String> messageStore) {
+    protected void caseHandlerError(Map<String, String> messageStore) {
         String sender = messageStore.get("sender");
         String payload = messageStore.get("payload");
         LOGGER.log(Level.SEVERE, "Received error from client (" + sender + "): " + payload);
@@ -193,7 +174,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
      * {@inheritDoc}
      */
     @Override
-    protected void caseHandlerDefault(HashMap<String, String> messageStore) {
+    protected void caseHandlerDefault(Map<String, String> messageStore) {
         String type = messageStore.get("type");
         LOGGER.log(Level.SEVERE, "Unknown data type received: " + type);
     }
@@ -206,5 +187,17 @@ public class ServerConnectionHandler extends ConnectionHandler {
         LOGGER.log(Level.SEVERE, "Error while processing data" + e.getMessage());
         sendData(USER_NONE, userName, DATA_TYPE_ERROR, e.getMessage());
 
+    }
+
+    protected String getUserName() {
+        return this.userName;
+    }
+
+    /**
+     * Terminates the current thread to release the resources
+     */
+    private void terminateThread() {
+        doContinue = false;
+        this.interrupt();
     }
 }

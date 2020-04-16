@@ -4,6 +4,7 @@ import java.io.EOFException;
 import java.io.IOException;
 import java.net.SocketException;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Scanner;
 
@@ -14,6 +15,7 @@ import java.util.Scanner;
  */
 public abstract class ConnectionHandler extends Thread {
     protected final NetworkHandler.NetworkConnection<String> connection;
+
     // Data types used for the Chat Protocol
     protected static final String DATA_TYPE_CONNECT = "CONNECT";
     protected static final String DATA_TYPE_CONFIRM = "CONFIRM";
@@ -26,7 +28,7 @@ public abstract class ConnectionHandler extends Thread {
     protected State state;
 
     public enum State {
-        NEW, CONNECTED, DISCONNECTED, CONFIRM_CONNECT, CONFIRM_DISCONNECT;
+        NEW, CONNECTED, DISCONNECTED, CONFIRM_CONNECT, CONFIRM_DISCONNECT
     }
 
     public ConnectionHandler(NetworkHandler.NetworkConnection<String> connection) {
@@ -36,19 +38,27 @@ public abstract class ConnectionHandler extends Thread {
     }
 
     /**
-     * Thread is initialized here and immidiatly starts receiving data until the connection handler is terminated
-     *
+     * Thread is started here and immediately starts receiving data until the connection handler is terminated
      */
     @Override
-    public abstract void run();
+    public void run() {
+        startReceiving();
+    }
+
+    protected abstract void startReceiving();
 
     /**
-     * Thread is initialized here and immidiatly starts receiving data until the connection handler is terminated
+     * Stops the receiving of data when the connection handler is terminated
+     */
+    protected abstract void stopReceiving();
+
+    /**
+     * Thread is initialized here and immediately starts receiving data until the connection handler is terminated TODO: Wrong JavaDoc here, I guess
      *
-     * @param sender The username of the sender
+     * @param sender   The username of the sender
      * @param receiver The username of the receiver(s)
-     * @param type The type of the message
-     * @param payload The message that was entered by the sender
+     * @param type     The type of the message
+     * @param payload  The message that was entered by the sender
      */
     public void sendData(String sender, String receiver, String type, String payload) {
         if (connection.isAvailable()) {
@@ -66,79 +76,66 @@ public abstract class ConnectionHandler extends Thread {
     }
 
     /**
-     * Stops the receiving of data when the connection handler is terminated
-     *
-     */
-    protected abstract void stopReceiving();
-
-
-    /**
      * Is executed if the type of the message sent data is DATA_TYPE_CONNECT
      *
      * @param messageStore stores the necessary information about a message in a HashMap
-     *
      * @throws ChatProtocolException If the received data is invalid
      */
-    protected abstract void caseHandlerConnect(HashMap<String, String> messageStore) throws ChatProtocolException;
+    protected abstract void caseHandlerConnect(Map<String, String> messageStore) throws ChatProtocolException;
 
     /**
      * Is executed if the type of the message sent data is DATA_TYPE_CONFIRM
      *
      * @param messageStore stores the necessary information about a message in a HashMap
      */
-    protected abstract void caseHandlerConfirm(HashMap<String, String> messageStore);
+    protected abstract void caseHandlerConfirm(Map<String, String> messageStore);
 
     /**
      * Is executed if the type of the message sent data is DATA_TYPE_DISCONNECT
      *
      * @param messageStore stores the necessary information about a message in a HashMap
-     *
      * @throws ChatProtocolException If the received data is invalid
      */
-    protected abstract void caseHandlerDisconnect(HashMap<String, String> messageStore) throws ChatProtocolException;
+    protected abstract void caseHandlerDisconnect(Map<String, String> messageStore) throws ChatProtocolException;
 
     /**
      * Is executed if the type of the message sent data is DATA_TYPE_MESSAGE
      *
      * @param messageStore stores the necessary information about a message in a HashMap
-     *
      * @throws ChatProtocolException If the received data is invalid
      */
-    protected abstract void caseHandlerMessage(HashMap<String, String> messageStore) throws ChatProtocolException;
+    protected abstract void caseHandlerMessage(Map<String, String> messageStore) throws ChatProtocolException;
 
     /**
      * Is executed if the type of the message sent data is DATA_TYPE_ERROR
      *
      * @param messageStore stores the necessary information about a message in a HashMap
-     *
      */
-    protected abstract void caseHandlerError(HashMap<String, String> messageStore);
+    protected abstract void caseHandlerError(Map<String, String> messageStore);
 
     /**
      * Is executed if the type of the message sent data does not math any data type
      *
      * @param messageStore stores the necessary information about a message in a HashMap
-     *
      */
-    protected abstract void caseHandlerDefault(HashMap<String, String> messageStore);
+    protected abstract void caseHandlerDefault(Map<String, String> messageStore);
 
     //TODO: Which java doc here?
     protected abstract void caseHandlerCatchChatProtocolException(ChatProtocolException e);
 
     /**
-     * Processes (reformats) the data and stores it in a {@link HashMap}
+     * Processes the data and stores it (reformatted) in a {@link HashMap}
      *
      * @param data is the data that has to be processed
-     *
      */
     protected void processData(String data) {
-        HashMap<String, String> messageStore = new HashMap<>();
+        Map<String, String> messageStore = new HashMap<>();
         try (Scanner scanner = new Scanner(data)) {
             // parse data content
             String sender;
             String receiver;
             String type;
-            String payload = null;
+            String payload;
             if (scanner.hasNextLine()) {
                 sender = scanner.nextLine();
                 messageStore.put("sender", sender);

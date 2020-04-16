@@ -9,7 +9,7 @@ import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
 /**
- * The Client class is the entry point of the client application and launchs it
+ * The Client class is the entry point of the client application and launches it
  *
  * @author: agboojer (Agboola, Jeremiah)
  */
