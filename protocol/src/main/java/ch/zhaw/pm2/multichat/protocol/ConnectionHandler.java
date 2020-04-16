@@ -3,7 +3,9 @@ package ch.zhaw.pm2.multichat.protocol;
 import java.io.EOFException;
 import java.io.IOException;
 import java.net.SocketException;
+import java.util.HashMap;
 import java.util.Objects;
+import java.util.Scanner;
 
 public abstract class ConnectionHandler extends Thread {
     protected final NetworkHandler.NetworkConnection<String> connection;
@@ -14,10 +16,8 @@ public abstract class ConnectionHandler extends Thread {
     protected static final String DATA_TYPE_MESSAGE = "MESSAGE";
     protected static final String DATA_TYPE_ERROR = "ERROR";
 
-    public static final String USER_NONE = "";
-    public static final String USER_ALL = "*";
-
     protected String userName;
+
     protected State state;
 
     public enum State {
@@ -33,12 +33,6 @@ public abstract class ConnectionHandler extends Thread {
     @Override
     public abstract void run();
 
-    public String getUserName() {
-        return this.userName;
-    }
-
-    public abstract void stopReceiving();
-
     public void sendData(String sender, String receiver, String type, String payload) {
         if (connection.isAvailable()) {
             String data = sender + "\n" + receiver + "\n" + type + "\n" + payload + "\n";
@@ -51,6 +45,78 @@ public abstract class ConnectionHandler extends Thread {
             } catch (IOException e) {
                 System.out.println("Communication error: " + e.getMessage());
             }
+        }
+    }
+
+    protected abstract void stopReceiving();
+
+    protected abstract void caseHandlerConnect(HashMap<String, String> messageStore) throws ChatProtocolException;
+
+    protected abstract void caseHandlerConfirm(HashMap<String, String> messageStore);
+
+    protected abstract void caseHandlerDisconnect(HashMap<String, String> messageStore) throws ChatProtocolException;
+
+    protected abstract void caseHandlerMessage(HashMap<String, String> messageStore) throws ChatProtocolException;
+
+    protected abstract void caseHandlerError(HashMap<String, String> messageStore);
+
+    protected abstract void caseHandlerDefault(HashMap<String, String> messageStore);
+
+    protected abstract void caseHandlerCatchChatProtocolException(ChatProtocolException e);
+
+    protected void processData(String data) {
+        HashMap<String, String> messageStore = new HashMap<>();
+        try (Scanner scanner = new Scanner(data)) {
+            // parse data content
+            String sender;
+            String receiver;
+            String type;
+            String payload = null;
+            if (scanner.hasNextLine()) {
+                sender = scanner.nextLine();
+                messageStore.put("sender", sender);
+            } else {
+                throw new ChatProtocolException("No Sender found");
+            }
+            if (scanner.hasNextLine()) {
+                receiver = scanner.nextLine();
+                messageStore.put("receiver", receiver);
+            } else {
+                throw new ChatProtocolException("No Receiver found");
+            }
+            if (scanner.hasNextLine()) {
+                type = scanner.nextLine();
+                messageStore.put("type", type);
+            } else {
+                throw new ChatProtocolException("No Type found");
+            }
+            if (scanner.hasNextLine()) {
+                payload = scanner.nextLine();
+                messageStore.put("payload", payload);
+            }
+            // dispatch operation based on type parameter
+            switch (type) {
+                case DATA_TYPE_CONNECT:
+                    caseHandlerConnect(messageStore);
+                    break;
+                case DATA_TYPE_CONFIRM:
+                    caseHandlerConfirm(messageStore);
+                    break;
+                case DATA_TYPE_DISCONNECT:
+                    caseHandlerDisconnect(messageStore);
+                    break;
+                case DATA_TYPE_MESSAGE:
+                    caseHandlerMessage(messageStore);
+                    break;
+                case DATA_TYPE_ERROR:
+                    caseHandlerError(messageStore);
+                    break;
+                default:
+                    caseHandlerDefault(messageStore);
+                    break;
+            }
+        } catch (ChatProtocolException e) {
+            caseHandlerCatchChatProtocolException(e);
         }
     }
 }

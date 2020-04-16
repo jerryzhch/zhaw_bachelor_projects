@@ -24,7 +24,7 @@ import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
 
 /**
  * author: agboojer (Agboola, Jeremiah)
- *
+ * <p>
  * ChatWindowController implements the Controller property of the Chat logic within the MVC-Pattern and send data
  * updates to the ChatModel (Model) after receiving actions from the ClientUI (View)
  */
@@ -137,10 +137,10 @@ public class ChatWindowController {
 
     @FXML
     private void toggleConnection() {
-        if (connectionHandler == null || connectionHandler.getConnectionState() != CONNECTED) {
+        if (connectionHandler == null || !connectionHandler.isConnected()) {
             try {
                 startConnectionHandler();
-                connectionHandler.connect();
+                connectionHandler.connect(); // TODO: refactoring
             } catch (ChatProtocolException | IOException e) {
                 writeError(e.getMessage());
             }

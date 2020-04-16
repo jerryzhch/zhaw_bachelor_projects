@@ -10,7 +10,6 @@ import java.io.InputStream;
 import java.net.SocketException;
 import java.util.HashMap;
 import java.util.Objects;
-import java.util.Scanner;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
@@ -19,12 +18,16 @@ import java.util.logging.Logger;
 import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
 
 public class ServerConnectionHandler extends ConnectionHandler {
-    private volatile boolean doContinue = true;
     private static final Logger LOGGER = Logger.getLogger(ServerConnectionHandler.class.getCanonicalName());
+
+    private static final String USER_NONE = "";
+    private static final String USER_ALL = "*";
+    private volatile boolean doContinue = true;
 
     private static final AtomicInteger connectionCounter = new AtomicInteger(0);
     private final int connectionId = connectionCounter.incrementAndGet();
     private final HashMap<String, ServerConnectionHandler> connectionRegistry;
+
     private State state = NEW;
 
     public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection,
@@ -42,7 +45,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
         }
     }
 
-    public String getUserName() {
+    protected String getUserName() {
         return this.userName;
     }
 
@@ -89,86 +92,77 @@ public class ServerConnectionHandler extends ConnectionHandler {
         this.interrupt();
     }
 
-    private void processData(String data) {
-        try (Scanner scanner = new Scanner(data)) {
-            // parse data content
-            String sender;
-            String receiver;
-            String type;
-            String payload = null;
-            if (scanner.hasNextLine()) {
-                sender = scanner.nextLine();
-            } else {
-                throw new ChatProtocolException("No Sender found");
-            }
-            if (scanner.hasNextLine()) {
-                receiver = scanner.nextLine();
-            } else {
-                throw new ChatProtocolException("No Receiver found");
-            }
-            if (scanner.hasNextLine()) {
-                type = scanner.nextLine();
-            } else {
-                throw new ChatProtocolException("No Type found");
-            }
-            if (scanner.hasNextLine()) {
-                payload = scanner.nextLine();
-            }
+    @Override
+    protected void caseHandlerConnect(HashMap<String, String> messageStore) throws ChatProtocolException {
+        String sender = messageStore.get("sender");
+        if (this.state != NEW)
+            throw new ChatProtocolException("Illegal state for connect request: " + state);
+        if (sender == null || sender.isBlank())
+            sender = this.userName;
+        if (connectionRegistry.containsKey(sender))
+            throw new ChatProtocolException("User name already taken: " + sender);
+        this.userName = sender;
+        connectionRegistry.put(userName, this);
+        sendData(USER_NONE, userName, DATA_TYPE_CONFIRM, "Registration successful for " + userName);
+        this.state = CONNECTED;
+    }
 
-            // dispatch operation based on type parameter
-            switch (type) {
-                case DATA_TYPE_CONNECT:
-                    if (this.state != NEW)
-                        throw new ChatProtocolException("Illegal state for connect request: " + state);
-                    if (sender == null || sender.isBlank())
-                        sender = this.userName;
-                    if (connectionRegistry.containsKey(sender))
-                        throw new ChatProtocolException("User name already taken: " + sender);
-                    this.userName = sender;
-                    connectionRegistry.put(userName, this);
-                    sendData(USER_NONE, userName, DATA_TYPE_CONFIRM, "Registration successful for " + userName);
-                    this.state = CONNECTED;
-                    break;
-                case DATA_TYPE_CONFIRM:
-                    LOGGER.info("Not expecting to receive a CONFIRM request from client");
-                    break;
-                case DATA_TYPE_DISCONNECT:
-                    if (state == DISCONNECTED)
-                        throw new ChatProtocolException("Illegal state for disconnect request: " + state);
-                    if (state == CONNECTED) {
-                        connectionRegistry.remove(this.userName);
-                    }
-                    sendData(USER_NONE, userName, DATA_TYPE_CONFIRM, "Confirm disconnect of " + userName);
-                    this.state = DISCONNECTED;
-                    this.stopReceiving();
-                    break;
-                case DATA_TYPE_MESSAGE:
-                    if (state != CONNECTED)
-                        throw new ChatProtocolException("Illegal state for message request: " + state);
-                    if (USER_ALL.equals(receiver)) {
-                        for (ServerConnectionHandler handler : connectionRegistry.values()) {
-                            handler.sendData(sender, receiver, type, payload);
-                        }
-                    } else {
-                        ServerConnectionHandler handler = connectionRegistry.get(receiver);
-                        if (handler != null) {
-                            handler.sendData(sender, receiver, type, payload);
-                        } else {
-                            this.sendData(USER_NONE, userName, DATA_TYPE_ERROR, "Unknown User: " + receiver);
-                        }
-                    }
-                    break;
-                case DATA_TYPE_ERROR:
-                    LOGGER.log(Level.SEVERE, "Received error from client (" + sender + "): " + payload);
-                    break;
-                default:
-                    LOGGER.log(Level.SEVERE, "Unknown data type received: " + type);
+    @Override
+    protected void caseHandlerConfirm(HashMap<String, String> messageStore) {
+        LOGGER.info("Not expecting to receive a CONFIRM request from client");
+    }
 
-                    break;
-            }
-        } catch (ChatProtocolException e) {
-            LOGGER.log(Level.SEVERE, "Error while processing data" + e.getMessage());
-            sendData(USER_NONE, userName, DATA_TYPE_ERROR, e.getMessage());
+    @Override
+    protected void caseHandlerDisconnect(HashMap<String, String> messageStore) throws ChatProtocolException {
+        if (state == DISCONNECTED)
+            throw new ChatProtocolException("Illegal state for disconnect request: " + state);
+        if (state == CONNECTED) {
+            connectionRegistry.remove(this.userName);
         }
+        sendData(USER_NONE, userName, DATA_TYPE_CONFIRM, "Confirm disconnect of " + userName);
+        this.state = DISCONNECTED;
+        this.stopReceiving();
+    }
+
+    @Override
+    protected void caseHandlerMessage(HashMap<String, String> messageStore) throws ChatProtocolException {
+        String sender = messageStore.get("sender");
+        String receiver = messageStore.get("receiver");
+        String type = messageStore.get("type");
+        String payload = messageStore.get("payload");
+        if (state != CONNECTED)
+            throw new ChatProtocolException("Illegal state for message request: " + state);
+        if (USER_ALL.equals(receiver)) {
+            for (ServerConnectionHandler handler : connectionRegistry.values()) {
+                handler.sendData(sender, receiver, type, payload);
+            }
+        } else {
+            ServerConnectionHandler handler = connectionRegistry.get(receiver);
+            if (handler != null) {
+                handler.sendData(sender, receiver, type, payload);
+            } else {
+                this.sendData(USER_NONE, userName, DATA_TYPE_ERROR, "Unknown User: " + receiver);
+            }
+        }
+    }
+
+    @Override
+    protected void caseHandlerError(HashMap<String, String> messageStore) {
+        String sender = messageStore.get("sender");
+        String payload = messageStore.get("payload");
+        LOGGER.log(Level.SEVERE, "Received error from client (" + sender + "): " + payload);
+    }
+
+    @Override
+    protected void caseHandlerDefault(HashMap<String, String> messageStore) {
+        String type = messageStore.get("type");
+        LOGGER.log(Level.SEVERE, "Unknown data type received: " + type);
+    }
+
+    @Override
+    protected void caseHandlerCatchChatProtocolException(ChatProtocolException e) {
+        LOGGER.log(Level.SEVERE, "Error while processing data" + e.getMessage());
+        sendData(USER_NONE, userName, DATA_TYPE_ERROR, e.getMessage());
+
     }
 }
