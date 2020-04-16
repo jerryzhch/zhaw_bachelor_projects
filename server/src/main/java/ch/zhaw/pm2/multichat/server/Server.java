@@ -10,6 +10,11 @@ import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
+/**
+ * The Server class is responsible to provide a server where the chat clients can connect and communicate with each other
+ *
+ * @author: agboojer (Agboola, Jeremiah)
+ */
 public class Server {
     private static final Logger logger = Logger.getLogger(Server.class.getCanonicalName());
     // Server connection
@@ -17,7 +22,11 @@ public class Server {
     // Connection registry
     private HashMap<String, ServerConnectionHandler> connections = new HashMap<>();
 
-    // TODO: gradle run doesnt start Server --> FIX!
+    /**
+     * The entry point of the client application
+     *
+     * @param args are the passed command line arguments
+     */
     public static void main(String[] args) {
         // Initialize LogManager: must only be done once at application startup
         try {
@@ -63,6 +72,12 @@ public class Server {
         }
     }
 
+    /**
+     * Creates a {@link Server} instance with the given {@code serverPort}
+     *
+     * @param serverPort The port on which the connection is communicating
+     * @throws IOException If the serverPort is already in use or another error occurs while initiating the server
+     */
     public Server(int serverPort) throws IOException {
         logger.setLevel(Level.ALL);
         // Open server connection
@@ -71,6 +86,10 @@ public class Server {
         logger.info("Listening on " + networkServer.getHostAddress() + ":" + networkServer.getHostPort());
     }
 
+    /**
+     * Terminates the server and releases the port
+     *
+     */
     public void terminate() {
         try {
             logger.info("Close server port.");
@@ -80,6 +99,11 @@ public class Server {
         }
     }
 
+    //TODO: What is the use of 'connections' datafield?
+    /**
+     * Starts the server and is immidiatly ready to receive data
+     *
+     */
     private void start() {
         logger.info("Server started.");
         try {

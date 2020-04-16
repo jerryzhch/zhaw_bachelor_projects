@@ -15,6 +15,11 @@ import java.util.logging.Logger;
 
 import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
 
+/**
+ * The ClientConnectionHandler class extends the ConnectionHandler and handles the communication with the server
+ *
+ * @author: agboojer (Agboola, Jeremiah)
+ */
 public class ClientConnectionHandler extends ConnectionHandler {
     public static final String USER_NONE = "";
     public static final String USER_ALL = "*";
@@ -23,6 +28,13 @@ public class ClientConnectionHandler extends ConnectionHandler {
 
     private State state = NEW;
 
+    /**
+     * Creates a {@link ClientConnectionHandler} instance with the given arguments
+     *
+     * @param connection The connection of the network handler
+     * @param userName The name of the user
+     * @param controller the instance of the {@link ChatWindowController}
+     */
     public ClientConnectionHandler(NetworkHandler.NetworkConnection<String> connection, String userName,
                                    ChatWindowController controller) {
         super(connection);
@@ -46,6 +58,10 @@ public class ClientConnectionHandler extends ConnectionHandler {
         controller.stateChanged(newState);
     }
 
+    //TODO: Is it smart to integrate startReceiving() into the run method of the thread?
+    /**
+     * {@inheritDoc}
+     */
     public void run() {
         LOGGER.info("Starting Connection Handler");
         try {
@@ -71,6 +87,9 @@ public class ClientConnectionHandler extends ConnectionHandler {
         LOGGER.info("Stopped Connection Handler");
     }
 
+    /**
+     * {@inheritDoc}
+     */
     protected void stopReceiving() {
         LOGGER.info("Closing Connection Handler to Server");
         try {
@@ -84,6 +103,11 @@ public class ClientConnectionHandler extends ConnectionHandler {
         LOGGER.info("Closed Connection Handler to Server");
     }
 
+    /**
+     * Establishes the connection to the server and changes the connection state
+     *
+     * @throws ChatProtocolException If the current state is not equals NEW
+     */
     public void connect() throws ChatProtocolException {
         if (state != NEW)
             throw new ChatProtocolException("Illegal state for connect: " + state);
@@ -91,6 +115,11 @@ public class ClientConnectionHandler extends ConnectionHandler {
         this.setState(CONFIRM_CONNECT);
     }
 
+    /**
+     * Terminates the connection to the server and changes the connection state
+     *
+     * @throws ChatProtocolException If the current state is not equals NEW
+     */
     public void disconnect() throws ChatProtocolException {
         if (state != NEW && state != CONNECTED)
             throw new ChatProtocolException("Illegal state for disconnect: " + state);
@@ -98,18 +127,29 @@ public class ClientConnectionHandler extends ConnectionHandler {
         this.setState(CONFIRM_DISCONNECT);
     }
 
+    /**
+     * Sends a message to the server
+     *
+     * @param receiver is the name of the receiver(s)
+     * @param message is the message string
+     */
     public void message(String receiver, String message) throws ChatProtocolException {
         if (state != CONNECTED)
             throw new ChatProtocolException("Illegal state for message: " + state);
         this.sendData(userName, receiver, DATA_TYPE_MESSAGE, message);
     }
 
-    // Methods to handle the cases in the switch/case-block of processData();
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerConnect(HashMap<String, String> messageStore) {
         LOGGER.log(Level.WARNING, "Illegal connect request from server");
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerConfirm(HashMap<String, String> messageStore) {
         String payload = messageStore.get("payload");
@@ -130,6 +170,9 @@ public class ClientConnectionHandler extends ConnectionHandler {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerDisconnect(HashMap<String, String> messageStore) {
         String payload = messageStore.get("payload");
@@ -142,6 +185,9 @@ public class ClientConnectionHandler extends ConnectionHandler {
         this.setState(DISCONNECTED);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerMessage(HashMap<String, String> messageStore) {
         String payload = messageStore.get("payload");
@@ -155,6 +201,9 @@ public class ClientConnectionHandler extends ConnectionHandler {
         LOGGER.info("MESSAGE: From " + sender + " to " + receiver + ": " + payload);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerError(HashMap<String, String> messageStore) {
         String payload = messageStore.get("payload");
@@ -162,12 +211,16 @@ public class ClientConnectionHandler extends ConnectionHandler {
         LOGGER.log(Level.SEVERE, "ERROR: " + payload);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerDefault(HashMap<String, String> messageStore) {
         String type = messageStore.get("type");
         LOGGER.info("Unknown data type received: " + type);
     }
 
+    //TODO: Which java doc here?
     @Override
     protected void caseHandlerCatchChatProtocolException(ChatProtocolException e) {
         LOGGER.log(Level.SEVERE, "Error while processing data: " + e.getMessage());

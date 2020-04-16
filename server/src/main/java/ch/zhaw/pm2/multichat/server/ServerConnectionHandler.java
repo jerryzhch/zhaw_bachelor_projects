@@ -17,6 +17,11 @@ import java.util.logging.Logger;
 
 import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
 
+/**
+ * The ServerConnectionHandler class extends the ConnectionHandler and handles the communication with the client
+ *
+ * @author: agboojer (Agboola, Jeremiah)
+ */
 public class ServerConnectionHandler extends ConnectionHandler {
     private static final Logger LOGGER = Logger.getLogger(ServerConnectionHandler.class.getCanonicalName());
 
@@ -30,6 +35,12 @@ public class ServerConnectionHandler extends ConnectionHandler {
 
     private State state = NEW;
 
+    /**
+     * Creates a {@link ServerConnectionHandler} instance with the given arguments
+     *
+     * @param connection The connection of the network handler
+     * @param registry ????
+     */
     public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection,
                                    HashMap<String, ServerConnectionHandler> registry) {
         super(connection);
@@ -49,6 +60,9 @@ public class ServerConnectionHandler extends ConnectionHandler {
         return this.userName;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public void run() {
         LOGGER.info("Starting Connection Handler for " + userName);
         try {
@@ -74,6 +88,9 @@ public class ServerConnectionHandler extends ConnectionHandler {
         LOGGER.info("Stopping Connection Handler for " + userName);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     public void stopReceiving() {
         LOGGER.info("Closing Connection Handler for " + userName);
         try {
@@ -87,11 +104,18 @@ public class ServerConnectionHandler extends ConnectionHandler {
         LOGGER.info("Closed Connection Handler for " + userName);
     }
 
+    /**
+     * Terminates the current thread to release the resources
+     *
+     */
     private void terminateThread() {
         doContinue = false;
         this.interrupt();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerConnect(HashMap<String, String> messageStore) throws ChatProtocolException {
         String sender = messageStore.get("sender");
@@ -107,11 +131,17 @@ public class ServerConnectionHandler extends ConnectionHandler {
         this.state = CONNECTED;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerConfirm(HashMap<String, String> messageStore) {
         LOGGER.info("Not expecting to receive a CONFIRM request from client");
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerDisconnect(HashMap<String, String> messageStore) throws ChatProtocolException {
         if (state == DISCONNECTED)
@@ -124,6 +154,9 @@ public class ServerConnectionHandler extends ConnectionHandler {
         this.stopReceiving();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerMessage(HashMap<String, String> messageStore) throws ChatProtocolException {
         String sender = messageStore.get("sender");
@@ -146,6 +179,9 @@ public class ServerConnectionHandler extends ConnectionHandler {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerError(HashMap<String, String> messageStore) {
         String sender = messageStore.get("sender");
@@ -153,12 +189,18 @@ public class ServerConnectionHandler extends ConnectionHandler {
         LOGGER.log(Level.SEVERE, "Received error from client (" + sender + "): " + payload);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerDefault(HashMap<String, String> messageStore) {
         String type = messageStore.get("type");
         LOGGER.log(Level.SEVERE, "Unknown data type received: " + type);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerCatchChatProtocolException(ChatProtocolException e) {
         LOGGER.log(Level.SEVERE, "Error while processing data" + e.getMessage());

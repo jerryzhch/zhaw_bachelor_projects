@@ -7,11 +7,11 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 /**
- * author: agboojer (Agboola, Jeremiah)
- *
  * ChatModel implements the Model property of the Chat logic within the MVC-Pattern. It receives the data updates from
  * the ChatWindowController (Controller), stores them into the fields and notifies the Controller directly (through the
  * bind methods in the Controller)
+ *
+ * @author: agboojer (Agboola, Jeremiah)
  */
 public class ChatModel {
     private final StringProperty chatHistory = new SimpleStringProperty("");
@@ -22,16 +22,19 @@ public class ChatModel {
     private final StringProperty userName = new SimpleStringProperty("");
     private final BooleanProperty isConnected = new SimpleBooleanProperty(false);
 
-    /*
-        Add message to chat history and print
-    */
+    /**
+     * Add message to chat history and print it to chat window
+     *
+     * @param newMessage the message that should be stored and printed
+     */
     public void addNewMessage(String newMessage) {
         String oldChatHistory = getChatHistory();
         setChatHistory(oldChatHistory + newMessage);
     }
 
-    // Property Methods
-    //--------------------
+    /**
+     * The property methods
+     */
     public StringProperty chatHistoryProperty() {
         return chatHistory;
     }
@@ -55,10 +58,10 @@ public class ChatModel {
     public StringProperty userNameProperty() {
         return userName;
     }
-    //--------------------
 
-    // Get Methods
-    //--------------------
+    /**
+     * The get methods
+     */
     public String getMessage() {
         return message.get();
     }
@@ -82,11 +85,10 @@ public class ChatModel {
     private String getChatHistory() {
         return chatHistory.get();
     }
-    //--------------------
 
-
-	// Set methods
-    //--------------------
+    /**
+     * The set methods
+     */
     public void setServerPort(String value) {
         serverPort.set(value);
     }
@@ -114,5 +116,4 @@ public class ChatModel {
     public void setChatHistory(String chatMsg) {
         chatHistory.set(chatMsg);
     }
-    //--------------------
 }

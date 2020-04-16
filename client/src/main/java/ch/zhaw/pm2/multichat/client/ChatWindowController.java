@@ -23,10 +23,10 @@ import java.util.regex.Pattern;
 import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
 
 /**
- * author: agboojer (Agboola, Jeremiah)
- * <p>
  * ChatWindowController implements the Controller property of the Chat logic within the MVC-Pattern and send data
  * updates to the ChatModel (Model) after receiving actions from the ClientUI (View)
+ *
+ * @author: agboojer (Agboola, Jeremiah)
  */
 
 public class ChatWindowController {
@@ -56,6 +56,10 @@ public class ChatWindowController {
     @FXML
     private TextField userNameField;
 
+    /**
+     * EventListener for chat window
+     *
+     */
     class WindowCloseHandler implements EventHandler<WindowEvent> {
         public void handle(WindowEvent event) {
             applicationClose();
@@ -63,6 +67,10 @@ public class ChatWindowController {
 
     }
 
+    /**
+     * Calculates an instance of ChatWindowController and initiates a logger
+     *
+     */
     public ChatWindowController() {
         LOGGER.setLevel(Level.ALL);
         // Initialize LogManager: must only be done once at application startup
@@ -74,11 +82,20 @@ public class ChatWindowController {
         }
     }
 
+    /**
+     * Defines the data model
+     *
+     * @param model The {@link ChatModel} object instance
+     */
     public void initializeModel(ChatModel model) {
         this.model = model;
         setFxmlBindings();
     }
 
+    /**
+     * Sets the bindings for the JavaFX UI fields
+     *
+     */
     private void setFxmlBindings() {
         connectButton.textProperty().bind(model.connectButtonTextProperty());
         messageArea.textProperty().bind(model.chatHistoryProperty());
@@ -89,11 +106,20 @@ public class ChatWindowController {
         userNameField.textProperty().bindBidirectional(model.userNameProperty());
     }
 
+    /**
+     * Sets the state of the JavaFX UI to NEW
+     *
+     */
     @FXML
     public void initialize() {
         stateChanged(NEW);
     }
 
+    /**
+     * Updates the connection state of the chat client
+     *
+     * @param newState The new connection state
+     */
     public void stateChanged(ConnectionHandler.State newState) {
         // update UI (need to be run in UI thread: see Platform.runLater())
         Platform.runLater(() -> {
@@ -106,35 +132,75 @@ public class ChatWindowController {
         }
     }
 
+    /**
+     * Stores the entered username in the model
+     *
+     * @param userName The entered username
+     */
     public void setUserName(String userName) {
         Platform.runLater(() -> model.setUserName(userName));
     }
 
+    /**
+     * Stores the entered server address in the model if another one is entered than the predefined one
+     *
+     * @param serverAddress The entered or predefined serverAddress
+     */
     public void setServerAddress(String serverAddress) {
         Platform.runLater(() -> model.setServerAddress(serverAddress));
     }
 
+    /**
+     * Stores the entered server port in the model if another one is entered than the predefined one
+     *
+     * @param serverPort The entered or predefined serverPort
+     */
     public void setServerPort(int serverPort) {
         Platform.runLater(() -> model.setServerPort(Integer.toString(serverPort)));
     }
 
+    /**
+     * Sends a new error to the chat window and stores it in the chatHistory of the model
+     *
+     * @param message The error message the is printed to the chat window
+     */
     public void writeError(String message) {
         model.addNewMessage(String.format("[ERROR] %s\n", message));
     }
 
+    /**
+     * Sends a new information to the chat window and stores it in the chatHistory of the model
+     *
+     * @param message The information the is printed to the chat window
+     */
     public void writeInfo(String message) {
         model.addNewMessage(String.format("[INFO] %s\n", message));
     }
 
+    /**
+     * Sends a new user message to one or more receivers and stores it in the chatHistory of the model
+     *
+     * @param sender The username of the sender
+     * @param receiver The username of the receiver(s)
+     * @param payload The message that was entered by the sender
+     */
     public void writeMessage(String sender, String receiver, String payload) {
         model.addNewMessage(String.format("[%s -> %s] %s\n", sender, receiver, payload));
     }
 
+    /**
+     * Is triggered if the user closes the chat window without disconnecting before and initiates the normal disconnection procedure to release the resources
+     *
+     */
     private void applicationClose() {
         connectionHandler.setState(DISCONNECTED);
         disconnect();
     }
 
+    /**
+     * Connects the user to the server after a username was entered and the user is not already connected
+     *
+     */
     @FXML
     private void toggleConnection() {
         if (connectionHandler == null || !connectionHandler.isConnected()) {
@@ -149,6 +215,10 @@ public class ChatWindowController {
         }
     }
 
+    /**
+     * Disconnets the client properly and releases the used resources (by terminating the thread)
+     *
+     */
     private void disconnect() {
         if (connectionHandler == null) {
             writeError("No connection handler");
@@ -161,6 +231,10 @@ public class ChatWindowController {
         }
     }
 
+    /**
+     * Formats the message from the user after the 'Send'-button is pressed and passes it to the {@link ClientConnectionHandler}
+     *
+     */
     @FXML
     private void message() {
         // TODO: "no empty messages" check
@@ -185,6 +259,11 @@ public class ChatWindowController {
         }
     }
 
+    /**
+     * Disconnets the client properly and releases the used resources (by terminating the thread)
+     *
+     * @throws IOException If an error occurred while trying to open the connection to the server
+     */
     private void startConnectionHandler() throws IOException {
         String userName = model.getUserName();
         String serverAddress = model.getServerAddress();
@@ -198,6 +277,10 @@ public class ChatWindowController {
         rootPane.getScene().getWindow().addEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, windowCloseHandler);
     }
 
+    /**
+     * Terminates the {@link ClientConnectionHandler} instance if the state switches to DISCONNECTED
+     *
+     */
     private void terminateConnectionHandler() {
         // unregister window close handler
         rootPane.getScene().getWindow().removeEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, windowCloseHandler);

@@ -240,6 +240,12 @@ public class NetworkHandler {
             }
         }
 
+        /**
+         * Checks if a given {@code o} is equals to this object.
+         *
+         * @param o The object that has to be compared
+         * @return boolean which indicates if the two objects are equal or not
+         */
         @Override
         public boolean equals(Object o) {
             if (this == o) return true;
@@ -248,6 +254,11 @@ public class NetworkHandler {
             return serverSocket.equals(that.serverSocket);
         }
 
+        /**
+         * Returns a hashcode for an object
+         *
+         * @return A hash code.
+         */
         @Override
         public int hashCode() {
             return Objects.hash(serverSocket);
@@ -374,6 +385,12 @@ public class NetworkHandler {
             }
         }
 
+        /**
+         * Checks if a given {@code o} is equals to this object.
+         *
+         * @param o The object that has to be compared
+         * @return boolean which indicates if the two objects are equal or not
+         */
         @Override
         public boolean equals(Object o) {
             if (this == o) return true;
@@ -382,6 +399,11 @@ public class NetworkHandler {
             return socket.equals(that.socket);
         }
 
+        /**
+         * Returns a hashcode for an object
+         *
+         * @return A hash code.
+         */
         @Override
         public int hashCode() {
             return Objects.hash(socket);

@@ -8,9 +8,9 @@ import java.util.Objects;
 import java.util.Scanner;
 
 /**
- * author: agboojer (Agboola, Jeremiah)
- * This class implements the common methods used to communicate on the Multichat program. The abstract methods
- * are ought to be implemented in the subclasses depending on their task.
+ * The ConnectionsHandler abstract class is the 'template' for the connection handler classes of client and server. It extends thread and works as one.
+ *
+ * @author: agboojer (Agboola, Jeremiah)
  */
 public abstract class ConnectionHandler extends Thread {
     protected final NetworkHandler.NetworkConnection<String> connection;
@@ -35,9 +35,21 @@ public abstract class ConnectionHandler extends Thread {
         this.state = State.NEW;
     }
 
+    /**
+     * Thread is initialized here and immidiatly starts receiving data until the connection handler is terminated
+     *
+     */
     @Override
     public abstract void run();
 
+    /**
+     * Thread is initialized here and immidiatly starts receiving data until the connection handler is terminated
+     *
+     * @param sender The username of the sender
+     * @param receiver The username of the receiver(s)
+     * @param type The type of the message
+     * @param payload The message that was entered by the sender
+     */
     public void sendData(String sender, String receiver, String type, String payload) {
         if (connection.isAvailable()) {
             String data = sender + "\n" + receiver + "\n" + type + "\n" + payload + "\n";
@@ -53,22 +65,72 @@ public abstract class ConnectionHandler extends Thread {
         }
     }
 
+    /**
+     * Stops the receiving of data when the connection handler is terminated
+     *
+     */
     protected abstract void stopReceiving();
 
+
+    /**
+     * Is executed if the type of the message sent data is DATA_TYPE_CONNECT
+     *
+     * @param messageStore stores the necessary information about a message in a HashMap
+     *
+     * @throws ChatProtocolException If the received data is invalid
+     */
     protected abstract void caseHandlerConnect(HashMap<String, String> messageStore) throws ChatProtocolException;
 
+    /**
+     * Is executed if the type of the message sent data is DATA_TYPE_CONFIRM
+     *
+     * @param messageStore stores the necessary information about a message in a HashMap
+     */
     protected abstract void caseHandlerConfirm(HashMap<String, String> messageStore);
 
+    /**
+     * Is executed if the type of the message sent data is DATA_TYPE_DISCONNECT
+     *
+     * @param messageStore stores the necessary information about a message in a HashMap
+     *
+     * @throws ChatProtocolException If the received data is invalid
+     */
     protected abstract void caseHandlerDisconnect(HashMap<String, String> messageStore) throws ChatProtocolException;
 
+    /**
+     * Is executed if the type of the message sent data is DATA_TYPE_MESSAGE
+     *
+     * @param messageStore stores the necessary information about a message in a HashMap
+     *
+     * @throws ChatProtocolException If the received data is invalid
+     */
     protected abstract void caseHandlerMessage(HashMap<String, String> messageStore) throws ChatProtocolException;
 
+    /**
+     * Is executed if the type of the message sent data is DATA_TYPE_ERROR
+     *
+     * @param messageStore stores the necessary information about a message in a HashMap
+     *
+     */
     protected abstract void caseHandlerError(HashMap<String, String> messageStore);
 
+    /**
+     * Is executed if the type of the message sent data does not math any data type
+     *
+     * @param messageStore stores the necessary information about a message in a HashMap
+     *
+     */
     protected abstract void caseHandlerDefault(HashMap<String, String> messageStore);
 
+    //TODO: Which java doc here?
     protected abstract void caseHandlerCatchChatProtocolException(ChatProtocolException e);
 
+    /**
+     * Processes (reformats) the data and stores it in a {@link HashMap}
+     *
+     * @param data is the data that has to be processed
+     *
+     */
     protected void processData(String data) {
         HashMap<String, String> messageStore = new HashMap<>();
         try (Scanner scanner = new Scanner(data)) {

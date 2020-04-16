@@ -8,9 +8,19 @@ import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
+/**
+ * The Client class is the entry point of the client application and launchs it
+ *
+ * @author: agboojer (Agboola, Jeremiah)
+ */
 public class Client {
     private static final Logger logger = Logger.getLogger(Client.class.getCanonicalName());
 
+    /**
+     * The entry point of the client application
+     *
+     * @param args are the passed command line arguments
+     */
     public static void main(String[] args) {
         // Initialize LogManager: must only be done once at application startup
         try {
