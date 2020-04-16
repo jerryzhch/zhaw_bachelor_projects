@@ -10,6 +10,7 @@ import java.io.InputStream;
 import java.net.SocketException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
@@ -37,9 +38,11 @@ public class ServerConnectionHandler extends ConnectionHandler {
      *
      * @param connection The connection of the network handler
      */
-    public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection) {
+    public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection,
+                                   HashMap<String, ServerConnectionHandler> registry) {
         super(connection);
-        this.connectionRegistry = new HashMap<>();
+        Objects.requireNonNull(registry, "Registry must not be null");
+        this.connectionRegistry = registry;
         this.userName = "Anonymous-" + connectionCounter.incrementAndGet();
 
         try {

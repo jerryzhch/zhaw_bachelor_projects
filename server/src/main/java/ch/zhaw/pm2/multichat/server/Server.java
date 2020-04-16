@@ -5,6 +5,7 @@ import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.SocketException;
+import java.util.HashMap;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
@@ -18,6 +19,10 @@ public class Server {
     private static final Logger logger = Logger.getLogger(Server.class.getCanonicalName());
     // Server connection
     private NetworkHandler.NetworkServer<String> networkServer;
+    /**
+     * Connection registry (is needed so that all client receive the same messages)
+     */
+    private HashMap<String, ServerConnectionHandler> connections = new HashMap<>();
 
     /**
      * The entry point of the client application
@@ -103,7 +108,7 @@ public class Server {
         try {
             while (true) {
                 NetworkHandler.NetworkConnection<String> connection = networkServer.waitForConnection();
-                ServerConnectionHandler connectionHandler = new ServerConnectionHandler(connection);
+                ServerConnectionHandler connectionHandler = new ServerConnectionHandler(connection, connections);
                 connectionHandler.start();
                 logger.info(String.format("Connected new Client %s with IP:Port <%s:%d>",
                         connectionHandler.getUserName(),
