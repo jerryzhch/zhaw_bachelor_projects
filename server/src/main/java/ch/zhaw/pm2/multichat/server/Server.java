@@ -109,10 +109,10 @@ public class Server {
         try {
             while (true) {
                 NetworkHandler.NetworkConnection<String> connection = networkServer.waitForConnection();
-                ServerConnectionHandler connectionHandler = new ServerConnectionHandler(connection, connections);
-                connectionHandler.start();
+                ServerConnectionHandler serverConnectionHandler = new ServerConnectionHandler(connection, connections);
+                serverConnectionHandler.start();
                 LOGGER.info(String.format("Connected new Client %s with IP:Port <%s:%d>",
-                        connectionHandler.getUserName(),
+                        serverConnectionHandler.getUserName(),
                         connection.getRemoteHost(),
                         connection.getRemotePort()
                 ));

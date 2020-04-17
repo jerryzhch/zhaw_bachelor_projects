@@ -23,9 +23,9 @@ import static ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.Con
  * @author: agboojer (Agboola, Jeremiah)
  */
 public class ClientConnectionHandler extends ConnectionHandler {
+    private static final Logger LOGGER = Logger.getLogger(ClientConnectionHandler.class.getCanonicalName());
     public static final String USER_NONE = "";
     public static final String USER_ALL = "*";
-    private static final Logger LOGGER = Logger.getLogger(ClientConnectionHandler.class.getCanonicalName());
 
     private HandlerSubject handlerSubject;
     private StateSubject stateSubject;
@@ -33,7 +33,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
     /**
      * Creates a {@link ClientConnectionHandler} instance with the given arguments
      *
-     * @param connection     The connection of the network handler
+     * @param CONNECTION     The connection of the network handler
      * @param userName       The name of the user
      * @param handlerSubject the instance of the {@link HandlerSubject}
      * @param stateSubject   the instance of the {@link StateSubject}

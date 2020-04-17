@@ -36,7 +36,7 @@ import static ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.Con
 public class ChatWindowController implements Observer {
     private static final Logger LOGGER = Logger.getLogger(ChatWindowController.class.getCanonicalName());
     private final Pattern MESSAGE_PATTERN = Pattern.compile("^(?:@(\\w*))?\\s*(.*)$");
-    private ClientConnectionHandler connectionHandler;
+    private ClientConnectionHandler clientConnectionHandler;
     private ChatModel model;
 
     private WindowCloseHandler windowCloseHandler = new WindowCloseHandler();
@@ -72,6 +72,22 @@ public class ChatWindowController implements Observer {
     }
 
     /**
+     * Creates an instance of ChatWindowController, initiates the observers and the logger
+     */
+    public ChatWindowController() {
+        handlerSubject.registerObserver(this);
+        stateSubject.registerObserver(this);
+        LOGGER.setLevel(Level.ALL);
+        // Initialize LogManager: must only be done once at application startup
+        try {
+            InputStream config = ChatWindowController.class.getClassLoader().getResourceAsStream("log.properties");
+            LogManager.getLogManager().readConfiguration(config);
+        } catch (IOException e) {
+            LOGGER.log(Level.CONFIG, "No log.properties", e);
+        }
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override
@@ -97,23 +113,6 @@ public class ChatWindowController implements Observer {
     public void updateState(ConnectionHandler.State newState) {
         stateChanged(newState);
     }
-
-    /**
-     * Creates an instance of ChatWindowController, initiates the observers and the logger
-     */
-    public ChatWindowController() {
-        handlerSubject.registerObserver(this);
-        stateSubject.registerObserver(this);
-        LOGGER.setLevel(Level.ALL);
-        // Initialize LogManager: must only be done once at application startup
-        try {
-            InputStream config = ChatWindowController.class.getClassLoader().getResourceAsStream("log.properties");
-            LogManager.getLogManager().readConfiguration(config);
-        } catch (IOException e) {
-            LOGGER.log(Level.CONFIG, "No log.properties", e);
-        }
-    }
-
     /**
      * Defines the data model
      *
@@ -193,7 +192,7 @@ public class ChatWindowController implements Observer {
      * Is triggered if the user closes the chat window without disconnecting before and initiates the normal disconnection procedure to release the resources
      */
     private void applicationClose() {
-        connectionHandler.setState(DISCONNECTED);
+        clientConnectionHandler.setState(DISCONNECTED);
         disconnect();
     }
 
@@ -202,10 +201,10 @@ public class ChatWindowController implements Observer {
      */
     @FXML
     private void toggleConnection() {
-        if (connectionHandler == null || !connectionHandler.isConnected()) {
+        if (clientConnectionHandler == null || !clientConnectionHandler.isConnected()) {
             try {
                 startConnectionHandler();
-                connectionHandler.connect();
+                clientConnectionHandler.connect();
             } catch (ChatProtocolException | IOException e) {
                 writeError(e.getMessage());
             }
@@ -218,12 +217,12 @@ public class ChatWindowController implements Observer {
      * Disconnects the client properly and releases the used resources (by terminating the thread)
      */
     private void disconnect() {
-        if (connectionHandler == null) {
+        if (clientConnectionHandler == null) {
             writeError("No connection handler");
             return;
         }
         try {
-            connectionHandler.disconnect();
+            clientConnectionHandler.disconnect();
         } catch (ChatProtocolException e) {
             writeError(e.getMessage());
         }
@@ -237,7 +236,7 @@ public class ChatWindowController implements Observer {
         String messageString = model.getMessage().strip();
         String resetMessageBox = "";
 
-        if (connectionHandler == null) {
+        if (clientConnectionHandler == null) {
             writeError("No connection handler");
             return;
         } else if (messageString.equals("")) {
@@ -252,7 +251,7 @@ public class ChatWindowController implements Observer {
             String message = matcher.group(2);
             if (receiver == null || receiver.isBlank()) receiver = ClientConnectionHandler.USER_ALL;
             try {
-                connectionHandler.message(receiver, message);
+                clientConnectionHandler.message(receiver, message);
             } catch (ChatProtocolException e) {
                 writeError(e.getMessage());
             }
@@ -270,9 +269,9 @@ public class ChatWindowController implements Observer {
         String userName = model.getUserName();
         String serverAddress = model.getServerAddress();
         int serverPort = Integer.parseInt(model.getServerPort());
-        connectionHandler = new ClientConnectionHandler(
+        clientConnectionHandler = new ClientConnectionHandler(
                 NetworkHandler.openConnection(serverAddress, serverPort), userName, handlerSubject, stateSubject);
-        Thread connectionThread = new Thread(connectionHandler);
+        Thread connectionThread = new Thread(clientConnectionHandler);
         connectionThread.start();
         // register window close handler
         rootPane.getScene().getWindow().addEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, windowCloseHandler);
@@ -284,9 +283,9 @@ public class ChatWindowController implements Observer {
     private void terminateConnectionHandler() {
         // unregister window close handler
         rootPane.getScene().getWindow().removeEventHandler(WindowEvent.WINDOW_CLOSE_REQUEST, windowCloseHandler);
-        if (connectionHandler != null) {
-            connectionHandler.stopReceiving();
-            connectionHandler = null;
+        if (clientConnectionHandler != null) {
+            clientConnectionHandler.stopReceiving();
+            clientConnectionHandler = null;
         }
     }
 }
