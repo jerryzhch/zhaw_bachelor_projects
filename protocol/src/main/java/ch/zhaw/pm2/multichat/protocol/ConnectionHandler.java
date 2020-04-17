@@ -45,6 +45,9 @@ public abstract class ConnectionHandler extends Thread {
         startReceiving();
     }
 
+    /**
+     * Starts the receiving of data until connection handler is terminated
+     */
     protected abstract void startReceiving();
 
     /**
@@ -53,7 +56,7 @@ public abstract class ConnectionHandler extends Thread {
     protected abstract void stopReceiving();
 
     /**
-     * Thread is initialized here and immediately starts receiving data until the connection handler is terminated TODO: Wrong JavaDoc here, I guess
+     * Sends the data to the from a specific sender to the receiver(s)
      *
      * @param sender   The username of the sender
      * @param receiver The username of the receiver(s)
@@ -120,7 +123,11 @@ public abstract class ConnectionHandler extends Thread {
      */
     protected abstract void caseHandlerDefault(Map<String, String> messageStore);
 
-    //TODO: Which java doc here?
+    /**
+     * Handles error which can appear in processData
+     *
+     * @param e error message of {@link ChatProtocolException}
+     */
     protected abstract void caseHandlerCatchChatProtocolException(ChatProtocolException e);
 
     /**

@@ -59,7 +59,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
     }
 
     /**
-     * {@inheritDoc} // TODO: JavaDoc must be updated here
+     * {@inheritDoc}
      */
     public void startReceiving() {
         LOGGER.info("Starting Connection Handler");
@@ -226,7 +226,9 @@ public class ClientConnectionHandler extends ConnectionHandler {
         LOGGER.info("Unknown data type received: " + type);
     }
 
-    //TODO: Which java doc here?
+    /**
+     * {@inheritDoc}
+     */
     @Override
     protected void caseHandlerCatchChatProtocolException(ChatProtocolException e) {
         LOGGER.log(Level.SEVERE, "Error while processing data: " + e.getMessage());

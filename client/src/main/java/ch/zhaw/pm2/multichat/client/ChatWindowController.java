@@ -256,14 +256,18 @@ public class ChatWindowController implements Observer {
      */
     @FXML
     private void message() {
-        // TODO: "no empty messages" check
+        String messageString = model.getMessage().strip();
+        String resetMessageBox = "";
+
         if (connectionHandler == null) {
             writeError("No connection handler");
             return;
+        } else if (messageString.equals("")) {
+            writeError("Empty messages are not allowed");
+            return;
         }
-        String messageString = model.getMessage().strip();
-        String EMPTY_MESSAGE = "";
-        model.setMessage(EMPTY_MESSAGE);
+
+        model.setMessage(resetMessageBox);
         Matcher matcher = messagePattern.matcher(messageString);
         if (matcher.find()) {
             String receiver = matcher.group(1);
@@ -289,7 +293,7 @@ public class ChatWindowController implements Observer {
         String serverAddress = model.getServerAddress();
         int serverPort = Integer.parseInt(model.getServerPort());
         connectionHandler = new ClientConnectionHandler(
-                NetworkHandler.openConnection(serverAddress, serverPort), userName, handlerSubject, stateSubject); // TODO: this is some major coupling issue
+                NetworkHandler.openConnection(serverAddress, serverPort), userName, handlerSubject, stateSubject);
         Thread connectionThread = new Thread(connectionHandler);
         connectionThread.start();
         // register window close handler
