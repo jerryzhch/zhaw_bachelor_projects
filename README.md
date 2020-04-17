@@ -4,7 +4,7 @@
 Here you can find the [Report](documentation/multichat_report.pdf)
 
 Here you can find the [Multichat class diagram (OLD)](documentation/multichat_class_diagram_old.pdf) (in case the resolution is not good enough in the report)
-Here you can find the [Multichat class diagram (OLD)](documentation/multichat_class_diagram_new.pdf) (in case the resolution is not good enough in the report)
+Here you can find the [Multichat class diagram (NEW)](documentation/multichat_class_diagram_new.pdf) (in case the resolution is not good enough in the report)
 
 ## Gradle procedure
 1.  Build the gradle configuration: ``` gradle build ```
