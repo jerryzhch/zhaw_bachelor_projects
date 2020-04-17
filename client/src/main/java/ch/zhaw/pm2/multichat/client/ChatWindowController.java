@@ -3,6 +3,9 @@ package ch.zhaw.pm2.multichat.client;
 import ch.zhaw.pm2.multichat.protocol.ChatProtocolException;
 import ch.zhaw.pm2.multichat.protocol.ConnectionHandler;
 import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.observerpattern.HandlerSubject;
+import ch.zhaw.pm2.multichat.protocol.observerpattern.Observer;
+import ch.zhaw.pm2.multichat.protocol.observerpattern.StateSubject;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -29,13 +32,16 @@ import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
  * @author: agboojer (Agboola, Jeremiah)
  */
 
-public class ChatWindowController {
+public class ChatWindowController implements Observer {
     private static final Logger LOGGER = Logger.getLogger(ChatWindowController.class.getCanonicalName());
     private final Pattern messagePattern = Pattern.compile("^(?:@(\\w*))?\\s*(.*)$");
     private ClientConnectionHandler connectionHandler;
     private ChatModel model;
 
     private WindowCloseHandler windowCloseHandler = new WindowCloseHandler();
+
+    private HandlerSubject handlerSubject = new HandlerSubject();
+    private StateSubject stateSubject = new StateSubject();
 
     @FXML
     private Pane rootPane;
@@ -54,6 +60,24 @@ public class ChatWindowController {
     @FXML
     private TextField userNameField;
 
+    @Override
+    public void updateHandler(String type, String message, String sender, String receiver) {
+        if (type.equals("CONFIRM")) {
+            writeInfo(message);
+        } else if (type.equals("DISCONNECTED")) {
+            writeInfo(message);
+        } else if (type.equals("MESSAGE")) {
+            writeMessage(sender, receiver, message);
+        } else if (type.equals("ERROR")) {
+            writeError(message);
+        }
+    }
+
+    @Override
+    public void updateState(ConnectionHandler.State newState) {
+        stateChanged(newState);
+    }
+
     /**
      * EventListener for chat window
      */
@@ -68,6 +92,10 @@ public class ChatWindowController {
      * Creates an instance of ChatWindowController and initiates a logger
      */
     public ChatWindowController() {
+
+        handlerSubject.registerObserver(this);
+        stateSubject.registerObserver(this);
+
         LOGGER.setLevel(Level.ALL);
         // Initialize LogManager: must only be done once at application startup
         try {
@@ -258,8 +286,7 @@ public class ChatWindowController {
         String serverAddress = model.getServerAddress();
         int serverPort = Integer.parseInt(model.getServerPort());
         connectionHandler = new ClientConnectionHandler(
-                NetworkHandler.openConnection(serverAddress, serverPort), userName,
-                this); // TODO: this is some major coupling issue
+                NetworkHandler.openConnection(serverAddress, serverPort), userName, handlerSubject, stateSubject); // TODO: this is some major coupling issue
         Thread connectionThread = new Thread(connectionHandler);
         connectionThread.start();
         // register window close handler

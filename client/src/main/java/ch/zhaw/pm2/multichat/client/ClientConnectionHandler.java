@@ -3,6 +3,8 @@ package ch.zhaw.pm2.multichat.client;
 import ch.zhaw.pm2.multichat.protocol.ChatProtocolException;
 import ch.zhaw.pm2.multichat.protocol.ConnectionHandler;
 import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.observerpattern.HandlerSubject;
+import ch.zhaw.pm2.multichat.protocol.observerpattern.StateSubject;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -24,7 +26,9 @@ public class ClientConnectionHandler extends ConnectionHandler {
     public static final String USER_NONE = "";
     public static final String USER_ALL = "*";
     private static final Logger LOGGER = Logger.getLogger(ClientConnectionHandler.class.getCanonicalName());
-    private final ChatWindowController controller;
+
+    private HandlerSubject handlerSubject;
+    private StateSubject stateSubject;
 
     /**
      * Creates a {@link ClientConnectionHandler} instance with the given arguments
@@ -33,11 +37,13 @@ public class ClientConnectionHandler extends ConnectionHandler {
      * @param userName   The name of the user
      * @param controller the instance of the {@link ChatWindowController}
      */
-    public ClientConnectionHandler(NetworkHandler.NetworkConnection<String> connection, String userName,
-                                   ChatWindowController controller) {
+    public ClientConnectionHandler(NetworkHandler.NetworkConnection<String> connection, String userName, HandlerSubject handlerSubject, StateSubject stateSubject) {
         super(connection);
+
+        this.handlerSubject = handlerSubject;
+        this.stateSubject = stateSubject;
+
         this.userName = (userName == null || userName.isBlank()) ? USER_NONE : userName;
-        this.controller = controller;
 
         try {
             InputStream config = ClientConnectionHandler.class.getClassLoader().getResourceAsStream("log.properties");
@@ -143,17 +149,18 @@ public class ClientConnectionHandler extends ConnectionHandler {
      */
     @Override
     protected void caseHandlerConfirm(Map<String, String> messageStore) {
+        String type = messageStore.get("type");
         String payload = messageStore.get("payload");
+        String sender = messageStore.get("sender");
+        String receiver = messageStore.get("receiver");
         if (state == CONFIRM_CONNECT) {
-            this.userName = messageStore.get("receiver");
-            controller.setUserName(userName);
-            controller.setServerPort(connection.getRemotePort());
-            controller.setServerAddress(connection.getRemoteHost());
-            controller.writeInfo(payload);
+//            this.userName = messageStore.get("receiver");
+            this.userName = receiver;
+            handlerSubject.update(type, payload, sender, receiver);
             LOGGER.info("CONFIRM: " + payload);
             this.setState(CONNECTED);
         } else if (state == CONFIRM_DISCONNECT) {
-            controller.writeInfo(payload);
+            handlerSubject.update(type, payload, sender, receiver);
             LOGGER.info("CONFIRM: " + payload);
             this.setState(DISCONNECTED);
         } else {
@@ -166,12 +173,15 @@ public class ClientConnectionHandler extends ConnectionHandler {
      */
     @Override
     protected void caseHandlerDisconnect(Map<String, String> messageStore) {
+        String type = messageStore.get("type");
         String payload = messageStore.get("payload");
+        String sender = messageStore.get("sender");
+        String receiver = messageStore.get("receiver");
         if (state == DISCONNECTED) {
             LOGGER.info("DISCONNECT: Already in disconnected: " + payload);
             return;
         }
-        controller.writeInfo(payload);
+        handlerSubject.update(type, payload, sender, receiver);
         LOGGER.info("DISCONNECT: " + payload);
         this.setState(DISCONNECTED);
     }
@@ -181,6 +191,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
      */
     @Override
     protected void caseHandlerMessage(Map<String, String> messageStore) {
+        String type = messageStore.get("type");
         String payload = messageStore.get("payload");
         String sender = messageStore.get("sender");
         String receiver = messageStore.get("receiver");
@@ -188,7 +199,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
             LOGGER.info("MESSAGE: Illegal state " + state + " for message: " + payload);
             return;
         }
-        controller.writeMessage(sender, receiver, payload);
+        handlerSubject.update(type, payload, sender, receiver);
         LOGGER.info("MESSAGE: From " + sender + " to " + receiver + ": " + payload);
     }
 
@@ -197,8 +208,11 @@ public class ClientConnectionHandler extends ConnectionHandler {
      */
     @Override
     protected void caseHandlerError(Map<String, String> messageStore) {
+        String type = messageStore.get("type");
         String payload = messageStore.get("payload");
-        controller.writeError(payload);
+        String sender = messageStore.get("sender");
+        String receiver = messageStore.get("receiver");
+        handlerSubject.update(type, payload, sender, receiver);
         LOGGER.log(Level.SEVERE, "ERROR: " + payload);
     }
 
@@ -220,7 +234,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
 
     protected void setState(State newState) {
         this.state = newState;
-        controller.stateChanged(newState);
+        stateSubject.update(newState);
     }
 
 }
