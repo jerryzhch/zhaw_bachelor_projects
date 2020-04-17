@@ -1,8 +1,10 @@
-package ch.zhaw.pm2.multichat.client;
+package ch.zhaw.pm2.multichat.client.controller;
 
-import ch.zhaw.pm2.multichat.protocol.ChatProtocolException;
-import ch.zhaw.pm2.multichat.protocol.ConnectionHandler;
-import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
+import ch.zhaw.pm2.multichat.client.communication.connectionhandler.ClientConnectionHandler;
+import ch.zhaw.pm2.multichat.client.model.ChatModel;
+import ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.ConnectionHandler;
+import ch.zhaw.pm2.multichat.protocol.communication.networkhandler.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.exceptions.ChatProtocolException;
 import ch.zhaw.pm2.multichat.protocol.observerpattern.HandlerSubject;
 import ch.zhaw.pm2.multichat.protocol.observerpattern.Observer;
 import ch.zhaw.pm2.multichat.protocol.observerpattern.StateSubject;
@@ -23,7 +25,7 @@ import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
+import static ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.ConnectionHandler.State.*;
 
 /**
  * ChatWindowController implements the Controller property of the Chat logic within the MVC-Pattern and sends data
@@ -33,7 +35,7 @@ import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
  */
 public class ChatWindowController implements Observer {
     private static final Logger LOGGER = Logger.getLogger(ChatWindowController.class.getCanonicalName());
-    private final Pattern messagePattern = Pattern.compile("^(?:@(\\w*))?\\s*(.*)$");
+    private final Pattern MESSAGE_PATTERN = Pattern.compile("^(?:@(\\w*))?\\s*(.*)$");
     private ClientConnectionHandler connectionHandler;
     private ChatModel model;
 
@@ -74,14 +76,17 @@ public class ChatWindowController implements Observer {
      */
     @Override
     public void updateHandler(String type, String message, String sender, String receiver) {
-        if (type.equals("CONFIRM")) {
-            writeInfo(message);
-        } else if (type.equals("DISCONNECTED")) {
-            writeInfo(message);
-        } else if (type.equals("MESSAGE")) {
-            writeMessage(sender, receiver, message);
-        } else if (type.equals("ERROR")) {
-            writeError(message);
+        switch (type) {
+            case "CONFIRM":
+            case "DISCONNECTED":
+                writeInfo(message);
+                break;
+            case "MESSAGE":
+                writeMessage(sender, receiver, message);
+                break;
+            case "ERROR":
+                writeError(message);
+                break;
         }
     }
 
@@ -153,33 +158,6 @@ public class ChatWindowController implements Observer {
             model.setIsConnected(false);
             terminateConnectionHandler();
         }
-    }
-
-    /**
-     * Stores the entered username in the model
-     *
-     * @param userName The entered username
-     */
-    public void setUserName(String userName) {
-        Platform.runLater(() -> model.setUserName(userName));
-    }
-
-    /**
-     * Stores the entered server address in the model if another one is entered than the predefined one
-     *
-     * @param serverAddress The entered or predefined serverAddress
-     */
-    public void setServerAddress(String serverAddress) {
-        Platform.runLater(() -> model.setServerAddress(serverAddress));
-    }
-
-    /**
-     * Stores the entered server port in the model if another one is entered than the predefined one
-     *
-     * @param serverPort The entered or predefined serverPort
-     */
-    public void setServerPort(int serverPort) {
-        Platform.runLater(() -> model.setServerPort(Integer.toString(serverPort)));
     }
 
     /**
@@ -268,7 +246,7 @@ public class ChatWindowController implements Observer {
         }
 
         model.setMessage(resetMessageBox);
-        Matcher matcher = messagePattern.matcher(messageString);
+        Matcher matcher = MESSAGE_PATTERN.matcher(messageString);
         if (matcher.find()) {
             String receiver = matcher.group(1);
             String message = matcher.group(2);

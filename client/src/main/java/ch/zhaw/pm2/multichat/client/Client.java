@@ -27,7 +27,7 @@ public class Client {
             InputStream config = Client.class.getClassLoader().getResourceAsStream("log.properties");
             LogManager.getLogManager().readConfiguration(config);
         } catch (IOException e) {
-            logger.log(Level.CONFIG,"No log.properties", e);
+            logger.log(Level.CONFIG, "No log.properties", e);
         }
         // Start UI
         logger.info("Starting Client Application");

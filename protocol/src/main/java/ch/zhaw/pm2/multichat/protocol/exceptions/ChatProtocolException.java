@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.multichat.protocol;
+package ch.zhaw.pm2.multichat.protocol.exceptions;
 
 /**
  * The ChatProtocolException is thrown if an error in the chat protocol occurs

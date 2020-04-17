@@ -1,8 +1,8 @@
-package ch.zhaw.pm2.multichat.server;
+package ch.zhaw.pm2.multichat.server.communication.connectionhandler;
 
-import ch.zhaw.pm2.multichat.protocol.ChatProtocolException;
-import ch.zhaw.pm2.multichat.protocol.ConnectionHandler;
-import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.ConnectionHandler;
+import ch.zhaw.pm2.multichat.protocol.communication.networkhandler.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.exceptions.ChatProtocolException;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -16,7 +16,7 @@ import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
-import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
+import static ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.ConnectionHandler.State.*;
 
 /**
  * The ServerConnectionHandler class extends the ConnectionHandler and handles the communication with the client
@@ -25,25 +25,24 @@ import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
  */
 public class ServerConnectionHandler extends ConnectionHandler {
     private static final Logger LOGGER = Logger.getLogger(ServerConnectionHandler.class.getCanonicalName());
-
     private static final String USER_NONE = "";
     private static final String USER_ALL = "*";
     private volatile boolean doContinue = true;
 
-    private static final AtomicInteger connectionCounter = new AtomicInteger(0);
+    private static final AtomicInteger CONNECTION_COUNTER = new AtomicInteger(0);
     private final Map<String, ServerConnectionHandler> connectionRegistry;
 
     /**
      * Creates a {@link ServerConnectionHandler} instance with the given arguments
      *
-     * @param connection The connection of the network handler
+     * @param CONNECTION The connection of the network handler
      */
-    public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> connection,
+    public ServerConnectionHandler(NetworkHandler.NetworkConnection<String> CONNECTION,
                                    HashMap<String, ServerConnectionHandler> registry) {
-        super(connection);
+        super(CONNECTION);
         Objects.requireNonNull(registry, "Registry must not be null");
         this.connectionRegistry = registry;
-        this.userName = "Anonymous-" + connectionCounter.incrementAndGet();
+        this.userName = "Anonymous-" + CONNECTION_COUNTER.incrementAndGet();
 
         try {
             InputStream config = ServerConnectionHandler.class.getClassLoader().getResourceAsStream("log.properties");
@@ -60,8 +59,8 @@ public class ServerConnectionHandler extends ConnectionHandler {
         LOGGER.info("Starting Connection Handler for " + userName);
         try {
             LOGGER.info("Start receiving data...");
-            while (connection.isAvailable() && doContinue) {
-                String data = connection.receive();
+            while (CONNECTION.isAvailable() && doContinue) {
+                String data = CONNECTION.receive();
                 processData(data);
             }
             LOGGER.info("Stopped receiving data");
@@ -81,6 +80,10 @@ public class ServerConnectionHandler extends ConnectionHandler {
         LOGGER.info("Stopping Connection Handler for " + userName);
     }
 
+    public String getUserName() {
+        return this.userName;
+    }
+
     /**
      * {@inheritDoc}
      */
@@ -88,7 +91,7 @@ public class ServerConnectionHandler extends ConnectionHandler {
         LOGGER.info("Closing Connection Handler for " + userName);
         try {
             LOGGER.info("Stop receiving data...");
-            connection.close();
+            CONNECTION.close();
             terminateThread();
             LOGGER.info("Stopped receiving data.");
         } catch (IOException e) {
@@ -190,10 +193,6 @@ public class ServerConnectionHandler extends ConnectionHandler {
         LOGGER.log(Level.SEVERE, "Error while processing data" + e.getMessage());
         sendData(USER_NONE, userName, DATA_TYPE_ERROR, e.getMessage());
 
-    }
-
-    protected String getUserName() {
-        return this.userName;
     }
 
     /**

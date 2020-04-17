@@ -11,18 +11,17 @@ public interface Subject {
      *
      * @param observer is the context of the object which wants to observe the subject
      */
-    public void registerObserver(Observer observer);
+    void registerObserver(Observer observer);
 
     /**
      * Unregisters an observer
      *
      * @param observer is the context of the object which wants to unregister from observing the subject
      */
-    public void removeObserver(Observer observer);
+    void removeObserver(Observer observer);
 
     /**
      * Notifies all registered observers
-     *
      */
-    public void notifyObservers();
+    void notifyObservers();
 }

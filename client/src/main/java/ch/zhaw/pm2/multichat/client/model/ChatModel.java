@@ -1,6 +1,6 @@
-package ch.zhaw.pm2.multichat.client;
+package ch.zhaw.pm2.multichat.client.model;
 
-import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.communication.networkhandler.NetworkHandler;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -89,18 +89,6 @@ public class ChatModel {
     /**
      * The set methods
      */
-    public void setServerPort(String value) {
-        serverPort.set(value);
-    }
-
-    public void setServerAddress(String value) {
-        serverAddress.set(value);
-    }
-
-    public void setUserName(String name) {
-        userName.set(name);
-    }
-
     public void setConnectButtonText(String text) {
         connectButtonText.set(text);
     }

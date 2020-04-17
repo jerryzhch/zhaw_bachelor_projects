@@ -1,8 +1,8 @@
-package ch.zhaw.pm2.multichat.client;
+package ch.zhaw.pm2.multichat.client.communication.connectionhandler;
 
-import ch.zhaw.pm2.multichat.protocol.ChatProtocolException;
-import ch.zhaw.pm2.multichat.protocol.ConnectionHandler;
-import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.ConnectionHandler;
+import ch.zhaw.pm2.multichat.protocol.communication.networkhandler.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.exceptions.ChatProtocolException;
 import ch.zhaw.pm2.multichat.protocol.observerpattern.HandlerSubject;
 import ch.zhaw.pm2.multichat.protocol.observerpattern.StateSubject;
 
@@ -15,7 +15,7 @@ import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
-import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
+import static ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.ConnectionHandler.State.*;
 
 /**
  * The ClientConnectionHandler class extends the ConnectionHandler and handles the communication with the server
@@ -33,14 +33,13 @@ public class ClientConnectionHandler extends ConnectionHandler {
     /**
      * Creates a {@link ClientConnectionHandler} instance with the given arguments
      *
-     * @param connection The connection of the network handler
-     * @param userName   The name of the user
+     * @param connection     The connection of the network handler
+     * @param userName       The name of the user
      * @param handlerSubject the instance of the {@link HandlerSubject}
-     * @param stateSubject the instance of the {@link StateSubject}
+     * @param stateSubject   the instance of the {@link StateSubject}
      */
-    public ClientConnectionHandler(NetworkHandler.NetworkConnection<String> connection, String userName, HandlerSubject handlerSubject, StateSubject stateSubject) {
-        super(connection);
-
+    public ClientConnectionHandler(NetworkHandler.NetworkConnection<String> CONNECTION, String userName, HandlerSubject handlerSubject, StateSubject stateSubject) {
+        super(CONNECTION);
         this.handlerSubject = handlerSubject;
         this.stateSubject = stateSubject;
 
@@ -65,8 +64,8 @@ public class ClientConnectionHandler extends ConnectionHandler {
         LOGGER.info("Starting Connection Handler");
         try {
             LOGGER.info("Start receiving data...");
-            while (connection.isAvailable()) {
-                String data = connection.receive();
+            while (CONNECTION.isAvailable()) {
+                String data = CONNECTION.receive();
                 processData(data);
             }
             LOGGER.info("Stopped receiving data");
@@ -89,11 +88,11 @@ public class ClientConnectionHandler extends ConnectionHandler {
     /**
      * {@inheritDoc}
      */
-    protected void stopReceiving() {
+    public void stopReceiving() {
         LOGGER.info("Closing Connection Handler to Server");
         try {
             LOGGER.info("Stop receiving data...");
-            connection.close();
+            CONNECTION.close();
             LOGGER.info("Stopped receiving data.");
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE, "Failed to close connection." + e.getMessage());
@@ -235,7 +234,7 @@ public class ClientConnectionHandler extends ConnectionHandler {
         sendData(USER_NONE, userName, DATA_TYPE_ERROR, e.getMessage());
     }
 
-    protected void setState(State newState) {
+    public void setState(State newState) {
         this.state = newState;
         stateSubject.update(newState);
     }

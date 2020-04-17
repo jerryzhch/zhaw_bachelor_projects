@@ -1,6 +1,7 @@
 package ch.zhaw.pm2.multichat.server;
 
-import ch.zhaw.pm2.multichat.protocol.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.communication.networkhandler.NetworkHandler;
+import ch.zhaw.pm2.multichat.server.communication.connectionhandler.ServerConnectionHandler;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -16,7 +17,7 @@ import java.util.logging.Logger;
  * @author: agboojer (Agboola, Jeremiah)
  */
 public class Server {
-    private static final Logger logger = Logger.getLogger(Server.class.getCanonicalName());
+    private static final Logger LOGGER = Logger.getLogger(Server.class.getCanonicalName());
     // Server connection
     private NetworkHandler.NetworkServer<String> networkServer;
     /**
@@ -35,7 +36,7 @@ public class Server {
             InputStream config = Server.class.getClassLoader().getResourceAsStream("log.properties");
             LogManager.getLogManager().readConfiguration(config);
         } catch (IOException e) {
-            logger.log(Level.CONFIG, "No log.properties", e);
+            LOGGER.log(Level.CONFIG, "No log.properties", e);
         }
         // Parse arguments for server port.
         try {
@@ -48,7 +49,7 @@ public class Server {
                     port = Integer.parseInt(args[0]);
                     break;
                 default:
-                    logger.info("Illegal number of arguments:  [<ServerPort>]");
+                    LOGGER.info("Illegal number of arguments:  [<ServerPort>]");
                     return;
             }
             // Initialize server
@@ -58,12 +59,12 @@ public class Server {
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 try {
                     Thread.sleep(200);
-                    logger.info("Shutdown initiated...");
+                    LOGGER.info("Shutdown initiated...");
                     server.terminate();
                 } catch (InterruptedException e) {
-                    logger.log(Level.WARNING, "Shutdown interrupted.", e);
+                    LOGGER.log(Level.WARNING, "Shutdown interrupted.", e);
                 } finally {
-                    logger.info("Shutdown complete.");
+                    LOGGER.info("Shutdown complete.");
                 }
             }));
 
@@ -81,11 +82,11 @@ public class Server {
      * @throws IOException If the serverPort is already in use or another error occurs while initiating the server
      */
     public Server(int serverPort) throws IOException {
-        logger.setLevel(Level.ALL);
+        LOGGER.setLevel(Level.ALL);
         // Open server connection
-        logger.info("Create server connection");
+        LOGGER.info("Create server connection");
         networkServer = NetworkHandler.createServer(serverPort);
-        logger.info("Listening on " + networkServer.getHostAddress() + ":" + networkServer.getHostPort());
+        LOGGER.info("Listening on " + networkServer.getHostAddress() + ":" + networkServer.getHostPort());
     }
 
     /**
@@ -93,10 +94,10 @@ public class Server {
      */
     public void terminate() {
         try {
-            logger.info("Close server port.");
+            LOGGER.info("Close server port.");
             networkServer.close();
         } catch (IOException e) {
-            logger.log(Level.SEVERE, "Failed to close server connection", e);
+            LOGGER.log(Level.SEVERE, "Failed to close server connection", e);
         }
     }
 
@@ -104,25 +105,25 @@ public class Server {
      * Starts the server and is immediately ready to receive data
      */
     private void start() {
-        logger.info("Server started.");
+        LOGGER.info("Server started.");
         try {
             while (true) {
                 NetworkHandler.NetworkConnection<String> connection = networkServer.waitForConnection();
                 ServerConnectionHandler connectionHandler = new ServerConnectionHandler(connection, connections);
                 connectionHandler.start();
-                logger.info(String.format("Connected new Client %s with IP:Port <%s:%d>",
+                LOGGER.info(String.format("Connected new Client %s with IP:Port <%s:%d>",
                         connectionHandler.getUserName(),
                         connection.getRemoteHost(),
                         connection.getRemotePort()
                 ));
             }
         } catch (SocketException e) {
-            logger.log(Level.FINE, "Server connection terminated");
+            LOGGER.log(Level.FINE, "Server connection terminated");
         } catch (IOException e) {
-            logger.log(Level.SEVERE, "Communication error", e);
+            LOGGER.log(Level.SEVERE, "Communication error", e);
         }
         // close server
-        logger.info("Server Stopped.");
+        LOGGER.info("Server Stopped.");
     }
 
 }

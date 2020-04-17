@@ -1,4 +1,7 @@
-package ch.zhaw.pm2.multichat.protocol;
+package ch.zhaw.pm2.multichat.protocol.communication.connectionhandler;
+
+import ch.zhaw.pm2.multichat.protocol.communication.networkhandler.NetworkHandler;
+import ch.zhaw.pm2.multichat.protocol.exceptions.ChatProtocolException;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -7,6 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Scanner;
+import java.util.logging.Logger;
 
 /**
  * The ConnectionsHandler abstract class is the 'template' for the connection handler classes of client and server. It extends thread and works as one.
@@ -14,7 +18,8 @@ import java.util.Scanner;
  * @author: agboojer (Agboola, Jeremiah)
  */
 public abstract class ConnectionHandler extends Thread {
-    protected final NetworkHandler.NetworkConnection<String> connection;
+    private static final Logger LOGGER = Logger.getLogger(ConnectionHandler.class.getCanonicalName());
+    protected final NetworkHandler.NetworkConnection<String> CONNECTION;
 
     // Data types used for the Chat Protocol
     protected static final String DATA_TYPE_CONNECT = "CONNECT";
@@ -31,9 +36,9 @@ public abstract class ConnectionHandler extends Thread {
         NEW, CONNECTED, DISCONNECTED, CONFIRM_CONNECT, CONFIRM_DISCONNECT
     }
 
-    public ConnectionHandler(NetworkHandler.NetworkConnection<String> connection) {
-        Objects.requireNonNull(connection, "Connection must not be null");
-        this.connection = connection;
+    public ConnectionHandler(NetworkHandler.NetworkConnection<String> CONNECTION) {
+        Objects.requireNonNull(CONNECTION, "Connection must not be null");
+        this.CONNECTION = CONNECTION;
         this.state = State.NEW;
     }
 
@@ -64,16 +69,16 @@ public abstract class ConnectionHandler extends Thread {
      * @param payload  The message that was entered by the sender
      */
     public void sendData(String sender, String receiver, String type, String payload) {
-        if (connection.isAvailable()) {
+        if (CONNECTION.isAvailable()) {
             String data = sender + "\n" + receiver + "\n" + type + "\n" + payload + "\n";
             try {
-                connection.send(data);
+                CONNECTION.send(data);
             } catch (SocketException e) {
-                System.out.println("Connection closed: " + e.getMessage());
+                LOGGER.info(this.getClass() + "Connection closed: " + e.getMessage());
             } catch (EOFException e) {
-                System.out.println("Connection terminated by remote");
+                LOGGER.info(this.getClass() + "Connection terminated by remote");
             } catch (IOException e) {
-                System.out.println("Communication error: " + e.getMessage());
+                LOGGER.info(this.getClass() + "Communication error: " + e.getMessage());
             }
         }
     }

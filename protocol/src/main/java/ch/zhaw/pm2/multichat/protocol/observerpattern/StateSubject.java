@@ -1,6 +1,6 @@
 package ch.zhaw.pm2.multichat.protocol.observerpattern;
 
-import ch.zhaw.pm2.multichat.protocol.ConnectionHandler;
+import ch.zhaw.pm2.multichat.protocol.communication.connectionhandler.ConnectionHandler;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,7 +42,7 @@ public class StateSubject implements Subject {
     }
 
     /**
-     * Updates the datafields and initiates the notification of the observers
+     * Updates the data fields and initiates the notification of the observers
      *
      * @param newState is the new state of the chat client
      */

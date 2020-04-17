@@ -43,11 +43,11 @@ public class HandlerSubject implements Subject {
     }
 
     /**
-     * Updates the datafields and initiates the notification of the observers
+     * Updates the data fields and initiates the notification of the observers
      *
-     * @param type The type of the message
-     * @param message The body/payload of the message
-     * @param sender The username of the sender
+     * @param type     The type of the message
+     * @param message  The body/payload of the message
+     * @param sender   The username of the sender
      * @param receiver The username of the receiver(s)
      */
     public void update(String type, String message, String sender, String receiver) {

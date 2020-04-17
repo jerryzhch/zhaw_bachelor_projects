@@ -1,4 +1,4 @@
-package ch.zhaw.pm2.multichat.protocol;
+package ch.zhaw.pm2.multichat.protocol.communication.networkhandler;
 
 import java.io.*;
 import java.net.InetAddress;

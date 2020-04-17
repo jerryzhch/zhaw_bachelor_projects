@@ -1,5 +1,7 @@
 package ch.zhaw.pm2.multichat.client;
 
+import ch.zhaw.pm2.multichat.client.controller.ChatWindowController;
+import ch.zhaw.pm2.multichat.client.model.ChatModel;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
