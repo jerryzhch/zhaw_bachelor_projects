@@ -31,7 +31,6 @@ import static ch.zhaw.pm2.multichat.protocol.ConnectionHandler.State.*;
  *
  * @author: agboojer (Agboola, Jeremiah)
  */
-
 public class ChatWindowController implements Observer {
     private static final Logger LOGGER = Logger.getLogger(ChatWindowController.class.getCanonicalName());
     private final Pattern messagePattern = Pattern.compile("^(?:@(\\w*))?\\s*(.*)$");
@@ -60,6 +59,19 @@ public class ChatWindowController implements Observer {
     @FXML
     private TextField userNameField;
 
+    /**
+     * EventListener for chat window
+     */
+    class WindowCloseHandler implements EventHandler<WindowEvent> {
+        public void handle(WindowEvent event) {
+            applicationClose();
+        }
+
+    }
+
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void updateHandler(String type, String message, String sender, String receiver) {
         if (type.equals("CONFIRM")) {
@@ -73,29 +85,20 @@ public class ChatWindowController implements Observer {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void updateState(ConnectionHandler.State newState) {
         stateChanged(newState);
     }
 
     /**
-     * EventListener for chat window
-     */
-    class WindowCloseHandler implements EventHandler<WindowEvent> {
-        public void handle(WindowEvent event) {
-            applicationClose();
-        }
-
-    }
-
-    /**
-     * Creates an instance of ChatWindowController and initiates a logger
+     * Creates an instance of ChatWindowController, initiates the observers and the logger
      */
     public ChatWindowController() {
-
         handlerSubject.registerObserver(this);
         stateSubject.registerObserver(this);
-
         LOGGER.setLevel(Level.ALL);
         // Initialize LogManager: must only be done once at application startup
         try {

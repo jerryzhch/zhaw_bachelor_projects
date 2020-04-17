@@ -35,7 +35,8 @@ public class ClientConnectionHandler extends ConnectionHandler {
      *
      * @param connection The connection of the network handler
      * @param userName   The name of the user
-     * @param controller the instance of the {@link ChatWindowController}
+     * @param handlerSubject the instance of the {@link HandlerSubject}
+     * @param stateSubject the instance of the {@link StateSubject}
      */
     public ClientConnectionHandler(NetworkHandler.NetworkConnection<String> connection, String userName, HandlerSubject handlerSubject, StateSubject stateSubject) {
         super(connection);
