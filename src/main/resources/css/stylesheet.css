@@ -1,0 +1,66 @@
+.button-side { 
+    -fx-background-radius: 0;
+    -fx-background-color: transparent;
+    -fx-text-fill: white; 
+    -fx-alignment: CENTER-LEFT;
+ }
+
+ .button-side:hover{
+    -fx-background-color:  white;
+    -fx-text-fill: #26C485; 
+ }
+
+ .button-task { 
+    -fx-background-radius: 0;
+    -fx-background-color: #26C485;
+    -fx-text-fill: white; 
+    -fx-alignment: CENTER;
+ }
+
+ .button-task:hover{
+    -fx-background-color:  white;
+    -fx-text-fill: #26C485; 
+ }
+
+ .button-filter{
+    -fx-background-radius: 0;
+    -fx-background-color: #26C485;
+    -fx-text-fill: white; 
+    -fx-alignment: CENTER;
+ }
+
+ .button-filter:hover{
+    -fx-background-color:  white;
+    -fx-border-color: white;
+    -fx-text-fill: #26C485; 
+    -fx-border-color: #26C485;
+ }
+
+ .button-filter:selected{
+    -fx-background-color:  white;
+    -fx-text-fill: #26C485; 
+    -fx-border-color: #26C485;
+ }
+
+ .side-bar{
+    -fx-background-color: #26C485;
+    -fx-text-fill: white; 
+ }
+
+ .center-panel{
+    -fx-background-color: #F3F6F8;
+    -fx-border-color: #26C485;
+ }
+
+ .progress-bar{
+    -fx-background-color: #26C485;
+ }
+
+ .task-lists{
+    -fx-background-color: white;
+ }
+
+ .task{
+    -fx-background-color: F3F6F8;
+    -fx-border-color: #26C485;
+ }
