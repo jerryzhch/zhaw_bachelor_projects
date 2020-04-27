@@ -18,21 +18,21 @@ public class UserModel {
     private final SimpleStringProperty lastName;
     private final SimpleStringProperty phone;
     private final SimpleStringProperty email;
-    private final SimpleListProperty<PrivilegeModel> privileges;
     private final SimpleObjectProperty<WalletModel> wallet;
+    private final SimpleListProperty<PrivilegeModel> privileges;
     private final SimpleObjectProperty<BigDecimal> experiencePoints;
     private final SimpleListProperty<BigDecimal> currentTasks;
 
 
-    public UserModel(SimpleObjectProperty<BigDecimal> userId, SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleListProperty<PrivilegeModel> privileges, SimpleObjectProperty<WalletModel> wallet, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleListProperty<BigDecimal> currentTasks) {
+    public UserModel(SimpleObjectProperty<BigDecimal> userId, SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleObjectProperty<WalletModel> wallet, SimpleListProperty<PrivilegeModel> privileges, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleListProperty<BigDecimal> currentTasks) {
         this.userId = userId;
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
         this.email = email;
-        this.privileges = privileges;
         this.wallet = wallet;
+        this.privileges = privileges;
         this.experiencePoints = experiencePoints;
         this.currentTasks = currentTasks;
     }
@@ -117,14 +117,6 @@ public class UserModel {
         return privileges;
     }
 
-    public WalletModel getWallet() {
-        return wallet.get();
-    }
-
-    public SimpleObjectProperty<WalletModel> walletProperty() {
-        return wallet;
-    }
-
     public BigDecimal getExperiencePoints() {
         return experiencePoints.get();
     }
@@ -148,5 +140,13 @@ public class UserModel {
 
     public SimpleListProperty<BigDecimal> currentTasksProperty() {
         return currentTasks;
+    }
+
+    public WalletModel getWallet() {
+        return wallet.get();
+    }
+
+    public SimpleObjectProperty<WalletModel> walletProperty() {
+        return wallet;
     }
 }
