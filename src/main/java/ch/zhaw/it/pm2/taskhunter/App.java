@@ -3,6 +3,8 @@
  */
 package ch.zhaw.it.pm2.taskhunter;
 
+import com.google.gson.Gson;
+
 public class App {
     public String getGreeting() {
         return "Hello world.";
