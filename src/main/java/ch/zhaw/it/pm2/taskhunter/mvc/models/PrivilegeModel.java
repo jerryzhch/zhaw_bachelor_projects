@@ -1,4 +1,40 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
-public class Privilege {
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.StringProperty;
+
+import java.math.BigDecimal;
+
+/**
+ * Author: Luca Tirabassi (tirabluc)
+ * Privilege model representing the Privilege Object from the backend.
+ */
+public class PrivilegeModel {
+
+    private SimpleObjectProperty<BigDecimal> privilegeId;
+    private StringProperty privilegeName;
+    public PrivilegeModel(SimpleObjectProperty<BigDecimal> privilegeId, StringProperty privilegeName) {
+        this.privilegeId = privilegeId;
+        this.privilegeName = privilegeName;
+    }
+
+    public String getPrivilegeName() {
+        return privilegeName.get();
+    }
+
+    public StringProperty privilegeNameProperty() {
+        return privilegeName;
+    }
+
+    public void setPrivilegeName(String privilegeName) {
+        this.privilegeName.set(privilegeName);
+    }
+
+    public BigDecimal getPrivilegeId() {
+        return privilegeId.get();
+    }
+
+    public SimpleObjectProperty<BigDecimal> privilegeIdProperty() {
+        return privilegeId;
+    }
 }
