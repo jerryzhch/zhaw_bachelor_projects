@@ -1,6 +1,8 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
+import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.collections.ObservableList;
 
 import java.math.BigDecimal;
 
@@ -10,19 +12,11 @@ import java.math.BigDecimal;
  */
 public class WalletModel {
     private final SimpleObjectProperty<BigDecimal> walletId;
-    private final SimpleObjectProperty<BigDecimal> balance;
+    private final SimpleListProperty<BalanceModel> balances;
 
-    public WalletModel(SimpleObjectProperty<BigDecimal> walletId, SimpleObjectProperty<BigDecimal> balance) {
+    public WalletModel(SimpleObjectProperty<BigDecimal> walletId, SimpleListProperty<BalanceModel> balances) {
         this.walletId = walletId;
-        this.balance = balance;
-    }
-
-    public BigDecimal getBalance() {
-        return balance.get();
-    }
-
-    public SimpleObjectProperty<BigDecimal> balanceProperty() {
-        return balance;
+        this.balances = balances;
     }
 
     public BigDecimal getWalletId() {
@@ -33,12 +27,11 @@ public class WalletModel {
         return walletId;
     }
 
-    /**
-     * Add amount to current balance.
-     *
-     * @param amount amount to be added
-     */
-    public void addAmount(BigDecimal amount) {
-        balance.get().add(amount);
+    public ObservableList<BalanceModel> getBalances() {
+        return balances.get();
+    }
+
+    public SimpleListProperty<BalanceModel> balancesProperty() {
+        return balances;
     }
 }
