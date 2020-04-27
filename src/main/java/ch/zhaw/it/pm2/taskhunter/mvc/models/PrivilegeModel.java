@@ -11,8 +11,9 @@ import java.math.BigDecimal;
  */
 public class PrivilegeModel {
 
-    private SimpleObjectProperty<BigDecimal> privilegeId;
-    private StringProperty privilegeName;
+    private final SimpleObjectProperty<BigDecimal> privilegeId;
+    private final StringProperty privilegeName;
+
     public PrivilegeModel(SimpleObjectProperty<BigDecimal> privilegeId, StringProperty privilegeName) {
         this.privilegeId = privilegeId;
         this.privilegeName = privilegeName;
@@ -22,12 +23,12 @@ public class PrivilegeModel {
         return privilegeName.get();
     }
 
-    public StringProperty privilegeNameProperty() {
-        return privilegeName;
-    }
-
     public void setPrivilegeName(String privilegeName) {
         this.privilegeName.set(privilegeName);
+    }
+
+    public StringProperty privilegeNameProperty() {
+        return privilegeName;
     }
 
     public BigDecimal getPrivilegeId() {
