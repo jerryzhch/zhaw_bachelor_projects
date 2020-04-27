@@ -9,8 +9,8 @@ import java.math.BigDecimal;
  * WalletModel and wallet class Object representing the user's wallet.
  */
 public class WalletModel {
-    private SimpleObjectProperty<BigDecimal> walletId;
-    private SimpleObjectProperty<BigDecimal> balance;
+    private final SimpleObjectProperty<BigDecimal> walletId;
+    private final SimpleObjectProperty<BigDecimal> balance;
 
     public WalletModel(SimpleObjectProperty<BigDecimal> walletId, SimpleObjectProperty<BigDecimal> balance) {
         this.walletId = walletId;
@@ -25,15 +25,20 @@ public class WalletModel {
         return balance;
     }
 
-    public void setBalance(BigDecimal balance) {
-        this.balance.set(balance);
-    }
-
     public BigDecimal getWalletId() {
         return walletId.get();
     }
 
     public SimpleObjectProperty<BigDecimal> walletIdProperty() {
         return walletId;
+    }
+
+    /**
+     * Add amount to current balance.
+     *
+     * @param amount amount to be added
+     */
+    public void addAmount(BigDecimal amount) {
+        balance.get().add(amount);
     }
 }
