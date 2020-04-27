@@ -12,17 +12,19 @@ import java.math.BigDecimal;
  * UserModel class represents the User from the backend.
  */
 public class UserModel {
-    private SimpleObjectProperty<BigDecimal> userId;
-    private SimpleStringProperty username;
-    private SimpleStringProperty firstName;
-    private SimpleStringProperty lastName;
-    private SimpleStringProperty phone;
-    private SimpleStringProperty email;
-    private SimpleListProperty<PrivilegeModel> privileges;
-    private SimpleObjectProperty<WalletModel> wallet;
+    private final SimpleObjectProperty<BigDecimal> userId;
+    private final SimpleStringProperty username;
+    private final SimpleStringProperty firstName;
+    private final SimpleStringProperty lastName;
+    private final SimpleStringProperty phone;
+    private final SimpleStringProperty email;
+    private final SimpleListProperty<PrivilegeModel> privileges;
+    private final SimpleObjectProperty<WalletModel> wallet;
+    private final SimpleObjectProperty<BigDecimal> experiencePoints;
+    private final SimpleListProperty<BigDecimal> currentTasks;
 
 
-    public UserModel(SimpleObjectProperty<BigDecimal> userId, SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleListProperty<PrivilegeModel> privileges, SimpleObjectProperty<WalletModel> wallet) {
+    public UserModel(SimpleObjectProperty<BigDecimal> userId, SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleListProperty<PrivilegeModel> privileges, SimpleObjectProperty<WalletModel> wallet, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleListProperty<BigDecimal> currentTasks) {
         this.userId = userId;
         this.username = username;
         this.firstName = firstName;
@@ -31,6 +33,8 @@ public class UserModel {
         this.email = email;
         this.privileges = privileges;
         this.wallet = wallet;
+        this.experiencePoints = experiencePoints;
+        this.currentTasks = currentTasks;
     }
 
     public BigDecimal getUserId() {
@@ -45,72 +49,72 @@ public class UserModel {
         return username.get();
     }
 
-    public SimpleStringProperty usernameProperty() {
-        return username;
-    }
-
     public void setUsername(String username) {
         this.username.set(username);
+    }
+
+    public SimpleStringProperty usernameProperty() {
+        return username;
     }
 
     public String getFirstName() {
         return firstName.get();
     }
 
-    public SimpleStringProperty firstNameProperty() {
-        return firstName;
-    }
-
     public void setFirstName(String firstName) {
         this.firstName.set(firstName);
+    }
+
+    public SimpleStringProperty firstNameProperty() {
+        return firstName;
     }
 
     public String getLastName() {
         return lastName.get();
     }
 
-    public SimpleStringProperty lastNameProperty() {
-        return lastName;
-    }
-
     public void setLastName(String lastName) {
         this.lastName.set(lastName);
+    }
+
+    public SimpleStringProperty lastNameProperty() {
+        return lastName;
     }
 
     public String getPhone() {
         return phone.get();
     }
 
-    public SimpleStringProperty phoneProperty() {
-        return phone;
-    }
-
     public void setPhone(String phone) {
         this.phone.set(phone);
+    }
+
+    public SimpleStringProperty phoneProperty() {
+        return phone;
     }
 
     public String getEmail() {
         return email.get();
     }
 
-    public SimpleStringProperty emailProperty() {
-        return email;
-    }
-
     public void setEmail(String email) {
         this.email.set(email);
+    }
+
+    public SimpleStringProperty emailProperty() {
+        return email;
     }
 
     public ObservableList<PrivilegeModel> getPrivileges() {
         return privileges.get();
     }
 
-    public SimpleListProperty<PrivilegeModel> privilegesProperty() {
-        return privileges;
-    }
-
     public void setPrivileges(ObservableList<PrivilegeModel> privileges) {
         this.privileges.set(privileges);
+    }
+
+    public SimpleListProperty<PrivilegeModel> privilegesProperty() {
+        return privileges;
     }
 
     public WalletModel getWallet() {
@@ -119,5 +123,30 @@ public class UserModel {
 
     public SimpleObjectProperty<WalletModel> walletProperty() {
         return wallet;
+    }
+
+    public BigDecimal getExperiencePoints() {
+        return experiencePoints.get();
+    }
+
+    public SimpleObjectProperty<BigDecimal> experiencePointsProperty() {
+        return experiencePoints;
+    }
+
+    /**
+     * Adds experience points to the current experience balance.
+     *
+     * @param experience to be added
+     */
+    public void addExperience(BigDecimal experience) {
+        this.experiencePoints.get().add(experience);
+    }
+
+    public ObservableList<BigDecimal> getCurrentTasks() {
+        return currentTasks.get();
+    }
+
+    public SimpleListProperty<BigDecimal> currentTasksProperty() {
+        return currentTasks;
     }
 }
