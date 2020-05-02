@@ -16,7 +16,10 @@ public class GuiHandler {
         controller = contr;
     }
 
-    public void makeTask(String title, int point, String description){
+    public void makeTask(){
+        String title = controller.new_task_title.getText();
+        int points =  Integer.parseInt(controller.new_task_points.getText());
+        String description = controller.new_task_description.getText(); 
 
         if (description.length() > 60) {description = description.substring(0, 60);}
         description = description.substring(0, 29) + "\n" + description.substring(29);
@@ -35,7 +38,7 @@ public class GuiHandler {
         Text pointsText = new Text();
         newTask.getChildren().add(pointsText);
         pointsText.getStyleClass().add("large-text-tasks");
-        pointsText.setText("POINTS: " + point);
+        pointsText.setText("POINTS: " + points);
 
         Text descriptionTitle = new Text();
         newTask.getChildren().add(descriptionTitle);

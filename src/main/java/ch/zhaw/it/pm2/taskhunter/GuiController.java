@@ -94,7 +94,6 @@ public class GuiController {
             main_page.setPrefWidth(width);
         };
 
-
         @FXML
         public VBox toDoBox;
 
@@ -105,21 +104,6 @@ public class GuiController {
         public VBox doneBox;
 
         @FXML
-        public void addToDo(Pane task){
-            toDoBox.getChildren().add(task);
-        }
-
-        @FXML
-        public void addInProgress(Pane task){
-            inProgressBox.getChildren().add(task);
-        }
-
-        @FXML
-        public void addDone(Pane task){
-            doneBox.getChildren().add(task);
-        }
-
-        @FXML
         private ToggleButton filterAll;
 
         @FXML
@@ -128,7 +112,24 @@ public class GuiController {
         @FXML
         public void clickedBack(){
 
+        }
+
+        @FXML
+        public TextField new_task_title;
+        @FXML
+        public TextField new_task_points;
+        @FXML
+        public TextField new_task_description;
+        @FXML
+        public TextField new_task_skills;
+
+        @FXML
+        private Button create_task;
+
+        @FXML
+        public void createTask(){
+
             GuiHandler handler = new GuiHandler();
-            handler.makeTask("TEST", 15, "long text to smilulate a task description used ");
+            handler.makeTask();
         }
 }
