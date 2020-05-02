@@ -33,6 +33,8 @@ public class App extends Application {
 		try {
 			FXMLLoader loader = new FXMLLoader(getClass().getResource("TaskHunterView.fxml"));
 			Pane rootPane = loader.load();
+			GuiController controller = 	loader.<GuiController>getController();
+			GuiHandler.setController(controller);
 			
 			Scene scene = new Scene(rootPane);
 			primaryStage.setScene(scene);

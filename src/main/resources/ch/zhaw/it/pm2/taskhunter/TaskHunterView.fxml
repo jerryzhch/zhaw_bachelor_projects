@@ -15,8 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<Pane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<Pane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.it.pm2.taskhunter.GuiController">
    <children>
       <HBox fillHeight="false" maxHeight="400.0" maxWidth="661.0" minHeight="400.0" minWidth="661.0" prefHeight="400.0" prefWidth="661.0">
          <children>
@@ -43,7 +42,7 @@
                   </Pane>
                   <Pane prefHeight="65.0" prefWidth="127.0">
                      <children>
-                        <Button fx:id="main_button" layoutY="14.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="123.0" styleClass="button-side" stylesheets="@css/stylesheet.css" text="TASKS" textAlignment="CENTER">
+                        <Button fx:id="main_button" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#show_main" prefHeight="25.0" prefWidth="123.0" styleClass="button-side" stylesheets="@css/stylesheet.css" text="TASKS" textAlignment="CENTER">
                            <font>
                               <Font name="Segoe UI Historic" size="12.0" />
                            </font>
@@ -51,7 +50,7 @@
                               <Insets />
                            </opaqueInsets>
                         </Button>
-                        <Button fx:id="leader_button" contentDisplay="CENTER" layoutY="38.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="123.0" styleClass="button-side" stylesheets="@css/stylesheet.css" text="LEADERBOARD" textAlignment="CENTER">
+                        <Button fx:id="leader_button" contentDisplay="CENTER" layoutY="38.0" mnemonicParsing="false" onMouseClicked="#show_leader" prefHeight="25.0" prefWidth="123.0" styleClass="button-side" stylesheets="@css/stylesheet.css" text="LEADERBOARD" textAlignment="CENTER">
                            <font>
                               <Font name="Segoe UI Historic" size="12.0" />
                            </font>
@@ -63,7 +62,7 @@
                   </Pane>
                   <Pane prefHeight="117.0" prefWidth="129.0">
                      <children>
-                        <Button fx:id="profile_button" contentDisplay="CENTER" layoutX="1.0" layoutY="46.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="123.0" stylesheets="@css/stylesheet.css" text="PROFILE" textAlignment="CENTER">
+                        <Button fx:id="profile_button" contentDisplay="CENTER" layoutX="1.0" layoutY="46.0" mnemonicParsing="false" onMouseClicked="#show_profile" prefHeight="25.0" prefWidth="123.0" stylesheets="@css/stylesheet.css" text="PROFILE" textAlignment="CENTER">
                            <font>
                               <Font name="Segoe UI Historic" size="12.0" />
                            </font>
@@ -72,7 +71,7 @@
                               <String fx:value="button-side" />
                            </styleClass>
                         </Button>
-                        <Button fx:id="tasks_button" contentDisplay="CENTER" layoutX="1.0" layoutY="21.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="123.0" stylesheets="@css/stylesheet.css" text="CREATE TASKS" textAlignment="CENTER">
+                        <Button fx:id="new_tasks_button" contentDisplay="CENTER" layoutX="1.0" layoutY="21.0" mnemonicParsing="false" onMouseClicked="#show_new_tasks" prefHeight="25.0" prefWidth="123.0" stylesheets="@css/stylesheet.css" text="CREATE TASKS" textAlignment="CENTER">
                            <font>
                               <Font name="Segoe UI Historic" size="12.0" />
                            </font>
@@ -88,7 +87,7 @@
                   </Pane>
                   <Pane prefHeight="115.0" prefWidth="125.0">
                      <children>
-                        <Button contentDisplay="CENTER" mnemonicParsing="false" prefHeight="27.0" prefWidth="123.0" styleClass="button-side" stylesheets="@css/stylesheet.css" text="BACK" textAlignment="CENTER">
+                        <Button fx:id="back_button" contentDisplay="CENTER" mnemonicParsing="false" onMouseClicked="#clickedBack" prefHeight="27.0" prefWidth="123.0" styleClass="button-side" stylesheets="@css/stylesheet.css" text="BACK" textAlignment="CENTER">
                            <font>
                               <Font name="Segoe UI Historic" size="12.0" />
                            </font>
@@ -119,100 +118,48 @@
                                     <Font name="Segoe UI Historic" size="11.0" />
                                  </font>
                               </Text>
-                              <Text layoutX="113.0" layoutY="21.0" strokeType="OUTSIDE" strokeWidth="0.0" text="145/170" wrappingWidth="79.0">
+                              <Text fx:id="progress_text" layoutX="113.0" layoutY="21.0" strokeType="OUTSIDE" strokeWidth="0.0" text="145/170" wrappingWidth="79.0">
                                  <font>
                                     <Font name="System Bold" size="11.0" />
                                  </font>
                               </Text>
                               <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fbfdff" height="26.0" layoutX="14.0" layoutY="29.0" stroke="#26c485f7" strokeType="INSIDE" width="494.0" />
-                              <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#26c485" height="25.0" layoutX="14.0" layoutY="30.0" stroke="#26c485f7" strokeType="INSIDE" styleClass="progress-bar" width="353.0" />
+                              <Rectangle fx:id="progress_bar" arcHeight="5.0" arcWidth="5.0" fill="#26c485" height="25.0" layoutX="14.0" layoutY="30.0" stroke="#26c485f7" strokeType="INSIDE" styleClass="progress-bar" width="353.0" />
                            </children>
                         </Pane>
                         <Pane prefHeight="35.0" prefWidth="471.0">
                            <children>
                               <ToggleButton layoutX="424.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="85.0" styleClass="button-filter" stylesheets="@css/stylesheet.css" text="All Tasks" />
-                              <ToggleButton layoutX="328.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="85.0" styleClass="button-filter" stylesheets="@css/stylesheet.css" text="My Tasks" />
+                              <ToggleButton fx:id="filterUser" layoutX="328.0" layoutY="5.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="85.0" styleClass="button-filter" stylesheets="@css/stylesheet.css" text="My Tasks" />
                            </children>
                         </Pane>
                         <Pane prefHeight="288.0" prefWidth="471.0">
                            <children>
                               <ScrollPane hbarPolicy="NEVER" layoutX="14.0" layoutY="43.0" prefHeight="231.0" prefWidth="155.0" style="-fx-background-color: white;" styleClass="task-lists" stylesheets="@css/stylesheet.css" vbarPolicy="ALWAYS">
                                  <content>
-                                    <VBox prefHeight="259.0" prefWidth="141.0">
-                                       <children>
-                                          <Pane prefHeight="95.0" prefWidth="134.0" styleClass="task" stylesheets="@css/stylesheet.css">
-                                             <children>
-                                                <Text layoutX="5.0" layoutY="43.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum" wrappingWidth="129.47002601623524">
-                                                   <font>
-                                                      <Font name="Segoe UI Historic" size="8.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text layoutX="6.0" layoutY="13.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TASKNAME" wrappingWidth="66.33331298828125">
-                                                   <font>
-                                                      <Font name="Segoe UI Black" size="11.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text layoutX="87.0" layoutY="14.0" strokeType="OUTSIDE" strokeWidth="0.0" text="POINTS" wrappingWidth="46.33331298828125">
-                                                   <font>
-                                                      <Font name="Segoe UI Black" size="11.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text layoutX="7.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Description">
-                                                   <font>
-                                                      <Font name="Segoe UI Historic" size="10.0" />
-                                                   </font>
-                                                </Text>
-                                                <Button layoutX="39.0" layoutY="68.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="57.0" styleClass="button-task" stylesheets="@css/stylesheet.css" text="ACCEPT">
-                                                   <font>
-                                                      <Font size="8.0" />
-                                                   </font>
-                                                </Button>
-                                             </children>
-                                             <VBox.margin>
-                                                <Insets top="3.0" />
-                                             </VBox.margin>
-                                          </Pane>
-                                          <Pane prefHeight="95.0" prefWidth="134.0" styleClass="task" stylesheets="@css/stylesheet.css">
-                                             <children>
-                                                <Text layoutX="4.0" layoutY="45.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Lorem ipsum lorem ipsum lorem ipsum lorem ipsum lorem ipsum" wrappingWidth="123.33333333333337">
-                                                   <font>
-                                                      <Font name="Segoe UI Historic" size="8.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text layoutX="6.0" layoutY="13.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TASKNAME" wrappingWidth="66.33331298828125">
-                                                   <font>
-                                                      <Font name="Segoe UI Black" size="11.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text layoutX="87.0" layoutY="14.0" strokeType="OUTSIDE" strokeWidth="0.0" text="POINTS" wrappingWidth="46.33331298828125">
-                                                   <font>
-                                                      <Font name="Segoe UI Black" size="11.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text layoutX="4.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Description">
-                                                   <font>
-                                                      <Font name="Segoe UI Historic" size="10.0" />
-                                                   </font>
-                                                </Text>
-                                                <Button layoutX="39.0" layoutY="68.0" mnemonicParsing="false" prefHeight="18.0" prefWidth="57.0" styleClass="button-task" stylesheets="@css/stylesheet.css" text="ACCEPT">
-                                                   <font>
-                                                      <Font size="8.0" />
-                                                   </font>
-                                                </Button>
-                                             </children>
-                                             <VBox.margin>
-                                                <Insets top="3.0" />
-                                             </VBox.margin>
-                                          </Pane>
-                                       </children>
+                                    <VBox fx:id="toDoBox" prefHeight="259.0" prefWidth="141.0">
                                        <padding>
                                           <Insets left="4.0" right="3.0" top="4.0" />
                                        </padding>
                                     </VBox>
                                  </content>
                               </ScrollPane>
-                              <ScrollPane layoutX="178.0" layoutY="43.0" prefHeight="231.0" prefWidth="155.0" styleClass="task-lists" stylesheets="@css/stylesheet.css" vbarPolicy="ALWAYS" />
-                              <ScrollPane layoutX="354.0" layoutY="43.0" prefHeight="231.0" prefWidth="155.0" styleClass="task-lists" stylesheets="@css/stylesheet.css" vbarPolicy="ALWAYS" />
+                              <ScrollPane layoutX="178.0" layoutY="43.0" prefHeight="231.0" prefWidth="155.0" styleClass="task-lists" stylesheets="@css/stylesheet.css" vbarPolicy="ALWAYS">
+                                 <content>
+                                    <VBox fx:id="inProgressBox" prefHeight="259.0" prefWidth="141.0">
+                                       <padding>
+                                          <Insets left="4.0" right="3.0" top="4.0" />
+                                       </padding>
+                                    </VBox>
+                                 </content></ScrollPane>
+                              <ScrollPane layoutX="354.0" layoutY="43.0" prefHeight="231.0" prefWidth="155.0" styleClass="task-lists" stylesheets="@css/stylesheet.css" vbarPolicy="ALWAYS">
+                                 <content>
+                                    <VBox fx:id="doneBox" prefHeight="259.0" prefWidth="141.0">
+                                       <padding>
+                                          <Insets left="4.0" right="3.0" top="4.0" />
+                                       </padding>
+                                    </VBox>
+                                 </content></ScrollPane>
                               <Text fill="#757575" layoutX="21.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TO DO" textAlignment="CENTER" wrappingWidth="129.47002601623535">
                                  <font>
                                     <Font name="Segoe UI Black" size="18.0" />
@@ -338,7 +285,7 @@
                         </Pane>
                      </children>
                   </VBox>
-                  <VBox fx:id="tasks_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@css/stylesheet.css" visible="false">
+                  <VBox fx:id="new_tasks_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@css/stylesheet.css" visible="false">
                      <children>
                         <Pane prefHeight="62.0" prefWidth="527.0">
                            <children>
@@ -411,7 +358,7 @@
                         </Pane>
                      </children>
                   </VBox>
-                  <VBox fx:id="skills_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@css/stylesheet.css" visible="false">
+                  <VBox fx:id="profile_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@css/stylesheet.css" visible="false">
                      <children>
                         <Pane prefHeight="62.0" prefWidth="527.0">
                            <children>

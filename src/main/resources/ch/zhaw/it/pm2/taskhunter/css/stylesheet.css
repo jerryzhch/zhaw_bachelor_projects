@@ -64,3 +64,13 @@
     -fx-background-color: F3F6F8;
     -fx-border-color: #26C485;
  }
+
+ .large-text-tasks{
+   -fx-font-size: 11px;
+   -fx-font-family: "Segoe UI Black";
+}
+
+.small-text-tasks{
+   -fx-font-size: 9px;
+   -fx-font-family: "Segoe UI Historic";
+}
