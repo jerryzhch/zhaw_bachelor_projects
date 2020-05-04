@@ -18,78 +18,115 @@ public class GuiHandler {
 
     public void makeTask(){
         String title = controller.new_task_title.getText();
-        int points =  Integer.parseInt(controller.new_task_points.getText());
+        String pointsString =  controller.new_task_points.getText();
         String description = controller.new_task_description.getText(); 
 
-        if (description.length() > 60) {description = description.substring(0, 60);}
-        description = description.substring(0, 29) + "\n" + description.substring(29);
+        String verify = verifyInputs(title, pointsString, description);
 
-        Pane newTask = new Pane();
-        newTask.setPrefSize(134.0, 95.0);
-        newTask.getStylesheets().add(getClass().getResource("css/stylesheet.css").toExternalForm());
-        newTask.getStyleClass().add("task");
-        newTask.setId(title);
+        if (verify.equals("ok")){
+
+            if (description.length() > 29) {
+                description = description.substring(0, 29) + "- \n" + description.substring(29);
+            }
+
+            int points = Integer.parseInt(pointsString);
+
+            Pane newTask = new Pane();
+            newTask.setPrefSize(134.0, 95.0);
+            newTask.getStylesheets().add(getClass().getResource("css/stylesheet.css").toExternalForm());
+            newTask.getStyleClass().add("task");
+            newTask.setId(title);
+            
+            Text titleText = new Text();
+            newTask.getChildren().add(titleText);
+            titleText.getStyleClass().add("large-text-tasks");
+            titleText.setText(title);
+
+            Text pointsText = new Text();
+            newTask.getChildren().add(pointsText);
+            pointsText.getStyleClass().add("large-text-tasks");
+            pointsText.setText("POINTS: " + points);
+
+            Text descriptionTitle = new Text();
+            newTask.getChildren().add(descriptionTitle);
+            descriptionTitle.setText("DESCRIPTION:");
+            descriptionTitle.getStyleClass().add("small-text-tasks");
+
+            Text descriptionBody = new Text();
+            descriptionBody.setText(description);
+            newTask.getChildren().add(descriptionBody);
+            descriptionBody.getStyleClass().add("small-text-tasks");
+
+            Button accept = new Button();
+            newTask.getChildren().add(accept);
+            accept.setId(title+"_button");
+            accept.setText("ACCEPT");
+            accept.setPrefSize(57, 18);
+            accept.getStylesheets().add(getClass().getResource("css/stylesheet.css").toExternalForm());
+            accept.getStyleClass().add("button-task");
+            accept.getStyleClass().add("small-text-tasks");
+            accept.setOnMouseClicked(
+                new EventHandler<MouseEvent>() { 
+                    @Override 
+                    public void handle(MouseEvent e) { 
+                        moveToInProgress(newTask);
+                    } 
+                }  
+            );
+
+
+            titleText.setLayoutX(6);
+            titleText.setLayoutY(13);
+
+            pointsText.setLayoutX(50);
+            pointsText.setLayoutY(13);
+
+            descriptionTitle.setLayoutX(6);
+            descriptionTitle.setLayoutY(32);
+
+            descriptionBody.setLayoutX(6);
+            descriptionBody.setLayoutY(43);
+
+            accept.setLayoutX(39);
+            accept.setLayoutY(60);
+
+            controller.toDoBox.getChildren().add(newTask);
+            controller.toDoBox.setPrefHeight(controller.toDoBox.getChildren().size() * 95.0 );
+            
+            newTask.setLayoutY(newTask.getLayoutY() + 10);
+        }else{
+            //show on gui
+            System.out.println(verify);
+        }
+
+    }
+
+    private String verifyInputs(String title, String points, String description){
         
-        Text titleText = new Text();
-        newTask.getChildren().add(titleText);
-        titleText.getStyleClass().add("large-text-tasks");
-        titleText.setText(title);
+        if (title == null || title.length() <= 0) {
+            return "Title can not be null or empty";
+        }
 
-        Text pointsText = new Text();
-        newTask.getChildren().add(pointsText);
-        pointsText.getStyleClass().add("large-text-tasks");
-        pointsText.setText("POINTS: " + points);
+        int strLen = title.length();
+        for (int i = 0; i < strLen; i++) {
+            if (Character.isWhitespace(title.charAt(i))) {
+                return "Title can contain whitespaces";
+            }
+        }
 
-        Text descriptionTitle = new Text();
-        newTask.getChildren().add(descriptionTitle);
-        descriptionTitle.setText("DESCRIPTION:");
-        descriptionTitle.getStyleClass().add("small-text-tasks");
+        try{
+            Integer.parseInt(points);
+        }catch(Exception e) {
+            return "Points needs to be a number";
+        }
 
-        Text descriptionBody = new Text();
-        descriptionBody.setText(description);
-        newTask.getChildren().add(descriptionBody);
-        descriptionBody.getStyleClass().add("small-text-tasks");
+        if (description == null || description.length() <= 0) {
+            return "Description can not be null or empty";
+        }
 
-        Button accept = new Button();
-        newTask.getChildren().add(accept);
-        accept.setId(title+"_button");
-        accept.setText("ACCEPT");
-        accept.setPrefSize(57, 18);
-        accept.getStylesheets().add(getClass().getResource("css/stylesheet.css").toExternalForm());
-        accept.getStyleClass().add("button-task");
-        accept.getStyleClass().add("small-text-tasks");
-        accept.setOnMouseClicked(
-            new EventHandler<MouseEvent>() { 
-                @Override 
-                public void handle(MouseEvent e) { 
-                    moveToInProgress(newTask);
-                } 
-            }  
-        );
-
-
-        titleText.setLayoutX(6);
-        titleText.setLayoutY(13);
-
-        pointsText.setLayoutX(50);
-        pointsText.setLayoutY(13);
-
-        descriptionTitle.setLayoutX(6);
-        descriptionTitle.setLayoutY(32);
-
-        descriptionBody.setLayoutX(6);
-        descriptionBody.setLayoutY(43);
-
-        accept.setLayoutX(39);
-        accept.setLayoutY(60);
-
-        controller.toDoBox.getChildren().add(newTask);
-        controller.toDoBox.setPrefHeight(controller.toDoBox.getChildren().size() * 95.0 );
+        if (description.length() > 60) {return "Description must be below 60 Charachters";}
         
-        newTask.setLayoutY(newTask.getLayoutY() + 10);
-
-        //return newTask;
-
+        return "ok";
     }
 
     private void moveToInProgress(Pane task){
