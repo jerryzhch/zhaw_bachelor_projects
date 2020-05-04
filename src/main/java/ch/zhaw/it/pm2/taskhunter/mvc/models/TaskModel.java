@@ -1,5 +1,8 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
+import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
+import ch.zhaw.it.pm2.taskhunter.enums.SkillType;
+import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import javafx.beans.property.ListProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -20,25 +23,14 @@ public class TaskModel {
     private final SimpleObjectProperty<BigDecimal> taskId;
     private final SimpleStringProperty taskDescription;
     private final SimpleObjectProperty<BigDecimal> taskPoints;
-    private final SimpleObjectProperty<TaskCategory> taskCategory;
-    private final ListProperty<Role> taskRoleRequirements;
-    private final ListProperty<Skill> taskSkillRequirements;
+    private final SimpleObjectProperty<TaskTypes> taskCategory;
+    private final ListProperty<RoleTypes> taskRoleRequirements;
+    private final ListProperty<SkillType> taskSkillRequirements;
     private final SimpleBooleanProperty taskOccupied;
     private final SimpleObjectProperty<User> taskOccupiedBy;
     private final SimpleStringProperty taskActionButtonText;
 
-    // TODO: Temporary solution, should be refactored/replaced into separate file
-    public enum TaskCategory {
-        TODO, IN_PROGRESS, REVIEW, DONE
-    }
-    public enum Skill {
-        JAVA, DOT_NET, AZURE, UX, BIG_DATA
-    }
-    public enum Role {
-        DEV, ANALYST, UX
-    }
-
-    public TaskModel(SimpleStringProperty taskName, SimpleObjectProperty<BigDecimal> taskId, SimpleStringProperty taskDescription, SimpleObjectProperty<BigDecimal> taskPoints, SimpleObjectProperty<TaskCategory> taskCategory, ListProperty<Role> taskRoleRequirements, ListProperty<Skill> taskSkillRequirements, SimpleBooleanProperty taskOccupied, SimpleObjectProperty<User> taskOccupiedBy, SimpleStringProperty taskActionButtonText) {
+    public TaskModel(SimpleStringProperty taskName, SimpleObjectProperty<BigDecimal> taskId, SimpleStringProperty taskDescription, SimpleObjectProperty<BigDecimal> taskPoints, SimpleObjectProperty<TaskTypes> taskCategory, ListProperty<RoleTypes> taskRoleRequirements, ListProperty<SkillType> taskSkillRequirements, SimpleBooleanProperty taskOccupied, SimpleObjectProperty<User> taskOccupiedBy, SimpleStringProperty taskActionButtonText) {
         this.taskName = taskName;
         this.taskId = taskId;
         this.taskDescription = taskDescription;
@@ -69,15 +61,16 @@ public class TaskModel {
     public BigDecimal getTaskPoints() {
         return taskPoints.get();
     }
-    public TaskCategory getTaskCategory() {
+
+    public TaskTypes getTaskCategory() {
         return taskCategory.get();
     }
 
-    public ObservableList<Role> getTaskRoleRequirements() {
+    public ObservableList<RoleTypes> getTaskRoleRequirements() {
         return taskRoleRequirements.get();
     }
 
-    public ObservableList<Skill> getTaskSkillRequirements() {
+    public ObservableList<SkillType> getTaskSkillRequirements() {
         return taskSkillRequirements.get();
     }
 
@@ -112,15 +105,15 @@ public class TaskModel {
         this.taskPoints.set(taskPoints);
     }
 
-    public void setTaskCategory(TaskCategory taskCategory) {
+    public void setTaskCategory(TaskTypes taskCategory) {
         this.taskCategory.set(taskCategory);
     }
 
-    public void setTaskRoleRequirements(ObservableList<Role> taskRoleRequirements) {
+    public void setTaskRoleRequirements(ObservableList<RoleTypes> taskRoleRequirements) {
         this.taskRoleRequirements.set(taskRoleRequirements);
     }
 
-    public void setTaskSkillRequirements(ObservableList<Skill> taskSkillRequirements) {
+    public void setTaskSkillRequirements(ObservableList<SkillType> taskSkillRequirements) {
         this.taskSkillRequirements.set(taskSkillRequirements);
     }
 
@@ -140,11 +133,11 @@ public class TaskModel {
     /**
      * the methods to add one skill/role to dedicated list
      */
-    public void addTaskRoleRequirement(Role taskRoleRequirement) {
+    public void addTaskRoleRequirement(RoleTypes taskRoleRequirement) {
         this.taskRoleRequirements.add(taskRoleRequirement);
     }
 
-    public void addTaskSkillRequirement(Skill taskSkillRequirement) {
+    public void addTaskSkillRequirement(SkillType taskSkillRequirement) {
         this.taskSkillRequirements.add(taskSkillRequirement);
     }
 }
