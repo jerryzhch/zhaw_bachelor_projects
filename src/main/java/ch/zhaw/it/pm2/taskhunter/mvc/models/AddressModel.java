@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 
 /**
- * author: Tirabassi, Luca (tirabluc)
+ * @author: Tirabassi, Luca (tirabluc)
  * AddressModel representing the Adress.
  */
 public class AddressModel {

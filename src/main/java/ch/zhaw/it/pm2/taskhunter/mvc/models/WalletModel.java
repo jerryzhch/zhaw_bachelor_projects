@@ -7,7 +7,7 @@ import javafx.collections.ObservableList;
 import java.math.BigDecimal;
 
 /**
- * author: Tirabassi, Luca (tirabluc)
+ * @author: Tirabassi, Luca (tirabluc)
  * WalletModel and wallet class Object representing the user's wallet.
  */
 public class WalletModel {

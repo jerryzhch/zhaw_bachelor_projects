@@ -8,7 +8,7 @@ import javafx.collections.ObservableList;
 import java.math.BigDecimal;
 
 /**
- * author: Tirabassi, Luca (tirabluc)
+ * @author: Tirabassi, Luca (tirabluc)
  * UserModel class represents the User from the backend.
  */
 public class UserModel {

@@ -6,7 +6,7 @@ import javafx.beans.property.StringProperty;
 import java.math.BigDecimal;
 
 /**
- * author: Tirabassi, Luca (tirabluc)
+ * @author: Tirabassi, Luca (tirabluc)
  * Privilege model representing the Privilege Object from the backend.
  */
 public class PrivilegeModel {

@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 
 /**
  * OrganizationModel representing the organization.
- * author: Tirabassi, Luca (tirabluc)
+ * @author: Tirabassi, Luca (tirabluc)
  */
 public class OrganizationModel {
     private final SimpleObjectProperty<BigDecimal> organizationId;
