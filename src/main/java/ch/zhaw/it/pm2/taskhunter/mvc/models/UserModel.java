@@ -22,9 +22,11 @@ public class UserModel {
     private final SimpleListProperty<PrivilegeModel> privileges;
     private final SimpleObjectProperty<BigDecimal> experiencePoints;
     private final SimpleListProperty<BigDecimal> currentTasks;
+    private final SimpleListProperty<BigDecimal> organizations;
+    private final SimpleObjectProperty<AddressModel> userAddress;
 
 
-    public UserModel(SimpleObjectProperty<BigDecimal> userId, SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleObjectProperty<WalletModel> wallet, SimpleListProperty<PrivilegeModel> privileges, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleListProperty<BigDecimal> currentTasks) {
+    public UserModel(SimpleObjectProperty<BigDecimal> userId, SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleObjectProperty<WalletModel> wallet, SimpleListProperty<PrivilegeModel> privileges, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleListProperty<BigDecimal> currentTasks, SimpleListProperty<BigDecimal> organizations, SimpleObjectProperty<AddressModel> userAddress) {
         this.userId = userId;
         this.username = username;
         this.firstName = firstName;
@@ -35,6 +37,12 @@ public class UserModel {
         this.privileges = privileges;
         this.experiencePoints = experiencePoints;
         this.currentTasks = currentTasks;
+        this.organizations = organizations;
+        this.userAddress = userAddress;
+    }
+
+    public void setUserAddress(AddressModel userAddress) {
+        this.userAddress.set(userAddress);
     }
 
     public BigDecimal getUserId() {
@@ -148,5 +156,21 @@ public class UserModel {
 
     public SimpleObjectProperty<WalletModel> walletProperty() {
         return wallet;
+    }
+
+    public ObservableList<BigDecimal> getOrganizations() {
+        return organizations.get();
+    }
+
+    public SimpleListProperty<BigDecimal> organizationsProperty() {
+        return organizations;
+    }
+
+    public AddressModel getUserAddress() {
+        return userAddress.get();
+    }
+
+    public SimpleObjectProperty<AddressModel> userAddressProperty() {
+        return userAddress;
     }
 }
