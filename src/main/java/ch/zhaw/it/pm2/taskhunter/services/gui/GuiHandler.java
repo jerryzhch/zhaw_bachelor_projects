@@ -1,29 +1,28 @@
-package ch.zhaw.it.pm2.taskhunter;
+package ch.zhaw.it.pm2.taskhunter.services.gui;
 
-import javafx.scene.layout.*;
+import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
+import javafx.event.EventHandler;
+import javafx.scene.control.Button;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 
-import javafx.event.EventHandler;
-import javafx.scene.input.MouseEvent; 
-
-import javafx.scene.control.Button;
-
 public class GuiHandler {
-    
+
     public static GuiController controller;
 
-    public static void setController(GuiController contr){
+    public static void setController(GuiController contr) {
         controller = contr;
     }
 
-    public void makeTask(){
+    public void makeTask() {
         String title = controller.new_task_title.getText();
-        String pointsString =  controller.new_task_points.getText();
-        String description = controller.new_task_description.getText(); 
+        String pointsString = controller.new_task_points.getText();
+        String description = controller.new_task_description.getText();
 
         String verify = verifyInputs(title, pointsString, description);
 
-        if (verify.equals("ok")){
+        if (verify.equals("ok")) {
 
             if (description.length() > 29) {
                 description = description.substring(0, 29) + "- \n" + description.substring(29);
@@ -36,7 +35,7 @@ public class GuiHandler {
             newTask.getStylesheets().add(getClass().getResource("css/stylesheet.css").toExternalForm());
             newTask.getStyleClass().add("task");
             newTask.setId(title);
-            
+
             Text titleText = new Text();
             newTask.getChildren().add(titleText);
             titleText.getStyleClass().add("large-text-tasks");
@@ -59,19 +58,19 @@ public class GuiHandler {
 
             Button accept = new Button();
             newTask.getChildren().add(accept);
-            accept.setId(title+"_button");
+            accept.setId(title + "_button");
             accept.setText("ACCEPT");
             accept.setPrefSize(57, 18);
             accept.getStylesheets().add(getClass().getResource("css/stylesheet.css").toExternalForm());
             accept.getStyleClass().add("button-task");
             accept.getStyleClass().add("small-text-tasks");
             accept.setOnMouseClicked(
-                new EventHandler<MouseEvent>() { 
-                    @Override 
-                    public void handle(MouseEvent e) { 
-                        moveToInProgress(newTask);
-                    } 
-                }  
+                    new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent e) {
+                            moveToInProgress(newTask);
+                        }
+                    }
             );
 
 
@@ -91,18 +90,18 @@ public class GuiHandler {
             accept.setLayoutY(60);
 
             controller.toDoBox.getChildren().add(newTask);
-            controller.toDoBox.setPrefHeight(controller.toDoBox.getChildren().size() * 95.0 );
-            
+            controller.toDoBox.setPrefHeight(controller.toDoBox.getChildren().size() * 95.0);
+
             newTask.setLayoutY(newTask.getLayoutY() + 10);
-        }else{
+        } else {
             //show on gui
             System.out.println(verify);
         }
 
     }
 
-    private String verifyInputs(String title, String points, String description){
-        
+    private String verifyInputs(String title, String points, String description) {
+
         if (title == null || title.length() <= 0) {
             return "Title can not be null or empty";
         }
@@ -114,9 +113,9 @@ public class GuiHandler {
             }
         }
 
-        try{
+        try {
             Integer.parseInt(points);
-        }catch(Exception e) {
+        } catch (Exception e) {
             return "Points needs to be a number";
         }
 
@@ -124,40 +123,42 @@ public class GuiHandler {
             return "Description can not be null or empty";
         }
 
-        if (description.length() > 60) {return "Description must be below 60 Charachters";}
-        
+        if (description.length() > 60) {
+            return "Description must be below 60 Charachters";
+        }
+
         return "ok";
     }
 
-    private void moveToInProgress(Pane task){
+    private void moveToInProgress(Pane task) {
         controller.toDoBox.getChildren().remove(task);
         controller.inProgressBox.getChildren().add(task);
 
-        Button button = (Button) task.lookup("#"+task.getId()+"_button");
+        Button button = (Button) task.lookup("#" + task.getId() + "_button");
         button.setOnMouseClicked(
-            new EventHandler<MouseEvent>() { 
-                @Override 
-                public void handle(MouseEvent e) { 
-                    moveToDone(task);
-                } 
-            }  
+                new EventHandler<MouseEvent>() {
+                    @Override
+                    public void handle(MouseEvent e) {
+                        moveToDone(task);
+                    }
+                }
         );
         button.setText("CLOSE");
     }
 
-    private void moveToDone(Pane task){
+    private void moveToDone(Pane task) {
         controller.inProgressBox.getChildren().remove(task);
         controller.doneBox.getChildren().add(task);
 
-        Button button = (Button) task.lookup("#"+task.getId()+"_button");
+        Button button = (Button) task.lookup("#" + task.getId() + "_button");
 
         button.setOnMouseClicked(
-            new EventHandler<MouseEvent>() { 
-                @Override 
-                public void handle(MouseEvent e) { 
-                    moveToInProgress(task);
-                } 
-            }  
+                new EventHandler<MouseEvent>() {
+                    @Override
+                    public void handle(MouseEvent e) {
+                        moveToInProgress(task);
+                    }
+                }
         );
 
         button.setText("REOPEN");
