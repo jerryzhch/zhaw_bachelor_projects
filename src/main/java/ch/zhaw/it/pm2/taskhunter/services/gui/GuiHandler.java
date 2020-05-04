@@ -32,7 +32,7 @@ public class GuiHandler {
 
             Pane newTask = new Pane();
             newTask.setPrefSize(134.0, 95.0);
-            newTask.getStylesheets().add(getClass().getResource("css/stylesheet.css").toExternalForm());
+            newTask.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
             newTask.getStyleClass().add("task");
             newTask.setId(title);
 
@@ -61,7 +61,7 @@ public class GuiHandler {
             accept.setId(title + "_button");
             accept.setText("ACCEPT");
             accept.setPrefSize(57, 18);
-            accept.getStylesheets().add(getClass().getResource("css/stylesheet.css").toExternalForm());
+            accept.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
             accept.getStyleClass().add("button-task");
             accept.getStyleClass().add("small-text-tasks");
             accept.setOnMouseClicked(
