@@ -29,8 +29,9 @@ public class TaskModel {
     private final SimpleBooleanProperty taskOccupied;
     private final SimpleObjectProperty<UserModel> taskOccupiedBy;
     private final SimpleStringProperty taskActionButtonText;
+    private final SimpleStringProperty taskOrganisationKey;
 
-    public TaskModel(SimpleStringProperty taskName, SimpleObjectProperty<BigDecimal> taskId, SimpleStringProperty taskDescription, SimpleObjectProperty<BigDecimal> taskPoints, SimpleObjectProperty<TaskTypes> taskCategory, ListProperty<RoleTypes> taskRoleRequirements, ListProperty<SkillType> taskSkillRequirements, SimpleBooleanProperty taskOccupied, SimpleObjectProperty<UserModel> taskOccupiedBy, SimpleStringProperty taskActionButtonText) {
+    public TaskModel(SimpleStringProperty taskName, SimpleObjectProperty<BigDecimal> taskId, SimpleStringProperty taskDescription, SimpleObjectProperty<BigDecimal> taskPoints, SimpleObjectProperty<TaskTypes> taskCategory, ListProperty<RoleTypes> taskRoleRequirements, ListProperty<SkillType> taskSkillRequirements, SimpleBooleanProperty taskOccupied, SimpleObjectProperty<UserModel> taskOccupiedBy, SimpleStringProperty taskActionButtonText, SimpleStringProperty taskOrganisationKey) {
         this.taskName = taskName;
         this.taskId = taskId;
         this.taskDescription = taskDescription;
@@ -41,6 +42,7 @@ public class TaskModel {
         this.taskOccupied = taskOccupied;
         this.taskOccupiedBy = taskOccupiedBy;
         this.taskActionButtonText = taskActionButtonText;
+        this.taskOrganisationKey = taskOrganisationKey;
     }
 
     /**
@@ -86,6 +88,14 @@ public class TaskModel {
         return taskActionButtonText.get();
     }
 
+    public String getTaskOrganisationKey() {
+        return taskOrganisationKey.get();
+    }
+
+    public String taskOrganisationKeyProperty() {
+        return taskOrganisationKey.get();
+    }
+
     /**
      * The set methods
      */
@@ -127,6 +137,10 @@ public class TaskModel {
 
     public void setTaskActionButtonText(String taskActionButtonText) {
         this.taskActionButtonText.set(taskActionButtonText);
+    }
+
+    public void setTaskOrganisationKey(String taskOrganisationKey) {
+        this.taskOrganisationKey.set(taskOrganisationKey);
     }
 
 
