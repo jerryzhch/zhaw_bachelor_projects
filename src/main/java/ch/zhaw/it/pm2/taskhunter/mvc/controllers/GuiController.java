@@ -1,11 +1,11 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.controllers;
 
-
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
@@ -13,7 +13,38 @@ import javafx.scene.text.Text;
 
 public class GuiController {
 
-    // controls in views
+    
+    @FXML
+    public Pane welcome;
+
+    @FXML
+    private TextField org_key;
+
+    @FXML
+    private TextField username;
+
+    @FXML
+    private TextField password;
+
+    @FXML
+    private Button login_button;
+
+    @FXML
+    public void login() {
+        GuiHandler handler = new GuiHandler();
+        String canLogin = handler.login();
+        if (canLogin.equals("ok")){
+            welcome.setVisible(false);
+            main.setVisible(true);
+            main_page.setVisible(true);
+            leader_page.setVisible(false);
+            new_tasks_page.setVisible(false);
+            profile_page.setVisible(false);
+        }
+    };
+
+    @FXML
+    public Pane main;
 
     @FXML
     private Button main_button;
@@ -49,9 +80,7 @@ public class GuiController {
         leader_page.setVisible(false);
         new_tasks_page.setVisible(false);
         profile_page.setVisible(false);
-    }
-
-    ;
+    };
 
     @FXML
     public void show_leader() {
@@ -59,9 +88,7 @@ public class GuiController {
         leader_page.setVisible(true);
         new_tasks_page.setVisible(false);
         profile_page.setVisible(false);
-    }
-
-    ;
+    };
 
     @FXML
     public void show_new_tasks() {
@@ -69,9 +96,7 @@ public class GuiController {
         leader_page.setVisible(false);
         new_tasks_page.setVisible(true);
         profile_page.setVisible(false);
-    }
-
-    ;
+    };
 
     @FXML
     public void show_profile() {
@@ -79,9 +104,7 @@ public class GuiController {
         leader_page.setVisible(false);
         new_tasks_page.setVisible(false);
         profile_page.setVisible(true);
-    }
-
-    ;
+    };
 
 
     @FXML
@@ -95,9 +118,7 @@ public class GuiController {
         progress_text.setText(value + " / 200");
         int width = (int) Math.floor((value / 200.0) * 494.0);
         main_page.setPrefWidth(width);
-    }
-
-    ;
+    };
 
     @FXML
     public VBox toDoBox;
@@ -116,8 +137,10 @@ public class GuiController {
 
     @FXML
     public void clickedBack() {
-
+        welcome.setVisible(true);
+        main.setVisible(false);
     }
+
 
     @FXML
     public TextField new_task_title;
@@ -132,9 +155,16 @@ public class GuiController {
     private Button create_task;
 
     @FXML
-    public void createTask() {
+    public Text create_task_error;
 
+    @FXML
+    public void createTask() {
         GuiHandler handler = new GuiHandler();
         handler.makeTask();
     }
+
+
+    @FXML
+    public VBox leaderboard;
+
 }

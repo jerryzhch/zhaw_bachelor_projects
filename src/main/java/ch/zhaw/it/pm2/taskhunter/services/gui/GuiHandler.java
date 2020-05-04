@@ -4,6 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 
@@ -23,6 +24,9 @@ public class GuiHandler {
         String verify = verifyInputs(title, pointsString, description);
 
         if (verify.equals("ok")) {
+
+            makeLeaderBoard("TEST", "DEVEL", "45");
+
 
             if (description.length() > 29) {
                 description = description.substring(0, 29) + "- \n" + description.substring(29);
@@ -73,7 +77,6 @@ public class GuiHandler {
                     }
             );
 
-
             titleText.setLayoutX(6);
             titleText.setLayoutY(13);
 
@@ -93,10 +96,56 @@ public class GuiHandler {
             controller.toDoBox.setPrefHeight(controller.toDoBox.getChildren().size() * 95.0);
 
             newTask.setLayoutY(newTask.getLayoutY() + 10);
+            
+            controller.create_task_error.setText("Succesfully Created Task");
+
         } else {
-            //show on gui
-            System.out.println(verify);
+            controller.create_task_error.setText(verify);
         }
+
+    }
+
+    public String login(){
+        //TODO: Make login
+        return "ok";
+    }
+
+    public void makeLeaderBoard(String name, String role, String points){
+
+        HBox user = new HBox();
+        user.setPrefSize(500.0, 35.0);
+        user.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
+        user.getStyleClass().add("task-list");
+
+        Pane emptyPane = new Pane();
+        emptyPane.setPrefSize(5, 20.0);
+        user.getChildren().add(emptyPane);
+
+        Pane namePane = new Pane();
+        namePane.setPrefSize(145, 20.0);
+        Text nameText = new Text();
+        nameText.setText("NAME");
+        namePane.getChildren().add(nameText);
+        user.getChildren().add(namePane);
+        nameText.getStyleClass().add("large-text-tasks");
+
+        Pane rolePane = new Pane();
+        rolePane.setPrefSize(200, 20.0);
+        Text roleText = new Text();
+        roleText.setText("ROLE");
+        rolePane.getChildren().add(roleText);
+        user.getChildren().add(rolePane);
+        roleText.getStyleClass().add("large-text-tasks");
+
+        Pane pointPane = new Pane();
+        pointPane.setPrefSize(150, 20.0);
+        Text pointsText = new Text();
+        pointsText.setText("POINTS");
+        pointPane.getChildren().add(pointsText);
+        user.getChildren().add(pointPane);
+        pointsText.getStyleClass().add("large-text-tasks");
+
+        controller.leaderboard.getChildren().add(user);
 
     }
 
