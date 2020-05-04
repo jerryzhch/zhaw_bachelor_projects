@@ -27,10 +27,10 @@ public class TaskModel {
     private final ListProperty<RoleTypes> taskRoleRequirements;
     private final ListProperty<SkillType> taskSkillRequirements;
     private final SimpleBooleanProperty taskOccupied;
-    private final SimpleObjectProperty<User> taskOccupiedBy;
+    private final SimpleObjectProperty<UserModel> taskOccupiedBy;
     private final SimpleStringProperty taskActionButtonText;
 
-    public TaskModel(SimpleStringProperty taskName, SimpleObjectProperty<BigDecimal> taskId, SimpleStringProperty taskDescription, SimpleObjectProperty<BigDecimal> taskPoints, SimpleObjectProperty<TaskTypes> taskCategory, ListProperty<RoleTypes> taskRoleRequirements, ListProperty<SkillType> taskSkillRequirements, SimpleBooleanProperty taskOccupied, SimpleObjectProperty<User> taskOccupiedBy, SimpleStringProperty taskActionButtonText) {
+    public TaskModel(SimpleStringProperty taskName, SimpleObjectProperty<BigDecimal> taskId, SimpleStringProperty taskDescription, SimpleObjectProperty<BigDecimal> taskPoints, SimpleObjectProperty<TaskTypes> taskCategory, ListProperty<RoleTypes> taskRoleRequirements, ListProperty<SkillType> taskSkillRequirements, SimpleBooleanProperty taskOccupied, SimpleObjectProperty<UserModel> taskOccupiedBy, SimpleStringProperty taskActionButtonText) {
         this.taskName = taskName;
         this.taskId = taskId;
         this.taskDescription = taskDescription;
@@ -78,7 +78,7 @@ public class TaskModel {
         return taskOccupied.get();
     }
 
-    public User getTaskOccupiedBy() {
+    public UserModel getTaskOccupiedBy() {
         return taskOccupiedBy.get();
     }
 
@@ -121,7 +121,7 @@ public class TaskModel {
         this.taskOccupied.set(taskOccupied);
     }
 
-    public void setTaskOccupiedBy(User taskOccupiedBy) {
+    public void setTaskOccupiedBy(UserModel taskOccupiedBy) {
         this.taskOccupiedBy.set(taskOccupiedBy);
     }
 
