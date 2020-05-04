@@ -8,7 +8,7 @@ import javafx.collections.ObservableList;
 import java.math.BigDecimal;
 
 /**
- * Author: Luca Tirabassi (tirabluc)
+ * author: Tirabassi, Luca (tirabluc)
  * UserModel class represents the User from the backend.
  */
 public class UserModel {
@@ -41,96 +41,158 @@ public class UserModel {
         this.userAddress = userAddress;
     }
 
-    public void setUserAddress(AddressModel userAddress) {
-        this.userAddress.set(userAddress);
-    }
-
+    /*
+    * The getter methods.
+    * */
     public BigDecimal getUserId() {
         return userId.get();
-    }
-
-    public SimpleObjectProperty<BigDecimal> userIdProperty() {
-        return userId;
     }
 
     public String getUsername() {
         return username.get();
     }
 
-    public void setUsername(String username) {
-        this.username.set(username);
-    }
-
-    public SimpleStringProperty usernameProperty() {
-        return username;
-    }
-
     public String getFirstName() {
         return firstName.get();
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName.set(firstName);
-    }
-
-    public SimpleStringProperty firstNameProperty() {
-        return firstName;
     }
 
     public String getLastName() {
         return lastName.get();
     }
 
-    public void setLastName(String lastName) {
-        this.lastName.set(lastName);
-    }
-
-    public SimpleStringProperty lastNameProperty() {
-        return lastName;
-    }
-
     public String getPhone() {
         return phone.get();
-    }
-
-    public void setPhone(String phone) {
-        this.phone.set(phone);
-    }
-
-    public SimpleStringProperty phoneProperty() {
-        return phone;
     }
 
     public String getEmail() {
         return email.get();
     }
 
-    public void setEmail(String email) {
-        this.email.set(email);
+    public WalletModel getWallet() {
+        return wallet.get();
     }
 
-    public SimpleStringProperty emailProperty() {
-        return email;
-    }
-
-    public ObservableList<PrivilegeModel> getPrivileges() {
-        return privileges.get();
-    }
-
-    public void setPrivileges(ObservableList<PrivilegeModel> privileges) {
-        this.privileges.set(privileges);
-    }
-
-    public SimpleListProperty<PrivilegeModel> privilegesProperty() {
-        return privileges;
+    public ObservableList<BigDecimal> getCurrentTasks() {
+        return currentTasks.get();
     }
 
     public BigDecimal getExperiencePoints() {
         return experiencePoints.get();
     }
 
+    public ObservableList<BigDecimal> getOrganizations() {
+        return organizations.get();
+    }
+
+    public AddressModel getUserAddress() {
+        return userAddress.get();
+    }
+
+    public ObservableList<PrivilegeModel> getPrivileges() {
+        return privileges.get();
+    }
+
+    /*
+    * The properties.
+    * */
+    public SimpleStringProperty usernameProperty() {
+        return username;
+    }
+
+    public SimpleStringProperty firstNameProperty() {
+        return firstName;
+    }
+
+    public SimpleStringProperty phoneProperty() {
+        return phone;
+    }
+
+    public SimpleStringProperty lastNameProperty() {
+        return lastName;
+    }
+
+    public SimpleStringProperty emailProperty() {
+        return email;
+    }
+
+    public SimpleObjectProperty<BigDecimal> userIdProperty() {
+        return userId;
+    }
+
+    public SimpleObjectProperty<WalletModel> walletProperty() {
+        return wallet;
+    }
+
+    public SimpleListProperty<PrivilegeModel> privilegesProperty() {
+        return privileges;
+    }
+
     public SimpleObjectProperty<BigDecimal> experiencePointsProperty() {
         return experiencePoints;
+    }
+
+    public SimpleListProperty<BigDecimal> currentTasksProperty() {
+        return currentTasks;
+    }
+
+    public SimpleListProperty<BigDecimal> organizationsProperty() {
+        return organizations;
+    }
+
+    public SimpleObjectProperty<AddressModel> userAddressProperty() {
+        return userAddress;
+    }
+
+
+    /*
+    * The setter methods.
+    * */
+    public void setUserId(BigDecimal userId) {
+        this.userId.set(userId);
+    }
+
+    public void setUsername(String username) {
+        this.username.set(username);
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName.set(firstName);
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName.set(lastName);
+    }
+
+    public void setPhone(String phone) {
+        this.phone.set(phone);
+    }
+
+    public void setEmail(String email) {
+        this.email.set(email);
+    }
+
+    public void setWallet(WalletModel wallet) {
+        this.wallet.set(wallet);
+    }
+
+    public void setPrivileges(ObservableList<PrivilegeModel> privileges) {
+        this.privileges.set(privileges);
+    }
+
+    public void setExperiencePoints(BigDecimal experiencePoints) {
+        this.experiencePoints.set(experiencePoints);
+    }
+
+    public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {
+        this.currentTasks.set(currentTasks);
+    }
+
+    public void setOrganizations(ObservableList<BigDecimal> organizations) {
+        this.organizations.set(organizations);
+    }
+
+    public void setUserAddress(AddressModel userAddress) {
+        this.userAddress.set(userAddress);
     }
 
     /**
@@ -142,35 +204,4 @@ public class UserModel {
         this.experiencePoints.get().add(experience);
     }
 
-    public ObservableList<BigDecimal> getCurrentTasks() {
-        return currentTasks.get();
-    }
-
-    public SimpleListProperty<BigDecimal> currentTasksProperty() {
-        return currentTasks;
-    }
-
-    public WalletModel getWallet() {
-        return wallet.get();
-    }
-
-    public SimpleObjectProperty<WalletModel> walletProperty() {
-        return wallet;
-    }
-
-    public ObservableList<BigDecimal> getOrganizations() {
-        return organizations.get();
-    }
-
-    public SimpleListProperty<BigDecimal> organizationsProperty() {
-        return organizations;
-    }
-
-    public AddressModel getUserAddress() {
-        return userAddress.get();
-    }
-
-    public SimpleObjectProperty<AddressModel> userAddressProperty() {
-        return userAddress;
-    }
 }

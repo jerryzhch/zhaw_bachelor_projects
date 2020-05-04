@@ -8,8 +8,8 @@ import java.math.BigDecimal;
 
 
 /**
- * OrganizationModel representing the Organization.
- * @Author: Luca Tirabacci (tirabluc)
+ * OrganizationModel representing the organization.
+ * author: Tirabassi, Luca (tirabluc)
  */
 public class OrganizationModel {
     private final SimpleObjectProperty<BigDecimal> organizationId;
@@ -24,38 +24,28 @@ public class OrganizationModel {
         this.organizationAddress = organizationAddress;
     }
 
+    /*
+    * Getter methods
+    * */
     public BigDecimal getOrganizationId() {
         return organizationId.get();
-    }
-
-    public SimpleObjectProperty<BigDecimal> organizationIdProperty() {
-        return organizationId;
-    }
-
-    public String getOrganizationKey() {
-        return organizationKey.get();
-    }
-
-    public StringProperty organizationKeyProperty() {
-        return organizationKey;
-    }
-
-    public String getOrganizationName() {
-        return organizationName.get();
-    }
-
-    public StringProperty organizationNameProperty() {
-        return organizationName;
     }
 
     public AddressModel getOrganizationAddress() {
         return organizationAddress.get();
     }
 
-    public SimpleObjectProperty<AddressModel> organizationAddressProperty() {
-        return organizationAddress;
+    public String getOrganizationKey() {
+        return organizationKey.get();
     }
 
+    public String getOrganizationName() {
+        return organizationName.get();
+    }
+
+    /*
+     * The set methods.
+     * */
     public void setOrganizationId(BigDecimal organizationId) {
         this.organizationId.set(organizationId);
     }
@@ -70,5 +60,24 @@ public class OrganizationModel {
 
     public void setOrganizationAddress(AddressModel organizationAddress) {
         this.organizationAddress.set(organizationAddress);
+    }
+
+    /*
+    * Properties
+    * */
+    public SimpleObjectProperty<BigDecimal> organizationIdProperty() {
+        return organizationId;
+    }
+
+    public StringProperty organizationKeyProperty() {
+        return organizationKey;
+    }
+
+    public StringProperty organizationNameProperty() {
+        return organizationName;
+    }
+
+    public SimpleObjectProperty<AddressModel> organizationAddressProperty() {
+        return organizationAddress;
     }
 }

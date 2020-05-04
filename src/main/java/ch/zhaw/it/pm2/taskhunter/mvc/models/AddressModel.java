@@ -7,7 +7,7 @@ import java.math.BigDecimal;
 
 
 /**
- * @Author: Luca Tirabassi (tirabluc)
+ * author: Tirabassi, Luca (tirabluc)
  * AddressModel representing the Adress.
  */
 public class AddressModel {
@@ -28,52 +28,42 @@ public class AddressModel {
         this.country = country;
     }
 
+    /*
+    * The getter methods.
+    * */
     public String getStreet() {
         return street.get();
     }
 
-    public StringProperty streetProperty() {
-        return street;
+    public BigDecimal getAddressId() {
+        return addressId.get();
     }
 
     public String getHouseNo() {
         return houseNo.get();
     }
 
-    public StringProperty houseNoProperty() {
-        return houseNo;
-    }
-
     public String getZipCode() {
         return zipCode.get();
-    }
-
-    public StringProperty zipCodeProperty() {
-        return zipCode;
     }
 
     public String getCityName() {
         return cityName.get();
     }
 
-    public StringProperty cityNameProperty() {
-        return cityName;
-    }
-
     public String getCountry() {
         return country.get();
     }
 
-    public StringProperty countryProperty() {
-        return country;
+    /*
+    * The setter methods.
+    * */
+    public void setHouseNo(String houseNo) {
+        this.houseNo.set(houseNo);
     }
 
     public void setStreet(String street) {
         this.street.set(street);
-    }
-
-    public void setHouseNo(String houseNo) {
-        this.houseNo.set(houseNo);
     }
 
     public void setZipCode(String zipCode) {
@@ -88,8 +78,27 @@ public class AddressModel {
         this.country.set(country);
     }
 
-    public BigDecimal getAddressId() {
-        return addressId.get();
+    /*
+    * The properties.
+    * */
+    public StringProperty streetProperty() {
+        return street;
+    }
+
+    public StringProperty houseNoProperty() {
+        return houseNo;
+    }
+
+    public StringProperty zipCodeProperty() {
+        return zipCode;
+    }
+
+    public StringProperty cityNameProperty() {
+        return cityName;
+    }
+
+    public StringProperty countryProperty() {
+        return country;
     }
 
     public SimpleObjectProperty<BigDecimal> addressIdProperty() {

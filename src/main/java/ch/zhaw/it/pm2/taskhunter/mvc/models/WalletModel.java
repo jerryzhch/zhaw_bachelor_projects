@@ -7,7 +7,7 @@ import javafx.collections.ObservableList;
 import java.math.BigDecimal;
 
 /**
- * Author: Luca Tirabassi (tirabluc)
+ * author: Tirabassi, Luca (tirabluc)
  * WalletModel and wallet class Object representing the user's wallet.
  */
 public class WalletModel {
@@ -19,16 +19,22 @@ public class WalletModel {
         this.balances = balances;
     }
 
+    /*
+    * The getter methods.
+    * */
     public BigDecimal getWalletId() {
         return walletId.get();
     }
 
-    public SimpleObjectProperty<BigDecimal> walletIdProperty() {
-        return walletId;
-    }
-
     public ObservableList<BalanceModel> getBalances() {
         return balances.get();
+    }
+
+    /*
+    * The properties.
+    * */
+    public SimpleObjectProperty<BigDecimal> walletIdProperty() {
+        return walletId;
     }
 
     public SimpleListProperty<BalanceModel> balancesProperty() {
