@@ -4,6 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 
 /**
  * This class holds Properties of type String and offers public getter and setter methods
+ *
  * @author Agboola, Jeremiah (agboojer)
  */
 public class TaskStringProperties {
@@ -11,15 +12,17 @@ public class TaskStringProperties {
     private final SimpleStringProperty taskDescription;
     private final SimpleStringProperty taskActionButtonText;
     private final SimpleStringProperty taskOrganisationKey;
+    private final SimpleStringProperty taskProjectBelongingId;
 
     public TaskStringProperties(SimpleStringProperty taskName,
                                 SimpleStringProperty taskDescription,
                                 SimpleStringProperty taskActionButtonText,
-                                SimpleStringProperty taskOrganisationKey) {
+                                SimpleStringProperty taskOrganisationKey, SimpleStringProperty taskProjectBelongingId) {
         this.taskName = taskName;
         this.taskDescription = taskDescription;
         this.taskActionButtonText = taskActionButtonText;
         this.taskOrganisationKey = taskOrganisationKey;
+        this.taskProjectBelongingId = taskProjectBelongingId;
     }
 
     // the get methods
@@ -39,6 +42,10 @@ public class TaskStringProperties {
         return taskOrganisationKey.get();
     }
 
+    public String getTaskProjectBelongingId() {
+        return taskProjectBelongingId.get();
+    }
+
     // the get property methods
     public SimpleStringProperty taskNameProperty() {
         return taskName;
@@ -56,6 +63,10 @@ public class TaskStringProperties {
         return taskOrganisationKey;
     }
 
+    public SimpleStringProperty TaskProjectBelongingIdProperty() {
+        return taskProjectBelongingId;
+    }
+
     // the set methods
     public void setTaskName(String taskName) {
         this.taskName.set(taskName);
@@ -71,5 +82,9 @@ public class TaskStringProperties {
 
     public void setTaskOrganisationKey(String taskOrganisationKey) {
         this.taskOrganisationKey.set(taskOrganisationKey);
+    }
+
+    public void setTaskProjectBelongingId(String taskProjectBelongingId) {
+        this.taskProjectBelongingId.set(taskProjectBelongingId);
     }
 }

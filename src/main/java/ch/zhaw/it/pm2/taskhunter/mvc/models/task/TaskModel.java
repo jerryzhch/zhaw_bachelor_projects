@@ -49,6 +49,10 @@ public class TaskModel {
         return stringProperties.getTaskOrganisationKey();
     }
 
+    public String getTaskProjectBelongingId() {
+        return stringProperties.getTaskProjectBelongingId();
+    }
+
     public BigDecimal getTaskId() {
         return objectProperties.getTaskId();
     }
@@ -93,6 +97,10 @@ public class TaskModel {
 
     public void setTaskOrganisationKey(String taskOrganisationKey) {
         this.stringProperties.setTaskOrganisationKey(taskOrganisationKey);
+    }
+
+    public void setTaskProjectBelongingId(String taskProjectBelongingId) {
+        this.stringProperties.setTaskProjectBelongingId(taskProjectBelongingId);
     }
 
     public void setTaskId(BigDecimal taskId) {
