@@ -1,12 +1,12 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models.task;
+package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks;
 
 import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
 import ch.zhaw.it.pm2.taskhunter.enums.SkillType;
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.task.taskproperties.TaskListProperties;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.task.taskproperties.TaskObjectProperties;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.task.taskproperties.TaskStringProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.ObservableList;
 

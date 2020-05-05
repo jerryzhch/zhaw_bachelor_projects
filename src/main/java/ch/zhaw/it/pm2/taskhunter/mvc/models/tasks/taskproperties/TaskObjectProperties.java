@@ -1,4 +1,4 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models.task.taskproperties;
+package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties;
 
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
