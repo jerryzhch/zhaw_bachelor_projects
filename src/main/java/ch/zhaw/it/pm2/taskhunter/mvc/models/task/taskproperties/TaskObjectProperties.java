@@ -6,6 +6,10 @@ import javafx.beans.property.SimpleObjectProperty;
 
 import java.math.BigDecimal;
 
+/**
+ * This class holds Properties of type Object and offers public getter and setter methods
+ * @author Agboola, Jeremiah (agboojer)
+ */
 public class TaskObjectProperties {
     private final SimpleObjectProperty<BigDecimal> taskId;
     private final SimpleObjectProperty<BigDecimal> taskPoints;

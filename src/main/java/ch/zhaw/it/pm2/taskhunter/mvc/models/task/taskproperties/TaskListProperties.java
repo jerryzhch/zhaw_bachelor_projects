@@ -5,6 +5,11 @@ import ch.zhaw.it.pm2.taskhunter.enums.SkillType;
 import javafx.beans.property.ListProperty;
 import javafx.collections.ObservableList;
 
+/**
+ * This class holds Properties of type List and offers public getter and setter methods
+ *
+ * @author Agboola, Jeremiah (agboojer)
+ */
 public class TaskListProperties {
     private final ListProperty<RoleTypes> taskRoleRequirements;
     private final ListProperty<SkillType> taskSkillRequirements;
@@ -41,9 +46,8 @@ public class TaskListProperties {
         this.taskSkillRequirements.set(taskSkillRequirements);
     }
 
-    /**
-     * the methods to add one skill/role to dedicated list
-     */
+    // the methods to add one skill/role to dedicated list
+
     public void addTaskRoleRequirement(RoleTypes taskRoleRequirement) {
         this.taskRoleRequirements.add(taskRoleRequirement);
     }

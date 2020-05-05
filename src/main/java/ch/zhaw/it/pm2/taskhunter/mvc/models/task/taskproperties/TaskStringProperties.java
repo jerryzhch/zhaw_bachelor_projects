@@ -2,6 +2,10 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models.task.taskproperties;
 
 import javafx.beans.property.SimpleStringProperty;
 
+/**
+ * This class holds Properties of type String and offers public getter and setter methods
+ * @author Agboola, Jeremiah (agboojer)
+ */
 public class TaskStringProperties {
     private final SimpleStringProperty taskName;
     private final SimpleStringProperty taskDescription;
