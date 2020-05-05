@@ -10,6 +10,10 @@ import javafx.collections.ObservableList;
 import java.math.BigDecimal;
 import java.util.Date;
 
+/**
+ * ProjectModel represents and stores the data of each Project created by Admin User
+ * @author Agboola, Jeremiah (agboojer)
+ */
 public class ProjectModel {
     private final SimpleStringProperty projectName;
     private final SimpleStringProperty projectDescription;
