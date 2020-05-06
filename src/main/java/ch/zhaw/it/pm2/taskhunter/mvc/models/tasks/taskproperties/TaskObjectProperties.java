@@ -1,14 +1,13 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties;
 
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import javafx.beans.property.SimpleObjectProperty;
-import javafx.beans.property.SimpleStringProperty;
 
 import java.math.BigDecimal;
 
 /**
  * This class holds Properties of type Object and offers public getter and setter methods
+ *
  * @author Agboola, Jeremiah (agboojer)
  */
 public class TaskObjectProperties {
@@ -32,6 +31,7 @@ public class TaskObjectProperties {
     public BigDecimal getTaskPoints() {
         return taskPoints.get();
     }
+
     public TaskTypes getTaskCategory() {
         return taskCategory.get();
     }
