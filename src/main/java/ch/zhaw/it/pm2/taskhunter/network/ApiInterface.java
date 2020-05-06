@@ -1,6 +1,8 @@
 package ch.zhaw.it.pm2.taskhunter.network;
 
-import java.math.BigDecimal;
+import com.google.gson.JsonElement;
+
+import java.util.Map;
 
 /**
  * The API interface defines the general fields of an api class
@@ -12,35 +14,40 @@ public interface ApiInterface {
     /**
      * Gets all entries from a source
      *
+     * @return returns {@link Map<Integer, JsonElement>} instance
      */
-    String get();
+    Map<Integer, JsonElement> get();
 
     /**
      * Gets a specific entry from a source
      *
      * @param id is the unique id of the entry
+     * @return returns {@link JsonElement} instance
      */
-    String get(BigDecimal id);
+    JsonElement get(Integer id);
 
     /**
      * Inserts a new entry into the source
      *
      * @param jsonStringified is a stringified JSON object
+     * @return returns {@link JsonElement} instance
      */
-    String post(String jsonStringified);
+    JsonElement post(String jsonStringified);
 
     /**
      * Updates an existing entry into the source
      *
+     * @param id is the unique id of the entry
      * @param jsonStringified is a stringified JSON object
+     * @return returns {@link JsonElement} instance
      */
-    String put(String jsonStringified);
+    JsonElement put(Integer id, String jsonStringified);
 
     /**
      * Removes an existing entry into the source
      *
      * @param id is the unique id of the entry
      */
-    String delete(BigDecimal id);
+    void delete(Integer id);
 
 }
