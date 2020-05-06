@@ -3,6 +3,7 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties;
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 
 import java.math.BigDecimal;
 
@@ -13,17 +14,14 @@ import java.math.BigDecimal;
 public class TaskObjectProperties {
     private final SimpleObjectProperty<BigDecimal> taskId;
     private final SimpleObjectProperty<BigDecimal> taskPoints;
-    private final SimpleObjectProperty<UserModel> taskOccupiedBy;
     private final SimpleObjectProperty<TaskTypes> taskCategory;
 
-    public TaskObjectProperties(SimpleObjectProperty<BigDecimal> taskId,
-                                SimpleObjectProperty<BigDecimal> taskPoints,
-                                SimpleObjectProperty<UserModel> taskOccupiedBy,
-                                SimpleObjectProperty<TaskTypes> taskCategory) {
-        this.taskId = taskId;
-        this.taskPoints = taskPoints;
-        this.taskOccupiedBy = taskOccupiedBy;
-        this.taskCategory = taskCategory;
+    public TaskObjectProperties(BigDecimal taskId,
+                                BigDecimal taskPoints,
+                                TaskTypes taskCategory) {
+        this.taskId = new SimpleObjectProperty(taskId);
+        this.taskPoints = new SimpleObjectProperty(taskPoints);
+        this.taskCategory = new SimpleObjectProperty(taskCategory);
     }
 
     // the get methods
@@ -34,11 +32,6 @@ public class TaskObjectProperties {
     public BigDecimal getTaskPoints() {
         return taskPoints.get();
     }
-
-    public UserModel getTaskOccupiedBy() {
-        return taskOccupiedBy.get();
-    }
-
     public TaskTypes getTaskCategory() {
         return taskCategory.get();
     }
@@ -52,10 +45,6 @@ public class TaskObjectProperties {
         return taskPoints;
     }
 
-    public SimpleObjectProperty<UserModel> taskOccupiedByProperty() {
-        return taskOccupiedBy;
-    }
-
     public SimpleObjectProperty<TaskTypes> taskCategoryProperty() {
         return taskCategory;
     }
@@ -67,10 +56,6 @@ public class TaskObjectProperties {
 
     public void setTaskPoints(BigDecimal taskPoints) {
         this.taskPoints.set(taskPoints);
-    }
-
-    public void setTaskOccupiedBy(UserModel taskOccupiedBy) {
-        this.taskOccupiedBy.set(taskOccupiedBy);
     }
 
     public void setTaskCategory(TaskTypes taskCategory) {
