@@ -1,7 +1,15 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
+import java.util.List;
+
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.TaskModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
+import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
@@ -10,6 +18,9 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 
 public class GuiHandler {
+
+    private String currentOrganization;
+    private String currentUser;
 
     public static GuiController controller;
 
@@ -27,18 +38,35 @@ public class GuiHandler {
         String username = controller.username.getText();
         String password = controller.password.getText();
 
-        //TODO: Make login
-        if (true){
-            
-            /*
-            showTask("TEST_1", 20, "Test if a testing task passes the test","TODO");
-            showTask("TEST_2", 20, "Test if a testing task passes the test","INPROGRESS");
-            showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
-            showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
-            showUserSkill("TEST_SKILL_1");
-            showUserSkill("TEST_SKILL_2");
-            showUserWallet(42);
+        this.currentUser = username;
+        this.currentOrganization = org_key;
+
+        
+            //TODO: Make login
+            if (true){
+                /*
+                
+                List<UserModel> userList = LeaderboardHandler.sortUserList(null);
+
+                //TODO: set user role 
+                for (UserModel user : userList){
+                    showUserOnLeaderboard(user.getUsername(), user.getFirstName(), "" + user.getExperiencePoints());
+                }
+
+
+                //TODO: get real task list
+                List<TaskModel> taskList = null;
+                
+                //TODO: set user role 
+                for (TaskModel task : taskList){
+                    if (task.getTaskOrganisationKey().equals(currentOrganization)){
+                        showTask(task.getTaskName(), Integer.parseInt("" +task.getTaskPoints()), task.getTaskDescription(), "" + task.getTaskCategory());
+                
+                    }
+                }
             */
+           
+
             
             //populate GUI with user data
             showTask("TEST_1", 20, "Test if a testing task passes the test","TODO");
@@ -74,6 +102,14 @@ public class GuiHandler {
             }
 
             int points = Integer.parseInt(pointsString);
+
+            TaskStringProperties strings = null;
+            TaskObjectProperties objects = null;
+            TaskListProperties list = null;
+            SimpleBooleanProperty occupied = new SimpleBooleanProperty(false);
+            TaskModel taskModel = new TaskModel(strings, objects, list, occupied);
+
+            //TODO; Store taskModel
 
             showTask(title, points, description, "INPROGRESS");
             
@@ -197,7 +233,9 @@ public class GuiHandler {
         String role = controller.new_user_role.getText();
         String skills = controller.new_user_skills.getText();
         String password = controller.new_user_password.getText();
-        //TODO: create user
+
+        //TODO: create user model
+        UserModel newUserModel = null;
 
         controller.create_user_error.setText("Succesfully Created User");
     }
