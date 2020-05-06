@@ -3,6 +3,8 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties;
 import javafx.beans.property.SimpleListProperty;
 import javafx.collections.ObservableList;
 
+import java.util.List;
+
 /**
  * This class holds Properties of type List and offers public getter and setter methods
  *
@@ -12,9 +14,9 @@ public class TaskListProperties {
     private final SimpleListProperty<String> taskRoleRequirements;
     private final SimpleListProperty<String> taskSkillRequirements;
 
-    public TaskListProperties(SimpleListProperty<String> taskRoleRequirements, SimpleListProperty<String> taskSkillRequirements) {
-        this.taskRoleRequirements = taskRoleRequirements;
-        this.taskSkillRequirements = taskSkillRequirements;
+    public TaskListProperties(ObservableList<String> taskRoleRequirements, ObservableList<String> taskSkillRequirements) {
+        this.taskRoleRequirements = new SimpleListProperty<>(taskRoleRequirements);
+        this.taskSkillRequirements = new SimpleListProperty<>(taskSkillRequirements);
     }
 
     // the get methods

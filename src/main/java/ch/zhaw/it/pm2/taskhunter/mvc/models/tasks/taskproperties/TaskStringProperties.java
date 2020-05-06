@@ -13,16 +13,19 @@ public class TaskStringProperties {
     private final SimpleStringProperty taskActionButtonText;
     private final SimpleStringProperty taskOrganisationKey;
     private final SimpleStringProperty taskProjectBelongingId;
+    private final SimpleStringProperty taskOccupiedBy;
 
-    public TaskStringProperties(SimpleStringProperty taskName,
-                                SimpleStringProperty taskDescription,
-                                SimpleStringProperty taskActionButtonText,
-                                SimpleStringProperty taskOrganisationKey, SimpleStringProperty taskProjectBelongingId) {
-        this.taskName = taskName;
-        this.taskDescription = taskDescription;
-        this.taskActionButtonText = taskActionButtonText;
-        this.taskOrganisationKey = taskOrganisationKey;
-        this.taskProjectBelongingId = taskProjectBelongingId;
+    public TaskStringProperties(String taskName,
+                                String taskDescription,
+                                String taskActionButtonText,
+                                String taskOrganisationKey, String taskProjectBelongingId,
+                                String taskOccupiedBy) {
+        this.taskName = new SimpleStringProperty(taskName);
+        this.taskDescription = new SimpleStringProperty(taskDescription);
+        this.taskActionButtonText = new SimpleStringProperty(taskActionButtonText);
+        this.taskOrganisationKey = new SimpleStringProperty(taskOrganisationKey);
+        this.taskProjectBelongingId = new SimpleStringProperty(taskProjectBelongingId);
+        this.taskOccupiedBy = new SimpleStringProperty(taskOccupiedBy);
     }
 
     // the get methods
@@ -46,6 +49,11 @@ public class TaskStringProperties {
         return taskProjectBelongingId.get();
     }
 
+    public String getTaskOccupiedBy() {
+        return taskOccupiedBy.get();
+    }
+
+
     // the get property methods
     public SimpleStringProperty taskNameProperty() {
         return taskName;
@@ -67,6 +75,10 @@ public class TaskStringProperties {
         return taskProjectBelongingId;
     }
 
+    public SimpleStringProperty taskOccupiedByProperty() {
+        return taskOccupiedBy;
+    }
+
     // the set methods
     public void setTaskName(String taskName) {
         this.taskName.set(taskName);
@@ -86,5 +98,9 @@ public class TaskStringProperties {
 
     public void setTaskProjectBelongingId(String taskProjectBelongingId) {
         this.taskProjectBelongingId.set(taskProjectBelongingId);
+    }
+
+    public void setTaskOccupiedBy(String taskOccupiedBy) {
+        this.taskOccupiedBy.set(taskOccupiedBy);
     }
 }
