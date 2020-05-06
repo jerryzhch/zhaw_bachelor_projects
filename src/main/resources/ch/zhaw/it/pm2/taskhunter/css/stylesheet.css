@@ -39,6 +39,7 @@
 .button-login:hover{
    -fx-background-color:  #26C485;
    -fx-text-fill: white; 
+   -fx-border-color: white;
 }
  
 

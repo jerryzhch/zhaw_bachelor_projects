@@ -17,7 +17,7 @@
 
 <Pane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController">
    <children>
-      <Pane fx:id="main" maxWidth="661.0" minWidth="661.0">
+      <Pane fx:id="main" maxWidth="661.0" minWidth="661.0" visible="false">
          <children>
             <HBox fillHeight="false" maxHeight="400.0" maxWidth="661.0" minHeight="400.0" minWidth="661.0" prefHeight="400.0" prefWidth="661.0">
                <children>
@@ -120,7 +120,7 @@
                   </VBox>
                   <Pane>
                      <children>
-                        <VBox fx:id="main_page" maxWidth="530.0" prefHeight="400.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
+                        <VBox fx:id="main_page" maxWidth="530.0" prefHeight="400.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
                            <children>
                               <Pane prefHeight="72.0" prefWidth="471.0">
                                  <children>
@@ -308,7 +308,7 @@
                               </Pane>
                            </children>
                         </VBox>
-                        <VBox fx:id="profile_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
+                        <VBox fx:id="profile_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
                            <children>
                               <Pane prefHeight="62.0" prefWidth="527.0">
                                  <children>
@@ -339,7 +339,7 @@
                                                 <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Points: " wrappingWidth="85.0" />
                                                 <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Bitcoin:" wrappingWidth="85.0" />
                                                 <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Ethereum:" wrappingWidth="85.0" />
-                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Dogecoin:" wrappingWidth="85.0" />
+                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="CHF" wrappingWidth="85.0" />
                                              </children>
                                           </VBox>
                                           <VBox layoutX="106.0" layoutY="159.0" prefHeight="67.0" prefWidth="85.0">
@@ -446,7 +446,7 @@
             </HBox>
          </children>
       </Pane>
-      <Pane fx:id="welcome" prefHeight="400.0" prefWidth="661.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css" visible="false">
+      <Pane fx:id="welcome" prefHeight="400.0" prefWidth="661.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css">
          <children>
             <Text fill="WHITE" layoutX="221.0" layoutY="80.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TaskHunter" textAlignment="CENTER" wrappingWidth="219.47002601623535">
                <font>

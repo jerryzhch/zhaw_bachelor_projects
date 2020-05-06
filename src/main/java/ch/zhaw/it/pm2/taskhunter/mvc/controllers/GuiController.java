@@ -1,6 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.controllers;
 
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
+import javafx.beans.Observable;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
@@ -11,7 +12,12 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 
 
-public class GuiController {
+import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+
+
+public class GuiController{
+
+    private UserModel userModel;
 
     
     @FXML
@@ -48,6 +54,29 @@ public class GuiController {
     };
 
     @FXML
+    public Text user_data_name;
+
+    @FXML
+    public Text user_data_role;
+
+    @FXML
+    public Text user_data_points;
+
+    public void initializeModel(UserModel model) {
+        this.userModel = model;
+        setFxmlBindingsUser();
+    }
+
+    /**
+     * Sets the bindings for the JavaFX UI fields
+     */
+    private void setFxmlBindingsUser() {
+        user_data_name.textProperty().bind(userModel.firstNameProperty());
+        user_data_role.textProperty().bind(userModel.lastNameProperty()); //TODO: set to role property
+        //user_data_points.textProperty().bind(userModel.experiencePointsProperty());
+    }
+
+    @FXML
     public Pane main;
 
     @FXML
@@ -68,7 +97,6 @@ public class GuiController {
     @FXML
     private Button back_button;
 
-
     @FXML
     private VBox main_page;
 
@@ -80,7 +108,6 @@ public class GuiController {
 
     @FXML
     private VBox new_users_page;
-
 
     @FXML
     private VBox profile_page;
@@ -132,19 +159,6 @@ public class GuiController {
 
 
     @FXML
-    private Rectangle progress_bar;
-
-    @FXML
-    private Text progress_text;
-
-    @FXML
-    public void set_progress(int value) {
-        progress_text.setText(value + " / 200");
-        int width = (int) Math.floor((value / 200.0) * 494.0);
-        main_page.setPrefWidth(width);
-    };
-
-    @FXML
     public VBox toDoBox;
 
     @FXML
@@ -168,10 +182,13 @@ public class GuiController {
 
     @FXML
     public TextField new_task_title;
+
     @FXML
     public TextField new_task_points;
+
     @FXML
     public TextField new_task_description;
+
     @FXML
     public TextField new_task_skills;
 
@@ -189,10 +206,13 @@ public class GuiController {
 
     @FXML
     public TextField new_user_name;
+
     @FXML
     public TextField new_user_role;
+
     @FXML
     public TextField new_user_skills;
+
     @FXML
     public TextField new_user_password;
 

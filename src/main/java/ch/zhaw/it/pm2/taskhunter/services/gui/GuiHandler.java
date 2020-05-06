@@ -1,6 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.TaskModel;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
@@ -17,6 +18,45 @@ public class GuiHandler {
     }
 
     /**
+     * Verifies the user credentials to know if he can enter
+     * 
+     * @return whether the log-in worked, if not returns error message
+     */
+    public boolean login(){
+        String org_key = controller.org_key.getText();
+        String username = controller.username.getText();
+        String password = controller.password.getText();
+
+        //TODO: Make login
+        if (true){
+            
+            /*
+            showTask("TEST_1", 20, "Test if a testing task passes the test","TODO");
+            showTask("TEST_2", 20, "Test if a testing task passes the test","INPROGRESS");
+            showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
+            showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
+            showUserSkill("TEST_SKILL_1");
+            showUserSkill("TEST_SKILL_2");
+            showUserWallet(42);
+            */
+            
+            //populate GUI with user data
+            showTask("TEST_1", 20, "Test if a testing task passes the test","TODO");
+            showTask("TEST_2", 20, "Test if a testing task passes the test","INPROGRESS");
+            showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
+            showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
+            showUserSkill("TEST_SKILL_1");
+            showUserSkill("TEST_SKILL_2");
+            showUserWallet(42);
+
+            return true;
+        }else{
+            controller.login_error.setText("Credentials not valid");
+            return false;
+        }
+    }
+
+    /**
      * Takes input values from GUI and generates a task object to be stored on network
      * If values entered are not volalit shows eeror message on GUI
      */
@@ -28,9 +68,6 @@ public class GuiHandler {
         String verify = verifyInputs(title, pointsString, description);
 
         if (verify.equals("ok")) {
-
-            addUserToLeaderBoard("TEST", "DEVEL", "45");
-
 
             if (description.length() > 29) {
                 description = description.substring(0, 29) + "- \n" + description.substring(29);
@@ -49,7 +86,7 @@ public class GuiHandler {
     }
 
     /**
-     * Genrates the JavaFX elements of the task objects and adds it to the todo list
+     * Genrates the JavaFX elements of the task object and adds it to the todo list
      * 
      * @param title title of the task
      * @param points poitn value of the task
@@ -153,7 +190,7 @@ public class GuiHandler {
     }
 
     /**
-     * Takes the inputs form the GUI and generates a user objects, sets response in case of error
+     * Takes the inputs form the GUI and generates a user objects, shows response in case of error
     */
     public void makeUser(){
         String name = controller.new_user_name.getText();
@@ -165,10 +202,11 @@ public class GuiHandler {
         controller.create_user_error.setText("Succesfully Created User");
     }
 
+
     /**
      * Adds a skill to the list of skills in the profile section
     */
-    public void showSkill(String skillName){
+    public void showUserSkill(String skillName){
         Text skill = new Text();
         controller.profile_skills.getChildren().add(skill);
         skill.getStyleClass().add("large-text-tasks");
@@ -179,29 +217,11 @@ public class GuiHandler {
      * Sets the wallet balances in the profiel section
      * Currently only poitns are supported
     */
-    public void showSkill(int points){
+    public void showUserWallet(int points){
         controller.profile_points.setText("" + points);
 
     }
 
-    /**
-     * Verifies the user credentials to know if he can enter
-     * 
-     * @return whether the log-in worked, if not returns error message
-     */
-    public boolean login(){
-        String org_key = controller.org_key.getText();
-        String username = controller.username.getText();
-        String password = controller.password.getText();
-
-        //TODO: Make login
-        if (true){
-            return true;
-        }else{
-            controller.login_error.setText("Credentials not valid");
-            return false;
-        }
-    }
 
     /**
      * Creates the JavaFX elements of a new leaderbord entry and adds it to the leaderboard list
@@ -209,9 +229,8 @@ public class GuiHandler {
      * @param name name of the user
      * @param role role of the user
      * @param points how many points teh user has
-     */
-
-    public void addUserToLeaderBoard(String name, String role, String points){
+    */
+    public void showUserOnLeaderboard(String name, String role, String points){
 
         HBox user = new HBox();
         user.setPrefSize(500.0, 30.0);
