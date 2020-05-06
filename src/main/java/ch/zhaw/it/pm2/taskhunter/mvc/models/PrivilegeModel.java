@@ -6,7 +6,7 @@ import javafx.beans.property.StringProperty;
 import java.math.BigDecimal;
 
 /**
- * Author: Luca Tirabassi (tirabluc)
+ * @author: Tirabassi, Luca (tirabluc)
  * Privilege model representing the Privilege Object from the backend.
  */
 public class PrivilegeModel {
@@ -19,6 +19,13 @@ public class PrivilegeModel {
         this.privilegeName = privilegeName;
     }
 
+    /*
+    * The getter methods.
+    * */
+    public BigDecimal getPrivilegeId() {
+        return privilegeId.get();
+    }
+
     public String getPrivilegeName() {
         return privilegeName.get();
     }
@@ -27,12 +34,11 @@ public class PrivilegeModel {
         this.privilegeName.set(privilegeName);
     }
 
+    /*
+    * The Properties
+    * */
     public StringProperty privilegeNameProperty() {
         return privilegeName;
-    }
-
-    public BigDecimal getPrivilegeId() {
-        return privilegeId.get();
     }
 
     public SimpleObjectProperty<BigDecimal> privilegeIdProperty() {

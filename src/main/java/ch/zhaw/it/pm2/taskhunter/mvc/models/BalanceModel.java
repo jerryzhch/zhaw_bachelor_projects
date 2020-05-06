@@ -41,9 +41,10 @@ public class BalanceModel {
 
     /**
      * Add an amount to current balance.
+     *
      * @param amount amount to add
      */
-    public void addBalance(BigDecimal amount){
+    public void addBalance(BigDecimal amount) {
         getBalance().add(amount);
     }
 

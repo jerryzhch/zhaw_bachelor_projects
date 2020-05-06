@@ -3,7 +3,7 @@
  */
 package ch.zhaw.it.pm2.taskhunter;
 
-import com.google.gson.Gson;
+import ch.zhaw.it.pm2.taskhunter.mvc.views.GuiView;
 
 public class App {
 
@@ -11,3 +11,4 @@ public class App {
         GuiView.run(args);
     }
 
+}
