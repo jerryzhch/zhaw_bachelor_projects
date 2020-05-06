@@ -1,0 +1,12 @@
+{
+  "userId": 10,
+  "username": "string",
+  "firstName": "string",
+  "lastName": "string",
+  "phone": "string",
+  "email": "string",
+  "wallet": "WaletModel",
+  "privileges": ["PrivilegeModel", "PrivilegeModel"],
+  "experiencePoints": 10,
+  "currentTasks": [10, 20, 30]
+}
