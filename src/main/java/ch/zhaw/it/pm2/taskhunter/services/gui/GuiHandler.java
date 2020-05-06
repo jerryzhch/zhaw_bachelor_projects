@@ -1,13 +1,26 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
+import java.util.List;
+
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
+import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 
 public class GuiHandler {
+
+    private String currentOrganization;
+    private String currentUser;
 
     public static GuiController controller;
 
@@ -15,6 +28,66 @@ public class GuiHandler {
         controller = contr;
     }
 
+    /**
+     * Verifies the user credentials to know if he can enter
+     * 
+     * @return whether the log-in worked, if not returns error message
+     */
+    public boolean login(){
+        String org_key = controller.org_key.getText();
+        String username = controller.username.getText();
+        String password = controller.password.getText();
+
+        this.currentUser = username;
+        this.currentOrganization = org_key;
+
+        
+            //TODO: Make login
+            if (true){
+                /*
+                
+                List<UserModel> userList = LeaderboardHandler.sortUserList(null);
+
+                //TODO: set user role 
+                for (UserModel user : userList){
+                    showUserOnLeaderboard(user.getUsername(), user.getFirstName(), "" + user.getExperiencePoints());
+                }
+
+
+                //TODO: get real task list
+                List<TaskModel> taskList = null;
+                
+                //TODO: set user role 
+                for (TaskModel task : taskList){
+                    if (task.getTaskOrganisationKey().equals(currentOrganization)){
+                        showTask(task.getTaskName(), Integer.parseInt("" +task.getTaskPoints()), task.getTaskDescription(), "" + task.getTaskCategory());
+                
+                    }
+                }
+            */
+           
+
+            
+            //populate GUI with user data
+            showTask("TEST_1", 20, "Test if a testing task passes the test","TODO");
+            showTask("TEST_2", 20, "Test if a testing task passes the test","INPROGRESS");
+            showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
+            showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
+            showUserSkill("TEST_SKILL_1");
+            showUserSkill("TEST_SKILL_2");
+            showUserWallet(42);
+
+            return true;
+        }else{
+            controller.login_error.setText("Credentials not valid");
+            return false;
+        }
+    }
+
+    /**
+     * Takes input values from GUI and generates a task object to be stored on network
+     * If values entered are not volalit shows eeror message on GUI
+     */
     public void makeTask() {
         String title = controller.new_task_title.getText();
         String pointsString = controller.new_task_points.getText();
@@ -30,7 +103,34 @@ public class GuiHandler {
 
             int points = Integer.parseInt(pointsString);
 
-            Pane newTask = new Pane();
+            TaskStringProperties strings = null;
+            TaskObjectProperties objects = null;
+            TaskListProperties list = null;
+            SimpleBooleanProperty occupied = new SimpleBooleanProperty(false);
+            TaskModel taskModel = new TaskModel(strings, objects, list, occupied);
+
+            //TODO; Store taskModel
+
+            showTask(title, points, description, "INPROGRESS");
+            
+            controller.create_task_error.setText("Succesfully Created Task");
+
+        } else {
+            controller.create_task_error.setText(verify);
+        }
+
+    }
+
+    /**
+     * Genrates the JavaFX elements of the task object and adds it to the todo list
+     * 
+     * @param title title of the task
+     * @param points poitn value of the task
+     * @param description description of the task
+     */
+    public void showTask(String title, int points, String description, String stage){
+
+        Pane newTask = new Pane();
             newTask.setPrefSize(134.0, 95.0);
             newTask.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
             newTask.getStyleClass().add("task");
@@ -64,15 +164,6 @@ public class GuiHandler {
             accept.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
             accept.getStyleClass().add("button-task");
             accept.getStyleClass().add("small-text-tasks");
-            accept.setOnMouseClicked(
-                    new EventHandler<MouseEvent>() {
-                        @Override
-                        public void handle(MouseEvent e) {
-                            moveToInProgress(newTask);
-                        }
-                    }
-            );
-
 
             titleText.setLayoutX(6);
             titleText.setLayoutY(13);
@@ -89,14 +180,131 @@ public class GuiHandler {
             accept.setLayoutX(39);
             accept.setLayoutY(60);
 
+            if (stage.equals("TODO")) {
             controller.toDoBox.getChildren().add(newTask);
             controller.toDoBox.setPrefHeight(controller.toDoBox.getChildren().size() * 95.0);
+                accept.setOnMouseClicked(
+                        new EventHandler<MouseEvent>() {
+                            @Override
+                            public void handle(MouseEvent e) {
+                                moveToInProgress(newTask);
+                            }
+                        }
+                );
+            }else if ((stage.equals("INPROGRESS"))){
+                
+                controller.inProgressBox.getChildren().add(newTask);
+                controller.inProgressBox.setPrefHeight(controller.inProgressBox.getChildren().size() * 95.0);
+                accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                                @Override
+                                public void handle(MouseEvent e) {
+                                    moveToDone(newTask);
+                                }
+                            }
+                    );
+                accept.setText("CLOSE");
+
+            }else{
+                
+                controller.doneBox.getChildren().add(newTask);
+                controller.inProgressBox.setPrefHeight(controller.doneBox.getChildren().size() * 95.0);
+                accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent e) {
+                            moveToInProgress(newTask);
+                        }
+                    }
+                );
+        
+                accept.setText("REOPEN");
+
+            }
 
             newTask.setLayoutY(newTask.getLayoutY() + 10);
-        } else {
-            //show on gui
-            System.out.println(verify);
-        }
+    }
+
+    /**
+     * Takes the inputs form the GUI and generates a user objects, shows response in case of error
+    */
+    public void makeUser(){
+        String name = controller.new_user_name.getText();
+        String role = controller.new_user_role.getText();
+        String skills = controller.new_user_skills.getText();
+        String password = controller.new_user_password.getText();
+
+        //TODO: create user model
+        UserModel newUserModel = null;
+
+        controller.create_user_error.setText("Succesfully Created User");
+    }
+
+
+    /**
+     * Adds a skill to the list of skills in the profile section
+    */
+    public void showUserSkill(String skillName){
+        Text skill = new Text();
+        controller.profile_skills.getChildren().add(skill);
+        skill.getStyleClass().add("large-text-tasks");
+        skill.setText(skillName);
+    }
+
+    /**
+     * Sets the wallet balances in the profiel section
+     * Currently only poitns are supported
+    */
+    public void showUserWallet(int points){
+        controller.profile_points.setText("" + points);
+
+    }
+
+
+    /**
+     * Creates the JavaFX elements of a new leaderbord entry and adds it to the leaderboard list
+     * 
+     * @param name name of the user
+     * @param role role of the user
+     * @param points how many points teh user has
+    */
+    public void showUserOnLeaderboard(String name, String role, String points){
+
+        HBox user = new HBox();
+        user.setPrefSize(500.0, 30.0);
+        user.setMinSize(500.0, 30.0);
+        user.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
+        user.getStyleClass().add("task-list");
+
+        Pane emptyPane = new Pane();
+        emptyPane.setPrefSize(10, 20.0);
+        user.getChildren().add(emptyPane);
+
+        Pane namePane = new Pane();
+        namePane.setPrefSize(145, 20.0);
+        Text nameText = new Text();
+        nameText.setText("NAME");
+        namePane.getChildren().add(nameText);
+        user.getChildren().add(namePane);
+        nameText.getStyleClass().add("large-text-tasks");
+
+        Pane rolePane = new Pane();
+        rolePane.setPrefSize(200, 20.0);
+        Text roleText = new Text();
+        roleText.setText("ROLE");
+        rolePane.getChildren().add(roleText);
+        user.getChildren().add(rolePane);
+        roleText.getStyleClass().add("large-text-tasks");
+
+        Pane pointPane = new Pane();
+        pointPane.setPrefSize(150, 20.0);
+        Text pointsText = new Text();
+        pointsText.setText("POINTS");
+        pointPane.getChildren().add(pointsText);
+        user.getChildren().add(pointPane);
+        pointsText.getStyleClass().add("large-text-tasks");
+
+        controller.leaderboard.getChildren().add(user);
 
     }
 
