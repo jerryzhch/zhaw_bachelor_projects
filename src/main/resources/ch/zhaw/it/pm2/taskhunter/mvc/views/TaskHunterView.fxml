@@ -64,7 +64,16 @@
                         </Pane>
                         <Pane prefHeight="117.0" prefWidth="129.0">
                            <children>
-                              <Button fx:id="profile_button" contentDisplay="CENTER" layoutX="1.0" layoutY="46.0" mnemonicParsing="false" onMouseClicked="#show_profile" prefHeight="25.0" prefWidth="123.0" stylesheets="@../../css/stylesheet.css" text="PROFILE" textAlignment="CENTER">
+                              <Button fx:id="profile_button" contentDisplay="CENTER" layoutX="1.0" layoutY="75.0" mnemonicParsing="false" onMouseClicked="#show_profile" prefHeight="25.0" prefWidth="123.0" stylesheets="@../../css/stylesheet.css" text="PROFILE" textAlignment="CENTER">
+                                 <font>
+                                    <Font name="Segoe UI Historic" size="12.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="button-side" />
+                                    <String fx:value="button-side" />
+                                 </styleClass>
+                              </Button>
+                              <Button fx:id="new_users_button" contentDisplay="CENTER" layoutX="1.0" layoutY="48.0" mnemonicParsing="false" onMouseClicked="#show_new_users" prefHeight="25.0" prefWidth="123.0" stylesheets="@../../css/stylesheet.css" text="CREATE USER" textAlignment="CENTER">
                                  <font>
                                     <Font name="Segoe UI Historic" size="12.0" />
                                  </font>
@@ -111,7 +120,7 @@
                   </VBox>
                   <Pane>
                      <children>
-                        <VBox fx:id="main_page" maxWidth="530.0" prefHeight="400.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
+                        <VBox fx:id="main_page" maxWidth="530.0" prefHeight="400.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
                            <children>
                               <Pane prefHeight="72.0" prefWidth="471.0">
                                  <children>
@@ -183,7 +192,7 @@
                               </Pane>
                            </children>
                         </VBox>
-                        <VBox fx:id="leader_page" layoutX="1.0" maxWidth="530.0" prefHeight="400.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
+                        <VBox fx:id="leader_page" layoutX="1.0" maxWidth="530.0" prefHeight="400.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
                            <children>
                               <Pane prefHeight="62.0" prefWidth="527.0">
                                  <children>
@@ -198,7 +207,17 @@
                                  <children>
                                     <ScrollPane hbarPolicy="NEVER" layoutX="14.0" layoutY="14.0" prefHeight="280.0" prefWidth="507.0" vbarPolicy="ALWAYS">
                                        <content>
-                                          <VBox fx:id="leaderboard" prefHeight="278.0" prefWidth="501.0" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" />
+                                          <VBox fx:id="leaderboard" prefHeight="278.0" prefWidth="491.0" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
+                                             <children>
+                                                <Pane prefHeight="31.0" prefWidth="489.0">
+                                                   <children>
+                                                      <Text layoutX="6.0" layoutY="16.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User Name" wrappingWidth="85.47005271911621" />
+                                                      <Text layoutX="148.0" layoutY="16.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User Role" wrappingWidth="85.47005271911621" />
+                                                      <Text layoutX="343.0" layoutY="16.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User Points" wrappingWidth="85.47005271911621" />
+                                                   </children>
+                                                </Pane>
+                                                <HBox prefHeight="21.0" prefWidth="489.0" />
+                                             </children></VBox>
                                        </content>
                                     </ScrollPane>
                                  </children>
@@ -289,7 +308,7 @@
                               </Pane>
                            </children>
                         </VBox>
-                        <VBox fx:id="profile_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
+                        <VBox fx:id="profile_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
                            <children>
                               <Pane prefHeight="62.0" prefWidth="527.0">
                                  <children>
@@ -304,96 +323,117 @@
                                  <children>
                                     <Pane layoutY="9.0" prefHeight="330.0" prefWidth="523.0">
                                        <children>
-                                          <VBox layoutX="13.0" layoutY="21.0" prefHeight="70.0" prefWidth="496.0">
-                                             <children>
-                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Java" wrappingWidth="199.47002983093262">
-                                                   <VBox.margin>
-                                                      <Insets bottom="2.0" left="5.0" right="2.0" top="2.0" />
-                                                   </VBox.margin>
-                                                   <font>
-                                                      <Font name="Segoe UI Historic" size="12.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Project management" wrappingWidth="199.47002983093262">
-                                                   <VBox.margin>
-                                                      <Insets bottom="2.0" left="5.0" right="2.0" top="2.0" />
-                                                   </VBox.margin>
-                                                   <font>
-                                                      <Font name="Segoe UI Historic" size="12.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Design" wrappingWidth="199.47002983093262">
-                                                   <VBox.margin>
-                                                      <Insets bottom="2.0" left="5.0" right="2.0" top="2.0" />
-                                                   </VBox.margin>
-                                                   <font>
-                                                      <Font name="Segoe UI Historic" size="12.0" />
-                                                   </font>
-                                                </Text>
-                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="199.47002983093262">
-                                                   <VBox.margin>
-                                                      <Insets bottom="2.0" left="5.0" right="2.0" top="2.0" />
-                                                   </VBox.margin>
-                                                   <font>
-                                                      <Font name="Segoe UI Historic" size="12.0" />
-                                                   </font>
-                                                </Text>
-                                             </children>
-                                          </VBox>
+                                          <VBox fx:id="profile_skills" layoutX="13.0" layoutY="21.0" prefHeight="70.0" prefWidth="496.0" />
                                           <Text layoutX="13.0" layoutY="18.0" strokeType="OUTSIDE" strokeWidth="0.0" text="YOUR SKILLS" wrappingWidth="122.1367244720459">
                                              <font>
                                                 <Font name="Segoe UI Historic" size="12.0" />
                                              </font>
                                           </Text>
-                                          <Text layoutX="14.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="YOUR TASK HISTORY" wrappingWidth="122.1367244720459">
+                                          <Text layoutX="14.0" layoutY="146.0" strokeType="OUTSIDE" strokeWidth="0.0" text="YOUR WALLET" wrappingWidth="122.1367244720459">
                                              <font>
                                                 <Font name="Segoe UI Historic" size="12.0" />
                                              </font>
                                           </Text>
-                                          <VBox layoutX="12.0" layoutY="156.0" prefHeight="129.0" prefWidth="497.0">
+                                          <VBox layoutX="21.0" layoutY="158.0">
                                              <children>
-                                                <HBox alignment="CENTER_LEFT" prefHeight="29.0" prefWidth="495.0" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
-                                                   <children>
-                                                      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Taskname" wrappingWidth="154.13670980930328">
-                                                         <font>
-                                                            <Font name="Segoe UI Historic" size="12.0" />
-                                                         </font>
-                                                      </Text>
-                                                      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Points" wrappingWidth="328.8034425973892">
-                                                         <font>
-                                                            <Font name="Segoe UI Historic" size="12.0" />
-                                                         </font>
-                                                      </Text>
-                                                   </children>
-                                                   <padding>
-                                                      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                                                   </padding>
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" />
-                                                   </VBox.margin>
-                                                </HBox>
-                                                <HBox alignment="CENTER_LEFT" prefHeight="29.0" prefWidth="495.0" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
-                                                   <children>
-                                                      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Taskname" wrappingWidth="154.13670980930328">
-                                                         <font>
-                                                            <Font name="Segoe UI Historic" size="12.0" />
-                                                         </font>
-                                                      </Text>
-                                                      <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Points" wrappingWidth="328.8034425973892">
-                                                         <font>
-                                                            <Font name="Segoe UI Historic" size="12.0" />
-                                                         </font>
-                                                      </Text>
-                                                   </children>
-                                                   <padding>
-                                                      <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                                                   </padding>
-                                                   <VBox.margin>
-                                                      <Insets bottom="5.0" />
-                                                   </VBox.margin>
-                                                </HBox>
+                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Points: " wrappingWidth="85.0" />
+                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Bitcoin:" wrappingWidth="85.0" />
+                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Ethereum:" wrappingWidth="85.0" />
+                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Dogecoin:" wrappingWidth="85.0" />
                                              </children>
                                           </VBox>
+                                          <VBox layoutX="106.0" layoutY="159.0" prefHeight="67.0" prefWidth="85.0">
+                                             <children>
+                                                <Text fx:id="profile_points" strokeType="OUTSIDE" strokeWidth="0.0" text="0" wrappingWidth="85.0" />
+                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="0" wrappingWidth="85.0" />
+                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="0" wrappingWidth="85.0" />
+                                                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="0" wrappingWidth="85.0" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </Pane>
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                        <VBox fx:id="new_users_page" layoutX="1.0" maxWidth="530.0" prefHeight="401.0" prefWidth="529.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
+                           <children>
+                              <Pane prefHeight="62.0" prefWidth="527.0">
+                                 <children>
+                                    <Text layoutX="14.0" layoutY="49.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CREATE USER" wrappingWidth="160.13674545288086">
+                                       <font>
+                                          <Font name="Segoe UI Historic" size="17.0" />
+                                       </font>
+                                    </Text>
+                                 </children>
+                              </Pane>
+                              <Pane prefHeight="337.0" prefWidth="527.0">
+                                 <children>
+                                    <VBox layoutX="14.0" layoutY="14.0" prefHeight="255.0" prefWidth="501.0" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
+                                       <children>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="User Name" wrappingWidth="114.80339622497559">
+                                             <VBox.margin>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </VBox.margin>
+                                             <font>
+                                                <Font name="Segoe UI Historic" size="12.0" />
+                                             </font>
+                                          </Text>
+                                          <TextField fx:id="new_user_name">
+                                             <VBox.margin>
+                                                <Insets bottom="7.0" left="5.0" right="5.0" top="1.0" />
+                                             </VBox.margin>
+                                          </TextField>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="User Role" wrappingWidth="114.80339622497559">
+                                             <VBox.margin>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </VBox.margin>
+                                             <font>
+                                                <Font name="Segoe UI Historic" size="12.0" />
+                                             </font>
+                                          </Text>
+                                          <TextField fx:id="new_user_role">
+                                             <VBox.margin>
+                                                <Insets bottom="7.0" left="5.0" right="5.0" top="1.0" />
+                                             </VBox.margin>
+                                          </TextField>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="User Skills" wrappingWidth="114.80339622497559">
+                                             <VBox.margin>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </VBox.margin>
+                                             <font>
+                                                <Font name="Segoe UI Historic" size="12.0" />
+                                             </font>
+                                          </Text>
+                                          <TextField fx:id="new_user_skills">
+                                             <VBox.margin>
+                                                <Insets bottom="7.0" left="5.0" right="5.0" top="1.0" />
+                                             </VBox.margin>
+                                          </TextField>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="User Password" wrappingWidth="114.80339622497559">
+                                             <VBox.margin>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                             </VBox.margin>
+                                             <font>
+                                                <Font name="Segoe UI Historic" size="12.0" />
+                                             </font>
+                                          </Text>
+                                          <TextField fx:id="new_user_password">
+                                             <VBox.margin>
+                                                <Insets bottom="7.0" left="5.0" right="5.0" top="1.0" />
+                                             </VBox.margin>
+                                          </TextField>
+                                       </children>
+                                    </VBox>
+                                    <Pane layoutX="14.0" layoutY="280.0" prefHeight="38.0" prefWidth="479.0">
+                                       <children>
+                                          <Button fx:id="create_user" mnemonicParsing="false" onMouseClicked="#createTask" prefHeight="25.0" prefWidth="199.0" stylesheets="@../../css/stylesheet.css" text="Create">
+                                             <styleClass>
+                                                <String fx:value="button-side" />
+                                                <String fx:value="button-task" />
+                                             </styleClass>
+                                          </Button>
+                                          <Text fx:id="create_user_error" layoutX="227.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="251.47006225585938" />
                                        </children>
                                     </Pane>
                                  </children>
@@ -447,7 +487,8 @@
                   </Pane>
                </children>
             </VBox>
-            <Button fx:id="login_button" layoutX="231.0" layoutY="344.0" mnemonicParsing="false" onMouseClicked="#login" prefHeight="25.0" prefWidth="199.0" styleClass="button-login" stylesheets="@../../css/stylesheet.css" text="Button" />
+            <Button fx:id="login_button" layoutX="231.0" layoutY="323.0" mnemonicParsing="false" onMouseClicked="#login" prefHeight="25.0" prefWidth="199.0" styleClass="button-login" stylesheets="@../../css/stylesheet.css" text="Button" />
+            <Text fx:id="login_error" layoutX="231.0" layoutY="372.0" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="199.0" />
          </children>
       </Pane>
    </children>

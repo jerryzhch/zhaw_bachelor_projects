@@ -16,6 +16,10 @@ public class GuiHandler {
         controller = contr;
     }
 
+    /**
+     * Takes input values from GUI and generates a task object to be stored on network
+     * If values entered are not volalit shows eeror message on GUI
+     */
     public void makeTask() {
         String title = controller.new_task_title.getText();
         String pointsString = controller.new_task_points.getText();
@@ -25,7 +29,7 @@ public class GuiHandler {
 
         if (verify.equals("ok")) {
 
-            makeLeaderBoard("TEST", "DEVEL", "45");
+            addUserToLeaderBoard("TEST", "DEVEL", "45");
 
 
             if (description.length() > 29) {
@@ -34,7 +38,26 @@ public class GuiHandler {
 
             int points = Integer.parseInt(pointsString);
 
-            Pane newTask = new Pane();
+            showTask(title, points, description, "INPROGRESS");
+            
+            controller.create_task_error.setText("Succesfully Created Task");
+
+        } else {
+            controller.create_task_error.setText(verify);
+        }
+
+    }
+
+    /**
+     * Genrates the JavaFX elements of the task objects and adds it to the todo list
+     * 
+     * @param title title of the task
+     * @param points poitn value of the task
+     * @param description description of the task
+     */
+    public void showTask(String title, int points, String description, String stage){
+
+        Pane newTask = new Pane();
             newTask.setPrefSize(134.0, 95.0);
             newTask.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
             newTask.getStyleClass().add("task");
@@ -68,14 +91,6 @@ public class GuiHandler {
             accept.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
             accept.getStyleClass().add("button-task");
             accept.getStyleClass().add("small-text-tasks");
-            accept.setOnMouseClicked(
-                    new EventHandler<MouseEvent>() {
-                        @Override
-                        public void handle(MouseEvent e) {
-                            moveToInProgress(newTask);
-                        }
-                    }
-            );
 
             titleText.setLayoutX(6);
             titleText.setLayoutY(13);
@@ -92,33 +107,120 @@ public class GuiHandler {
             accept.setLayoutX(39);
             accept.setLayoutY(60);
 
+            if (stage.equals("TODO")) {
             controller.toDoBox.getChildren().add(newTask);
             controller.toDoBox.setPrefHeight(controller.toDoBox.getChildren().size() * 95.0);
+                accept.setOnMouseClicked(
+                        new EventHandler<MouseEvent>() {
+                            @Override
+                            public void handle(MouseEvent e) {
+                                moveToInProgress(newTask);
+                            }
+                        }
+                );
+            }else if ((stage.equals("INPROGRESS"))){
+                
+                controller.inProgressBox.getChildren().add(newTask);
+                controller.inProgressBox.setPrefHeight(controller.inProgressBox.getChildren().size() * 95.0);
+                accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                                @Override
+                                public void handle(MouseEvent e) {
+                                    moveToDone(newTask);
+                                }
+                            }
+                    );
+                accept.setText("CLOSE");
+
+            }else{
+                
+                controller.doneBox.getChildren().add(newTask);
+                controller.inProgressBox.setPrefHeight(controller.doneBox.getChildren().size() * 95.0);
+                accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent e) {
+                            moveToInProgress(newTask);
+                        }
+                    }
+                );
+        
+                accept.setText("REOPEN");
+
+            }
 
             newTask.setLayoutY(newTask.getLayoutY() + 10);
-            
-            controller.create_task_error.setText("Succesfully Created Task");
+    }
 
-        } else {
-            controller.create_task_error.setText(verify);
-        }
+    /**
+     * Takes the inputs form the GUI and generates a user objects, sets response in case of error
+    */
+    public void makeUser(){
+        String name = controller.new_user_name.getText();
+        String role = controller.new_user_role.getText();
+        String skills = controller.new_user_skills.getText();
+        String password = controller.new_user_password.getText();
+        //TODO: create user
+
+        controller.create_user_error.setText("Succesfully Created User");
+    }
+
+    /**
+     * Adds a skill to the list of skills in the profile section
+    */
+    public void showSkill(String skillName){
+        Text skill = new Text();
+        controller.profile_skills.getChildren().add(skill);
+        skill.getStyleClass().add("large-text-tasks");
+        skill.setText(skillName);
+    }
+
+    /**
+     * Sets the wallet balances in the profiel section
+     * Currently only poitns are supported
+    */
+    public void showSkill(int points){
+        controller.profile_points.setText("" + points);
 
     }
 
-    public String login(){
+    /**
+     * Verifies the user credentials to know if he can enter
+     * 
+     * @return whether the log-in worked, if not returns error message
+     */
+    public boolean login(){
+        String org_key = controller.org_key.getText();
+        String username = controller.username.getText();
+        String password = controller.password.getText();
+
         //TODO: Make login
-        return "ok";
+        if (true){
+            return true;
+        }else{
+            controller.login_error.setText("Credentials not valid");
+            return false;
+        }
     }
 
-    public void makeLeaderBoard(String name, String role, String points){
+    /**
+     * Creates the JavaFX elements of a new leaderbord entry and adds it to the leaderboard list
+     * 
+     * @param name name of the user
+     * @param role role of the user
+     * @param points how many points teh user has
+     */
+
+    public void addUserToLeaderBoard(String name, String role, String points){
 
         HBox user = new HBox();
-        user.setPrefSize(500.0, 35.0);
+        user.setPrefSize(500.0, 30.0);
+        user.setMinSize(500.0, 30.0);
         user.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
         user.getStyleClass().add("task-list");
 
         Pane emptyPane = new Pane();
-        emptyPane.setPrefSize(5, 20.0);
+        emptyPane.setPrefSize(10, 20.0);
         user.getChildren().add(emptyPane);
 
         Pane namePane = new Pane();

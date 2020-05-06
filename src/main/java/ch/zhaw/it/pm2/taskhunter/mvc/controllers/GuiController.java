@@ -18,27 +18,31 @@ public class GuiController {
     public Pane welcome;
 
     @FXML
-    private TextField org_key;
+    public TextField org_key;
 
     @FXML
-    private TextField username;
+    public TextField username;
 
     @FXML
-    private TextField password;
+    public TextField password;
 
     @FXML
     private Button login_button;
 
     @FXML
+    public Text login_error;
+
+    @FXML
     public void login() {
         GuiHandler handler = new GuiHandler();
-        String canLogin = handler.login();
-        if (canLogin.equals("ok")){
+        boolean canLogin = handler.login();
+        if (canLogin){
             welcome.setVisible(false);
             main.setVisible(true);
             main_page.setVisible(true);
             leader_page.setVisible(false);
             new_tasks_page.setVisible(false);
+            new_users_page.setVisible(false);
             profile_page.setVisible(false);
         }
     };
@@ -54,6 +58,9 @@ public class GuiController {
 
     @FXML
     private Button new_tasks_button;
+
+    @FXML
+    private Button new_users_button;
 
     @FXML
     private Button profile_button;
@@ -72,6 +79,10 @@ public class GuiController {
     private VBox new_tasks_page;
 
     @FXML
+    private VBox new_users_page;
+
+
+    @FXML
     private VBox profile_page;
 
     @FXML
@@ -79,6 +90,7 @@ public class GuiController {
         main_page.setVisible(true);
         leader_page.setVisible(false);
         new_tasks_page.setVisible(false);
+        new_users_page.setVisible(false);
         profile_page.setVisible(false);
     };
 
@@ -87,6 +99,7 @@ public class GuiController {
         main_page.setVisible(false);
         leader_page.setVisible(true);
         new_tasks_page.setVisible(false);
+        new_users_page.setVisible(false);
         profile_page.setVisible(false);
     };
 
@@ -95,6 +108,16 @@ public class GuiController {
         main_page.setVisible(false);
         leader_page.setVisible(false);
         new_tasks_page.setVisible(true);
+        new_users_page.setVisible(false);
+        profile_page.setVisible(false);
+    };
+
+    @FXML
+    public void show_new_users() {
+        main_page.setVisible(false);
+        leader_page.setVisible(false);
+        new_tasks_page.setVisible(false);
+        new_users_page.setVisible(true);
         profile_page.setVisible(false);
     };
 
@@ -103,6 +126,7 @@ public class GuiController {
         main_page.setVisible(false);
         leader_page.setVisible(false);
         new_tasks_page.setVisible(false);
+        new_users_page.setVisible(false);
         profile_page.setVisible(true);
     };
 
@@ -163,8 +187,36 @@ public class GuiController {
         handler.makeTask();
     }
 
+    @FXML
+    public TextField new_user_name;
+    @FXML
+    public TextField new_user_role;
+    @FXML
+    public TextField new_user_skills;
+    @FXML
+    public TextField new_user_password;
+
+    @FXML
+    private Button create_user;
+
+    @FXML
+    public Text create_user_error;
+
+    @FXML
+    public void createUser() {
+        GuiHandler handler = new GuiHandler();
+        handler.makeUser();
+    }
+
 
     @FXML
     public VBox leaderboard;
+
+    @FXML
+    public VBox profile_skills;
+
+    @FXML
+    public Text profile_points;
+
 
 }
