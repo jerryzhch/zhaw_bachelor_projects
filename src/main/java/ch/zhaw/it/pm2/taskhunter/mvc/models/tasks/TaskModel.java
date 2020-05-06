@@ -1,7 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks;
 
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
@@ -18,9 +17,9 @@ import java.math.BigDecimal;
  * @author: Agboola, Jeremiah (agboojer)
  */
 public class TaskModel {
-    TaskStringProperties stringProperties;
-    TaskObjectProperties objectProperties;
-    TaskListProperties listProperties;
+    private final TaskStringProperties stringProperties;
+    private final TaskObjectProperties objectProperties;
+    private final TaskListProperties listProperties;
     private final SimpleBooleanProperty taskOccupied;
 
     public TaskModel(TaskStringProperties stringProperties, TaskObjectProperties objectProperties, TaskListProperties listProperties, SimpleBooleanProperty taskOccupied) {
@@ -75,8 +74,8 @@ public class TaskModel {
         return taskOccupied.get();
     }
 
-    public UserModel getTaskOccupiedBy() {
-        return objectProperties.getTaskOccupiedBy();
+    public String getTaskOccupiedBy() {
+        return stringProperties.getTaskOccupiedBy();
     }
     // end of get methods
 
@@ -125,8 +124,8 @@ public class TaskModel {
         this.taskOccupied.set(taskOccupied);
     }
 
-    public void setTaskOccupiedBy(UserModel taskOccupiedBy) {
-        this.objectProperties.setTaskOccupiedBy(taskOccupiedBy);
+    public void setTaskOccupiedBy(String taskOccupiedBy) {
+        this.stringProperties.setTaskOccupiedBy(taskOccupiedBy);
     }
     // end of set methods
 

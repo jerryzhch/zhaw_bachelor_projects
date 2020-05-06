@@ -2,9 +2,11 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * @author: Tirabassi, Luca (tirabluc)
@@ -17,6 +19,11 @@ public class WalletModel {
     public WalletModel(SimpleObjectProperty<BigDecimal> walletId, SimpleListProperty<BalanceModel> balances) {
         this.walletId = walletId;
         this.balances = balances;
+    }
+
+    public WalletModel(BigDecimal walletId, List<BalanceModel> balances){
+        this.walletId = new SimpleObjectProperty<>(walletId);
+        this.balances = new SimpleListProperty<>(FXCollections.observableArrayList(balances));
     }
 
     /*
@@ -39,5 +46,16 @@ public class WalletModel {
 
     public SimpleListProperty<BalanceModel> balancesProperty() {
         return balances;
+    }
+
+    /*
+    * The setter methods.
+    * */
+    public void setWalletId(BigDecimal walletId) {
+        this.walletId.set(walletId);
+    }
+
+    public void setBalances(ObservableList<BalanceModel> balances) {
+        this.balances.set(balances);
     }
 }
