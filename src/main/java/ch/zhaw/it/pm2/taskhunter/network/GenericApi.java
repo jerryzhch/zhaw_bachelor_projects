@@ -1,14 +1,12 @@
 package ch.zhaw.it.pm2.taskhunter.network;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
 import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
 import com.google.gson.JsonElement;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -17,11 +15,17 @@ import java.util.Map;
  *
  * @author Marc Egolf (egolfmar)
  */
-public class UserApi implements ApiInterface {
+public class GenericApi implements ApiInterface {
 
-    private FileIO fileHandler = new FileIO();
-    private JsonHelper jsonHelper = new JsonHelper();
-    private static final String API_URL = "res/users";
+    //TODO: Does static fileHandler and JsonHelper for all API instances make sense?
+    private static final FileIO fileHandler = new FileIO();
+    private static final JsonHelper jsonHelper = new JsonHelper();
+    private final String API_URL;
+
+    public GenericApi(String apiUrl) {
+        API_URL = apiUrl;
+    }
+
     /**
      * {@inheritDoc}
      */
@@ -100,7 +104,6 @@ public class UserApi implements ApiInterface {
      */
     @Override
     public void delete(Integer id) {
-        JsonElement jsonParsed = null;
         try {
             File file = fileHandler.getFile(API_URL, id + ".json");
             if (file.delete()) {
