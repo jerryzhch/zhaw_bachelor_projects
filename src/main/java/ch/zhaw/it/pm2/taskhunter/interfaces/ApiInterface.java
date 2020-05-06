@@ -1,4 +1,4 @@
-package ch.zhaw.it.pm2.taskhunter.network;
+package ch.zhaw.it.pm2.taskhunter.interfaces;
 
 import com.google.gson.JsonElement;
 
