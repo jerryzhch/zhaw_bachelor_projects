@@ -119,7 +119,7 @@ public class UserModel {
     }
 
     public void setPasswordHash(String passwordHash) {
-        this.userStringProperties.setEmail(passwordHash);
+        this.userStringProperties.setPasswordHash(passwordHash);
     }
 
     /*
