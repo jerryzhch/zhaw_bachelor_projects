@@ -20,7 +20,7 @@ public interface DataInterface<T> {
      * @param id the id to get
      * @return returns result
      */
-    T getOne(BigDecimal id);
+    T get(BigDecimal id);
 
 
     /**
@@ -28,14 +28,14 @@ public interface DataInterface<T> {
      * @param queryCriteria the criteria to select from the backend
      * @return returns a list of matching objects
      */
-    List<T> getMany(Gson queryCriteria);
+    List<T> get(Gson queryCriteria);
 
 
     /**
      * Gets all objects from the backend.
      * @return returns a list of all objects from the backend
      */
-    List<T> getAll();
+    List<T> get();
 
 
     /**
@@ -43,7 +43,7 @@ public interface DataInterface<T> {
      * @param newRec the record to be inserted
      * @return returns true if successful
      */
-    boolean insertOne(T newRec);
+    boolean post(T newRec);
 
 
     /**
@@ -51,7 +51,7 @@ public interface DataInterface<T> {
      * @param newRecs alist of records to be inserted.
      * @return returns true if successful
      */
-    boolean insertMany(List<T> newRecs);
+    boolean post(List<T> newRecs);
 
 
     /**
@@ -59,7 +59,7 @@ public interface DataInterface<T> {
      * @param id the id of the object to be deleted.
      * @return returns true if successful
      */
-    boolean deleteOne(BigDecimal id);
+    boolean delete(BigDecimal id);
 
 
     /**
@@ -67,7 +67,7 @@ public interface DataInterface<T> {
      * @param record the new updated object.
      * @return returns true if successful
      */
-    boolean updateOne(T record);
+    boolean put(T record);
 
 
     /**
@@ -76,5 +76,5 @@ public interface DataInterface<T> {
      * @param value the value to be set.
      * @return returns true if successful
      */
-    boolean updateMany(Map<String, String> queryCriteria, Gson value);
+    boolean put(Gson queryCriteria, Gson value);
 }
