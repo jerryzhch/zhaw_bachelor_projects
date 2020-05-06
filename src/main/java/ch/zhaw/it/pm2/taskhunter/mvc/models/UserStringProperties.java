@@ -1,4 +1,89 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
+import javafx.beans.property.SimpleStringProperty;
+
 public class UserStringProperties {
+    private final SimpleStringProperty username;
+    private final SimpleStringProperty firstName;
+    private final SimpleStringProperty lastName;
+    private final SimpleStringProperty phone;
+    private final SimpleStringProperty email;
+
+    public UserStringProperties(SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email) {
+        this.username = username;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.phone = phone;
+        this.email = email;
+    }
+
+    /*
+    * The getter methods.
+    * */
+
+    public String getUsername() {
+        return username.get();
+    }
+
+    public String getFirstName() {
+        return firstName.get();
+    }
+
+    public String getLastName() {
+        return lastName.get();
+    }
+
+    public String getPhone() {
+        return phone.get();
+    }
+
+    public String getEmail() {
+        return email.get();
+    }
+
+    /*
+    * The properties.
+    * */
+    public SimpleStringProperty lastNameProperty() {
+        return lastName;
+    }
+
+    public SimpleStringProperty usernameProperty() {
+        return username;
+    }
+
+    public SimpleStringProperty firstNameProperty() {
+        return firstName;
+    }
+
+    public SimpleStringProperty phoneProperty() {
+        return phone;
+    }
+
+    public SimpleStringProperty emailProperty() {
+        return email;
+    }
+
+    /*
+    * The setter methods.
+    * */
+    public void setUsername(String username) {
+        this.username.set(username);
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName.set(firstName);
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName.set(lastName);
+    }
+
+    public void setPhone(String phone) {
+        this.phone.set(phone);
+    }
+
+    public void setEmail(String email) {
+        this.email.set(email);
+    }
 }
