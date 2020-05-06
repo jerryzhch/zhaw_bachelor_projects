@@ -4,6 +4,7 @@ import javafx.beans.property.SimpleStringProperty;
 
 /**
  * UserStringProperties to bundle all the SimpleStringProperty parameters of the user.
+ *
  * @author: Tirabassi, Luca (tirabluc)
  */
 public class UserStringProperties {
@@ -12,26 +13,30 @@ public class UserStringProperties {
     private final SimpleStringProperty lastName;
     private final SimpleStringProperty phone;
     private final SimpleStringProperty email;
+    private final SimpleStringProperty passwordHash;
 
-    public UserStringProperties(SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email) {
+
+    public UserStringProperties(SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleStringProperty passwordHash) {
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
         this.email = email;
+        this.passwordHash = passwordHash;
     }
 
-    public UserStringProperties(UserStringCriteria userStringCriteria){
+    public UserStringProperties(UserStringCriteria userStringCriteria) {
         this.username = new SimpleStringProperty(userStringCriteria.getUsername());
         this.firstName = new SimpleStringProperty(userStringCriteria.getFirstName());
         this.lastName = new SimpleStringProperty(userStringCriteria.getLastName());
         this.phone = new SimpleStringProperty(userStringCriteria.getPhone());
         this.email = new SimpleStringProperty(userStringCriteria.getEmail());
+        this.passwordHash = new SimpleStringProperty(userStringCriteria.getPasswordHash());
     }
 
     /*
-    * The getter methods.
-    * */
+     * The getter methods.
+     * */
 
     public String getUsername() {
         return username.get();
@@ -53,9 +58,13 @@ public class UserStringProperties {
         return email.get();
     }
 
+    public String getPasswordHash() {
+        return passwordHash.get();
+    }
+
     /*
-    * The properties.
-    * */
+     * The properties.
+     * */
     public SimpleStringProperty lastNameProperty() {
         return lastName;
     }
@@ -76,9 +85,14 @@ public class UserStringProperties {
         return email;
     }
 
+    public SimpleStringProperty passwordHashProperty() {
+        return passwordHash;
+    }
+
+
     /*
-    * The setter methods.
-    * */
+     * The setter methods.
+     * */
     public void setUsername(String username) {
         this.username.set(username);
     }
@@ -97,5 +111,9 @@ public class UserStringProperties {
 
     public void setEmail(String email) {
         this.email.set(email);
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash.set(passwordHash);
     }
 }

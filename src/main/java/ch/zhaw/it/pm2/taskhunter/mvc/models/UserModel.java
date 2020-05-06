@@ -64,6 +64,10 @@ public class UserModel {
         return this.userStringProperties.getEmail();
     }
 
+    public String getPasswordHash() {
+        return this.userStringProperties.getPasswordHash();
+    }
+
     /*
      * The String properties.
      * */
@@ -85,6 +89,10 @@ public class UserModel {
 
     public SimpleStringProperty emailProperty() {
         return this.userStringProperties.emailProperty();
+    }
+
+    public SimpleStringProperty passwordHashProperty() {
+        return this.userStringProperties.passwordHashProperty();
     }
 
     /*
@@ -110,10 +118,13 @@ public class UserModel {
         this.userStringProperties.setEmail(email);
     }
 
+    public void setPasswordHash(String passwordHash) {
+        this.userStringProperties.setEmail(passwordHash);
+    }
+
     /*
      * The Object getter methods.
      * */
-
     public BigDecimal getUserId() {
         return userObjectProperties.getUserId();
     }
