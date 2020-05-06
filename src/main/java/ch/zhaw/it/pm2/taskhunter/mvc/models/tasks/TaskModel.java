@@ -75,8 +75,8 @@ public class TaskModel {
         return taskOccupied.get();
     }
 
-    public UserModel getTaskOccupiedBy() {
-        return objectProperties.getTaskOccupiedBy();
+    public String getTaskOccupiedBy() {
+        return stringProperties.getTaskOccupiedBy();
     }
     // end of get methods
 
@@ -125,8 +125,8 @@ public class TaskModel {
         this.taskOccupied.set(taskOccupied);
     }
 
-    public void setTaskOccupiedBy(UserModel taskOccupiedBy) {
-        this.objectProperties.setTaskOccupiedBy(taskOccupiedBy);
+    public void setTaskOccupiedBy(String taskOccupiedBy) {
+        this.stringProperties.setTaskOccupiedBy(taskOccupiedBy);
     }
     // end of set methods
 
