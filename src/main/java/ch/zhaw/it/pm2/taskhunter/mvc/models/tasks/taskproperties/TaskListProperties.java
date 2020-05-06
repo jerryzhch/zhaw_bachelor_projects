@@ -1,7 +1,5 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties;
 
-import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
-import ch.zhaw.it.pm2.taskhunter.enums.SkillType;
 import javafx.beans.property.ListProperty;
 import javafx.collections.ObservableList;
 
@@ -11,48 +9,48 @@ import javafx.collections.ObservableList;
  * @author Agboola, Jeremiah (agboojer)
  */
 public class TaskListProperties {
-    private final ListProperty<RoleTypes> taskRoleRequirements;
-    private final ListProperty<SkillType> taskSkillRequirements;
+    private final ListProperty<String> taskRoleRequirements;
+    private final ListProperty<String> taskSkillRequirements;
 
-    public TaskListProperties(ListProperty<RoleTypes> taskRoleRequirements, ListProperty<SkillType> taskSkillRequirements) {
+    public TaskListProperties(ListProperty<String> taskRoleRequirements, ListProperty<String> taskSkillRequirements) {
         this.taskRoleRequirements = taskRoleRequirements;
         this.taskSkillRequirements = taskSkillRequirements;
     }
 
     // the get methods
-    public ObservableList<RoleTypes> getTaskRoleRequirements() {
+    public ObservableList<String> getTaskRoleRequirements() {
         return taskRoleRequirements.get();
     }
 
-    public ObservableList<SkillType> getTaskSkillRequirements() {
+    public ObservableList<String> getTaskSkillRequirements() {
         return taskSkillRequirements.get();
     }
 
-    public ListProperty<SkillType> taskSkillRequirementsProperty() {
+    public ListProperty<String> taskSkillRequirementsProperty() {
         return taskSkillRequirements;
     }
 
     // the property methods
-    public ListProperty<RoleTypes> taskRoleRequirementsProperty() {
+    public ListProperty<String> taskRoleRequirementsProperty() {
         return taskRoleRequirements;
     }
 
     // the set methods
-    public void setTaskRoleRequirements(ObservableList<RoleTypes> taskRoleRequirements) {
+    public void setTaskRoleRequirements(ObservableList<String> taskRoleRequirements) {
         this.taskRoleRequirements.set(taskRoleRequirements);
     }
 
-    public void setTaskSkillRequirements(ObservableList<SkillType> taskSkillRequirements) {
+    public void setTaskSkillRequirements(ObservableList<String> taskSkillRequirements) {
         this.taskSkillRequirements.set(taskSkillRequirements);
     }
 
     // the methods to add one skill/role to dedicated list
 
-    public void addTaskRoleRequirement(RoleTypes taskRoleRequirement) {
+    public void addTaskRoleRequirement(String taskRoleRequirement) {
         this.taskRoleRequirements.add(taskRoleRequirement);
     }
 
-    public void addTaskSkillRequirement(SkillType taskSkillRequirement) {
+    public void addTaskSkillRequirement(String taskSkillRequirement) {
         this.taskSkillRequirements.add(taskSkillRequirement);
     }
 }

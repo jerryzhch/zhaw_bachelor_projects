@@ -1,7 +1,5 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks;
 
-import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
-import ch.zhaw.it.pm2.taskhunter.enums.SkillType;
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
@@ -65,11 +63,11 @@ public class TaskModel {
         return objectProperties.getTaskCategory();
     }
 
-    public ObservableList<RoleTypes> getTaskRoleRequirements() {
+    public ObservableList<String> getTaskRoleRequirements() {
         return listProperties.getTaskRoleRequirements();
     }
 
-    public ObservableList<SkillType> getTaskSkillRequirements() {
+    public ObservableList<String> getTaskSkillRequirements() {
         return listProperties.getTaskSkillRequirements();
     }
 
@@ -115,11 +113,11 @@ public class TaskModel {
         this.objectProperties.setTaskCategory(taskCategory);
     }
 
-    public void setTaskRoleRequirements(ObservableList<RoleTypes> taskRoleRequirements) {
+    public void setTaskRoleRequirements(ObservableList<String> taskRoleRequirements) {
         this.listProperties.setTaskRoleRequirements(taskRoleRequirements);
     }
 
-    public void setTaskSkillRequirements(ObservableList<SkillType> taskSkillRequirements) {
+    public void setTaskSkillRequirements(ObservableList<String> taskSkillRequirements) {
         this.listProperties.setTaskSkillRequirements(taskSkillRequirements);
     }
 
@@ -133,11 +131,11 @@ public class TaskModel {
     // end of set methods
 
     // the methods to add one skill/role to dedicated list
-    public void addTaskRoleRequirement(RoleTypes taskRoleRequirement) {
+    public void addTaskRoleRequirement(String taskRoleRequirement) {
         this.listProperties.addTaskRoleRequirement(taskRoleRequirement);
     }
 
-    public void addTaskSkillRequirement(SkillType taskSkillRequirement) {
+    public void addTaskSkillRequirement(String taskSkillRequirement) {
         this.listProperties.addTaskSkillRequirement(taskSkillRequirement);
     }
 }
