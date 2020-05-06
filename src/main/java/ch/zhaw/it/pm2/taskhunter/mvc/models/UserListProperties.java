@@ -1,6 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
 import javafx.beans.property.SimpleListProperty;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.math.BigDecimal;
@@ -18,19 +19,21 @@ public class UserListProperties {
         this.organizations = organizations;
     }
 
-    public UserListProperties(List<PrivilegeModel> privileges, List<BigDecimal> currentTasks, List<BigDecimal> organizations){
-        this.privileges = new SimpleListProperty<>();
-        this.currentTasks = new SimpleListProperty<>();
-        this.organizations = new SimpleListProperty<>();
+    public UserListProperties(List<PrivilegeModel> privileges, List<BigDecimal> currentTasks, List<BigDecimal> organizations) {
+        this.privileges = new SimpleListProperty<>(FXCollections.observableArrayList(privileges));
+        this.currentTasks = new SimpleListProperty<>(FXCollections.observableArrayList(currentTasks));
+        this.organizations = new SimpleListProperty<>(FXCollections.observableArrayList(organizations));
+    }
 
-        this.privileges.addAll(privileges);
-        this.currentTasks.addAll(currentTasks);
-        this.organizations.addAll(organizations);
+    public UserListProperties(UserListCriteria userListCriteria) {
+        this.privileges = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getPrivileges()));
+        this.currentTasks = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getCurrentTasks()));
+        this.organizations = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getOrganizations()));
     }
 
     /*
-    * The getter methods.
-    * */
+     * The getter methods.
+     * */
     public ObservableList<PrivilegeModel> getPrivileges() {
         return privileges.get();
     }
@@ -44,8 +47,8 @@ public class UserListProperties {
     }
 
     /*
-    * The properties.
-    * */
+     * The properties.
+     * */
     public SimpleListProperty<PrivilegeModel> privilegesProperty() {
         return privileges;
     }
@@ -59,8 +62,8 @@ public class UserListProperties {
     }
 
     /*
-    * The setter methods.
-    * */
+     * The setter methods.
+     * */
     public void setPrivileges(ObservableList<PrivilegeModel> privileges) {
         this.privileges.set(privileges);
     }

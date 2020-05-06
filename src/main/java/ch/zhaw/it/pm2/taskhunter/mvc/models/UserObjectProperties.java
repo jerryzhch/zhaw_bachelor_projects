@@ -19,16 +19,19 @@ public class UserObjectProperties {
     }
 
     public UserObjectProperties(BigDecimal userId, BigDecimal experiencePoints, WalletModel wallet, AddressModel address){
-        this.userId = new SimpleObjectProperty<>();
-        this.experiencePoints = new SimpleObjectProperty<>();
-        this.wallet = new SimpleObjectProperty<>();
-        this.address = new SimpleObjectProperty<>();
-
-        this.userId.set(userId);
-        this.experiencePoints.set(experiencePoints);
-        this.wallet.set(wallet);
-        this.address.set(address);
+        this.userId = new SimpleObjectProperty<>(userId);
+        this.experiencePoints = new SimpleObjectProperty<>(experiencePoints);
+        this.wallet = new SimpleObjectProperty<>(wallet);
+        this.address = new SimpleObjectProperty<>(address);
     }
+
+    public UserObjectProperties(UserObjectCriteria userObjectCriteria){
+        this.userId = new SimpleObjectProperty<>(userObjectCriteria.getUserId());
+        this.experiencePoints = new SimpleObjectProperty<>(userObjectCriteria.getExperiencePoints());
+        this.wallet = new SimpleObjectProperty<>(userObjectCriteria.getWallet());
+        this.address = new SimpleObjectProperty<>(userObjectCriteria.getAddress());
+    }
+
     /*
     * The getter methods.
     * */

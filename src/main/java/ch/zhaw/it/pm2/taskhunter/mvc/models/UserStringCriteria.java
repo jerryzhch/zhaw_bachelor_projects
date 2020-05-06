@@ -1,13 +1,13 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
-public class UserStringCriterias {
+public class UserStringCriteria {
     private final String username;
     private final String firstName;
     private final String lastName;
     private final String phone;
     private final String email;
 
-    public UserStringCriterias(String username, String firstName, String lastName, String phone, String email) {
+    public UserStringCriteria(String username, String firstName, String lastName, String phone, String email) {
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;

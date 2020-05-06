@@ -17,6 +17,14 @@ public class UserStringProperties {
         this.email = email;
     }
 
+    public UserStringProperties(UserStringCriteria userStringCriteria){
+        this.username = new SimpleStringProperty(userStringCriteria.getUsername());
+        this.firstName = new SimpleStringProperty(userStringCriteria.getFirstName());
+        this.lastName = new SimpleStringProperty(userStringCriteria.getLastName());
+        this.phone = new SimpleStringProperty(userStringCriteria.getPhone());
+        this.email = new SimpleStringProperty(userStringCriteria.getEmail());
+    }
+
     /*
     * The getter methods.
     * */

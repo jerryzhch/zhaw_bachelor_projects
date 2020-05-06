@@ -3,6 +3,7 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models;
 import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.math.BigDecimal;
@@ -24,9 +25,7 @@ public class WalletModel {
 
     public WalletModel(BigDecimal walletId, List<BalanceModel> balances){
         this.walletId = new SimpleObjectProperty<>(walletId);
-        this.balances = new SimpleListProperty<BalanceModel>();
-        this.walletId.set(walletId);
-        this.balances.setAll(balances);
+        this.balances = new SimpleListProperty<>(FXCollections.observableArrayList(balances));
     }
 
     /*
@@ -61,12 +60,4 @@ public class WalletModel {
     public void setBalances(ObservableList<BalanceModel> balances) {
         this.balances.set(balances);
     }
-
-    public static void main(String[] args){
-        List<BalanceModel> list = new ArrayList<BalanceModel>();
-        list.add(new BalanceModel(BigDecimal.ONE, BalanceType.CASH, new BigDecimal(250.4)));
-        WalletModel model = new WalletModel(BigDecimal.ONE, list);
-    }
-
-
 }
