@@ -27,7 +27,10 @@ public class GuiHandler {
         String username = controller.username.getText();
         String password = controller.password.getText();
 
+        // get user from network --- if not exist report
+        // check password --- if false, then false
         //TODO: Make login
+
         if (true){
             
             /*
