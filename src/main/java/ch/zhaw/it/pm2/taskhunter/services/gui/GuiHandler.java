@@ -1,7 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.TaskModel;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
