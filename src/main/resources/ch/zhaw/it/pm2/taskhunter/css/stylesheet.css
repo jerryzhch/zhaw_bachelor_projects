@@ -29,6 +29,20 @@
     -fx-alignment: CENTER;
  }
 
+ .button-login { 
+   -fx-background-radius: 0;
+   -fx-background-color: white;
+   -fx-text-fill: #26C485; 
+   -fx-alignment: CENTER;
+}
+
+.button-login:hover{
+   -fx-background-color:  #26C485;
+   -fx-text-fill: white; 
+   -fx-border-color: white;
+}
+ 
+
  .button-filter:hover{
     -fx-background-color:  white;
     -fx-border-color: white;
@@ -56,6 +70,9 @@
     -fx-background-color: #26C485;
  }
 
+ .welcome-page{
+   -fx-background-color: #26C485;
+ }
  .task-lists{
     -fx-background-color: white;
  }
@@ -68,9 +85,15 @@
  .large-text-tasks{
    -fx-font-size: 11px;
    -fx-font-family: "Segoe UI Black";
+   -fx-alignment: CENTER-LEFT;
 }
 
 .small-text-tasks{
+   -fx-font-size: 9px;
+   -fx-font-family: "Segoe UI Historic";
+}
+
+.large-text-tasks-left{
    -fx-font-size: 9px;
    -fx-font-family: "Segoe UI Historic";
 }
