@@ -1,6 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 import java.math.BigDecimal;
@@ -13,19 +14,28 @@ import java.math.BigDecimal;
 public class AddressModel {
 
     private final SimpleObjectProperty<BigDecimal> addressId;
-    private final StringProperty street;
-    private final StringProperty houseNo;
-    private final StringProperty zipCode;
-    private final StringProperty cityName;
-    private final StringProperty country;
+    private final SimpleStringProperty street;
+    private final SimpleStringProperty houseNo;
+    private final SimpleStringProperty zipCode;
+    private final SimpleStringProperty cityName;
+    private final SimpleStringProperty country;
 
-    public AddressModel(SimpleObjectProperty<BigDecimal> addressId, StringProperty street, StringProperty houseNo, StringProperty zipCode, StringProperty cityName, StringProperty country) {
+    public AddressModel(SimpleObjectProperty<BigDecimal> addressId, SimpleStringProperty street, SimpleStringProperty houseNo, SimpleStringProperty zipCode, SimpleStringProperty cityName, SimpleStringProperty country) {
         this.addressId = addressId;
         this.street = street;
         this.houseNo = houseNo;
         this.zipCode = zipCode;
         this.cityName = cityName;
         this.country = country;
+    }
+
+    public AddressModel(BigDecimal addressId, String street, String houseNo, String zipCode, String cityName, String country) {
+        this.addressId = new SimpleObjectProperty<>(addressId);
+        this.street = new SimpleStringProperty(street);
+        this.houseNo = new SimpleStringProperty(houseNo);
+        this.zipCode = new SimpleStringProperty(zipCode);
+        this.cityName = new SimpleStringProperty(cityName);
+        this.country = new SimpleStringProperty(country);
     }
 
     /*
@@ -39,9 +49,7 @@ public class AddressModel {
         return addressId.get();
     }
 
-    public String getHouseNo() {
-        return houseNo.get();
-    }
+    public String getHouseNo() { return houseNo.get(); }
 
     public String getZipCode() {
         return zipCode.get();

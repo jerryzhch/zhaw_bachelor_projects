@@ -1,9 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.utility;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.BalanceModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.PrivilegeModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.WalletModel;
+import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.*;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,33 +46,23 @@ public class JsonHelper {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
         try {
-            BalanceModel balance = new BalanceModel();
-            balance.setBalanceId(new BigDecimal(5));
-            balance.setBalanceType(new BigDecimal(3));
-            balance.setBalance(new BigDecimal(500));
+            BalanceModel balance = new BalanceModel(new BigDecimal(1), BalanceType.CASH, new BigDecimal(500));
 
-            WalletModel wallet = new WalletModel();
-            wallet.setWalletId(new BigDecimal(15));
-            wallet.setBalances(FXCollections.observableArrayList(balance));
+            WalletModel wallet = new WalletModel(new BigDecimal(1), FXCollections.observableArrayList(balance));
 
-            PrivilegeModel privilege = new PrivilegeModel();
-            privilege.setPrivilegeId(new BigDecimal(86));
-            privilege.setPrivilegeName("Member");
+            PrivilegeModel privilege = new PrivilegeModel(new BigDecimal(1), "Member");
 
-            UserModel user = new UserModel();
-            user.setUserId(new BigDecimal(1));
-            user.setUsername("hansmuster");
-            user.setFirstName("Hans");
-            user.setLastName("Muster");
-            user.setPhone("077 896 14 25");
-            user.setEmail("hans.muster@outlook.com");
-            user.setWallet(wallet);
-            user.setPrivileges(FXCollections.observableArrayList(privilege));
-            user.setExperiencePoints(new BigDecimal(900));
-            user.setCurrentTasks(FXCollections.observableArrayList(new BigDecimal(20)));
-            user.setOrganizations(FXCollections.observableArrayList(new BigDecimal(57)));
+            AddressModel address = new AddressModel(new BigDecimal(1), "Breitestrasse", "56D", "5734", "Reinach", "Switzerland");
 
-            // convert book object to JSON
+            UserStringCriteria userStringCriteria = new UserStringCriteria("marcegolf", "Marc", "Egolf", "078 822 20 25", "marc.egolf@outlook.com", "92390jjr292340");
+
+            UserObjectCriteria userObjectCriteria = new UserObjectCriteria(new BigDecimal(1), new BigDecimal(900), wallet, address);
+
+            UserListCriteria userListCriteria = new UserListCriteria(FXCollections.observableArrayList(privilege), FXCollections.observableArrayList(new BigDecimal(1)), FXCollections.observableArrayList(new BigDecimal(1)));
+
+            UserModel user = new UserModel(userStringCriteria, userObjectCriteria, userListCriteria);
+
+            // convert user object to JSON
             json = gson.toJson(user);
 
         } catch (Exception e) {
