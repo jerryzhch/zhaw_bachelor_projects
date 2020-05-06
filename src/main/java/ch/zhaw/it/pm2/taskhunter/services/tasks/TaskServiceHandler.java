@@ -16,8 +16,8 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
     /**
      * Gets one single object with the specified id.
      *
-     * @param id the id to get
-     * @return returns result
+     * @param id the id to get.
+     * @return returns result.
      */
     @Override
     public TaskModel get(BigDecimal id) {
@@ -27,8 +27,8 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
     /**
      * Gets all the objects matching the query criteria.
      *
-     * @param queryCriteria the criteria to select from the backend
-     * @return returns a list of matching objects
+     * @param queryCriteria the criteria to select from the backend.
+     * @return returns a list of matching objects.
      */
     @Override
     public List<TaskModel> get(Gson queryCriteria) {
@@ -38,7 +38,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
     /**
      * Gets all objects from the backend.
      *
-     * @return returns a list of all objects from the backend
+     * @return returns a list of all objects from the backend.
      */
     @Override
     public List<TaskModel> get() {
@@ -48,11 +48,13 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
     /**
      * Inserts one new single object into the backend.
      *
-     * @param newRec the record to be inserted
-     * @return returns true if successful
+     * @param newRec the record to be inserted.
+     * @return returns true if successful.
      */
     @Override
     public boolean post(TaskModel newRec) {
+        Gson gson = new Gson();
+        gson.toJson(newRec);
         return false;
     }
 
@@ -60,7 +62,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * Insert a list of objects into the backend.
      *
      * @param newRecs alist of records to be inserted.
-     * @return returns true if successful
+     * @return returns true if successful.
      */
     @Override
     public boolean post(List<TaskModel> newRecs) {
@@ -71,7 +73,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * Delete one single object matching the id.
      *
      * @param id the id of the object to be deleted.
-     * @return returns true if successful
+     * @return returns true if successful.
      */
     @Override
     public boolean delete(BigDecimal id) {
@@ -82,7 +84,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * Update one single object.
      *
      * @param record the new updated object.
-     * @return returns true if successful
+     * @return returns true if successful.
      */
     @Override
     public boolean put(TaskModel record) {
@@ -94,7 +96,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      *
      * @param queryCriteria the QueryCriteria to match.
      * @param value         the value to be set.
-     * @return returns true if successful
+     * @return returns true if successful.
      */
     @Override
     public boolean put(Gson queryCriteria, Gson value) {
