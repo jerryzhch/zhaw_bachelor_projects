@@ -1,0 +1,53 @@
+package ch.zhaw.it.pm2.taskhunter.network;
+
+import com.google.gson.JsonElement;
+
+import java.util.Map;
+
+/**
+ * The API interface defines the general fields of an api class
+ *
+ * @author Marc Egolf (egolfmar)
+ */
+public interface ApiInterface {
+
+    /**
+     * Gets all entries from a source
+     *
+     * @return returns {@link Map<Integer, JsonElement>} instance
+     */
+    Map<Integer, JsonElement> get();
+
+    /**
+     * Gets a specific entry from a source
+     *
+     * @param id is the unique id of the entry
+     * @return returns {@link JsonElement} instance
+     */
+    JsonElement get(Integer id);
+
+    /**
+     * Inserts a new entry into the source
+     *
+     * @param jsonStringified is a stringified JSON object
+     * @return returns {@link JsonElement} instance
+     */
+    JsonElement post(String jsonStringified);
+
+    /**
+     * Updates an existing entry into the source
+     *
+     * @param id is the unique id of the entry
+     * @param jsonStringified is a stringified JSON object
+     * @return returns {@link JsonElement} instance
+     */
+    JsonElement put(Integer id, String jsonStringified);
+
+    /**
+     * Removes an existing entry into the source
+     *
+     * @param id is the unique id of the entry
+     */
+    void delete(Integer id);
+
+}
