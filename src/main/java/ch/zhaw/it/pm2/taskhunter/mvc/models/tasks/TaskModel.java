@@ -17,9 +17,9 @@ import java.math.BigDecimal;
  * @author: Agboola, Jeremiah (agboojer)
  */
 public class TaskModel {
-    TaskStringProperties stringProperties;
-    TaskObjectProperties objectProperties;
-    TaskListProperties listProperties;
+    private final TaskStringProperties stringProperties;
+    private final TaskObjectProperties objectProperties;
+    private final TaskListProperties listProperties;
     private final SimpleBooleanProperty taskOccupied;
 
     public TaskModel(TaskStringProperties stringProperties, TaskObjectProperties objectProperties, TaskListProperties listProperties, SimpleBooleanProperty taskOccupied) {
