@@ -10,13 +10,15 @@ public class UserStringCriteria {
     private final String lastName;
     private final String phone;
     private final String email;
+    private final String passwordHash;
 
-    public UserStringCriteria(String username, String firstName, String lastName, String phone, String email) {
+    public UserStringCriteria(String username, String firstName, String lastName, String phone, String email, String passwordHash) {
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
         this.email = email;
+        this.passwordHash = passwordHash;
     }
 
     /*
@@ -40,5 +42,9 @@ public class UserStringCriteria {
 
     public String getEmail() {
         return email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
     }
 }
