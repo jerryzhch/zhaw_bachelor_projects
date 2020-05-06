@@ -3,8 +3,6 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties;
 import javafx.beans.property.SimpleListProperty;
 import javafx.collections.ObservableList;
 
-import java.util.List;
-
 /**
  * This class holds Properties of type List and offers public getter and setter methods
  *
