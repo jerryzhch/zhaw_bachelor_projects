@@ -9,15 +9,26 @@ public class UserObjectProperties {
     private final SimpleObjectProperty<BigDecimal> userId;
     private final SimpleObjectProperty<BigDecimal> experiencePoints;
     private final SimpleObjectProperty<WalletModel> wallet;
-    private final SimpleObjectProperty<AddressModel> userAddress;
+    private final SimpleObjectProperty<AddressModel> address;
 
-    public UserObjectProperties(SimpleObjectProperty<BigDecimal> userId, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleObjectProperty<WalletModel> wallet, SimpleObjectProperty<AddressModel> userAddress) {
+    public UserObjectProperties(SimpleObjectProperty<BigDecimal> userId, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleObjectProperty<WalletModel> wallet, SimpleObjectProperty<AddressModel> address) {
         this.userId = userId;
         this.experiencePoints = experiencePoints;
         this.wallet = wallet;
-        this.userAddress = userAddress;
+        this.address = address;
     }
 
+    public UserObjectProperties(BigDecimal userId, BigDecimal experiencePoints, WalletModel wallet, AddressModel address){
+        this.userId = new SimpleObjectProperty<>();
+        this.experiencePoints = new SimpleObjectProperty<>();
+        this.wallet = new SimpleObjectProperty<>();
+        this.address = new SimpleObjectProperty<>();
+
+        this.userId.set(userId);
+        this.experiencePoints.set(experiencePoints);
+        this.wallet.set(wallet);
+        this.address.set(address);
+    }
     /*
     * The getter methods.
     * */
@@ -34,10 +45,13 @@ public class UserObjectProperties {
         return wallet.get();
     }
 
-    public AddressModel getUserAddress() {
-        return userAddress.get();
+    public AddressModel getAddress() {
+        return address.get();
     }
 
+    /*
+    * The properties.
+    * */
     public SimpleObjectProperty<BigDecimal> experiencePointsProperty() {
         return experiencePoints;
     }
@@ -46,12 +60,12 @@ public class UserObjectProperties {
         return wallet;
     }
 
-    public SimpleObjectProperty<BigDecimal> userIdProperty() {
-        return userId;
+    public SimpleObjectProperty<AddressModel> addressProperty() {
+        return address;
     }
 
-    public SimpleObjectProperty<AddressModel> userAddressProperty() {
-        return userAddress;
+    public SimpleObjectProperty<BigDecimal> userIdProperty() {
+        return userId;
     }
 
     /*
@@ -69,10 +83,9 @@ public class UserObjectProperties {
         this.wallet.set(wallet);
     }
 
-    public void setUserAddress(AddressModel userAddress) {
-        this.userAddress.set(userAddress);
+    public void setAddress(AddressModel address) {
+        this.address.set(address);
     }
-
 
     /**
      * Adds experience points.
