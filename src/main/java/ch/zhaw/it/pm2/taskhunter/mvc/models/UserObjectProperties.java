@@ -4,6 +4,10 @@ import javafx.beans.property.SimpleObjectProperty;
 
 import java.math.BigDecimal;
 
+/**
+ * UserObjectProperties to bundle all the SimpleObjectProperty types for user information.
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 public class UserObjectProperties {
 
     private final SimpleObjectProperty<BigDecimal> userId;

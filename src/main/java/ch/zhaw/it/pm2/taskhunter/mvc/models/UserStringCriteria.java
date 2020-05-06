@@ -1,5 +1,9 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
+/**
+ * String criteria object to bundle user information.
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 public class UserStringCriteria {
     private final String username;
     private final String firstName;

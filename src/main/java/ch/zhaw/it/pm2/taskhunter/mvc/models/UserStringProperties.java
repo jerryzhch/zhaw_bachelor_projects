@@ -2,6 +2,10 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
 import javafx.beans.property.SimpleStringProperty;
 
+/**
+ * UserStringProperties to bundle all the SimpleStringProperty parameters of the user.
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 public class UserStringProperties {
     private final SimpleStringProperty username;
     private final SimpleStringProperty firstName;

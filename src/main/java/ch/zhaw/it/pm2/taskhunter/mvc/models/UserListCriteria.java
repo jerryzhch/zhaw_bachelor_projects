@@ -3,6 +3,11 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models;
 import java.math.BigDecimal;
 import java.util.List;
 
+
+/**
+ * UserListCriteria object to bundle all the List type user informations.
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 public class UserListCriteria {
 
     private final List<PrivilegeModel> privileges;

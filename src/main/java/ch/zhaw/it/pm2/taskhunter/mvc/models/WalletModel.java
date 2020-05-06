@@ -1,13 +1,11 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
-import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 /**

@@ -5,6 +5,10 @@ import javafx.beans.property.SimpleObjectProperty;
 
 import java.math.BigDecimal;
 
+/**
+ * Balance BalanceModel class representing the balance model.
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 public class BalanceModel {
     private final SimpleObjectProperty<BigDecimal> balanceId;
     private final SimpleObjectProperty<BalanceType> balanceType;

@@ -2,6 +2,10 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
 import java.math.BigDecimal;
 
+/**
+ * UserObjectCriteria object bundling all the Object types informations from the user.
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 public class UserObjectCriteria {
 
     private final BigDecimal userId;
