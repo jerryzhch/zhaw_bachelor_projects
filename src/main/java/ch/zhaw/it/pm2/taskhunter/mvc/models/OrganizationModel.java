@@ -1,6 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
 
+import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.StringProperty;
 
@@ -9,6 +10,7 @@ import java.math.BigDecimal;
 
 /**
  * OrganizationModel representing the organization.
+ *
  * @author: Tirabassi, Luca (tirabluc)
  */
 public class OrganizationModel {
@@ -16,17 +18,19 @@ public class OrganizationModel {
     private final StringProperty organizationKey;
     private final StringProperty organizationName;
     private final SimpleObjectProperty<AddressModel> organizationAddress;
+    private final SimpleObjectProperty<ProjectModel> organizationProjectList;
 
-    public OrganizationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleObjectProperty<AddressModel> organizationAddress){
+    public OrganizationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleObjectProperty<AddressModel> organizationAddress, SimpleObjectProperty<ProjectModel> organizationProjectList) {
         this.organizationId = organizationId;
         this.organizationKey = organizationKey;
         this.organizationName = organizationName;
         this.organizationAddress = organizationAddress;
+        this.organizationProjectList = organizationProjectList;
     }
 
     /*
-    * Getter methods
-    * */
+     * Getter methods
+     * */
     public BigDecimal getOrganizationId() {
         return organizationId.get();
     }
@@ -41,6 +45,10 @@ public class OrganizationModel {
 
     public String getOrganizationName() {
         return organizationName.get();
+    }
+
+    public ProjectModel getOrganizationProjectList() {
+        return organizationProjectList.get();
     }
 
     /*
@@ -62,9 +70,13 @@ public class OrganizationModel {
         this.organizationAddress.set(organizationAddress);
     }
 
+    public void setOrganizationProjectList(ProjectModel organizationProjectList) {
+        this.organizationProjectList.set(organizationProjectList);
+    }
+
     /*
-    * Properties
-    * */
+     * Properties
+     * */
     public SimpleObjectProperty<BigDecimal> organizationIdProperty() {
         return organizationId;
     }
@@ -79,5 +91,9 @@ public class OrganizationModel {
 
     public SimpleObjectProperty<AddressModel> organizationAddressProperty() {
         return organizationAddress;
+    }
+
+    public SimpleObjectProperty<ProjectModel> organizationProjectListProperty() {
+        return organizationProjectList;
     }
 }
