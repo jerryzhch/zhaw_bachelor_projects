@@ -1,7 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.utility;
 
 import java.io.*;
-import java.util.logging.Logger;
 
 /**
  * The FileIO class is a generic method to read and write the content of a file
@@ -10,17 +9,51 @@ import java.util.logging.Logger;
  */
 public class FileIO {
 
-    private static final Logger LOGGER = Logger.getLogger(FileIO.class.getName());
+    /**
+     * Gets all files which are stored in a specific folder
+     *
+     * @param path is the path of a specific folder
+     * @throws FileNotFoundException if the provided path does not exist
+     */
+    public File[] getFilesInFolder(String path) throws FileNotFoundException {
+        return new File(path).listFiles();
+    }
 
+    /**
+     * Gets a specific file from a specific folder
+     *
+     * @param path is the path of a specific folder
+     * @param fileName is the name of a file that is stored in the provided path
+     * @throws FileNotFoundException if the provided file does not exist
+     */
     public File getFile(String path, String fileName) throws FileNotFoundException {
         return new File(new File(path), fileName);
     }
 
-    public InputStream getFileInputStream(File file) throws IOException {
-        return new FileInputStream(file);
+    /**
+     * Gets the next available id on the file(names) that already exist
+     *
+     * @param files is an array of file instances
+     */
+    public Integer getNextAvailableId(File[] files) {
+        Integer lastId = 0;
+        for (File file: files) {
+            String fileNameWithExtension = file.getName();
+            String fileNameWithoutExtension = fileNameWithExtension.substring(0, fileNameWithExtension.lastIndexOf("."));
+            lastId = Integer.parseInt(fileNameWithoutExtension);
+        }
+
+        return lastId + 1;
     }
 
-    public String readFromInputStream(InputStream inputStream) throws IOException {
+    /**
+     * Reads the content of a file
+     *
+     * @param file is a {@link File} instance
+     * @throws IOException if it is not possible to read the content of the file
+     */
+    public String readFile(File file) throws IOException {
+        InputStream inputStream = new FileInputStream(file);
         StringBuilder stringBuilder = new StringBuilder();
         try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream))) {
             String line;
@@ -31,11 +64,29 @@ public class FileIO {
         return stringBuilder.toString();
     }
 
-    public void writeToFile(File file, String jsonStringified) throws IOException {
+    /**
+     * Writes into a file
+     *
+     * @param file is a {@link File} instance
+     * @param jsonStringified is a stringified json object
+     * @throws IOException if it is not possible to write into the file
+     */
+    public void writeFile(File file, String jsonStringified) throws IOException {
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, true));
-        bufferedWriter.append(' ');
         bufferedWriter.append(jsonStringified);
         bufferedWriter.close();
     }
 
+    /**
+     * Overwrites the current content of a file
+     *
+     * @param file is a {@link File} instance
+     * @param jsonStringified is a stringified json object
+     * @throws IOException if it is not possible to overwrite the content of the file
+     */
+    public void overwriteFile(File file, String jsonStringified) throws IOException {
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, false));
+        bufferedWriter.append(jsonStringified);
+        bufferedWriter.close();
+    }
 }
