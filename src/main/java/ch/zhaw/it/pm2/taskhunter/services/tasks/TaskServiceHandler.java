@@ -6,7 +6,6 @@ import com.google.gson.Gson;
 
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Map;
 
 /**
  * TaskServiceHandler that handles API requests/responses for tasks.
@@ -21,7 +20,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns result
      */
     @Override
-    public TaskModel getOne(BigDecimal id) {
+    public TaskModel get(BigDecimal id) {
         return null;
     }
 
@@ -32,7 +31,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns a list of matching objects
      */
     @Override
-    public List<TaskModel> getMany(Gson queryCriteria) {
+    public List<TaskModel> get(Gson queryCriteria) {
         return null;
     }
 
@@ -42,7 +41,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns a list of all objects from the backend
      */
     @Override
-    public List<TaskModel> getAll() {
+    public List<TaskModel> get() {
         return null;
     }
 
@@ -53,7 +52,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns true if successful
      */
     @Override
-    public boolean insertOne(TaskModel newRec) {
+    public boolean post(TaskModel newRec) {
         return false;
     }
 
@@ -64,7 +63,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns true if successful
      */
     @Override
-    public boolean insertMany(List<TaskModel> newRecs) {
+    public boolean post(List<TaskModel> newRecs) {
         return false;
     }
 
@@ -75,7 +74,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns true if successful
      */
     @Override
-    public boolean deleteOne(BigDecimal id) {
+    public boolean delete(BigDecimal id) {
         return false;
     }
 
@@ -86,7 +85,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns true if successful
      */
     @Override
-    public boolean updateOne(TaskModel record) {
+    public boolean put(TaskModel record) {
         return false;
     }
 
@@ -98,7 +97,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns true if successful
      */
     @Override
-    public boolean updateMany(Map<String, String> queryCriteria, Gson value) {
+    public boolean put(Gson queryCriteria, Gson value) {
         return false;
     }
 }
