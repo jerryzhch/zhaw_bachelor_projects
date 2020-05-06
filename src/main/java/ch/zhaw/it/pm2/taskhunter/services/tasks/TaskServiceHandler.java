@@ -1,7 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.services.tasks;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.TaskModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import com.google.gson.Gson;
 
 import java.math.BigDecimal;
