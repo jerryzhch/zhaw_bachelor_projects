@@ -61,8 +61,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel>{
      */
     @Override
     public boolean post(TaskModel newRec) {
-        api.post(gson.toJson(newRec));
-        return true;
+        return api.post(gson.toJson(newRec));
     }
 
     /**
@@ -73,8 +72,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel>{
      */
     @Override
     public boolean delete(BigDecimal id) {
-        api.delete(id);
-        return true;
+        return api.delete(id);
     }
 
     /**
@@ -85,7 +83,6 @@ public class TaskServiceHandler implements DataInterface<TaskModel>{
      */
     @Override
     public boolean put(TaskModel record) {
-        api.put(record.getTaskId(), gson.toJson(record));
-        return false;
+        return api.put(record.getTaskId(), gson.toJson(record));
     }
 }
