@@ -7,6 +7,7 @@ import com.google.gson.JsonElement;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -30,15 +31,15 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public Map<Integer, JsonElement> get() {
-        Map<Integer, JsonElement> users = new HashMap<>();
+    public Map<BigDecimal, JsonElement> get() {
+        Map<BigDecimal, JsonElement> users = new HashMap<>();
         try {
             File[] files = fileHandler.getFilesInFolder(API_URL);
             for (File file : files) {
                 String id = file.getName().substring(0, file.getName().lastIndexOf("."));
                 String jsonStringified = fileHandler.readFile(file);
                 JsonElement jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
-                users.put(Integer.parseInt(id), jsonParsed);
+                users.put(new BigDecimal(id), jsonParsed);
             }
         } catch (IOException e) {
             System.out.println("[ERROR] " + e);
@@ -51,7 +52,7 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public JsonElement get(Integer id) {
+    public JsonElement get(BigDecimal id) {
         JsonElement jsonParsed = null;
         try {
             File[] files = fileHandler.getFilesInFolder(API_URL);
@@ -73,7 +74,7 @@ public class GenericApi implements ApiInterface {
         JsonElement jsonParsed = null;
         try {
             File[] files = fileHandler.getFilesInFolder(API_URL);
-            Integer nextAvailableId = fileHandler.getNextAvailableId(files);
+            BigDecimal nextAvailableId = fileHandler.getNextAvailableId(files);
             File file = fileHandler.getFile(API_URL, nextAvailableId + ".json");
             fileHandler.writeFile(file, jsonStringified);
             jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
@@ -87,7 +88,7 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public JsonElement put(Integer id, String jsonStringified) {
+    public JsonElement put(BigDecimal id, String jsonStringified) {
         JsonElement jsonParsed = null;
         try {
             File file = fileHandler.getFile(API_URL, id + ".json");
@@ -103,7 +104,7 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public void delete(Integer id) {
+    public void delete(BigDecimal id) {
         try {
             File file = fileHandler.getFile(API_URL, id + ".json");
             if (file.delete()) {

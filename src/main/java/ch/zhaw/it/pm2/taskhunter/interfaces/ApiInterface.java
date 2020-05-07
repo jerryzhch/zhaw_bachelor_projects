@@ -2,6 +2,7 @@ package ch.zhaw.it.pm2.taskhunter.interfaces;
 
 import com.google.gson.JsonElement;
 
+import java.math.BigDecimal;
 import java.util.Map;
 
 /**
@@ -14,9 +15,9 @@ public interface ApiInterface {
     /**
      * Gets all entries from a source
      *
-     * @return returns {@link Map<Integer, JsonElement>} instance
+     * @return returns {@link Map<BigDecimal, JsonElement>} instance
      */
-    Map<Integer, JsonElement> get();
+    Map<BigDecimal, JsonElement> get();
 
     /**
      * Gets a specific entry from a source
@@ -24,7 +25,7 @@ public interface ApiInterface {
      * @param id is the unique id of the entry
      * @return returns {@link JsonElement} instance
      */
-    JsonElement get(Integer id);
+    JsonElement get(BigDecimal id);
 
     /**
      * Inserts a new entry into the source
@@ -41,13 +42,13 @@ public interface ApiInterface {
      * @param jsonStringified is a stringified JSON object
      * @return returns {@link JsonElement} instance
      */
-    JsonElement put(Integer id, String jsonStringified);
+    JsonElement put(BigDecimal id, String jsonStringified);
 
     /**
      * Removes an existing entry into the source
      *
      * @param id is the unique id of the entry
      */
-    void delete(Integer id);
+    void delete(BigDecimal id);
 
 }

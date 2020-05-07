@@ -1,6 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.utility;
 
 import java.io.*;
+import java.math.BigDecimal;
 
 /**
  * The FileIO class is a generic method to read and write the content of a file
@@ -35,15 +36,15 @@ public class FileIO {
      *
      * @param files is an array of file instances
      */
-    public Integer getNextAvailableId(File[] files) {
-        Integer lastId = 0;
+    public BigDecimal getNextAvailableId(File[] files) {
+        BigDecimal lastId = BigDecimal.ZERO;
         for (File file: files) {
             String fileNameWithExtension = file.getName();
             String fileNameWithoutExtension = fileNameWithExtension.substring(0, fileNameWithExtension.lastIndexOf("."));
-            lastId = Integer.parseInt(fileNameWithoutExtension);
+            lastId = new BigDecimal(fileNameWithoutExtension);
         }
 
-        return lastId + 1;
+        return lastId.add(BigDecimal.ONE);
     }
 
     /**
