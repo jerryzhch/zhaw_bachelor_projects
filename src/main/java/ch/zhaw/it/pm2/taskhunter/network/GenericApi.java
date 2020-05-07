@@ -7,8 +7,11 @@ import com.google.gson.JsonElement;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * The UserApi class handles all request of the concerning the user
@@ -21,6 +24,7 @@ public class GenericApi implements ApiInterface {
     private static final FileIO fileHandler = new FileIO();
     private static final JsonHelper jsonHelper = new JsonHelper();
     private final String API_URL;
+    private static final Logger LOGGER = Logger.getLogger(ApiInterface.class.getName());
 
     public GenericApi(String apiUrl) {
         API_URL = apiUrl;
@@ -30,18 +34,18 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public Map<Integer, JsonElement> get() {
-        Map<Integer, JsonElement> users = new HashMap<>();
+    public Map<BigDecimal, JsonElement> get() {
+        Map<BigDecimal, JsonElement> users = new HashMap<>();
         try {
-            File[] files = fileHandler.getFilesInFolder(API_URL);
+            File[] files = FileIO.getFilesInFolder(API_URL);
             for (File file : files) {
                 String id = file.getName().substring(0, file.getName().lastIndexOf("."));
-                String jsonStringified = fileHandler.readFile(file);
+                String jsonStringified = FileIO.readFile(file);
                 JsonElement jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
-                users.put(Integer.parseInt(id), jsonParsed);
+                users.put(new BigDecimal(id), jsonParsed);
             }
         } catch (IOException e) {
-            System.out.println("[ERROR] " + e);
+            LOGGER.log(Level.SEVERE,  e.getMessage());
         }
 
         return users;
@@ -51,15 +55,14 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public JsonElement get(Integer id) {
+    public JsonElement get(BigDecimal id) {
         JsonElement jsonParsed = null;
         try {
-            File[] files = fileHandler.getFilesInFolder(API_URL);
-            File file = fileHandler.getFile(API_URL, id + ".json");
-            String jsonStringified = fileHandler.readFile(file);
+            File file = FileIO.getFile(API_URL, id + ".json");
+            String jsonStringified = FileIO.readFile(file);
             jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
         } catch (IOException e) {
-            System.out.println("[ERROR] " + e);
+            LOGGER.log(Level.SEVERE,  e.getMessage());
         }
 
         return jsonParsed;
@@ -69,50 +72,50 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public JsonElement post(String jsonStringified) {
-        JsonElement jsonParsed = null;
+    public boolean post(String jsonStringified) {
         try {
-            File[] files = fileHandler.getFilesInFolder(API_URL);
-            Integer nextAvailableId = fileHandler.getNextAvailableId(files);
-            File file = fileHandler.getFile(API_URL, nextAvailableId + ".json");
-            fileHandler.writeFile(file, jsonStringified);
-            jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
+            File[] files = FileIO.getFilesInFolder(API_URL);
+            BigDecimal nextAvailableId = FileIO.getNextAvailableId(files);
+            File file = FileIO.getFile(API_URL, nextAvailableId + ".json");
+            FileIO.writeFile(file, jsonStringified);
         } catch (IOException e) {
-            System.out.println("[ERROR] " + e);
+            LOGGER.log(Level.SEVERE,  e.getMessage());
+            return false;
         }
-        return jsonParsed;
+        return true;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public JsonElement put(Integer id, String jsonStringified) {
-        JsonElement jsonParsed = null;
+    public boolean put(BigDecimal id, String jsonStringified) {
         try {
-            File file = fileHandler.getFile(API_URL, id + ".json");
-            fileHandler.overwriteFile(file, jsonStringified);
-            jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
+            File file = FileIO.getFile(API_URL, id + ".json");
+            FileIO.overwriteFile(file, jsonStringified);
         } catch (IOException e) {
-            System.out.println("[ERROR] " + e);
+            LOGGER.log(Level.SEVERE,  e.getMessage());
+            return false;
         }
-        return jsonParsed;
+        return true;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void delete(Integer id) {
+    public boolean delete(BigDecimal id) {
         try {
-            File file = fileHandler.getFile(API_URL, id + ".json");
+            File file = FileIO.getFile(API_URL, id + ".json");
             if (file.delete()) {
-                System.out.println("File deleted successfully");
+                LOGGER.log(Level.INFO, "File deleted successfully");
+                return true;
             } else {
-                System.out.println("Failed to delete the file");
+                LOGGER.log(Level.SEVERE, "Failed to delete file.");
             }
         } catch (IOException e) {
-            System.out.println("[ERROR] " + e);
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
+        return false;
     }
 }
