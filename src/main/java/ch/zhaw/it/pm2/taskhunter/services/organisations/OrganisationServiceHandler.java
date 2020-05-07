@@ -10,6 +10,10 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * OrganisationServiceHandler class for handling API-Requests for the OrganisationModel.
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 public class OrganisationServiceHandler implements DataInterface<OrganisationModel> {
     private final ApiInterface api;
     private final Gson gson;
