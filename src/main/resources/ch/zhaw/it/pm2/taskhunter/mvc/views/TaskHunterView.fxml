@@ -11,7 +11,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
@@ -30,12 +29,12 @@
                                     <Image url="@../../img/U2.png" />
                                  </image>
                               </ImageView>
-                              <Text fill="WHITE" layoutX="2.0" layoutY="81.0" strokeType="OUTSIDE" strokeWidth="0.0" text="USERNAME" textAlignment="CENTER" wrappingWidth="122.1367244720459">
+                              <Text fx:id="user_data_name" fill="WHITE" layoutX="2.0" layoutY="81.0" strokeType="OUTSIDE" strokeWidth="0.0" text="USERNAME" textAlignment="CENTER" wrappingWidth="122.1367244720459">
                                  <font>
                                     <Font name="Segoe UI Historic" size="14.0" />
                                  </font>
                               </Text>
-                              <Text fill="WHITE" layoutX="2.0" layoutY="91.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Role: Developer" textAlignment="CENTER" wrappingWidth="122.1367244720459">
+                              <Text fx:id="user_data_role" fill="WHITE" layoutX="2.0" layoutY="91.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Role: Developer" textAlignment="CENTER" wrappingWidth="122.1367244720459">
                                  <font>
                                     <Font size="8.0" />
                                  </font>
@@ -124,18 +123,16 @@
                            <children>
                               <Pane prefHeight="72.0" prefWidth="471.0">
                                  <children>
-                                    <Text layoutX="14.0" layoutY="21.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Monthly Point Goal:" wrappingWidth="113.66663360595703">
+                                    <Text layoutX="14.0" layoutY="43.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Current Point Balance:" wrappingWidth="199.33333333333348">
                                        <font>
-                                          <Font name="Segoe UI Historic" size="11.0" />
+                                          <Font name="Segoe UI Historic" size="18.0" />
                                        </font>
                                     </Text>
-                                    <Text fx:id="progress_text" layoutX="113.0" layoutY="21.0" strokeType="OUTSIDE" strokeWidth="0.0" text="145/170" wrappingWidth="79.0">
+                                    <Text fx:id="user_data_points" layoutX="193.0" layoutY="42.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="97.6666259765625">
                                        <font>
-                                          <Font name="System Bold" size="11.0" />
+                                          <Font name="System Bold" size="18.0" />
                                        </font>
                                     </Text>
-                                    <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fbfdff" height="26.0" layoutX="14.0" layoutY="29.0" stroke="#26c485f7" strokeType="INSIDE" width="494.0" />
-                                    <Rectangle fx:id="progress_bar" arcHeight="5.0" arcWidth="5.0" fill="#26c485" height="25.0" layoutX="14.0" layoutY="30.0" stroke="#26c485f7" strokeType="INSIDE" styleClass="progress-bar" width="353.0" />
                                  </children>
                               </Pane>
                               <Pane prefHeight="35.0" prefWidth="471.0">
