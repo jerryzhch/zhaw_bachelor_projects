@@ -16,11 +16,10 @@ public class PasswordEncryption {
         String hashValue = null;
         try {
             hashValue = sha256Encryption(password);
-            return hashValue;
         } catch (NoSuchAlgorithmException e) {
             logger.log(Level.SEVERE, e.getMessage());
         }
-        return null;
+        return hashValue;
     }
     
     private static String sha256Encryption(String s) throws NoSuchAlgorithmException {

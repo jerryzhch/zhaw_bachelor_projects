@@ -1,5 +1,7 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
+import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
+
 /**
  * String criteria object to bundle user information.
  * @author: Tirabassi, Luca (tirabluc)
@@ -12,13 +14,13 @@ public class UserStringCriteria {
     private final String email;
     private final String passwordHash;
 
-    public UserStringCriteria(String username, String firstName, String lastName, String phone, String email, String passwordHash) {
+    public UserStringCriteria(String username, String firstName, String lastName, String phone, String email, String password) {
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
         this.email = email;
-        this.passwordHash = passwordHash;
+        this.passwordHash = PasswordEncryption.encryptPassword(password);
     }
 
     /*
