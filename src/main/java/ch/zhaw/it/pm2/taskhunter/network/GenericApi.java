@@ -70,7 +70,7 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public JsonElement post(String jsonStringified) {
+    public boolean post(String jsonStringified) {
         JsonElement jsonParsed = null;
         try {
             File[] files = FileIO.getFilesInFolder(API_URL);
@@ -80,15 +80,16 @@ public class GenericApi implements ApiInterface {
             jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
         } catch (IOException e) {
             System.out.println("[ERROR] " + e);
+            return false;
         }
-        return jsonParsed;
+        return true;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public JsonElement put(BigDecimal id, String jsonStringified) {
+    public boolean put(BigDecimal id, String jsonStringified) {
         JsonElement jsonParsed = null;
         try {
             File file = FileIO.getFile(API_URL, id + ".json");
@@ -96,24 +97,27 @@ public class GenericApi implements ApiInterface {
             jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
         } catch (IOException e) {
             System.out.println("[ERROR] " + e);
+            return false;
         }
-        return jsonParsed;
+        return true;
     }
 
     /**
      * {@inheritDoc}
      */
     @Override
-    public void delete(BigDecimal id) {
+    public boolean delete(BigDecimal id) {
         try {
             File file = FileIO.getFile(API_URL, id + ".json");
             if (file.delete()) {
                 System.out.println("File deleted successfully");
+                return true;
             } else {
                 System.out.println("Failed to delete the file");
             }
         } catch (IOException e) {
             System.out.println("[ERROR] " + e);
         }
+        return false;
     }
 }
