@@ -9,18 +9,18 @@ import java.math.BigDecimal;
 
 
 /**
- * OrganizationModel representing the organization.
+ * OrganisationModel representing the organization.
  *
  * @author: Tirabassi, Luca (tirabluc)
  */
-public class OrganizationModel {
+public class OrganisationModel {
     private final SimpleObjectProperty<BigDecimal> organizationId;
     private final StringProperty organizationKey;
     private final StringProperty organizationName;
     private final SimpleObjectProperty<AddressModel> organizationAddress;
     private final SimpleObjectProperty<ProjectModel> organizationProjectList;
 
-    public OrganizationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleObjectProperty<AddressModel> organizationAddress, SimpleObjectProperty<ProjectModel> organizationProjectList) {
+    public OrganisationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleObjectProperty<AddressModel> organizationAddress, SimpleObjectProperty<ProjectModel> organizationProjectList) {
         this.organizationId = organizationId;
         this.organizationKey = organizationKey;
         this.organizationName = organizationName;
