@@ -34,10 +34,10 @@ public class GenericApi implements ApiInterface {
     public Map<BigDecimal, JsonElement> get() {
         Map<BigDecimal, JsonElement> users = new HashMap<>();
         try {
-            File[] files = fileHandler.getFilesInFolder(API_URL);
+            File[] files = FileIO.getFilesInFolder(API_URL);
             for (File file : files) {
                 String id = file.getName().substring(0, file.getName().lastIndexOf("."));
-                String jsonStringified = fileHandler.readFile(file);
+                String jsonStringified = FileIO.readFile(file);
                 JsonElement jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
                 users.put(new BigDecimal(id), jsonParsed);
             }
@@ -55,9 +55,9 @@ public class GenericApi implements ApiInterface {
     public JsonElement get(BigDecimal id) {
         JsonElement jsonParsed = null;
         try {
-            File[] files = fileHandler.getFilesInFolder(API_URL);
-            File file = fileHandler.getFile(API_URL, id + ".json");
-            String jsonStringified = fileHandler.readFile(file);
+            File[] files = FileIO.getFilesInFolder(API_URL);
+            File file = FileIO.getFile(API_URL, id + ".json");
+            String jsonStringified = FileIO.readFile(file);
             jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
         } catch (IOException e) {
             System.out.println("[ERROR] " + e);
@@ -73,10 +73,10 @@ public class GenericApi implements ApiInterface {
     public JsonElement post(String jsonStringified) {
         JsonElement jsonParsed = null;
         try {
-            File[] files = fileHandler.getFilesInFolder(API_URL);
-            BigDecimal nextAvailableId = fileHandler.getNextAvailableId(files);
-            File file = fileHandler.getFile(API_URL, nextAvailableId + ".json");
-            fileHandler.writeFile(file, jsonStringified);
+            File[] files = FileIO.getFilesInFolder(API_URL);
+            BigDecimal nextAvailableId = FileIO.getNextAvailableId(files);
+            File file = FileIO.getFile(API_URL, nextAvailableId + ".json");
+            FileIO.writeFile(file, jsonStringified);
             jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
         } catch (IOException e) {
             System.out.println("[ERROR] " + e);
@@ -91,8 +91,8 @@ public class GenericApi implements ApiInterface {
     public JsonElement put(BigDecimal id, String jsonStringified) {
         JsonElement jsonParsed = null;
         try {
-            File file = fileHandler.getFile(API_URL, id + ".json");
-            fileHandler.overwriteFile(file, jsonStringified);
+            File file = FileIO.getFile(API_URL, id + ".json");
+            FileIO.overwriteFile(file, jsonStringified);
             jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
         } catch (IOException e) {
             System.out.println("[ERROR] " + e);
@@ -106,7 +106,7 @@ public class GenericApi implements ApiInterface {
     @Override
     public void delete(BigDecimal id) {
         try {
-            File file = fileHandler.getFile(API_URL, id + ".json");
+            File file = FileIO.getFile(API_URL, id + ".json");
             if (file.delete()) {
                 System.out.println("File deleted successfully");
             } else {

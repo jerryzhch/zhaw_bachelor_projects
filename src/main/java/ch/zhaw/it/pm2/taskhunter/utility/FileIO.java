@@ -16,7 +16,7 @@ public class FileIO {
      * @param path is the path of a specific folder
      * @throws FileNotFoundException if the provided path does not exist
      */
-    public File[] getFilesInFolder(String path) throws FileNotFoundException {
+    public static File[] getFilesInFolder(String path) throws FileNotFoundException {
         return new File(path).listFiles();
     }
 
@@ -27,7 +27,7 @@ public class FileIO {
      * @param fileName is the name of a file that is stored in the provided path
      * @throws FileNotFoundException if the provided file does not exist
      */
-    public File getFile(String path, String fileName) throws FileNotFoundException {
+    public static File getFile(String path, String fileName) throws FileNotFoundException {
         return new File(new File(path), fileName);
     }
 
@@ -36,7 +36,7 @@ public class FileIO {
      *
      * @param files is an array of file instances
      */
-    public BigDecimal getNextAvailableId(File[] files) {
+    public static BigDecimal getNextAvailableId(File[] files) {
         BigDecimal lastId = BigDecimal.ZERO;
         for (File file: files) {
             String fileNameWithExtension = file.getName();
@@ -53,7 +53,7 @@ public class FileIO {
      * @param file is a {@link File} instance
      * @throws IOException if it is not possible to read the content of the file
      */
-    public String readFile(File file) throws IOException {
+    public static String readFile(File file) throws IOException {
         InputStream inputStream = new FileInputStream(file);
         StringBuilder stringBuilder = new StringBuilder();
         try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream))) {
@@ -72,7 +72,7 @@ public class FileIO {
      * @param jsonStringified is a stringified json object
      * @throws IOException if it is not possible to write into the file
      */
-    public void writeFile(File file, String jsonStringified) throws IOException {
+    public static void writeFile(File file, String jsonStringified) throws IOException {
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, true));
         bufferedWriter.append(jsonStringified);
         bufferedWriter.close();
@@ -85,7 +85,7 @@ public class FileIO {
      * @param jsonStringified is a stringified json object
      * @throws IOException if it is not possible to overwrite the content of the file
      */
-    public void overwriteFile(File file, String jsonStringified) throws IOException {
+    public static void overwriteFile(File file, String jsonStringified) throws IOException {
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, false));
         bufferedWriter.append(jsonStringified);
         bufferedWriter.close();
