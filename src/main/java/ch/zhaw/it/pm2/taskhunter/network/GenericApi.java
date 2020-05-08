@@ -21,17 +21,15 @@ import java.util.logging.Logger;
 public class GenericApi implements ApiInterface {
 
     //TODO: Does static fileHandler and JsonHelper for all API instances make sense?
-    private static final FileIO fileHandler = new FileIO();
-    private static final JsonHelper jsonHelper = new JsonHelper();
+    private final FileIO fileHandler;
+    private final JsonHelper jsonHelper;
     private final String API_URL;
     private static final Logger LOGGER = Logger.getLogger(ApiInterface.class.getName());
 
-    public GenericApi(String apiUrl) {
-        API_URL = apiUrl;
-        File f = new File(API_URL);
-        if (!(f.exists() && f.isDirectory())) {
-            f.mkdir();
-        }
+    public GenericApi(FileIO fileIO, JsonHelper jsonHelper, String apiUrl) {
+        this.fileHandler = fileIO;
+        this.jsonHelper = jsonHelper;
+        this.API_URL = apiUrl;
     }
 
     /**
