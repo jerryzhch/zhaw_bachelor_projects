@@ -44,7 +44,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel>{
      */
     @Override
     public Map<BigDecimal, TaskModel> get() {
-        Map<BigDecimal, JsonElement> taskList = api.get();
+        Map<BigDecimal, String> taskList = api.get();
         Map<BigDecimal, TaskModel> returnList = new HashMap<>();
 
         taskList.forEach((id, jsonElement) -> {
