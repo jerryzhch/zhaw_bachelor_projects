@@ -174,8 +174,8 @@ public class GuiHandler {
     }
 
     private boolean checkIfUserBelongsToOrg(String org_key, UserModel userObject) {
-        /* List<BigDecimal> orgListOfUser = userObject.getOrganizations();
-        for (BigDecimal id : orgListOfUser) {
+        /* List<String> orgListOfUser = userObject.getOrganizations();
+        for (String id : orgListOfUser) {
             String orgJson = organizationsApi.get(id);
             OrganizationModel organizationModel = new Gson().fromJson(orgJson, OrganizationModel.class);
             if (organizationModel.getOrganizationKey().equals(org_key)) {
