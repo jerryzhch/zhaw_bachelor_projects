@@ -79,9 +79,7 @@ public class UserModel {
         return this.userStringProperties.usernameProperty();
     }
 
-    public SimpleStringProperty firstNameProperty() {
-        return this.userStringProperties.firstNameProperty();
-    }
+    public SimpleStringProperty firstNameProperty() { return this.userStringProperties.firstNameProperty(); }
 
     public SimpleStringProperty phoneProperty() {
         return this.userStringProperties.phoneProperty();

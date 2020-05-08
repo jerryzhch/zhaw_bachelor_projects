@@ -1,5 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.controllers;
 
+import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import javafx.beans.Observable;
 import javafx.fxml.FXML;
@@ -8,18 +9,15 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
-
-
-public class GuiController{
+public class GuiController {
 
     private UserModel userModel;
+    private GuiHandler handler;
 
-    
+
     @FXML
     public Pane welcome;
 
@@ -40,9 +38,9 @@ public class GuiController{
 
     @FXML
     public void login() {
-        GuiHandler handler = new GuiHandler();
+        handler = new GuiHandler();
         boolean canLogin = handler.login();
-        if (canLogin){
+        if (canLogin) {
             welcome.setVisible(false);
             main.setVisible(true);
             main_page.setVisible(true);
@@ -51,7 +49,7 @@ public class GuiController{
             new_users_page.setVisible(false);
             profile_page.setVisible(false);
         }
-    };
+    }
 
     @FXML
     public Text user_data_name;
@@ -63,16 +61,18 @@ public class GuiController{
     public Text user_data_points;
 
     public void initializeModel(UserModel model) {
-        this.userModel = model;
+        userModel = model;
         setFxmlBindingsUser();
     }
 
     /**
      * Sets the bindings for the JavaFX UI fields
      */
+    //userModel.experiencePointsProperty().getName()
     private void setFxmlBindingsUser() {
         user_data_name.textProperty().bind(userModel.firstNameProperty());
-        user_data_role.textProperty().bind(userModel.lastNameProperty()); //TODO: set to role property
+        user_data_role.textProperty().bind(userModel.privilegesProperty().get(0).privilegeNameProperty()); //TODO: set to role property
+        profile_points.textProperty().bind(userModel.experiencePointsProperty().asString());
         //user_data_points.textProperty().bind(userModel.experiencePointsProperty());
     }
 
@@ -119,7 +119,9 @@ public class GuiController{
         new_tasks_page.setVisible(false);
         new_users_page.setVisible(false);
         profile_page.setVisible(false);
-    };
+    }
+
+    ;
 
     @FXML
     public void show_leader() {
@@ -128,7 +130,9 @@ public class GuiController{
         new_tasks_page.setVisible(false);
         new_users_page.setVisible(false);
         profile_page.setVisible(false);
-    };
+    }
+
+    ;
 
     @FXML
     public void show_new_tasks() {
@@ -137,7 +141,9 @@ public class GuiController{
         new_tasks_page.setVisible(true);
         new_users_page.setVisible(false);
         profile_page.setVisible(false);
-    };
+    }
+
+    ;
 
     @FXML
     public void show_new_users() {
@@ -146,7 +152,9 @@ public class GuiController{
         new_tasks_page.setVisible(false);
         new_users_page.setVisible(true);
         profile_page.setVisible(false);
-    };
+    }
+
+    ;
 
     @FXML
     public void show_profile() {
@@ -155,7 +163,9 @@ public class GuiController{
         new_tasks_page.setVisible(false);
         new_users_page.setVisible(false);
         profile_page.setVisible(true);
-    };
+    }
+
+    ;
 
 
     @FXML
@@ -200,7 +210,6 @@ public class GuiController{
 
     @FXML
     public void createTask() {
-        GuiHandler handler = new GuiHandler();
         handler.makeTask();
     }
 
@@ -224,7 +233,6 @@ public class GuiController{
 
     @FXML
     public void createUser() {
-        GuiHandler handler = new GuiHandler();
         handler.makeUser();
     }
 
@@ -234,6 +242,9 @@ public class GuiController{
 
     @FXML
     public VBox profile_skills;
+
+    @FXML
+    public Text profile_skill;
 
     @FXML
     public Text profile_points;

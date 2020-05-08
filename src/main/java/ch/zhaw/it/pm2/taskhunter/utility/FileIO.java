@@ -39,9 +39,11 @@ public class FileIO {
     public static BigDecimal getNextAvailableId(File[] files) {
         BigDecimal lastId = BigDecimal.ZERO;
         for (File file: files) {
-            String fileNameWithExtension = file.getName();
-            String fileNameWithoutExtension = fileNameWithExtension.substring(0, fileNameWithExtension.lastIndexOf("."));
-            lastId = new BigDecimal(fileNameWithoutExtension);
+            if (!file.getName().equals(".gitkeep")) {
+                String fileNameWithExtension = file.getName();
+                String fileNameWithoutExtension = fileNameWithExtension.substring(0, fileNameWithExtension.lastIndexOf("."));
+                lastId = new BigDecimal(fileNameWithoutExtension);
+            }
         }
 
         return lastId.add(BigDecimal.ONE);
