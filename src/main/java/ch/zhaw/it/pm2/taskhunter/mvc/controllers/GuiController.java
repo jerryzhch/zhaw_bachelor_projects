@@ -71,8 +71,11 @@ public class GuiController{
      * Sets the bindings for the JavaFX UI fields
      */
     private void setFxmlBindingsUser() {
-        user_data_name.textProperty().bind(userModel.firstNameProperty());
-        user_data_role.textProperty().bind(userModel.lastNameProperty()); //TODO: set to role property
+        user_data_name.setText("SOMETHING");
+        user_data_role.setText("SOMETHING");
+        user_data_points.setText("145");
+        //user_data_name.textProperty().bind(this.userModel.firstNameProperty());
+        //user_data_role.textProperty().bind(this.userModel.lastNameProperty()); //TODO: set to role property
         //user_data_points.textProperty().bind(userModel.experiencePointsProperty());
     }
 

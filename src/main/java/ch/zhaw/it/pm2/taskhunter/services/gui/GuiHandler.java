@@ -38,6 +38,8 @@ public class GuiHandler {
         String username = controller.username.getText();
         String password = controller.password.getText();
 
+        controller.initializeModel(null);
+
         this.currentUser = username;
         this.currentOrganization = org_key;
 
@@ -333,6 +335,7 @@ public class GuiHandler {
 
         if (description.length() > 100) {
             return "Description must be below 100 Charachters";
+
         }
 
         return "ok";
