@@ -32,7 +32,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel>{
      */
     @Override
     public TaskModel get(BigDecimal id) {
-        JsonElement taskJson = api.get(id);
+        String taskJson = api.get(id);
         return gson.fromJson(taskJson, TaskModel.class);
     }
 

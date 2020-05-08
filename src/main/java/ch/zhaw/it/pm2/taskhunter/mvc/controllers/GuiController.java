@@ -210,6 +210,7 @@ public class GuiController {
 
     @FXML
     public void createTask() {
+        handler = new GuiHandler();
         handler.makeTask();
     }
 
