@@ -43,7 +43,7 @@ public class UserServiceHandler implements DataInterface<UserModel> {
      */
     @Override
     public Map<BigDecimal, UserModel> get() {
-        Map<BigDecimal, JsonElement> usersJson = api.get();
+        Map<BigDecimal, String> usersJson = api.get();
         Map<BigDecimal, UserModel> users = new HashMap<>();
         usersJson.forEach((id, user) -> {
             users.put(id, gson.fromJson(user, UserModel.class));
