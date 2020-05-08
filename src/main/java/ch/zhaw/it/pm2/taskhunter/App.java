@@ -4,6 +4,9 @@
 package ch.zhaw.it.pm2.taskhunter;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.views.GuiView;
+import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
+import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
+import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
 import javafx.application.Application;
 
 import java.io.IOException;
@@ -23,7 +26,9 @@ public class App {
         } catch (IOException e) {
             logger.log(Level.CONFIG, "No log.properties", e);
         }
+        logger.log(Level.INFO, "Starting TaskHunter");
         Application.launch(GuiView.class, args);
+        logger.log(Level.INFO, "Terminated TaskHunter");
 
 
     }

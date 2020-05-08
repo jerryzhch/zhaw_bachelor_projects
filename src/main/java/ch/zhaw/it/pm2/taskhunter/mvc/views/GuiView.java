@@ -4,6 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
+import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
 import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -15,12 +16,16 @@ import java.math.BigDecimal;
 
 public class GuiView extends Application {
 
+    private FileIO fileIo = new FileIO();
+    private GenericApi userApi = new GenericApi(fileIo, "res/users");
+    private GenericApi taskApi = new GenericApi(fileIo, "res/taks");
+    private GenericApi projectApi = new GenericApi(fileIo, "res/project");
+    private GenericApi organizationApi = new GenericApi(fileIo, "res/organizations");
+    //TODO: Initialize ServiceHandlers here!
+
     public static void run(String[] args) {
         launch(args);
     }
-
-    private JsonHelper jsonHelper = new JsonHelper();
-    private GenericApi userApi = new GenericApi("res/users");
 
     @Override
     public void start(Stage primaryStage) {
@@ -35,13 +40,7 @@ public class GuiView extends Application {
 
             GuiController guiController = loader.getController();
 
-            //TODO: This is just an example and has to be removed later
-            String jsonStringified = userApi.get(new BigDecimal(1));
-            System.out.println(jsonStringified);
-            UserModel userModel = jsonHelper.parseExampleUserJson(jsonStringified);
-            System.out.println(userModel);
             GuiHandler.setController(guiController);
-            GuiHandler.setUserModel(userModel);
 
             stage.setScene(scene);
             stage.setFullScreen(false);

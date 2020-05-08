@@ -15,23 +15,31 @@ public interface ApiInterface {
     /**
      * Gets all entries from a source
      *
-     * @return returns {@link Map<BigDecimal, JsonElement>} instance
+     * @return returns {@link Map<BigDecimal, String>} instance
      */
-    Map<BigDecimal, JsonElement> get();
+    Map<BigDecimal, String> get();
 
     /**
      * Gets a specific entry from a source
      *
      * @param id is the unique id of the entry
-     * @return returns {@link JsonElement} instance
+     * @return returns {@link String} instance
      */
     String get(BigDecimal id);
+
+    /**
+     * Gets a specific entry from a source
+     *
+     * @param orgKey is the unique id of the entry
+     * @return returns {@link String} instance
+     */
+    String get(String orgKey);
 
     /**
      * Inserts a new entry into the source
      *
      * @param jsonStringified is a stringified JSON object
-     * @return returns {@link JsonElement} instance
+     * @return returns {@link Boolean} instance
      */
     boolean post(String jsonStringified);
 
@@ -40,7 +48,7 @@ public interface ApiInterface {
      *
      * @param id is the unique id of the entry
      * @param jsonStringified is a stringified JSON object
-     * @return returns {@link JsonElement} instance
+     * @return returns {@link Boolean} instance
      */
     boolean put(BigDecimal id, String jsonStringified);
 
