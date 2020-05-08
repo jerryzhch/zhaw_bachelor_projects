@@ -14,20 +14,6 @@ import java.util.logging.Logger;
 
 public class App {
     private static final Logger logger = Logger.getLogger(App.class.getCanonicalName());
-    /*
-    private JsonHelper jsonHelper = new JsonHelper();
-    private GenericApi userApi = new GenericApi("res/users");
-    private GuiController guiController = new GuiController();
-
-    public void handleUser() {
-        String jsonStringified = userApi.get(new BigDecimal(1));
-        UserModel userModel = jsonHelper.parseExampleUserJson(jsonStringified);
-        GuiHandler.setUserModel(userModel);
-
-
-//        String json = jsonHelper.createExampleUserJson();
-//        userApi.post(json);
-    }*/
 
     public static void main(String[] args) {
         // Initialize LogManager: must only be done once at application startup

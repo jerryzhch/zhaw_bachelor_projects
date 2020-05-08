@@ -34,10 +34,12 @@ public class GuiView extends Application {
             Scene scene = new Scene(rootPane);
 
             GuiController guiController = loader.getController();
-            String jsonStringified = userApi.get(new BigDecimal(1));
 
+            //TODO: This is just an example and has to be removed later
+            String jsonStringified = userApi.get(new BigDecimal(1));
             UserModel userModel = jsonHelper.parseExampleUserJson(jsonStringified);
             guiController.initializeModel(userModel);
+
             GuiHandler.setController(guiController);
 
             stage.setScene(scene);
