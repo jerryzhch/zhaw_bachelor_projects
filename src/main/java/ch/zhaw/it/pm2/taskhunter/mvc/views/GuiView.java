@@ -12,18 +12,20 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.math.BigDecimal;
 
 public class GuiView extends Application {
 
+    private FileIO fileIo = new FileIO();
+    private GenericApi userApi = new GenericApi(fileIo, "res/users");
+    private GenericApi taskApi = new GenericApi(fileIo, "res/taks");
+    private GenericApi projectApi = new GenericApi(fileIo, "res/project");
+    private GenericApi organizationApi = new GenericApi(fileIo, "res/organizations");
+    //TODO: Initialize ServiceHandlers here!
+
     public static void run(String[] args) {
         launch(args);
     }
-
-    private JsonHelper jsonHelper = new JsonHelper();
-    private FileIO fileIO = new FileIO();
-    private GenericApi userApi = new GenericApi(fileIO,jsonHelper,"res/users");
 
     @Override
     public void start(Stage primaryStage) {
@@ -38,13 +40,7 @@ public class GuiView extends Application {
 
             GuiController guiController = loader.getController();
 
-            //TODO: This is just an example and has to be removed later
-            String jsonStringified = userApi.get(new BigDecimal(1));
-            System.out.println(jsonStringified);
-            UserModel userModel = jsonHelper.parseExampleUserJson(jsonStringified);
-            System.out.println(userModel);
             GuiHandler.setController(guiController);
-            GuiHandler.setUserModel(userModel);
 
             stage.setScene(scene);
             stage.setFullScreen(false);
