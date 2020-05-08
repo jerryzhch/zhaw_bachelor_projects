@@ -63,7 +63,7 @@ public class GuiController{
     public Text user_data_points;
 
     public void initializeModel(UserModel model) {
-        this.userModel = model;
+        userModel = model;
         setFxmlBindingsUser();
     }
 
@@ -71,8 +71,10 @@ public class GuiController{
      * Sets the bindings for the JavaFX UI fields
      */
     private void setFxmlBindingsUser() {
-        user_data_name.textProperty().bind(userModel.firstNameProperty());
-        user_data_role.textProperty().bind(userModel.lastNameProperty()); //TODO: set to role property
+        user_data_name.setText("test");
+        user_data_role.setText("test");
+        //user_data_name.textProperty().bind(userModel.firstNameProperty());
+        //user_data_role.textProperty().bind(userModel.lastNameProperty()); //TODO: set to role property
         //user_data_points.textProperty().bind(userModel.experiencePointsProperty());
     }
 

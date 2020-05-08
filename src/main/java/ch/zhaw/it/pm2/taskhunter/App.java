@@ -7,6 +7,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.views.GuiView;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
+import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
 import javafx.application.Application;
 
@@ -26,7 +27,7 @@ public class App {
     public void handleUser() {
         String jsonStringified = userApi.get(new BigDecimal(1));
         UserModel userModel = jsonHelper.parseExampleUserJson(jsonStringified);
-        guiController.initializeModel(userModel);
+        GuiHandler.setUserModel(userModel);
 
 
 //        String json = jsonHelper.createExampleUserJson();
@@ -43,7 +44,8 @@ public class App {
         }
         App app = new App();
         app.handleUser();
-
+        // Start UI
+        GuiView.run(args);
 
     }
 

@@ -16,7 +16,7 @@
 
 <Pane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController">
    <children>
-      <Pane fx:id="main" prefHeight="721.0" prefWidth="1202.0">
+      <Pane fx:id="main" prefHeight="721.0" prefWidth="1202.0" visible="false">
          <children>
             <HBox fillHeight="false" prefHeight="720.0" prefWidth="1200.0">
                <children>
@@ -490,7 +490,7 @@
             </HBox>
          </children>
       </Pane>
-      <Pane fx:id="welcome" prefHeight="720.0" prefWidth="1200.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css" visible="false">
+      <Pane fx:id="welcome" prefHeight="720.0" prefWidth="1200.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css">
          <children>
             <Text fill="WHITE" layoutX="449.0" layoutY="212.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TaskHunter" textAlignment="CENTER" wrappingWidth="343.46990394592285">
                <font>

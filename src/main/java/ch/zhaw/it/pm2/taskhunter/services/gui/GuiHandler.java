@@ -24,8 +24,14 @@ public class GuiHandler {
 
     public static GuiController controller;
 
+    private static UserModel userModel;
+
     public static void setController(GuiController contr) {
         controller = contr;
+    }
+
+    public static void setUserModel(UserModel user) {
+        userModel = user;
     }
 
     /**
@@ -40,6 +46,9 @@ public class GuiHandler {
 
         this.currentUser = username;
         this.currentOrganization = org_key;
+
+        System.out.println(userModel);
+        controller.initializeModel(userModel);
 
         
             //TODO: Make login
