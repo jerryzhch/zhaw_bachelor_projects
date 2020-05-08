@@ -209,7 +209,7 @@ public class GuiHandler {
             List<String> skillsList = new ArrayList<>(Arrays.asList(skills.trim().split(";;")));
 
             // Create required TaskModel Properties;
-            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganization, "Project-1", "");
+            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganization, null, "");
             TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(tasksApi.get().size()+1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
             TaskListProperties taskListProperties = new TaskListProperties(new ArrayList<>(), skillsList);
             SimpleBooleanProperty isOccupied = new SimpleBooleanProperty(false);
@@ -231,7 +231,7 @@ public class GuiHandler {
     }
 
     /**
-     * Genrates the JavaFX elements of the task object and adds it to the todo list
+     * Generates the JavaFX elements of the task object and adds it to the todo list
      *
      * @param title       title of the task
      * @param points      poitn value of the task
