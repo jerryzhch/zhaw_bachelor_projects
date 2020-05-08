@@ -26,7 +26,7 @@ public class GenericApi implements ApiInterface {
     private final String API_URL;
     private static final Logger LOGGER = Logger.getLogger(ApiInterface.class.getName());
 
-    public GenericApi(String apiUrl) {
+    public GenericApi(FileIO fileIO, JsonHelper jsonHelper, String apiUrl) {
         API_URL = apiUrl;
         File f = new File(API_URL);
         if (!(f.exists() && f.isDirectory())) {
