@@ -2,7 +2,7 @@ package ch.zhaw.it.pm2.taskhunter.services.organisations;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganisationModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 
@@ -14,7 +14,7 @@ import java.util.Map;
  * OrganisationServiceHandler class for handling API-Requests for the OrganisationModel.
  * @author: Tirabassi, Luca (tirabluc)
  */
-public class OrganisationServiceHandler implements DataInterface<OrganisationModel> {
+public class OrganisationServiceHandler implements DataInterface<OrganizationModel> {
     private final ApiInterface api;
     private final Gson gson;
 
@@ -30,8 +30,8 @@ public class OrganisationServiceHandler implements DataInterface<OrganisationMod
      * @return returns result.
      */
     @Override
-    public OrganisationModel get(BigDecimal id) {
-        return gson.fromJson(api.get(id), OrganisationModel.class);
+    public OrganizationModel get(BigDecimal id) {
+        return gson.fromJson(api.get(id), OrganizationModel.class);
     }
 
     /**
@@ -40,11 +40,11 @@ public class OrganisationServiceHandler implements DataInterface<OrganisationMod
      * @return returns a list of all objects from the backend.
      */
     @Override
-    public Map<BigDecimal, OrganisationModel> get() {
+    public Map<BigDecimal, OrganizationModel> get() {
         Map<BigDecimal, JsonElement> organisationsJson = api.get();
-        Map<BigDecimal, OrganisationModel> organisations = new HashMap<>();
+        Map<BigDecimal, OrganizationModel> organisations = new HashMap<>();
         organisationsJson.forEach((id, organisation) -> {
-            organisations.put(id, gson.fromJson(organisation, OrganisationModel.class));
+            organisations.put(id, gson.fromJson(organisation, OrganizationModel.class));
         });
         return organisations;
     }
@@ -56,7 +56,7 @@ public class OrganisationServiceHandler implements DataInterface<OrganisationMod
      * @return returns true if successful.
      */
     @Override
-    public boolean post(OrganisationModel newRec) {
+    public boolean post(OrganizationModel newRec) {
         return api.post(gson.toJson(newRec));
     }
 
@@ -78,7 +78,7 @@ public class OrganisationServiceHandler implements DataInterface<OrganisationMod
      * @return returns true if successful.
      */
     @Override
-    public boolean put(OrganisationModel record) {
+    public boolean put(OrganizationModel record) {
         return api.put(record.getOrganizationId(), gson.toJson(record));
     }
 }

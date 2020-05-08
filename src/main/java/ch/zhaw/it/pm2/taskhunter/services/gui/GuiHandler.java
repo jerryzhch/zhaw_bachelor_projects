@@ -7,6 +7,10 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
+import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
+import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
@@ -157,8 +161,8 @@ public class GuiHandler {
     private boolean checkIfUserBelongsToOrg(String org_key, UserModel userObject) {
         List<BigDecimal> orgListOfUser = userObject.getOrganizations();
         for (BigDecimal id : orgListOfUser) {
-            JsonElement orgJson = organizationsApi.get(id);
-            OrganizationModel organizationModel = new Gson().fromJson(orgJson.getAsJsonObject(), OrganizationModel.class);
+            String orgJson = organizationsApi.get(id);
+            OrganizationModel organizationModel = new Gson().fromJson(orgJson, OrganizationModel.class);
             if (organizationModel.getOrganizationKey().equals(org_key)) {
                 return true;
             }
