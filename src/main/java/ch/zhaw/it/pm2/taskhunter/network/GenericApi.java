@@ -28,6 +28,10 @@ public class GenericApi implements ApiInterface {
 
     public GenericApi(String apiUrl) {
         API_URL = apiUrl;
+        File f = new File(API_URL);
+        if (!(f.exists() && f.isDirectory())) {
+            f.mkdir();
+        }
     }
 
     /**
