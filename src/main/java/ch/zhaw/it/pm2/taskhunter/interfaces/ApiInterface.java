@@ -25,7 +25,7 @@ public interface ApiInterface {
      * @param id is the unique id of the entry
      * @return returns {@link JsonElement} instance
      */
-    JsonElement get(BigDecimal id);
+    String get(BigDecimal id);
 
     /**
      * Inserts a new entry into the source

@@ -4,6 +4,7 @@
 package ch.zhaw.it.pm2.taskhunter;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.views.GuiView;
+import javafx.application.Application;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,8 +23,9 @@ public class App {
         } catch (IOException e) {
             logger.log(Level.CONFIG, "No log.properties", e);
         }
-        // Start UI
-        GuiView.run(args);
+        Application.launch(GuiView.class, args);
+
+
     }
 
 }

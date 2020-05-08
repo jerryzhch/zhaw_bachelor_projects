@@ -1,18 +1,26 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.views;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
+import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+import java.math.BigDecimal;
+
 public class GuiView extends Application {
 
     public static void run(String[] args) {
         launch(args);
     }
+
+    private JsonHelper jsonHelper = new JsonHelper();
+    private GenericApi userApi = new GenericApi("res/users");
 
     @Override
     public void start(Stage primaryStage) {
@@ -24,17 +32,24 @@ public class GuiView extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("TaskHunterView.fxml"));
             Pane rootPane = loader.load();
             Scene scene = new Scene(rootPane);
-            GuiController controller = loader.<GuiController>getController();
-            GuiHandler.setController(controller);
+
+            GuiController guiController = loader.getController();
+
+            //TODO: This is just an example and has to be removed later
+            String jsonStringified = userApi.get(new BigDecimal(1));
+            UserModel userModel = jsonHelper.parseExampleUserJson(jsonStringified);
+            guiController.initializeModel(userModel);
+
+            GuiHandler.setController(guiController);
 
             stage.setScene(scene);
-            stage.show();
             stage.setFullScreen(false);
             stage.setMinWidth(1200);
             stage.setMaxWidth(1200);
             stage.setMinHeight(720);
             stage.setMaxHeight(720);
-    
+            stage.show();
+
         } catch (Exception e) {
             e.printStackTrace();
         }

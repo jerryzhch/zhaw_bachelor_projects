@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 
 
 /**
- * OrganizationModel representing the organization.
+ * OrganisationModel representing the organization.
  *
  * @author: Tirabassi, Luca (tirabluc)
  */

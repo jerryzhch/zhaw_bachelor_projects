@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Interface every data service has to implement to interact with the backend.
@@ -22,18 +23,10 @@ public interface DataInterface<T> {
 
 
     /**
-     * Gets all the objects matching the query criteria.
-     * @param queryCriteria the criteria to select from the backend.
-     * @return returns a list of matching objects.
-     */
-    List<T> get(Gson queryCriteria);
-
-
-    /**
      * Gets all objects from the backend.
      * @return returns a list of all objects from the backend.
      */
-    List<T> get();
+    Map<BigDecimal, T> get();
 
 
     /**
@@ -42,14 +35,6 @@ public interface DataInterface<T> {
      * @return returns true if successful.
      */
     boolean post(T newRec);
-
-
-    /**
-     * Insert a list of objects into the backend.
-     * @param newRecs alist of records to be inserted.
-     * @return returns true if successful.
-     */
-    boolean post(List<T> newRecs);
 
 
     /**
@@ -66,13 +51,4 @@ public interface DataInterface<T> {
      * @return returns true if successful.
      */
     boolean put(T record);
-
-
-    /**
-     * Updates all the objects matching the QueryCriteria by the set value.
-     * @param queryCriteria the QueryCriteria to match.
-     * @param value the value to be set.
-     * @return returns true if successful.
-     */
-    boolean put(Gson queryCriteria, Gson value);
 }
