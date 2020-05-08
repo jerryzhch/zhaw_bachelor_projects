@@ -1,9 +1,9 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
+import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.*;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
@@ -36,6 +36,7 @@ public class GuiHandler {
     private final GenericApi usersApi = new GenericApi("res/users");
     private final GenericApi tasksApi = new GenericApi("res/tasks");
     private final TaskServiceHandler taskServiceHandler = new TaskServiceHandler(tasksApi);
+    private final UserServiceHandler userServiceHandler = new UserServiceHandler(usersApi);
 
     public static GuiController controller;
 
@@ -383,10 +384,28 @@ public class GuiHandler {
         String skills = controller.new_user_skills.getText();
         String password = controller.new_user_password.getText();
 
-        //TODO: create user model
-        UserModel newUserModel = null;
+        if (name == null || name.length() < 4) {
+            controller.create_user_error.setText("Minimum 4 characters is required for Username");
+            return;
+        }
+        if (password == null || password.length() < 8) {
+            controller.create_user_error.setText("Minimum 8 characters is required for Password");
+            return;
+        }
+        BigDecimal newId = new BigDecimal(usersApi.get().size() + 1);
+        List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)),
+                new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
+        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(name, "", "", "", "", password));
+        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0),
+                new WalletModel(newId, newBalanceModel),
+                new AddressModel(new BigDecimal(0), "", "", "", "", ""));
+        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
 
-        controller.create_user_error.setText("Succesfully Created User");
+        UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
+
+        userServiceHandler.post(newUserModel);
+
+        controller.create_user_error.setText("Successfully Created User");
     }
 
     /**
