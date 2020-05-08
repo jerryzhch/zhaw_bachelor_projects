@@ -11,6 +11,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringPrope
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import ch.zhaw.it.pm2.taskhunter.services.tasks.TaskServiceHandler;
+import ch.zhaw.it.pm2.taskhunter.services.users.UserServiceHandler;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -54,6 +55,14 @@ public class GuiHandler {
      * @return whether the log-in worked, if not returns error message
      */
     public boolean login() {
+        String org_key = controller.org_key.getText();
+        String username = controller.username.getText();
+        String password = controller.password.getText();
+
+        controller.initializeModel(userModel);
+
+        this.currentUser = username;
+        this.currentOrganization = org_key;
 
         //TODO: Make login
         if (checkLogin()) {
@@ -81,8 +90,8 @@ public class GuiHandler {
 
 
             //populate GUI with user data
-            showTask("TEST_1", 20, "Test if a testing task passes the test", TaskTypes.TODO);
-            showTask("TEST_2", 20, "Test if a testing task passes the test", TaskTypes.IN_PROGRESS);
+            showTask("task_id_1", "TEST_1", 20, "Test if a testing task passes the test", "TaskHunter", "TODO");
+            showTask("task_id_2", "TEST_2", 20, "Test if a testing task passes the test", "TaskHunter", "INPROGRESS");
             showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
             showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
             showUserSkill("TEST_SKILL_1");
@@ -165,7 +174,7 @@ public class GuiHandler {
     }
 
     private boolean checkIfUserBelongsToOrg(String org_key, UserModel userObject) {
-        List<BigDecimal> orgListOfUser = userObject.getOrganizations();
+        /* List<BigDecimal> orgListOfUser = userObject.getOrganizations();
         for (BigDecimal id : orgListOfUser) {
             String orgJson = organizationsApi.get(id);
             OrganizationModel organizationModel = new Gson().fromJson(orgJson, OrganizationModel.class);
@@ -173,7 +182,7 @@ public class GuiHandler {
                 return true;
             }
         }
-        controller.login_error.setText("User doesn't belong to organisation " + org_key);
+        controller.login_error.setText("User doesn't belong to organisation " + org_key); */
         return false;
     }
 
@@ -194,6 +203,7 @@ public class GuiHandler {
         String title = controller.new_task_title.getText();
         String pointsString = controller.new_task_points.getText();
         String description = controller.new_task_description.getText();
+        String project = controller.new_task_project.getText();
         String skills = controller.new_task_skills.getText();
 
         String verify = verifyInputs(title, pointsString, description, skills);
@@ -210,7 +220,7 @@ public class GuiHandler {
 
             // Create required TaskModel Properties;
             TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganization, null, "");
-            TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(tasksApi.get().size()+1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
+            TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(tasksApi.get().size() + 1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
             TaskListProperties taskListProperties = new TaskListProperties(new ArrayList<>(), skillsList);
             SimpleBooleanProperty isOccupied = new SimpleBooleanProperty(false);
 
@@ -220,7 +230,7 @@ public class GuiHandler {
             // Store TaskModel
             taskServiceHandler.post(taskModel);
 
-            showTask(title, points, description, TaskTypes.TODO);
+            showTask("" + taskModel.getTaskId(), title, points, description, project, "TODO");
 
             controller.create_task_error.setText("Successfully Created Task");
 
@@ -237,13 +247,13 @@ public class GuiHandler {
      * @param points      poitn value of the task
      * @param description description of the task
      */
-    public void showTask(String title, int points, String description, TaskTypes stage) {
+    public void showTask(String id, String title, int points, String description, String project, String stage) {
 
         Pane newTask = new Pane();
         newTask.setPrefSize(300.0, 100.0);
         newTask.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
         newTask.getStyleClass().add("task");
-        newTask.setId(title);
+        newTask.setId(id);
 
         Text titleText = new Text();
         newTask.getChildren().add(titleText);
@@ -254,6 +264,11 @@ public class GuiHandler {
         newTask.getChildren().add(pointsText);
         pointsText.getStyleClass().add("large-text-tasks");
         pointsText.setText("POINTS: " + points);
+
+        Text projectName = new Text();
+        projectName.setText("Project:" + project);
+        newTask.getChildren().add(projectName);
+        projectName.getStyleClass().add("small-text-tasks");
 
         Text descriptionTitle = new Text();
         newTask.getChildren().add(descriptionTitle);
@@ -267,7 +282,7 @@ public class GuiHandler {
 
         Button accept = new Button();
         newTask.getChildren().add(accept);
-        accept.setId(title + "_button");
+        accept.setId(id + "_button");
         accept.setText("ACCEPT");
         accept.setPrefSize(100, 20);
         accept.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
@@ -280,6 +295,9 @@ public class GuiHandler {
         pointsText.setLayoutX(150);
         pointsText.setLayoutY(13);
 
+        projectName.setLayoutX(6);
+        projectName.setLayoutY(25);
+
         descriptionTitle.setLayoutX(6);
         descriptionTitle.setLayoutY(32);
 
@@ -289,45 +307,69 @@ public class GuiHandler {
         accept.setLayoutX(100);
         accept.setLayoutY(70);
 
-        switch (stage) {
-            case TODO:
-                controller.toDoBox.getChildren().add(newTask);
-                controller.toDoBox.setMinHeight(controller.toDoBox.getChildren().size() * 130.0);
-                accept.setOnMouseClicked(
-                        new EventHandler<MouseEvent>() {
-                            @Override
-                            public void handle(MouseEvent e) {
-                                moveToInProgress(newTask);
-                            }
+        if (stage.equals("TODO")) {
+            controller.toDoBox.getChildren().add(newTask);
+            controller.toDoBox.setMinHeight(controller.toDoBox.getChildren().size() * 130.0);
+            accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent e) {
+                            moveToInProgress(newTask);
+                            GenericApi taskApi = new GenericApi("res/tasks");
+                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+                            taskModel.setTaskOccupied(true);
+                            taskModel.setTaskOccupiedBy(userModel.getUsername());
+                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
+                            taskServiceHandler.put(taskModel);
                         }
-                );
-            case IN_PROGRESS:
+                    }
+            );
+        } else if ((stage.equals("INPROGRESS"))) {
+            controller.inProgressBox.getChildren().add(newTask);
+            controller.inProgressBox.setMinHeight(controller.inProgressBox.getChildren().size() * 130.0);
+            accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent e) {
 
-                controller.inProgressBox.getChildren().add(newTask);
-                controller.inProgressBox.setMinHeight(controller.inProgressBox.getChildren().size() * 130.0);
-                accept.setOnMouseClicked(
-                        new EventHandler<MouseEvent>() {
-                            @Override
-                            public void handle(MouseEvent e) {
-                                moveToDone(newTask);
-                            }
+                            moveToDone(newTask);
+
+                            GenericApi taskApi = new GenericApi("res/tasks");
+                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+                            taskModel.setTaskCategory(TaskTypes.DONE);
+                            taskServiceHandler.put(taskModel);
+
+                            int newBalance = Integer.parseInt("" + userModel.getExperiencePoints()) + points;
+                            GenericApi userApi = new GenericApi("res/users");
+                            UserServiceHandler userServiceHandler = new UserServiceHandler(userApi);
+                            userModel.setExperiencePoints(new BigDecimal(newBalance));
+                            userServiceHandler.put(userModel);
+
                         }
-                );
-                accept.setText("CLOSE");
-            default:
+                    }
+            );
+            accept.setText("CLOSE");
+        } else {
 
-                controller.doneBox.getChildren().add(newTask);
-                controller.inProgressBox.setMinHeight(controller.doneBox.getChildren().size() * 130.0);
-                accept.setOnMouseClicked(
-                        new EventHandler<MouseEvent>() {
-                            @Override
-                            public void handle(MouseEvent e) {
-                                moveToInProgress(newTask);
-                            }
+            controller.doneBox.getChildren().add(newTask);
+            controller.inProgressBox.setMinHeight(controller.doneBox.getChildren().size() * 130.0);
+            accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent e) {
+                            moveToInProgress(newTask);
+                            GenericApi taskApi = new GenericApi("res/tasks");
+                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
+                            taskServiceHandler.put(taskModel);
                         }
-                );
 
-                accept.setText("REOPEN");
+                    }
+            );
+            accept.setText("REOPEN");
         }
         newTask.setLayoutY(newTask.getLayoutY() + 10);
     }
@@ -345,6 +387,19 @@ public class GuiHandler {
         UserModel newUserModel = null;
 
         controller.create_user_error.setText("Succesfully Created User");
+    }
+
+    /**
+     * Takes the inputs form the GUI and generates a user objects, shows response in case of error
+     */
+    public void makeProject() {
+        String name = controller.new_project_name.getText();
+        String description = controller.new_project_description.getText();
+
+        //TODO: create user model
+        UserModel newProjectModel = null;
+
+        controller.create_user_error.setText("Succesfully Created Project");
     }
 
 
@@ -440,6 +495,7 @@ public class GuiHandler {
 
         if (description.length() > 100) {
             return "Description must be below 100 Charachters";
+
         }
 
         if (skills == null) {
