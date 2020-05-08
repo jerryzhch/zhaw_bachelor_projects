@@ -3,8 +3,6 @@ package ch.zhaw.it.pm2.taskhunter.services.users;
  * UserServiceHandler class for handling API-Requests for the UserModel.
  * @author: Tirabassi, Luca (tirabluc)
  */
-public class UserServiceHandler {
-
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
@@ -33,7 +31,7 @@ public class UserServiceHandler implements DataInterface<UserModel> {
      */
     @Override
     public UserModel get(BigDecimal id) {
-        JsonElement user = api.get(id);
+        String user = api.get(id);
         return gson.fromJson(user, UserModel.class);
     }
 
