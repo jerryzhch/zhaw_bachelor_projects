@@ -41,7 +41,7 @@ public class OrganisationServiceHandler implements DataInterface<OrganizationMod
      */
     @Override
     public Map<BigDecimal, OrganizationModel> get() {
-        Map<BigDecimal, JsonElement> organisationsJson = api.get();
+        Map<BigDecimal, String> organisationsJson = api.get();
         Map<BigDecimal, OrganizationModel> organisations = new HashMap<>();
         organisationsJson.forEach((id, organisation) -> {
             organisations.put(id, gson.fromJson(organisation, OrganizationModel.class));

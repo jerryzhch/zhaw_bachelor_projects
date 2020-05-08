@@ -2,8 +2,6 @@ package ch.zhaw.it.pm2.taskhunter.network;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
-import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
-import com.google.gson.JsonElement;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,13 +18,12 @@ import java.util.logging.Logger;
  */
 public class GenericApi implements ApiInterface {
 
-    //TODO: Does static fileHandler and JsonHelper for all API instances make sense?
-    private static final FileIO fileHandler = new FileIO();
-    private static final JsonHelper jsonHelper = new JsonHelper();
-    private final String API_URL;
     private static final Logger LOGGER = Logger.getLogger(ApiInterface.class.getName());
+    private final FileIO fileIo;
+    private final String API_URL;
 
-    public GenericApi(FileIO fileIO, JsonHelper jsonHelper, String apiUrl) {
+    public GenericApi(FileIO fileIo, String apiUrl) {
+        this.fileIo = fileIo;
         API_URL = apiUrl;
         File f = new File(API_URL);
         if (!(f.exists() && f.isDirectory())) {
@@ -38,21 +35,20 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public Map<BigDecimal, JsonElement> get() {
-        Map<BigDecimal, JsonElement> users = new HashMap<>();
+    public Map<BigDecimal, String> get() {
+        Map<BigDecimal, String> map = new HashMap<>();
         try {
-            File[] files = FileIO.getFilesInFolder(API_URL);
+            File[] files = fileIo.getFilesInFolder(API_URL);
             for (File file : files) {
                 String id = file.getName().substring(0, file.getName().lastIndexOf("."));
-                String jsonStringified = FileIO.readFile(file);
-                JsonElement jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
-                users.put(new BigDecimal(id), jsonParsed);
+                String jsonStringified = fileIo.readFile(file);
+                map.put(new BigDecimal(id), jsonStringified);
             }
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE,  e.getMessage());
         }
 
-        return users;
+        return map;
     }
 
     /**
@@ -62,8 +58,23 @@ public class GenericApi implements ApiInterface {
     public String get(BigDecimal id) {
         String jsonStringified = null;
         try {
-            File file = FileIO.getFile(API_URL, id + ".json");
-            jsonStringified = FileIO.readFile(file);
+            File file = fileIo.getFile(API_URL, id + ".json");
+            jsonStringified = fileIo.readFile(file);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE,  e.getMessage());
+        }
+
+        return jsonStringified;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    public String get(String orgKey) {
+        String jsonStringified = null;
+        try {
+            File file = fileIo.getFile(API_URL, orgKey + ".json");
+            jsonStringified = fileIo.readFile(file);
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE,  e.getMessage());
         }
@@ -77,10 +88,10 @@ public class GenericApi implements ApiInterface {
     @Override
     public boolean post(String jsonStringified) {
         try {
-            File[] files = FileIO.getFilesInFolder(API_URL);
-            BigDecimal nextAvailableId = FileIO.getNextAvailableId(files);
-            File file = FileIO.getFile(API_URL, nextAvailableId + ".json");
-            FileIO.writeFile(file, jsonStringified);
+            File[] files = fileIo.getFilesInFolder(API_URL);
+            BigDecimal nextAvailableId = fileIo.getNextAvailableId(files);
+            File file = fileIo.getFile(API_URL, nextAvailableId + ".json");
+            fileIo.writeFile(file, jsonStringified);
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE,  e.getMessage());
             return false;
@@ -94,8 +105,8 @@ public class GenericApi implements ApiInterface {
     @Override
     public boolean put(BigDecimal id, String jsonStringified) {
         try {
-            File file = FileIO.getFile(API_URL, id + ".json");
-            FileIO.overwriteFile(file, jsonStringified);
+            File file = fileIo.getFile(API_URL, id + ".json");
+            fileIo.overwriteFile(file, jsonStringified);
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE,  e.getMessage());
             return false;
@@ -109,7 +120,7 @@ public class GenericApi implements ApiInterface {
     @Override
     public boolean delete(BigDecimal id) {
         try {
-            File file = FileIO.getFile(API_URL, id + ".json");
+            File file = fileIo.getFile(API_URL, id + ".json");
             if (file.delete()) {
                 LOGGER.log(Level.INFO, "File deleted successfully");
                 return true;

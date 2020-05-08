@@ -8,6 +8,7 @@ import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -20,7 +21,7 @@ public class UserServiceHandler implements DataInterface<UserModel> {
 
     public UserServiceHandler(ApiInterface api) {
         this.api = api;
-        this.gson = new Gson();
+        this.gson = FxGson.create();
     }
 
     /**
@@ -42,7 +43,7 @@ public class UserServiceHandler implements DataInterface<UserModel> {
      */
     @Override
     public Map<BigDecimal, UserModel> get() {
-        Map<BigDecimal, JsonElement> usersJson = api.get();
+        Map<BigDecimal, String> usersJson = api.get();
         Map<BigDecimal, UserModel> users = new HashMap<>();
         usersJson.forEach((id, user) -> {
             users.put(id, gson.fromJson(user, UserModel.class));
