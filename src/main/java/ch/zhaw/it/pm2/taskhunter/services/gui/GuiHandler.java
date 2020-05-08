@@ -1,5 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
+import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
@@ -9,6 +10,9 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectPrope
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
+import ch.zhaw.it.pm2.taskhunter.services.tasks.TaskServiceHandler;
+import ch.zhaw.it.pm2.taskhunter.services.users.UserServiceHandler;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -52,7 +56,7 @@ public class GuiHandler {
         String username = controller.username.getText();
         String password = controller.password.getText();
 
-        controller.initializeModel(null);
+        controller.initializeModel(userModel);
 
         this.currentUser = username;
         this.currentOrganization = org_key;
@@ -83,8 +87,8 @@ public class GuiHandler {
 
 
             //populate GUI with user data
-            showTask("TEST_1", 20, "Test if a testing task passes the test", "TODO");
-            showTask("TEST_2", 20, "Test if a testing task passes the test", "INPROGRESS");
+            showTask("task_id_1", "TEST_1", 20, "Test if a testing task passes the test","TaskHunter", "TODO");
+            showTask("task_id_2", "TEST_2", 20, "Test if a testing task passes the test","TaskHunter", "INPROGRESS");
             showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
             showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
             showUserSkill("TEST_SKILL_1");
@@ -196,6 +200,7 @@ public class GuiHandler {
         String title = controller.new_task_title.getText();
         String pointsString = controller.new_task_points.getText();
         String description = controller.new_task_description.getText();
+        String project = controller.new_task_project.getText();
 
         String verify = verifyInputs(title, pointsString, description);
 
@@ -214,8 +219,7 @@ public class GuiHandler {
             TaskModel taskModel = new TaskModel(strings, objects, list, occupied);
 
             //TODO; Store taskModel
-
-            showTask(title, points, description, "INPROGRESS");
+            showTask(""+taskModel.getTaskId(),title, points, description, project, "TODO");
 
             controller.create_task_error.setText("Succesfully Created Task");
 
@@ -232,13 +236,13 @@ public class GuiHandler {
      * @param points      poitn value of the task
      * @param description description of the task
      */
-    public void showTask(String title, int points, String description, String stage) {
+    public void showTask(String id, String title, int points, String description, String project, String stage) {
 
         Pane newTask = new Pane();
         newTask.setPrefSize(300.0, 100.0);
         newTask.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
         newTask.getStyleClass().add("task");
-        newTask.setId(title);
+        newTask.setId(id);
 
         Text titleText = new Text();
         newTask.getChildren().add(titleText);
@@ -249,6 +253,11 @@ public class GuiHandler {
         newTask.getChildren().add(pointsText);
         pointsText.getStyleClass().add("large-text-tasks");
         pointsText.setText("POINTS: " + points);
+
+        Text projectName = new Text();
+        projectName.setText("Project:" + project);
+        newTask.getChildren().add(projectName);
+        projectName.getStyleClass().add("small-text-tasks");
 
         Text descriptionTitle = new Text();
         newTask.getChildren().add(descriptionTitle);
@@ -262,7 +271,7 @@ public class GuiHandler {
 
         Button accept = new Button();
         newTask.getChildren().add(accept);
-        accept.setId(title + "_button");
+        accept.setId(id + "_button");
         accept.setText("ACCEPT");
         accept.setPrefSize(100, 20);
         accept.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
@@ -292,6 +301,12 @@ public class GuiHandler {
                         @Override
                         public void handle(MouseEvent e) {
                             moveToInProgress(newTask);
+                            GenericApi taskApi = new GenericApi("res/tasks");
+                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+                            taskModel.setTaskOccupied(true);
+                            taskModel.setTaskOccupiedBy(userModel.getUsername());
+                            taskServiceHandler.put(taskModel);
                         }
                     }
             );
@@ -303,7 +318,21 @@ public class GuiHandler {
                     new EventHandler<MouseEvent>() {
                         @Override
                         public void handle(MouseEvent e) {
+
                             moveToDone(newTask);
+
+                            GenericApi taskApi = new GenericApi("res/tasks");
+                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+                            taskModel.setTaskCategory(TaskTypes.DONE);
+                            taskServiceHandler.put(taskModel);
+
+                            int newBalance = Integer.parseInt(""+userModel.getExperiencePoints()) + points;
+                            GenericApi userApi = new GenericApi("res/users");
+                            UserServiceHandler userServiceHandler = new UserServiceHandler(userApi);
+                            userModel.setExperiencePoints(new BigDecimal(newBalance));
+                            userServiceHandler.put(userModel);
+                            
                         }
                     }
             );
@@ -318,6 +347,11 @@ public class GuiHandler {
                         @Override
                         public void handle(MouseEvent e) {
                             moveToInProgress(newTask);
+                            GenericApi taskApi = new GenericApi("res/tasks");
+                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
+                            taskServiceHandler.put(taskModel);
                         }
                     }
             );
@@ -342,6 +376,19 @@ public class GuiHandler {
         UserModel newUserModel = null;
 
         controller.create_user_error.setText("Succesfully Created User");
+    }
+
+    /**
+     * Takes the inputs form the GUI and generates a user objects, shows response in case of error
+     */
+    public void makeProject() {
+        String name = controller.new_project_name.getText();
+        String description = controller.new_project_description.getText();
+
+        //TODO: create user model
+        UserModel newProjectModel = null;
+
+        controller.create_user_error.setText("Succesfully Created Project");
     }
 
 
