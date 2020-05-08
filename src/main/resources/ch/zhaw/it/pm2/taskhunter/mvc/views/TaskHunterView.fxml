@@ -485,7 +485,7 @@
                                         </Pane>
                                         <Pane prefHeight="55.0" prefWidth="1048.0">
                                             <children>
-                                                <Button fx:id="create_user" layoutX="13.0" layoutY="-27.0" mnemonicParsing="false" onMouseClicked="#createTask" prefHeight="40.0" prefWidth="260.0" stylesheets="@../../css/stylesheet.css" text="Create">
+                                                <Button fx:id="create_user" layoutX="13.0" layoutY="-27.0" mnemonicParsing="false" onMouseClicked="#createUser" prefHeight="40.0" prefWidth="260.0" stylesheets="@../../css/stylesheet.css" text="Create">
                                                     <styleClass>
                                                         <String fx:value="button-side" />
                                                         <String fx:value="button-task" />

@@ -17,6 +17,9 @@ public class GuiController {
     private UserModel userModel;
     private GuiHandler handler;
 
+    public GuiController(){
+        handler = new GuiHandler();
+    }
 
     @FXML
     public Pane welcome;
@@ -38,7 +41,6 @@ public class GuiController {
 
     @FXML
     public void login() {
-        handler = new GuiHandler();
         boolean canLogin = handler.login();
         if (canLogin) {
             welcome.setVisible(false);
