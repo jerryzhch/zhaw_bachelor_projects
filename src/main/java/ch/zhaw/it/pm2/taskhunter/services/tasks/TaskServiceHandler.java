@@ -5,6 +5,7 @@ import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -21,7 +22,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel>{
 
     public TaskServiceHandler(ApiInterface api) {
         this.api = api;
-        this.gson = new Gson();
+        this.gson = FxGson.create();
     }
 
     /**

@@ -73,6 +73,7 @@ public class GuiController {
         user_data_name.textProperty().bind(userModel.firstNameProperty());
         user_data_role.textProperty().bind(userModel.privilegesProperty().get(0).privilegeNameProperty()); //TODO: set to role property
         profile_points.textProperty().bind(userModel.experiencePointsProperty().asString());
+        user_data_points.textProperty().bind(userModel.experiencePointsProperty().asString());
         //user_data_points.textProperty().bind(userModel.experiencePointsProperty());
     }
 
@@ -90,6 +91,9 @@ public class GuiController {
 
     @FXML
     private Button new_users_button;
+
+    @FXML
+    private Button new_project_button;
 
     @FXML
     private Button profile_button;
@@ -110,6 +114,9 @@ public class GuiController {
     private VBox new_users_page;
 
     @FXML
+    private VBox new_project_page;
+
+    @FXML
     private VBox profile_page;
 
     @FXML
@@ -118,6 +125,7 @@ public class GuiController {
         leader_page.setVisible(false);
         new_tasks_page.setVisible(false);
         new_users_page.setVisible(false);
+        new_project_page.setVisible(false);
         profile_page.setVisible(false);
     }
 
@@ -129,6 +137,7 @@ public class GuiController {
         leader_page.setVisible(true);
         new_tasks_page.setVisible(false);
         new_users_page.setVisible(false);
+        new_project_page.setVisible(false);
         profile_page.setVisible(false);
     }
 
@@ -140,6 +149,7 @@ public class GuiController {
         leader_page.setVisible(false);
         new_tasks_page.setVisible(true);
         new_users_page.setVisible(false);
+        new_project_page.setVisible(false);
         profile_page.setVisible(false);
     }
 
@@ -151,6 +161,7 @@ public class GuiController {
         leader_page.setVisible(false);
         new_tasks_page.setVisible(false);
         new_users_page.setVisible(true);
+        new_project_page.setVisible(false);
         profile_page.setVisible(false);
     }
 
@@ -162,7 +173,20 @@ public class GuiController {
         leader_page.setVisible(false);
         new_tasks_page.setVisible(false);
         new_users_page.setVisible(false);
+        new_project_page.setVisible(false);
         profile_page.setVisible(true);
+    }
+
+    ;
+
+    @FXML
+    public void show_new_project() {
+        main_page.setVisible(false);
+        leader_page.setVisible(false);
+        new_tasks_page.setVisible(false);
+        new_users_page.setVisible(false);
+        new_project_page.setVisible(true);
+        profile_page.setVisible(false);
     }
 
     ;
@@ -178,17 +202,10 @@ public class GuiController {
     public VBox doneBox;
 
     @FXML
-    private ToggleButton filterAll;
-
-    @FXML
-    private ToggleButton filterUser;
-
-    @FXML
     public void clickedBack() {
         welcome.setVisible(true);
         main.setVisible(false);
     }
-
 
     @FXML
     public TextField new_task_title;
@@ -203,6 +220,9 @@ public class GuiController {
     public TextField new_task_skills;
 
     @FXML
+    public TextField new_task_project;
+
+    @FXML
     private Button create_task;
 
     @FXML
@@ -210,6 +230,7 @@ public class GuiController {
 
     @FXML
     public void createTask() {
+        handler = new GuiHandler();
         handler.makeTask();
     }
 
@@ -236,7 +257,6 @@ public class GuiController {
         handler.makeUser();
     }
 
-
     @FXML
     public VBox leaderboard;
 
@@ -248,6 +268,23 @@ public class GuiController {
 
     @FXML
     public Text profile_points;
+
+    @FXML
+    public TextField new_project_name;
+
+    @FXML
+    public TextField new_project_description;
+
+    @FXML
+    private Button create_project;
+
+    @FXML
+    public Text create_project_error;
+
+    @FXML
+    public void createProject() {
+        handler.makeProject();
+    }
 
 
 }
