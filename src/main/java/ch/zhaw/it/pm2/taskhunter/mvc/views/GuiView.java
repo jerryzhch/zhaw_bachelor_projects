@@ -4,6 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
+import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
 import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -11,6 +12,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.math.BigDecimal;
 
 public class GuiView extends Application {
@@ -20,7 +22,8 @@ public class GuiView extends Application {
     }
 
     private JsonHelper jsonHelper = new JsonHelper();
-    private GenericApi userApi = new GenericApi("res/users");
+    private FileIO fileIO = new FileIO();
+    private GenericApi userApi = new GenericApi(fileIO,jsonHelper,"res/users");
 
     @Override
     public void start(Stage primaryStage) {
