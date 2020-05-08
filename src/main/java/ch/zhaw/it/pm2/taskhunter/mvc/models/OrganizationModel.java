@@ -13,14 +13,14 @@ import java.math.BigDecimal;
  *
  * @author: Tirabassi, Luca (tirabluc)
  */
-public class OrganisationModel {
+public class OrganizationModel {
     private final SimpleObjectProperty<BigDecimal> organizationId;
     private final StringProperty organizationKey;
     private final StringProperty organizationName;
     private final SimpleObjectProperty<AddressModel> organizationAddress;
     private final SimpleObjectProperty<ProjectModel> organizationProjectList;
 
-    public OrganisationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleObjectProperty<AddressModel> organizationAddress, SimpleObjectProperty<ProjectModel> organizationProjectList) {
+    public OrganizationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleObjectProperty<AddressModel> organizationAddress, SimpleObjectProperty<ProjectModel> organizationProjectList) {
         this.organizationId = organizationId;
         this.organizationKey = organizationKey;
         this.organizationName = organizationName;

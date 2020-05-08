@@ -1,11 +1,16 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
+import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
+import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
@@ -14,10 +19,16 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
+
 public class GuiHandler {
 
     private String currentOrganization;
     private String currentUser;
+    GenericApi organizationsApi = new GenericApi("res/organizations");
+    GenericApi usersApi = new GenericApi("res/users");
 
     public static GuiController controller;
 
@@ -37,19 +48,9 @@ public class GuiHandler {
      * @return whether the log-in worked, if not returns error message
      */
     public boolean login() {
-        String org_key = controller.org_key.getText();
-        String username = controller.username.getText();
-        String password = controller.password.getText();
-
-        this.currentUser = username;
-        this.currentOrganization = org_key;
-
-        System.out.println(userModel);
-        controller.initializeModel(userModel);
-
 
         //TODO: Make login
-        if (true) {
+        if (checkLogin()) {
                 /*
                 
                 List<UserModel> userList = LeaderboardHandler.sortUserList(null);
@@ -87,6 +88,96 @@ public class GuiHandler {
             controller.login_error.setText("Credentials not valid");
             return false;
         }
+    }
+
+    private boolean checkLogin() {
+        String org_key = controller.org_key.getText();
+        String username = controller.username.getText();
+        String password = controller.password.getText();
+        if (username.length() < 4) {
+            // username to small
+            controller.username.setText("");
+            controller.login_error.setText("Username too small");
+            return false;
+        }
+        if (password.length() < 8) {
+            // password to small
+            controller.password.setText("");
+            controller.login_error.setText("Password too small");
+            return false;
+        }
+        if (org_key.length() < 4) {
+            controller.org_key.setText("");
+            controller.login_error.setText("Organization name too small");
+            return false;
+        }
+        Map<BigDecimal, JsonElement> orgMap = organizationsApi.get();
+        int mapSize = orgMap.size();
+        if (mapSize == 0) {
+            // no organization there, make user admin
+        } else {
+            if (checkIfOrgExist(orgMap, org_key)) {
+                if (checkIfUserExist(usersApi.get(), username, password, org_key)) {
+                    this.currentUser = username;
+                    this.currentOrganization = org_key;
+                    return true;
+                }
+            } else {
+                // make new user
+            }
+            // make new user
+        }
+        return false;
+    }
+
+    private boolean checkIfOrgExist(Map<BigDecimal, JsonElement> orgMap, String org_key) {
+        for (JsonElement orgMapValue : orgMap.values()) {
+            OrganizationModel orgObject = new Gson().fromJson(orgMapValue.getAsJsonObject(), OrganizationModel.class);
+            if (org_key.equals(orgObject.getOrganizationKey())) {
+                return true;
+            }
+        }
+        controller.login_error.setText("Organization key doesn't exist. Creating Organization and making the provided " +
+                "user credentials as admin");
+        return false;
+    }
+
+    private boolean checkIfUserExist(Map<BigDecimal, JsonElement> usersMap, String username, String password, String org_key) {
+        for (JsonElement userMapValue : usersMap.values()) {
+            UserModel userObject = new Gson().fromJson(userMapValue.getAsJsonObject(), UserModel.class);
+            if (userObject.getUsername().equals(username)) {
+                if (checkIfUserBelongsToOrg(org_key, userObject)) {
+                    if (checkPassword(userObject, password)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+        }
+        controller.login_error.setText("User doesn't exist");
+        return false;
+    }
+
+    private boolean checkIfUserBelongsToOrg(String org_key, UserModel userObject) {
+        List<BigDecimal> orgListOfUser = userObject.getOrganizations();
+        for (BigDecimal id : orgListOfUser) {
+            String orgJson = organizationsApi.get(id);
+            OrganizationModel organizationModel = new Gson().fromJson(orgJson, OrganizationModel.class);
+            if (organizationModel.getOrganizationKey().equals(org_key)) {
+                return true;
+            }
+        }
+        controller.login_error.setText("User doesn't belong to organisation " + org_key);
+        return false;
+    }
+
+    private boolean checkPassword(UserModel userObject, String password) {
+        if (userObject.getPasswordHash().equals(PasswordEncryption.encryptPassword(password))) {
+            // login !
+            return true;
+        }
+        controller.login_error.setText("Password wrong");
+        return false;
     }
 
     /**
