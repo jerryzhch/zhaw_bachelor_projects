@@ -12,7 +12,6 @@ import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import ch.zhaw.it.pm2.taskhunter.services.tasks.TaskServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.services.users.UserServiceHandler;
-
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -24,6 +23,8 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -31,8 +32,10 @@ public class GuiHandler {
 
     private String currentOrganization;
     private String currentUser;
-    GenericApi organizationsApi = new GenericApi("res/organizations");
-    GenericApi usersApi = new GenericApi("res/users");
+    private final GenericApi organizationsApi = new GenericApi("res/organizations");
+    private final GenericApi usersApi = new GenericApi("res/users");
+    private final GenericApi tasksApi = new GenericApi("res/tasks");
+    private final TaskServiceHandler taskServiceHandler = new TaskServiceHandler(tasksApi);
 
     public static GuiController controller;
 
@@ -51,7 +54,7 @@ public class GuiHandler {
      *
      * @return whether the log-in worked, if not returns error message
      */
-    public boolean login(){
+    public boolean login() {
         String org_key = controller.org_key.getText();
         String username = controller.username.getText();
         String password = controller.password.getText();
@@ -87,8 +90,8 @@ public class GuiHandler {
 
 
             //populate GUI with user data
-            showTask("task_id_1", "TEST_1", 20, "Test if a testing task passes the test","TaskHunter", "TODO");
-            showTask("task_id_2", "TEST_2", 20, "Test if a testing task passes the test","TaskHunter", "INPROGRESS");
+            showTask("task_id_1", "TEST_1", 20, "Test if a testing task passes the test", "TaskHunter", "TODO");
+            showTask("task_id_2", "TEST_2", 20, "Test if a testing task passes the test", "TaskHunter", "INPROGRESS");
             showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
             showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
             showUserSkill("TEST_SKILL_1");
@@ -171,15 +174,15 @@ public class GuiHandler {
     }
 
     private boolean checkIfUserBelongsToOrg(String org_key, UserModel userObject) {
-        List<BigDecimal> orgListOfUser = userObject.getOrganizations();
-        for (BigDecimal id : orgListOfUser) {
+        /* List<String> orgListOfUser = userObject.getOrganizations();
+        for (String id : orgListOfUser) {
             String orgJson = organizationsApi.get(id);
             OrganizationModel organizationModel = new Gson().fromJson(orgJson, OrganizationModel.class);
             if (organizationModel.getOrganizationKey().equals(org_key)) {
                 return true;
             }
         }
-        controller.login_error.setText("User doesn't belong to organisation " + org_key);
+        controller.login_error.setText("User doesn't belong to organisation " + org_key); */
         return false;
     }
 
@@ -201,27 +204,35 @@ public class GuiHandler {
         String pointsString = controller.new_task_points.getText();
         String description = controller.new_task_description.getText();
         String project = controller.new_task_project.getText();
+        String skills = controller.new_task_skills.getText();
 
-        String verify = verifyInputs(title, pointsString, description);
+        String verify = verifyInputs(title, pointsString, description, skills);
 
         if (verify.equals("ok")) {
-
             if (description.length() > 45) {
                 description = description.substring(0, 45) + "- \n" + description.substring(45);
             }
 
+            // Convert Points To Integer
             int points = Integer.parseInt(pointsString);
+            // Split Skills String to List
+            List<String> skillsList = new ArrayList<>(Arrays.asList(skills.trim().split(";;")));
 
-            TaskStringProperties strings = null;
-            TaskObjectProperties objects = null;
-            TaskListProperties list = null;
-            SimpleBooleanProperty occupied = new SimpleBooleanProperty(false);
-            TaskModel taskModel = new TaskModel(strings, objects, list, occupied);
+            // Create required TaskModel Properties;
+            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganization, null, "");
+            TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(tasksApi.get().size() + 1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
+            TaskListProperties taskListProperties = new TaskListProperties(new ArrayList<>(), skillsList);
+            SimpleBooleanProperty isOccupied = new SimpleBooleanProperty(false);
 
-            //TODO; Store taskModel
-            showTask(""+taskModel.getTaskId(),title, points, description, project, "TODO");
+            // Create TaskModel
+            TaskModel taskModel = new TaskModel(taskStringProperties, taskObjectProperties, taskListProperties, isOccupied);
 
-            controller.create_task_error.setText("Succesfully Created Task");
+            // Store TaskModel
+            taskServiceHandler.post(taskModel);
+
+            showTask("" + taskModel.getTaskId(), title, points, description, project, "TODO");
+
+            controller.create_task_error.setText("Successfully Created Task");
 
         } else {
             controller.create_task_error.setText(verify);
@@ -230,7 +241,7 @@ public class GuiHandler {
     }
 
     /**
-     * Genrates the JavaFX elements of the task object and adds it to the todo list
+     * Generates the JavaFX elements of the task object and adds it to the todo list
      *
      * @param title       title of the task
      * @param points      poitn value of the task
@@ -315,7 +326,6 @@ public class GuiHandler {
                     }
             );
         } else if ((stage.equals("INPROGRESS"))) {
-
             controller.inProgressBox.getChildren().add(newTask);
             controller.inProgressBox.setMinHeight(controller.inProgressBox.getChildren().size() * 130.0);
             accept.setOnMouseClicked(
@@ -331,17 +341,16 @@ public class GuiHandler {
                             taskModel.setTaskCategory(TaskTypes.DONE);
                             taskServiceHandler.put(taskModel);
 
-                            int newBalance = Integer.parseInt(""+userModel.getExperiencePoints()) + points;
+                            int newBalance = Integer.parseInt("" + userModel.getExperiencePoints()) + points;
                             GenericApi userApi = new GenericApi("res/users");
                             UserServiceHandler userServiceHandler = new UserServiceHandler(userApi);
                             userModel.setExperiencePoints(new BigDecimal(newBalance));
                             userServiceHandler.put(userModel);
-                            
+
                         }
                     }
             );
             accept.setText("CLOSE");
-
         } else {
 
             controller.doneBox.getChildren().add(newTask);
@@ -357,13 +366,11 @@ public class GuiHandler {
                             taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
                             taskServiceHandler.put(taskModel);
                         }
+
                     }
             );
-
             accept.setText("REOPEN");
-
         }
-
         newTask.setLayoutY(newTask.getLayoutY() + 10);
     }
 
@@ -463,7 +470,7 @@ public class GuiHandler {
 
     }
 
-    private String verifyInputs(String title, String points, String description) {
+    private String verifyInputs(String title, String points, String description, String skills) {
 
         if (title == null || title.length() <= 0) {
             return "Title can not be null or empty";
@@ -479,7 +486,7 @@ public class GuiHandler {
         try {
             Integer.parseInt(points);
         } catch (Exception e) {
-            return "Points needs to be a number";
+            return "Points needs to be a number"; // TODO: Needs to be a whole number, I guess?? (from agboojer)
         }
 
         if (description == null || description.length() <= 0) {
@@ -489,6 +496,10 @@ public class GuiHandler {
         if (description.length() > 100) {
             return "Description must be below 100 Charachters";
 
+        }
+
+        if (skills == null) {
+            return "Skilles shouldn't be empty";
         }
 
         return "ok";
