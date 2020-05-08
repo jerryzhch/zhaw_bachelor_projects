@@ -284,6 +284,9 @@ public class GuiHandler {
         pointsText.setLayoutX(150);
         pointsText.setLayoutY(13);
 
+        projectName.setLayoutX(6);
+        projectName.setLayoutY(25);
+
         descriptionTitle.setLayoutX(6);
         descriptionTitle.setLayoutY(32);
 
@@ -306,6 +309,7 @@ public class GuiHandler {
                             TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
                             taskModel.setTaskOccupied(true);
                             taskModel.setTaskOccupiedBy(userModel.getUsername());
+                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
                             taskServiceHandler.put(taskModel);
                         }
                     }
