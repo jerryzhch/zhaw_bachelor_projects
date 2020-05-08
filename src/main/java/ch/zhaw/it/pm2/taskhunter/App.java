@@ -3,16 +3,35 @@
  */
 package ch.zhaw.it.pm2.taskhunter;
 
+import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.views.GuiView;
+import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
+import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
+import javafx.application.Application;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.util.logging.Level;
 import java.util.logging.LogManager;
 import java.util.logging.Logger;
 
 public class App {
     private static final Logger logger = Logger.getLogger(App.class.getCanonicalName());
+    private JsonHelper jsonHelper = new JsonHelper();
+    private GenericApi userApi = new GenericApi("res/users");
+    private GuiController guiController = new GuiController();
+
+    public void handleUser() {
+        String jsonStringified = userApi.get(new BigDecimal(1));
+        UserModel userModel = jsonHelper.parseExampleUserJson(jsonStringified);
+        guiController.initializeModel(userModel);
+
+
+//        String json = jsonHelper.createExampleUserJson();
+//        userApi.post(json);
+    }
 
     public static void main(String[] args) {
         // Initialize LogManager: must only be done once at application startup
@@ -22,8 +41,10 @@ public class App {
         } catch (IOException e) {
             logger.log(Level.CONFIG, "No log.properties", e);
         }
-        // Start UI
-        GuiView.run(args);
+        App app = new App();
+        app.handleUser();
+
+
     }
 
 }

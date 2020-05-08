@@ -1,5 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.views;
 
+import ch.zhaw.it.pm2.taskhunter.App;
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import javafx.application.Application;

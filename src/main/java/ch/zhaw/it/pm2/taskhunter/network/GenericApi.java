@@ -55,17 +55,16 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
-    public JsonElement get(BigDecimal id) {
-        JsonElement jsonParsed = null;
+    public String get(BigDecimal id) {
+        String jsonStringified = null;
         try {
             File file = FileIO.getFile(API_URL, id + ".json");
-            String jsonStringified = FileIO.readFile(file);
-            jsonParsed = jsonHelper.parseJsonFromString(jsonStringified);
+            jsonStringified = FileIO.readFile(file);
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE,  e.getMessage());
         }
 
-        return jsonParsed;
+        return jsonStringified;
     }
 
     /**
