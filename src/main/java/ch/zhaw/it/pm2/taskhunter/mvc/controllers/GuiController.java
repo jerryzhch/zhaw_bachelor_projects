@@ -73,6 +73,7 @@ public class GuiController {
         user_data_name.textProperty().bind(userModel.firstNameProperty());
         user_data_role.textProperty().bind(userModel.privilegesProperty().get(0).privilegeNameProperty()); //TODO: set to role property
         profile_points.textProperty().bind(userModel.experiencePointsProperty().asString());
+        user_data_points.textProperty().bind(userModel.experiencePointsProperty().asString());
         //user_data_points.textProperty().bind(userModel.experiencePointsProperty());
     }
 
@@ -229,6 +230,7 @@ public class GuiController {
 
     @FXML
     public void createTask() {
+        handler = new GuiHandler();
         handler.makeTask();
     }
 

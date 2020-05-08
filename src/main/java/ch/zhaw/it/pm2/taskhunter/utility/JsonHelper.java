@@ -65,7 +65,7 @@ public class JsonHelper {
 
             UserObjectCriteria userObjectCriteria = new UserObjectCriteria(new BigDecimal(1), new BigDecimal(900), wallet, address);
 
-            UserListCriteria userListCriteria = new UserListCriteria(FXCollections.observableArrayList(privilege), FXCollections.observableArrayList(new BigDecimal(1)), FXCollections.observableArrayList(new BigDecimal(1)));
+            UserListCriteria userListCriteria = new UserListCriteria(FXCollections.observableArrayList(privilege), FXCollections.observableArrayList(new BigDecimal(1)), FXCollections.observableArrayList("")); // TODO: handle empty string list
 
             UserModel user = new UserModel(userStringCriteria, userObjectCriteria, userListCriteria);
 
