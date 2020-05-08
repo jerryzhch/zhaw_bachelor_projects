@@ -3,6 +3,7 @@ package ch.zhaw.it.pm2.taskhunter.utility;
 import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.*;
 
+import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
@@ -11,6 +12,7 @@ import javafx.collections.FXCollections;
 import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
+import java.security.GeneralSecurityException;
 
 /**
  * The JsonHelper class handles all operations of the gson library
@@ -37,6 +39,10 @@ public class JsonHelper {
         return element;
     }
 
+    public static void main(String[] args) {
+        GenericApi u = new GenericApi("res/users");
+        u.post(new JsonHelper().createExampleUserJson());
+    }
     /**
      * Generates an example of a user and stringifies it
      *
