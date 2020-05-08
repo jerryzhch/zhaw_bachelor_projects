@@ -19,7 +19,7 @@ public class GuiView extends Application {
         mainWindow(primaryStage);
     }
 
-    private void mainWindow(Stage primaryStage) {
+    private void mainWindow(Stage stage) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("TaskHunterView.fxml"));
             Pane rootPane = loader.load();
@@ -27,9 +27,14 @@ public class GuiView extends Application {
             GuiController controller = loader.<GuiController>getController();
             GuiHandler.setController(controller);
 
-            primaryStage.setScene(scene);
-            primaryStage.show();
-
+            stage.setScene(scene);
+            stage.show();
+            stage.setFullScreen(false);
+            stage.setMinWidth(1200);
+            stage.setMaxWidth(1200);
+            stage.setMinHeight(720);
+            stage.setMaxHeight(720);
+    
         } catch (Exception e) {
             e.printStackTrace();
         }
