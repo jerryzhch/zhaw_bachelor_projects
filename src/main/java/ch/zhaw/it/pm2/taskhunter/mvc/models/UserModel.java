@@ -189,7 +189,7 @@ public class UserModel {
         return this.userListProperties.getCurrentTasks();
     }
 
-    public ObservableList<BigDecimal> getOrganizations() {
+    public ObservableList<String> getOrganizations() {
         return this.userListProperties.getOrganizations();
     }
 
@@ -204,7 +204,7 @@ public class UserModel {
         return this.userListProperties.currentTasksProperty();
     }
 
-    public SimpleListProperty<BigDecimal> organizationsProperty() {
+    public SimpleListProperty<String> organizationsProperty() {
         return this.userListProperties.organizationsProperty();
     }
 
@@ -219,7 +219,7 @@ public class UserModel {
         this.userListProperties.setCurrentTasks(currentTasks);
     }
 
-    public void setOrganizations(ObservableList<BigDecimal> organizations) {
+    public void setOrganizations(ObservableList<String> organizations) {
         this.userListProperties.setOrganizations(organizations);
     }
 

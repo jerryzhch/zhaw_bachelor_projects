@@ -15,19 +15,7 @@ public class UserListProperties {
 
     private final SimpleListProperty<PrivilegeModel> privileges;
     private final SimpleListProperty<BigDecimal> currentTasks;
-    private final SimpleListProperty<BigDecimal> organizations;
-
-    public UserListProperties(SimpleListProperty<PrivilegeModel> privileges, SimpleListProperty<BigDecimal> currentTasks, SimpleListProperty<BigDecimal> organizations) {
-        this.privileges = privileges;
-        this.currentTasks = currentTasks;
-        this.organizations = organizations;
-    }
-
-    public UserListProperties(List<PrivilegeModel> privileges, List<BigDecimal> currentTasks, List<BigDecimal> organizations) {
-        this.privileges = new SimpleListProperty<>(FXCollections.observableArrayList(privileges));
-        this.currentTasks = new SimpleListProperty<>(FXCollections.observableArrayList(currentTasks));
-        this.organizations = new SimpleListProperty<>(FXCollections.observableArrayList(organizations));
-    }
+    private final SimpleListProperty<String> organizations;
 
     public UserListProperties(UserListCriteria userListCriteria) {
         this.privileges = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getPrivileges()));
@@ -46,7 +34,7 @@ public class UserListProperties {
         return currentTasks.get();
     }
 
-    public ObservableList<BigDecimal> getOrganizations() {
+    public ObservableList<String> getOrganizations() {
         return organizations.get();
     }
 
@@ -61,7 +49,7 @@ public class UserListProperties {
         return currentTasks;
     }
 
-    public SimpleListProperty<BigDecimal> organizationsProperty() {
+    public SimpleListProperty<String> organizationsProperty() {
         return organizations;
     }
 
@@ -76,7 +64,7 @@ public class UserListProperties {
         this.currentTasks.set(currentTasks);
     }
 
-    public void setOrganizations(ObservableList<BigDecimal> organizations) {
+    public void setOrganizations(ObservableList<String> organizations) {
         this.organizations.set(organizations);
     }
 }
