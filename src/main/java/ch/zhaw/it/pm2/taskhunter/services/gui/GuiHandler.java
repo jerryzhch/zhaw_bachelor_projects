@@ -7,10 +7,6 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
-import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
-import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
@@ -32,8 +28,14 @@ public class GuiHandler {
 
     public static GuiController controller;
 
+    private static UserModel userModel;
+
     public static void setController(GuiController contr) {
         controller = contr;
+    }
+
+    public static void setUserModel(UserModel user) {
+        userModel = user;
     }
 
     /**
@@ -75,7 +77,7 @@ public class GuiHandler {
             showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
             showUserSkill("TEST_SKILL_1");
             showUserSkill("TEST_SKILL_2");
-            showUserWallet(42);
+            // showUserWallet(42); --> causes target invocation exception
 
             return true;
         } else {
@@ -187,8 +189,8 @@ public class GuiHandler {
 
         if (verify.equals("ok")) {
 
-            if (description.length() > 29) {
-                description = description.substring(0, 29) + "- \n" + description.substring(29);
+            if (description.length() > 45) {
+                description = description.substring(0, 45) + "- \n" + description.substring(45);
             }
 
             int points = Integer.parseInt(pointsString);
@@ -221,7 +223,7 @@ public class GuiHandler {
     public void showTask(String title, int points, String description, String stage) {
 
         Pane newTask = new Pane();
-        newTask.setPrefSize(134.0, 95.0);
+        newTask.setPrefSize(300.0, 100.0);
         newTask.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
         newTask.getStyleClass().add("task");
         newTask.setId(title);
@@ -250,7 +252,7 @@ public class GuiHandler {
         newTask.getChildren().add(accept);
         accept.setId(title + "_button");
         accept.setText("ACCEPT");
-        accept.setPrefSize(57, 18);
+        accept.setPrefSize(100, 20);
         accept.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
         accept.getStyleClass().add("button-task");
         accept.getStyleClass().add("small-text-tasks");
@@ -258,7 +260,7 @@ public class GuiHandler {
         titleText.setLayoutX(6);
         titleText.setLayoutY(13);
 
-        pointsText.setLayoutX(50);
+        pointsText.setLayoutX(150);
         pointsText.setLayoutY(13);
 
         descriptionTitle.setLayoutX(6);
@@ -267,12 +269,12 @@ public class GuiHandler {
         descriptionBody.setLayoutX(6);
         descriptionBody.setLayoutY(43);
 
-        accept.setLayoutX(39);
-        accept.setLayoutY(60);
+        accept.setLayoutX(100);
+        accept.setLayoutY(70);
 
         if (stage.equals("TODO")) {
             controller.toDoBox.getChildren().add(newTask);
-            controller.toDoBox.setPrefHeight(controller.toDoBox.getChildren().size() * 95.0);
+            controller.toDoBox.setMinHeight(controller.toDoBox.getChildren().size() * 130.0);
             accept.setOnMouseClicked(
                     new EventHandler<MouseEvent>() {
                         @Override
@@ -284,7 +286,7 @@ public class GuiHandler {
         } else if ((stage.equals("INPROGRESS"))) {
 
             controller.inProgressBox.getChildren().add(newTask);
-            controller.inProgressBox.setPrefHeight(controller.inProgressBox.getChildren().size() * 95.0);
+            controller.inProgressBox.setMinHeight(controller.inProgressBox.getChildren().size() * 130.0);
             accept.setOnMouseClicked(
                     new EventHandler<MouseEvent>() {
                         @Override
@@ -298,7 +300,7 @@ public class GuiHandler {
         } else {
 
             controller.doneBox.getChildren().add(newTask);
-            controller.inProgressBox.setPrefHeight(controller.doneBox.getChildren().size() * 95.0);
+            controller.inProgressBox.setMinHeight(controller.doneBox.getChildren().size() * 130.0);
             accept.setOnMouseClicked(
                     new EventHandler<MouseEvent>() {
                         @Override
@@ -361,17 +363,17 @@ public class GuiHandler {
     public void showUserOnLeaderboard(String name, String role, String points) {
 
         HBox user = new HBox();
-        user.setPrefSize(500.0, 30.0);
-        user.setMinSize(500.0, 30.0);
+        user.setPrefSize(100.0, 30.0);
+        user.setMinSize(100.0, 30.0);
         user.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
         user.getStyleClass().add("task-list");
 
         Pane emptyPane = new Pane();
-        emptyPane.setPrefSize(10, 20.0);
+        emptyPane.setPrefSize(90, 20.0);
         user.getChildren().add(emptyPane);
 
         Pane namePane = new Pane();
-        namePane.setPrefSize(145, 20.0);
+        namePane.setPrefSize(450, 20.0);
         Text nameText = new Text();
         nameText.setText("NAME");
         namePane.getChildren().add(nameText);
@@ -379,7 +381,7 @@ public class GuiHandler {
         nameText.getStyleClass().add("large-text-tasks");
 
         Pane rolePane = new Pane();
-        rolePane.setPrefSize(200, 20.0);
+        rolePane.setPrefSize(360, 20.0);
         Text roleText = new Text();
         roleText.setText("ROLE");
         rolePane.getChildren().add(roleText);
@@ -387,7 +389,7 @@ public class GuiHandler {
         roleText.getStyleClass().add("large-text-tasks");
 
         Pane pointPane = new Pane();
-        pointPane.setPrefSize(150, 20.0);
+        pointPane.setPrefSize(300, 20.0);
         Text pointsText = new Text();
         pointsText.setText("POINTS");
         pointPane.getChildren().add(pointsText);
@@ -421,8 +423,8 @@ public class GuiHandler {
             return "Description can not be null or empty";
         }
 
-        if (description.length() > 60) {
-            return "Description must be below 60 Charachters";
+        if (description.length() > 100) {
+            return "Description must be below 100 Charachters";
         }
 
         return "ok";

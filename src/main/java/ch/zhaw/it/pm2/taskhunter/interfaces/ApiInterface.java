@@ -25,7 +25,7 @@ public interface ApiInterface {
      * @param id is the unique id of the entry
      * @return returns {@link JsonElement} instance
      */
-    JsonElement get(BigDecimal id);
+    String get(BigDecimal id);
 
     /**
      * Inserts a new entry into the source
@@ -33,7 +33,7 @@ public interface ApiInterface {
      * @param jsonStringified is a stringified JSON object
      * @return returns {@link JsonElement} instance
      */
-    JsonElement post(String jsonStringified);
+    boolean post(String jsonStringified);
 
     /**
      * Updates an existing entry into the source
@@ -42,13 +42,13 @@ public interface ApiInterface {
      * @param jsonStringified is a stringified JSON object
      * @return returns {@link JsonElement} instance
      */
-    JsonElement put(BigDecimal id, String jsonStringified);
+    boolean put(BigDecimal id, String jsonStringified);
 
     /**
      * Removes an existing entry into the source
      *
      * @param id is the unique id of the entry
      */
-    void delete(BigDecimal id);
+    boolean delete(BigDecimal id);
 
 }

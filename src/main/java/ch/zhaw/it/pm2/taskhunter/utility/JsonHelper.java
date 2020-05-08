@@ -8,6 +8,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonStreamParser;
 import javafx.collections.FXCollections;
+import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
 
@@ -43,7 +44,7 @@ public class JsonHelper {
     //TODO: This method is temporary remove as soons as GUI and Network are connected together
     public String createExampleUserJson() {
         String json = null;
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        Gson gson = FxGson.create();
 
         try {
             BalanceModel balance = new BalanceModel(new BigDecimal(1), BalanceType.CASH, new BigDecimal(500));
@@ -69,5 +70,13 @@ public class JsonHelper {
             System.out.println("[ERROR] " + e);
         }
         return json;
+    }
+
+    public UserModel parseExampleUserJson(String jsonStringified) {
+        Gson gson = FxGson.create();
+
+        UserModel userModel = gson.fromJson(jsonStringified, UserModel.class);
+
+        return userModel;
     }
 }

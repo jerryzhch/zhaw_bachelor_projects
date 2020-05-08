@@ -26,6 +26,9 @@ target/
 .gradle
 build/
 
+# json files
+*.json
+
 # ignore logfiles
 *.log*
 
