@@ -27,6 +27,8 @@ class UserServiceHandlerTest {
     @Mock
     JsonHelper jsonHelper;
 
+    private final String exampleTask = "{id: 1}";
+
     UserServiceHandler userServiceHandler;
 
     @BeforeEach
@@ -34,6 +36,11 @@ class UserServiceHandlerTest {
         api = new GenericApi(fileIO, jsonHelper, "");
         userServiceHandler = new UserServiceHandler(api);
         configureApi();
+        configureFileIO();
+    }
+
+    private void configureFileIO() {
+        //todo 
     }
 
     private void configureApi() {
@@ -41,31 +48,52 @@ class UserServiceHandlerTest {
         Map<BigDecimal, JsonElement> ret = new HashMap<>();
         ret.put(BigDecimal.ONE, jsonElement);
         when(api.get()).thenReturn(ret);
-        when(api.get(BigDecimal.ONE)).thenReturn("");
+        when(api.get(BigDecimal.ONE)).thenReturn(exampleTask);
         when(api.post(anyString())).thenReturn(true);
-        when(api.put(BigDecimal.ONE, "")).thenReturn(true);
+        when(api.put(BigDecimal.ONE, exampleTask)).thenReturn(true);
         when(api.delete(BigDecimal.ONE)).thenReturn(true);
     }
 
     @Test
-    void get() {
-        api.get();
+    void testGetAll() {
+        Map<BigDecimal, JsonElement> res = api.get();
+
+        assertEquals(1, res.size());
+
         verify(jsonHelper).parseJsonFromString(any());
+        /*
+        * FileIO.getFilesInFolder(API_URL);
+        * FileIO.readFile(file);
+        * */
     }
 
     @Test
     void testGet() {
+        String res = api.get(BigDecimal.ONE);
+
+        assertEquals(res, exampleTask);
+
+        //todo change any to exampleJson after fileIO non-static change
+        verify(jsonHelper).parseJsonFromString(any());
+
     }
 
     @Test
-    void post() {
+    void testPost() {
+        boolean res = api.post(exampleTask);
+        //todo check file io calls
+
     }
 
     @Test
-    void delete() {
+    void testDelete() {
+        boolean res = api.delete(BigDecimal.ONE);
+        //check file io calls
     }
 
     @Test
-    void put() {
+    void testPut() {
+        boolean res = api.put(BigDecimal.ONE, exampleTask);
+        //check file io calls
     }
 }
