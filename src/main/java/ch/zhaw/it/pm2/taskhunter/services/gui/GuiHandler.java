@@ -1,14 +1,11 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
-import java.util.List;
-
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
-import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
@@ -36,10 +33,10 @@ public class GuiHandler {
 
     /**
      * Verifies the user credentials to know if he can enter
-     * 
+     *
      * @return whether the log-in worked, if not returns error message
      */
-    public boolean login(){
+    public boolean login() {
         String org_key = controller.org_key.getText();
         String username = controller.username.getText();
         String password = controller.password.getText();
@@ -50,9 +47,9 @@ public class GuiHandler {
         System.out.println(userModel);
         controller.initializeModel(userModel);
 
-        
-            //TODO: Make login
-            if (true){
+
+        //TODO: Make login
+        if (true) {
                 /*
                 
                 List<UserModel> userList = LeaderboardHandler.sortUserList(null);
@@ -74,20 +71,19 @@ public class GuiHandler {
                     }
                 }
             */
-           
 
-            
+
             //populate GUI with user data
-            showTask("TEST_1", 20, "Test if a testing task passes the test","TODO");
-            showTask("TEST_2", 20, "Test if a testing task passes the test","INPROGRESS");
+            showTask("TEST_1", 20, "Test if a testing task passes the test", "TODO");
+            showTask("TEST_2", 20, "Test if a testing task passes the test", "INPROGRESS");
             showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
             showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
             showUserSkill("TEST_SKILL_1");
             showUserSkill("TEST_SKILL_2");
-            showUserWallet(42);
+            // showUserWallet(42); --> causes target invocation exception
 
             return true;
-        }else{
+        } else {
             controller.login_error.setText("Credentials not valid");
             return false;
         }
@@ -121,7 +117,7 @@ public class GuiHandler {
             //TODO; Store taskModel
 
             showTask(title, points, description, "INPROGRESS");
-            
+
             controller.create_task_error.setText("Succesfully Created Task");
 
         } else {
@@ -132,112 +128,112 @@ public class GuiHandler {
 
     /**
      * Genrates the JavaFX elements of the task object and adds it to the todo list
-     * 
-     * @param title title of the task
-     * @param points poitn value of the task
+     *
+     * @param title       title of the task
+     * @param points      poitn value of the task
      * @param description description of the task
      */
-    public void showTask(String title, int points, String description, String stage){
+    public void showTask(String title, int points, String description, String stage) {
 
         Pane newTask = new Pane();
-            newTask.setPrefSize(300.0, 100.0);
-            newTask.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
-            newTask.getStyleClass().add("task");
-            newTask.setId(title);
+        newTask.setPrefSize(300.0, 100.0);
+        newTask.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
+        newTask.getStyleClass().add("task");
+        newTask.setId(title);
 
-            Text titleText = new Text();
-            newTask.getChildren().add(titleText);
-            titleText.getStyleClass().add("large-text-tasks");
-            titleText.setText(title);
+        Text titleText = new Text();
+        newTask.getChildren().add(titleText);
+        titleText.getStyleClass().add("large-text-tasks");
+        titleText.setText(title);
 
-            Text pointsText = new Text();
-            newTask.getChildren().add(pointsText);
-            pointsText.getStyleClass().add("large-text-tasks");
-            pointsText.setText("POINTS: " + points);
+        Text pointsText = new Text();
+        newTask.getChildren().add(pointsText);
+        pointsText.getStyleClass().add("large-text-tasks");
+        pointsText.setText("POINTS: " + points);
 
-            Text descriptionTitle = new Text();
-            newTask.getChildren().add(descriptionTitle);
-            descriptionTitle.setText("DESCRIPTION:");
-            descriptionTitle.getStyleClass().add("small-text-tasks");
+        Text descriptionTitle = new Text();
+        newTask.getChildren().add(descriptionTitle);
+        descriptionTitle.setText("DESCRIPTION:");
+        descriptionTitle.getStyleClass().add("small-text-tasks");
 
-            Text descriptionBody = new Text();
-            descriptionBody.setText(description);
-            newTask.getChildren().add(descriptionBody);
-            descriptionBody.getStyleClass().add("small-text-tasks");
+        Text descriptionBody = new Text();
+        descriptionBody.setText(description);
+        newTask.getChildren().add(descriptionBody);
+        descriptionBody.getStyleClass().add("small-text-tasks");
 
-            Button accept = new Button();
-            newTask.getChildren().add(accept);
-            accept.setId(title + "_button");
-            accept.setText("ACCEPT");
-            accept.setPrefSize(100, 20);
-            accept.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
-            accept.getStyleClass().add("button-task");
-            accept.getStyleClass().add("small-text-tasks");
+        Button accept = new Button();
+        newTask.getChildren().add(accept);
+        accept.setId(title + "_button");
+        accept.setText("ACCEPT");
+        accept.setPrefSize(100, 20);
+        accept.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
+        accept.getStyleClass().add("button-task");
+        accept.getStyleClass().add("small-text-tasks");
 
-            titleText.setLayoutX(6);
-            titleText.setLayoutY(13);
+        titleText.setLayoutX(6);
+        titleText.setLayoutY(13);
 
-            pointsText.setLayoutX(150);
-            pointsText.setLayoutY(13);
+        pointsText.setLayoutX(150);
+        pointsText.setLayoutY(13);
 
-            descriptionTitle.setLayoutX(6);
-            descriptionTitle.setLayoutY(32);
+        descriptionTitle.setLayoutX(6);
+        descriptionTitle.setLayoutY(32);
 
-            descriptionBody.setLayoutX(6);
-            descriptionBody.setLayoutY(43);
+        descriptionBody.setLayoutX(6);
+        descriptionBody.setLayoutY(43);
 
-            accept.setLayoutX(100);
-            accept.setLayoutY(70);
+        accept.setLayoutX(100);
+        accept.setLayoutY(70);
 
-            if (stage.equals("TODO")) {
+        if (stage.equals("TODO")) {
             controller.toDoBox.getChildren().add(newTask);
             controller.toDoBox.setMinHeight(controller.toDoBox.getChildren().size() * 130.0);
-                accept.setOnMouseClicked(
-                        new EventHandler<MouseEvent>() {
-                            @Override
-                            public void handle(MouseEvent e) {
-                                moveToInProgress(newTask);
-                            }
-                        }
-                );
-            }else if ((stage.equals("INPROGRESS"))){
-                
-                controller.inProgressBox.getChildren().add(newTask);
-                controller.inProgressBox.setMinHeight(controller.inProgressBox.getChildren().size() * 130.0);
-                accept.setOnMouseClicked(
-                    new EventHandler<MouseEvent>() {
-                                @Override
-                                public void handle(MouseEvent e) {
-                                    moveToDone(newTask);
-                                }
-                            }
-                    );
-                accept.setText("CLOSE");
-
-            }else{
-                
-                controller.doneBox.getChildren().add(newTask);
-                controller.inProgressBox.setMinHeight(controller.doneBox.getChildren().size() * 130.0);
-                accept.setOnMouseClicked(
+            accept.setOnMouseClicked(
                     new EventHandler<MouseEvent>() {
                         @Override
                         public void handle(MouseEvent e) {
                             moveToInProgress(newTask);
                         }
                     }
-                );
-        
-                accept.setText("REOPEN");
+            );
+        } else if ((stage.equals("INPROGRESS"))) {
 
-            }
+            controller.inProgressBox.getChildren().add(newTask);
+            controller.inProgressBox.setMinHeight(controller.inProgressBox.getChildren().size() * 130.0);
+            accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent e) {
+                            moveToDone(newTask);
+                        }
+                    }
+            );
+            accept.setText("CLOSE");
 
-            newTask.setLayoutY(newTask.getLayoutY() + 10);
+        } else {
+
+            controller.doneBox.getChildren().add(newTask);
+            controller.inProgressBox.setMinHeight(controller.doneBox.getChildren().size() * 130.0);
+            accept.setOnMouseClicked(
+                    new EventHandler<MouseEvent>() {
+                        @Override
+                        public void handle(MouseEvent e) {
+                            moveToInProgress(newTask);
+                        }
+                    }
+            );
+
+            accept.setText("REOPEN");
+
+        }
+
+        newTask.setLayoutY(newTask.getLayoutY() + 10);
     }
 
     /**
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
-    */
-    public void makeUser(){
+     */
+    public void makeUser() {
         String name = controller.new_user_name.getText();
         String role = controller.new_user_role.getText();
         String skills = controller.new_user_skills.getText();
@@ -252,8 +248,8 @@ public class GuiHandler {
 
     /**
      * Adds a skill to the list of skills in the profile section
-    */
-    public void showUserSkill(String skillName){
+     */
+    public void showUserSkill(String skillName) {
         Text skill = new Text();
         controller.profile_skills.getChildren().add(skill);
         skill.getStyleClass().add("large-text-tasks");
@@ -263,8 +259,8 @@ public class GuiHandler {
     /**
      * Sets the wallet balances in the profiel section
      * Currently only poitns are supported
-    */
-    public void showUserWallet(int points){
+     */
+    public void showUserWallet(int points) {
         controller.profile_points.setText("" + points);
 
     }
@@ -272,12 +268,12 @@ public class GuiHandler {
 
     /**
      * Creates the JavaFX elements of a new leaderbord entry and adds it to the leaderboard list
-     * 
-     * @param name name of the user
-     * @param role role of the user
+     *
+     * @param name   name of the user
+     * @param role   role of the user
      * @param points how many points teh user has
-    */
-    public void showUserOnLeaderboard(String name, String role, String points){
+     */
+    public void showUserOnLeaderboard(String name, String role, String points) {
 
         HBox user = new HBox();
         user.setPrefSize(100.0, 30.0);
