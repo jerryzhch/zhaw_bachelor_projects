@@ -1,17 +1,28 @@
 package ch.zhaw.it.pm2.taskhunter.services.tasks;
 
+import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import com.google.gson.Gson;
+import com.google.gson.JsonElement;
 
 import java.math.BigDecimal;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * TaskServiceHandler that handles API requests/responses for tasks.
  * @author: Tirabassi, Luca (tirabluc)
  */
-public class TaskServiceHandler implements DataInterface<TaskModel> {
+public class TaskServiceHandler implements DataInterface<TaskModel>{
+
+    private final ApiInterface api;
+    private final Gson gson;
+
+    public TaskServiceHandler(ApiInterface api) {
+        this.api = api;
+        this.gson = new Gson();
+    }
 
     /**
      * Gets one single object with the specified id.
@@ -21,18 +32,8 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      */
     @Override
     public TaskModel get(BigDecimal id) {
-        return null;
-    }
-
-    /**
-     * Gets all the objects matching the query criteria.
-     *
-     * @param queryCriteria the criteria to select from the backend.
-     * @return returns a list of matching objects.
-     */
-    @Override
-    public List<TaskModel> get(Gson queryCriteria) {
-        return null;
+        JsonElement taskJson = api.get(id);
+        return gson.fromJson(taskJson, TaskModel.class);
     }
 
     /**
@@ -41,8 +42,15 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      * @return returns a list of all objects from the backend.
      */
     @Override
-    public List<TaskModel> get() {
-        return null;
+    public Map<BigDecimal, TaskModel> get() {
+        Map<BigDecimal, JsonElement> taskList = api.get();
+        Map<BigDecimal, TaskModel> returnList = new HashMap<>();
+
+        taskList.forEach((id, jsonElement) -> {
+            returnList.put(id, gson.fromJson(jsonElement, TaskModel.class));
+        });
+
+        return returnList;
     }
 
     /**
@@ -53,20 +61,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      */
     @Override
     public boolean post(TaskModel newRec) {
-        Gson gson = new Gson();
-        gson.toJson(newRec);
-        return false;
-    }
-
-    /**
-     * Insert a list of objects into the backend.
-     *
-     * @param newRecs alist of records to be inserted.
-     * @return returns true if successful.
-     */
-    @Override
-    public boolean post(List<TaskModel> newRecs) {
-        return false;
+        return api.post(gson.toJson(newRec));
     }
 
     /**
@@ -77,7 +72,7 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      */
     @Override
     public boolean delete(BigDecimal id) {
-        return false;
+        return api.delete(id);
     }
 
     /**
@@ -88,18 +83,6 @@ public class TaskServiceHandler implements DataInterface<TaskModel> {
      */
     @Override
     public boolean put(TaskModel record) {
-        return false;
-    }
-
-    /**
-     * Updates all the objects matching the QueryCriteria by the set value.
-     *
-     * @param queryCriteria the QueryCriteria to match.
-     * @param value         the value to be set.
-     * @return returns true if successful.
-     */
-    @Override
-    public boolean put(Gson queryCriteria, Gson value) {
-        return false;
+        return api.put(record.getTaskId(), gson.toJson(record));
     }
 }
