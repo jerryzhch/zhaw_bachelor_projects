@@ -41,6 +41,7 @@ public class GuiController {
     public void login() {
         boolean canLogin = handler.login();
         if (canLogin) {
+            login_error.setText("");
             welcome.setVisible(false);
             main.setVisible(true);
             main_page.setVisible(true);
