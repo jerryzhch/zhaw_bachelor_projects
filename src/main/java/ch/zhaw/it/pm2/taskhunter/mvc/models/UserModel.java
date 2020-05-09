@@ -6,6 +6,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.ObservableList;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 /**
  * @author: Tirabassi, Luca (tirabluc)
@@ -213,6 +214,10 @@ public class UserModel {
      * */
     public void setPrivileges(ObservableList<PrivilegeModel> privileges) {
         this.userListProperties.setPrivileges(privileges);
+    }
+
+    public void setPrivilegesList(List<PrivilegeModel> privilegesList) {
+        this.userListProperties.setPrivilegesList(privilegesList);
     }
 
     public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {
