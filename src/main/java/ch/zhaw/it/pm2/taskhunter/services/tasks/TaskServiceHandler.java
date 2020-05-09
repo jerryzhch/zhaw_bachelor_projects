@@ -2,9 +2,11 @@ package ch.zhaw.it.pm2.taskhunter.services.tasks;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
+import ch.zhaw.it.pm2.taskhunter.observers.Observer;
+import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import com.google.gson.Gson;
-import com.google.gson.JsonElement;
 import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
@@ -13,16 +15,48 @@ import java.util.Map;
 
 /**
  * TaskServiceHandler that handles API requests/responses for tasks.
- * @author: Tirabassi, Luca (tirabluc)
+ *
+ * @author Luca Tirabassi (tirabluc)
  */
-public class TaskServiceHandler implements DataInterface<TaskModel>{
+public class TaskServiceHandler implements DataInterface<BigDecimal, TaskModel>, Observer<BigDecimal, TaskModel> {
 
     private final ApiInterface api;
+    private final TaskServiceHandlerSubject taskServiceHandlerSubject;
     private final Gson gson;
 
-    public TaskServiceHandler(ApiInterface api) {
+    public TaskServiceHandler(ApiInterface api, TaskServiceHandlerSubject taskServiceHandlerSubject) {
         this.api = api;
+        this.taskServiceHandlerSubject = taskServiceHandlerSubject;
         this.gson = FxGson.create();
+
+        this.taskServiceHandlerSubject.registerObserver(this);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public TaskModel updateServiceHandler(BigDecimal id) {
+        TaskModel task = null;
+        if (id != null) {
+            task = get(id);
+        }
+        return task;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean updateServiceHandler(BigDecimal id, TaskModel taskModel) {
+        boolean result = false;
+        if (id != null && taskModel != null) {
+            result = put(taskModel);
+        } else if (id == null && taskModel != null) {
+            result = post(taskModel);
+        }
+
+        return result;
     }
 
     /**
