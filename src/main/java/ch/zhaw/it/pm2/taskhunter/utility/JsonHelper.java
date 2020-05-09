@@ -53,7 +53,7 @@ public class JsonHelper {
 
             WalletModel wallet = new WalletModel(new BigDecimal(1), FXCollections.observableArrayList(balance));
 
-            PrivilegeModel privilege = new PrivilegeModel(new BigDecimal(1), "Member");
+            PrivilegeModel privilege = new PrivilegeModel("ZHAW", "Member");
 
             AddressModel address = new AddressModel(new BigDecimal(1), "Breitestrasse", "56D", "5734", "Reinach", "Switzerland");
 

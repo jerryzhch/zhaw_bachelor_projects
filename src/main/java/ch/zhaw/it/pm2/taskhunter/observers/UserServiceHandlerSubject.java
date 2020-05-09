@@ -21,7 +21,7 @@ public class UserServiceHandlerSubject implements Subject<BigDecimal, UserModel>
      */
     @Override
     public void removeObserver(Observer<BigDecimal, UserModel> observer) { this.listOfObservers.remove(observer); }
-
+    // TODO: do use this method directly
     /**
      * {@inheritDoc}
      */
@@ -41,7 +41,11 @@ public class UserServiceHandlerSubject implements Subject<BigDecimal, UserModel>
     public UserModel notifyObservers(BigDecimal id) {
         UserModel user = null;
         for (Observer<BigDecimal, UserModel> observer: listOfObservers) {
-            user = observer.updateServiceHandler(id);
+            try {
+                user = observer.updateServiceHandler(id);
+            } catch (Exception e) {
+                return user;
+            }
         }
         return user;
     }

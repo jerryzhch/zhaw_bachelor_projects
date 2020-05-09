@@ -40,7 +40,6 @@ public class GuiController {
     @FXML
     public void login() {
         boolean canLogin = handler.login();
-        canLogin = true;
         if (canLogin) {
             welcome.setVisible(false);
             main.setVisible(true);

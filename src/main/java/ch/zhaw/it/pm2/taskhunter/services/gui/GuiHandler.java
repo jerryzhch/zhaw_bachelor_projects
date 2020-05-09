@@ -1,9 +1,10 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
 import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
+import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.*;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
@@ -26,32 +27,32 @@ public class GuiHandler {
     private String currentOrganization;
     private String currentUser;
 
-//    private final GenericApi organizationsApi = new GenericApi("res/organizations");
-//    private final GenericApi usersApi = new GenericApi("res/users");
-//    private final GenericApi tasksApi = new GenericApi("res/tasks");
-//    private final TaskServiceHandler taskServiceHandler = new TaskServiceHandler(tasksApi);
-//    private final UserServiceHandler userServiceHandler = new UserServiceHandler(usersApi);
-
     private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
     private final UserServiceHandlerSubject userServiceHandlerSubject;
     private final TaskServiceHandlerSubject taskServiceHandlerSubject;
+    private Map<BigDecimal, UserModel> mapOfAllUsers;
+    private Map<String, OrganizationModel> mapOfAllOrgs;
+    private Map<BigDecimal, TaskModel> mapOfAllTasks;
 
     public static GuiController controller;
 
-    private static UserModel userModel;
-
-    public static void setController(GuiController contr) {
-        controller = contr;
-    }
-
-    public static void setUserModel(UserModel user) {
-        userModel = user;
-    }
+    private static UserModel currentUserModel; // TODO: why static??
 
     public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
         this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
         this.userServiceHandlerSubject = userServiceHandlerSubject;
         this.taskServiceHandlerSubject = taskServiceHandlerSubject;
+        this.mapOfAllUsers = userServiceHandlerSubject.checkUser();
+        this.mapOfAllOrgs = organizationServiceHandlerSubject.checkOrganization();
+        this.mapOfAllTasks = taskServiceHandlerSubject.notifyObservers();
+    }
+
+    public static void setController(GuiController contr) {
+        controller = contr;
+    }
+
+    public static void setCurrentUserModel(UserModel user) {
+        currentUserModel = user;
     }
 
     /**
@@ -64,12 +65,9 @@ public class GuiHandler {
         String username = controller.username.getText();
         String password = controller.password.getText();
 
-        this.currentUser = username;
-        this.currentOrganization = org_key;
-
         //TODO: Make login
-        if (checkLogin()) {
-            controller.initializeModel(userModel);
+        if (checkLogin(org_key, username, password)) {
+            controller.initializeModel(currentUserModel);
                 /*
                 
                 List<UserModel> userList = LeaderboardHandler.sortUserList(null);
@@ -92,118 +90,8 @@ public class GuiHandler {
                 }
             */
 
-
-            //populate GUI with user data
-            showTask("task_id_1", "TEST_1", 20, "Test if a testing task passes the test", "TaskHunter", "TODO");
-            showTask("task_id_2", "TEST_2", 20, "Test if a testing task passes the test", "TaskHunter", "INPROGRESS");
-            showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
-            showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
-            showUserSkill("TEST_SKILL_1");
-            showUserSkill("TEST_SKILL_2");
-            // showUserWallet(42); --> causes target invocation exception
-
-            return true;
-        } else {
-            controller.login_error.setText("Credentials not valid");
-            return false;
-        }
-    }
-
-    private boolean checkLogin() {
-        String org_key = controller.org_key.getText();
-        String username = controller.username.getText();
-        String password = controller.password.getText();
-//        if (username.length() < 4) {
-//            // username to small
-//            controller.username.setText("");
-//            controller.login_error.setText("Username too small");
-//            return false;
-//        }
-//        if (password.length() < 8) {
-//            // password to small
-//            controller.password.setText("");
-//            controller.login_error.setText("Password too small");
-//            return false;
-//        }
-//        if (org_key.length() < 4) {
-//            controller.org_key.setText("");
-//            controller.login_error.setText("Organization name too small");
-//            return false;
-//        }
-
-        setUserModel(checkUser(username, password));
-        OrganizationModel organization = checkOrganization(org_key);
-
-        System.out.println(organization);
-
-
-//        Map<BigDecimal, JsonElement> orgMap = organizationsApi.get();
-//        int mapSize = orgMap.size();
-//        if (mapSize == 0) {
-//            // no organization there, make user admin
-//        } else {
-//            if (checkIfOrgExist(orgMap, org_key)) {
-//                if (checkIfUserExist(usersApi.get(), username, password, org_key)) {
-//                    this.currentUser = username;
-//                    this.currentOrganization = org_key;
-//                    return true;
-//                }
-//            } else {
-//                // make new user
-//            }
-//            // make new user
-//        }
-        return false;
-    }
-
-    private UserModel checkUser(String username, String password) {
-        Map<BigDecimal, UserModel> users = userServiceHandlerSubject.checkUser();
-        if (users.values().size() != 0) {
-            for (UserModel user: users.values()) {
-                if (user.getUsername().equals(username)) {
-                    return user;
-                }
-            }
-        }
-        createUser(username, password);
-        BigDecimal id = new BigDecimal(userServiceHandlerSubject.checkUser().size());
-        //TODO: make method in subject. Do not access notifyObserver method directly!
-        return userServiceHandlerSubject.notifyObservers(id);
-    }
-
-    private OrganizationModel checkOrganization(String orgKey) {
-        Map<String, OrganizationModel> organizations = organizationServiceHandlerSubject.checkOrganization();
-        if (organizations.values().size() != 0) {
-            for (OrganizationModel organization : organizations.values()) {
-                if (organization.getOrganizationKey().equals(orgKey)) {
-                    return organization;
-                }
-            }
-        }
-        createOrganization(orgKey);
-        //TODO: make method in subject. Do not access notifyObserver method directly!
-        return organizationServiceHandlerSubject.notifyObservers(orgKey);
-    }
-
-    private boolean checkIfUserBelongsToOrg(String org_key, UserModel userObject) {
-        /* List<String> orgListOfUser = userObject.getOrganizations();
-        for (String id : orgListOfUser) {
-            String orgJson = organizationsApi.get(id);
-            OrganizationModel organizationModel = new Gson().fromJson(orgJson, OrganizationModel.class);
-            if (organizationModel.getOrganizationKey().equals(org_key)) {
-                return true;
-            }
-        }
-        controller.login_error.setText("User doesn't belong to organisation " + org_key); */
-        return false;
-    }
-
-    private boolean checkPassword(UserModel userObject, String password) {
-        if (userObject.getPasswordHash().equals(PasswordEncryption.encryptPassword(password))) {
-            // login !
             return true;
         }
-        controller.login_error.setText("Password wrong");
         return false;
     }
 
@@ -405,40 +293,7 @@ public class GuiHandler {
         }
 
         //TODO: Maybe we need to pass role and skills here later
-        createUser(name, password);
-    }
-
-    private void createUser(String username, String password) {
-        BigDecimal newId = new BigDecimal(userServiceHandlerSubject.checkUser().size() + 1);
-        List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)),
-                new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
-        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username, "", "", "", "", password));
-        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0),
-                new WalletModel(newId, newBalanceModel),
-                //TODO: User does not need an address (privacy)!
-                new AddressModel(newId, "", "", "", "", ""));
-        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
-
-        UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
-
-        if (userServiceHandlerSubject.createUser(newUserModel)) {
-            controller.create_user_error.setText("Successfully Created User");
-        } else {
-            controller.create_user_error.setText("Could not create user");
-        }
-    }
-
-    private void createOrganization(String orgkey) {
-        BigDecimal newId = new BigDecimal(organizationServiceHandlerSubject.checkOrganization().size() + 1);
-        AddressModel address = new AddressModel(newId, "", "", "", "", "");
-
-        OrganizationModel newOrganizationModel = new OrganizationModel(newId, orgkey, "", address, new ArrayList<>());
-
-        if (organizationServiceHandlerSubject.createOrganization(newOrganizationModel)) {
-            controller.create_user_error.setText("Successfully Organization");
-        } else {
-            controller.create_user_error.setText("Could not create Organization");
-        }
+        createUser(name, password, currentOrganization);
     }
 
     /**
@@ -453,7 +308,6 @@ public class GuiHandler {
 
         controller.create_user_error.setText("Succesfully Created Project");
     }
-
 
     /**
      * Adds a skill to the list of skills in the profile section
@@ -473,7 +327,6 @@ public class GuiHandler {
         controller.profile_points.setText("" + points);
 
     }
-
 
     /**
      * Creates the JavaFX elements of a new leaderbord entry and adds it to the leaderboard list
@@ -520,6 +373,205 @@ public class GuiHandler {
 
         controller.leaderboard.getChildren().add(user);
 
+    }
+
+    private boolean checkLogin(String org_key, String username, String password) {
+        if (validateLoginEntries(org_key, username, password)) {
+            String passwordHash = PasswordEncryption.encryptPassword(password);
+            if (mapOfAllOrgs.size() == 0) {
+                // create new org and user
+                createOrganizationAndStore(org_key);
+                setCurrentUserModel(createUser(username, password, org_key));
+
+                return true;
+            }
+            if (checkIfOrgExist(mapOfAllOrgs, org_key)) {
+                this.currentOrganization = org_key;
+                if (checkIfUserExists(username)) {
+                    if (checkIfUserBelongsToOrg(org_key, username)) {
+                        if (passwordHash.equals(getUserModelFromUsername(username).getPasswordHash())) {
+                            setCurrentUserModel(getUserModelFromUsername(username));
+                            this.currentUser = username;
+                            return true;
+                        }
+                        controller.login_error.setText("Wrong Password");
+                        return false;
+                    }
+                    controller.login_error.setText("This user doesn't belong to this organization");
+                    return false; // user doesn't belong in this org
+                }
+                // there is already an admin in this org, no login allowed
+                controller.login_error.setText("This user hasn't been created and  doesn't belong to this organization");
+                return false;
+            } else if (checkIfUserExistsInGeneral(username)) {
+                // create org
+                createOrganizationAndStore(org_key);
+
+                // set user as admin in new org
+                setUserRole(org_key, username);
+                setCurrentUserModel(getUserModelFromUsername(username));
+                return true;
+            } else {
+                // create user and org
+                createOrganizationAndStore(org_key);
+                setCurrentUserModel(createUser(username, password, org_key));
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean validateLoginEntries(String org_key, String username, String password) {
+        if (username.length() < 4) {
+            // username to small
+            controller.username.setText("");
+            controller.login_error.setText("Username too small");
+            return false;
+        }
+        if (password.length() < 8) {
+            // password to small
+            controller.password.setText("");
+            controller.login_error.setText("Password too small");
+            return false;
+        }
+        if (org_key.length() < 4) {
+            controller.org_key.setText("");
+            controller.login_error.setText("Organization name too small");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkIfUserExistsInGeneral(String username) {
+        Map<BigDecimal, UserModel> users = getAllUsers();
+        if (users.values().size() != 0) {
+            for (UserModel user : users.values()) {
+                if (user.getUsername().equals(username)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean checkIfOrgExist(Map<String, OrganizationModel> orgMap, String org_key) {
+        for (OrganizationModel org : orgMap.values()) {
+            if (org_key.equals(org.getOrganizationKey())) {
+                return true;
+            }
+        }
+        controller.login_error.setText("Organization key doesn't exist. Creating Organization and making the provided " +
+                "user credentials as admin");
+        return false;
+    }
+
+    private boolean checkIfUserExists(String username) {
+        if (mapOfAllUsers.values().size() != 0) {
+            for (UserModel user : mapOfAllUsers.values()) {
+                if (user.getUsername().equals(username)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean checkIfUserBelongsToOrg(String org_key, String username) {
+        if (mapOfAllUsers.values().size() != 0) {
+            for (UserModel user : mapOfAllUsers.values()) {
+                if (user.getUsername().equals(username)) {
+                    for (String belongingOrg : user.getOrganizations()) {
+                        if (belongingOrg.equals(org_key)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        controller.login_error.setText("User doesn't belong to organisation " + org_key);
+        return false;
+    }
+
+    private UserModel getUserModelFromUsername(String username) {
+        UserModel userFound = null;
+        for (UserModel currentUserModel : mapOfAllUsers.values()) {
+            if (currentUserModel.getUsername().equals(username)) {
+                userFound = currentUserModel;
+            }
+        }
+        return userFound;
+    }
+
+    private void setUserRole(String org_key, String username) {
+        for (UserModel user : mapOfAllUsers.values()) {
+            if (user.getUsername().equals(username)) {
+                List<PrivilegeModel> currentUserPrivileges = user.getPrivileges();
+                currentUserPrivileges.add(new PrivilegeModel(org_key, RoleTypes.ADMIN.getText()));
+                user.setPrivilegesList(currentUserPrivileges);
+                // TODO: UserModel update in JSON, when existing creates new Org
+            }
+        }
+
+    }
+
+    private void updateAllMaps() {
+        this.mapOfAllUsers = getAllUsers();
+        this.mapOfAllOrgs = getAllOrgs();
+        this.mapOfAllTasks = getAllTask();
+    }
+
+    private Map<BigDecimal, UserModel> getAllUsers() {
+        return userServiceHandlerSubject.checkUser();
+    }
+
+    private Map<BigDecimal, TaskModel> getAllTask() {
+        return taskServiceHandlerSubject.notifyObservers();
+    }
+
+    private Map<String, OrganizationModel> getAllOrgs() {
+        return organizationServiceHandlerSubject.checkOrganization();
+    }
+
+    private UserModel createUser(String username, String password, String org_key) {
+        BigDecimal newId = new BigDecimal(mapOfAllUsers.size() + 1);
+        List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)),
+                new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
+        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username, "", "", "", "", password));
+        //TODO: User does not need an address (privacy)!
+        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0),
+                new WalletModel(newId, newBalanceModel),
+                new AddressModel(newId, "", "", "", "", ""));
+        List<String> newOrganizationList = new ArrayList<>();
+        List<PrivilegeModel> newPrivilegeList = new ArrayList<>();
+        newPrivilegeList.add(new PrivilegeModel(org_key, RoleTypes.ADMIN.getText()));
+        newOrganizationList.add(currentOrganization);
+
+        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList));
+
+        UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
+
+        if (userServiceHandlerSubject.createUser(newUserModel)) {
+            controller.create_user_error.setText("Successfully Created User");
+        } else {
+            controller.create_user_error.setText("Could not create user");
+        }
+        updateAllMaps(); // necessary since res folder changes dynamically
+        return newUserModel;
+    }
+
+    private void createOrganizationAndStore(String org_key) {
+        BigDecimal newId = new BigDecimal(mapOfAllOrgs.size() + 1);
+        AddressModel address = new AddressModel(newId, "", "", "", "", "");
+
+        OrganizationModel newOrganizationModel = new OrganizationModel(newId, org_key, "", address, new ArrayList<>());
+        this.currentOrganization = org_key;
+
+        if (organizationServiceHandlerSubject.createOrganization(newOrganizationModel)) {
+            controller.create_user_error.setText("Successfully Organization");
+        } else {
+            controller.create_user_error.setText("Could not create Organization");
+        }
+        updateAllMaps();
     }
 
     private String verifyInputs(String title, String points, String description, String skills) {

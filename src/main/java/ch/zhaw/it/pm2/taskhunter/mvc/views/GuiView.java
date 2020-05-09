@@ -26,8 +26,8 @@ public class GuiView extends Application {
     private TaskServiceHandlerSubject taskServiceHandlerSubject = new TaskServiceHandlerSubject();
 
     private GenericApi userApi = new GenericApi(fileIo, "res/users");
-    private GenericApi taskApi = new GenericApi(fileIo, "res/taks");
-    private GenericApi projectApi = new GenericApi(fileIo, "res/project");
+    private GenericApi taskApi = new GenericApi(fileIo, "res/tasks");
+    private GenericApi projectApi = new GenericApi(fileIo, "res/projects");
     private GenericApi organizationApi = new GenericApi(fileIo, "res/organizations");
 
     private OrganisationServiceHandler organisationServiceHandler = new OrganisationServiceHandler(organizationApi, organizationServiceHandlerSubject);
