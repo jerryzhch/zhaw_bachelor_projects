@@ -44,6 +44,14 @@ public interface ApiInterface {
     boolean post(String jsonStringified);
 
     /**
+     * Inserts a new entry into the source
+     *
+     * @param jsonStringified is a stringified JSON object
+     * @return returns {@link Boolean} instance
+     */
+    boolean post(String orgKey, String jsonStringified);
+
+    /**
      * Updates an existing entry into the source
      *
      * @param id is the unique id of the entry
@@ -51,6 +59,15 @@ public interface ApiInterface {
      * @return returns {@link Boolean} instance
      */
     boolean put(BigDecimal id, String jsonStringified);
+
+    /**
+     * Updates an existing entry into the source
+     *
+     * @param orgKey is the unique id of the entry
+     * @param jsonStringified is a stringified JSON object
+     * @return returns {@link Boolean} instance
+     */
+    boolean put(String orgKey, String jsonStringified);
 
     /**
      * Removes an existing entry into the source

@@ -103,9 +103,40 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
+    public boolean post(String orgKey, String jsonStringified) {
+        try {
+            File[] files = fileIo.getFilesInFolder(API_URL);
+            File file = fileIo.getFile(API_URL, orgKey + ".json");
+            fileIo.writeFile(file, jsonStringified);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE,  e.getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public boolean put(BigDecimal id, String jsonStringified) {
         try {
             File file = fileIo.getFile(API_URL, id + ".json");
+            fileIo.overwriteFile(file, jsonStringified);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE,  e.getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean put(String orgKey, String jsonStringified) {
+        try {
+            File file = fileIo.getFile(API_URL, orgKey + ".json");
             fileIo.overwriteFile(file, jsonStringified);
         } catch (IOException e) {
             LOGGER.log(Level.SEVERE,  e.getMessage());
