@@ -2,11 +2,9 @@ package ch.zhaw.it.pm2.taskhunter.mvc.controllers;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
-import javafx.beans.Observable;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -17,8 +15,8 @@ public class GuiController {
     private UserModel userModel;
     private GuiHandler handler;
 
-    public GuiController(){
-        handler = new GuiHandler();
+    public void setHandler(GuiHandler guiHandler) {
+        handler = guiHandler;
     }
 
     @FXML
@@ -232,7 +230,6 @@ public class GuiController {
 
     @FXML
     public void createTask() {
-        handler = new GuiHandler();
         handler.makeTask();
     }
 

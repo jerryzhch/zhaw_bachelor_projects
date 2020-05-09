@@ -1,44 +1,46 @@
 package ch.zhaw.it.pm2.taskhunter.interfaces;
 
-import com.google.gson.Gson;
-
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.Map;
 
 /**
  * Interface every data service has to implement to interact with the backend.
- * @param <T> type of the handled object.
- * @author: Tirabassi, Luca (tirabluc)
+ *
+ * @param <O> type of the handled object.
+ * @author Luca Tirabassi (tirabluc)
  */
-public interface DataInterface<T> {
+public interface DataInterface<T, O> {
 
 
     /**
      * Gets one single object with the specified id.
+     *
      * @param id the id to get.
      * @return returns result.
      */
-    T get(BigDecimal id);
+    O get(T id);
 
 
     /**
      * Gets all objects from the backend.
+     *
      * @return returns a list of all objects from the backend.
      */
-    Map<BigDecimal, T> get();
+    Map<T, O> get();
 
 
     /**
      * Inserts one new single object into the backend.
+     *
      * @param newRec the record to be inserted.
      * @return returns true if successful.
      */
-    boolean post(T newRec);
+    boolean post(O newRec);
 
 
     /**
      * Delete one single object matching the id.
+     *
      * @param id the id of the object to be deleted.
      * @return returns true if successful.
      */
@@ -47,8 +49,9 @@ public interface DataInterface<T> {
 
     /**
      * Update one single object.
+     *
      * @param record the new updated object.
      * @return returns true if successful.
      */
-    boolean put(T record);
+    boolean put(O record);
 }

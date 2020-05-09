@@ -39,10 +39,6 @@ public class JsonHelper {
         return element;
     }
 
-    public static void main(String[] args) {
-        GenericApi u = new GenericApi("res/users");
-        u.post(new JsonHelper().createExampleUserJson());
-    }
     /**
      * Generates an example of a user and stringifies it
      *
@@ -57,7 +53,7 @@ public class JsonHelper {
 
             WalletModel wallet = new WalletModel(new BigDecimal(1), FXCollections.observableArrayList(balance));
 
-            PrivilegeModel privilege = new PrivilegeModel(new BigDecimal(1), "Member");
+            PrivilegeModel privilege = new PrivilegeModel("ZHAW", "Member");
 
             AddressModel address = new AddressModel(new BigDecimal(1), "Breitestrasse", "56D", "5734", "Reinach", "Switzerland");
 

@@ -21,14 +21,13 @@ public class GenericApi implements ApiInterface {
     private static final Logger LOGGER = Logger.getLogger(ApiInterface.class.getName());
     private final FileIO fileIo;
     private final String API_URL;
+    private final String rootPath = "res/";
 
     public GenericApi(FileIO fileIo, String apiUrl) {
         this.fileIo = fileIo;
         API_URL = apiUrl;
-        File f = new File(API_URL);
-        if (!(f.exists() && f.isDirectory())) {
-            f.mkdir();
-        }
+        checkIfRootFolderExists(rootPath);
+        checkIfSubFolderExists(API_URL);
     }
 
     /**
@@ -45,7 +44,27 @@ public class GenericApi implements ApiInterface {
                 map.put(new BigDecimal(id), jsonStringified);
             }
         } catch (IOException e) {
-            LOGGER.log(Level.SEVERE,  e.getMessage());
+            LOGGER.log(Level.SEVERE, e.getMessage());
+        }
+
+        return map;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Map<String, String> getOrgKeys() {
+        Map<String, String> map = new HashMap<>();
+        try {
+            File[] files = fileIo.getFilesInFolder(API_URL);
+            for (File file : files) {
+                String orgKey = file.getName().substring(0, file.getName().lastIndexOf("."));
+                String jsonStringified = fileIo.readFile(file);
+                map.put(orgKey, jsonStringified);
+            }
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
 
         return map;
@@ -61,7 +80,7 @@ public class GenericApi implements ApiInterface {
             File file = fileIo.getFile(API_URL, id + ".json");
             jsonStringified = fileIo.readFile(file);
         } catch (IOException e) {
-            LOGGER.log(Level.SEVERE,  e.getMessage());
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
 
         return jsonStringified;
@@ -76,7 +95,7 @@ public class GenericApi implements ApiInterface {
             File file = fileIo.getFile(API_URL, orgKey + ".json");
             jsonStringified = fileIo.readFile(file);
         } catch (IOException e) {
-            LOGGER.log(Level.SEVERE,  e.getMessage());
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
 
         return jsonStringified;
@@ -93,7 +112,23 @@ public class GenericApi implements ApiInterface {
             File file = fileIo.getFile(API_URL, nextAvailableId + ".json");
             fileIo.writeFile(file, jsonStringified);
         } catch (IOException e) {
-            LOGGER.log(Level.SEVERE,  e.getMessage());
+            LOGGER.log(Level.SEVERE, e.getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean post(String orgKey, String jsonStringified) {
+        try {
+            File[] files = fileIo.getFilesInFolder(API_URL);
+            File file = fileIo.getFile(API_URL, orgKey + ".json");
+            fileIo.writeFile(file, jsonStringified);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage());
             return false;
         }
         return true;
@@ -108,7 +143,22 @@ public class GenericApi implements ApiInterface {
             File file = fileIo.getFile(API_URL, id + ".json");
             fileIo.overwriteFile(file, jsonStringified);
         } catch (IOException e) {
-            LOGGER.log(Level.SEVERE,  e.getMessage());
+            LOGGER.log(Level.SEVERE, e.getMessage());
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean put(String orgKey, String jsonStringified) {
+        try {
+            File file = fileIo.getFile(API_URL, orgKey + ".json");
+            fileIo.overwriteFile(file, jsonStringified);
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE, e.getMessage());
             return false;
         }
         return true;
@@ -131,5 +181,19 @@ public class GenericApi implements ApiInterface {
             LOGGER.log(Level.SEVERE, e.getMessage());
         }
         return false;
+    }
+
+    private void checkIfSubFolderExists(String api_url) {
+        File f = new File(api_url);
+        if (!(f.exists() && f.isDirectory())) {
+            f.mkdir();
+        }
+    }
+
+    private void checkIfRootFolderExists(String rootPath) {
+        File f = new File(rootPath);
+        if (!f.exists()) {
+            f.mkdir();
+        }
     }
 }
