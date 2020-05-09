@@ -6,6 +6,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 import ch.zhaw.it.pm2.taskhunter.observers.Observer;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
 import com.google.gson.Gson;
+import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
@@ -24,9 +25,20 @@ public class OrganisationServiceHandler implements DataInterface<String, Organiz
     public OrganisationServiceHandler(ApiInterface api, OrganizationServiceHandlerSubject organizationServiceHandlerSubject) {
         this.api = api;
         this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
-        this.gson = new Gson();
+        this.gson = FxGson.create();
 
         this.organizationServiceHandlerSubject.registerObserver(this);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Map<String, OrganizationModel> updateServiceHandler() {
+        Map<String, OrganizationModel> organizations = null;
+        organizations = get();
+
+        return organizations;
     }
 
     /**
@@ -38,6 +50,7 @@ public class OrganisationServiceHandler implements DataInterface<String, Organiz
         if (orgKey != null) {
             organization = get(orgKey);
         }
+
         return organization;
     }
 
@@ -73,11 +86,11 @@ public class OrganisationServiceHandler implements DataInterface<String, Organiz
      * @return returns a list of all objects from the backend.
      */
     @Override
-    public Map<BigDecimal, OrganizationModel> get() {
-        Map<BigDecimal, String> organisationsJson = api.get();
-        Map<BigDecimal, OrganizationModel> organisations = new HashMap<>();
-        organisationsJson.forEach((id, organisation) -> {
-            organisations.put(id, gson.fromJson(organisation, OrganizationModel.class));
+    public Map<String, OrganizationModel> get() {
+        Map<String, String> organisationsJson = api.getOrgKeys();
+        Map<String, OrganizationModel> organisations = new HashMap<>();
+        organisationsJson.forEach((orgKey, organisation) -> {
+            organisations.put(orgKey, gson.fromJson(organisation, OrganizationModel.class));
         });
         return organisations;
     }

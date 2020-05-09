@@ -20,6 +20,13 @@ public interface ApiInterface {
     Map<BigDecimal, String> get();
 
     /**
+     * Gets all entries from a source
+     *
+     * @return returns {@link Map<String, String>} instance
+     */
+    Map<String, String> getOrgKeys();
+
+    /**
      * Gets a specific entry from a source
      *
      * @param id is the unique id of the entry

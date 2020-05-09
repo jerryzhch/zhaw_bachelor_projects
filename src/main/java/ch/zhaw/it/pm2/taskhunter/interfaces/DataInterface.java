@@ -26,7 +26,7 @@ public interface DataInterface<T, O> {
      *
      * @return returns a list of all objects from the backend.
      */
-    Map<BigDecimal, O> get();
+    Map<T, O> get();
 
 
     /**

@@ -36,6 +36,16 @@ public class UserServiceHandler implements DataInterface<BigDecimal, UserModel>,
      * {@inheritDoc}
      */
     @Override
+    public Map<BigDecimal, UserModel> updateServiceHandler() {
+        Map<BigDecimal, UserModel> users = null;
+        users = get();
+        return users;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public UserModel updateServiceHandler(BigDecimal id) {
         UserModel user = null;
         if (id != null) {

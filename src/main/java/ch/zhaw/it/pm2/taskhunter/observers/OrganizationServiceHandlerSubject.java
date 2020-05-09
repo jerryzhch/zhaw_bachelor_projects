@@ -4,6 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class OrganizationServiceHandlerSubject implements Subject<String, OrganizationModel> {
     private List<Observer<String, OrganizationModel>> listOfObservers = new ArrayList<>();
@@ -26,7 +27,19 @@ public class OrganizationServiceHandlerSubject implements Subject<String, Organi
      * {@inheritDoc}
      */
     @Override
-    public OrganizationModel notifyObservers(String id) {
+    public Map<String, OrganizationModel> notifyObservers() {
+        Map<String, OrganizationModel> organizations = null;
+        for (Observer<String, OrganizationModel> observer: listOfObservers) {
+            organizations = observer.updateServiceHandler();
+        }
+        return organizations;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OrganizationModel notifyObservers(String orgKey) {
         OrganizationModel organization = null;
         for (Observer<String, OrganizationModel> observer: listOfObservers) {
             organization = observer.updateServiceHandler(orgKey);
@@ -46,8 +59,11 @@ public class OrganizationServiceHandlerSubject implements Subject<String, Organi
         return result;
     }
 
-    public OrganizationModel checkLogin(String orgKey) {
-        this.orgKey = orgKey;
-        return notifyObservers(orgKey);
+    public Map<String, OrganizationModel> checkOrganization() {
+        return notifyObservers();
+    }
+
+    public boolean createOrganization(OrganizationModel organizationModel) {
+        return notifyObservers(null, organizationModel);
     }
 }

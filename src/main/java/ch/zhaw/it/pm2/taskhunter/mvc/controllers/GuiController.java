@@ -2,11 +2,9 @@ package ch.zhaw.it.pm2.taskhunter.mvc.controllers;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
-import javafx.beans.Observable;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -42,6 +40,7 @@ public class GuiController {
     @FXML
     public void login() {
         boolean canLogin = handler.login();
+        canLogin = true;
         if (canLogin) {
             welcome.setVisible(false);
             main.setVisible(true);

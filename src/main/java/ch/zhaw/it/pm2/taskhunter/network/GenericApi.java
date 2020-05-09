@@ -55,6 +55,26 @@ public class GenericApi implements ApiInterface {
      * {@inheritDoc}
      */
     @Override
+    public Map<String, String> getOrgKeys() {
+        Map<String, String> map = new HashMap<>();
+        try {
+            File[] files = fileIo.getFilesInFolder(API_URL);
+            for (File file : files) {
+                String orgKey = file.getName().substring(0, file.getName().lastIndexOf("."));
+                String jsonStringified = fileIo.readFile(file);
+                map.put(orgKey, jsonStringified);
+            }
+        } catch (IOException e) {
+            LOGGER.log(Level.SEVERE,  e.getMessage());
+        }
+
+        return map;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public String get(BigDecimal id) {
         String jsonStringified = null;
         try {

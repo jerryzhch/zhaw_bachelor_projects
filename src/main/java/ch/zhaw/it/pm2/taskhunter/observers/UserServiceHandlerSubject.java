@@ -5,6 +5,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class UserServiceHandlerSubject implements Subject<BigDecimal, UserModel> {
     private List<Observer<BigDecimal, UserModel>> listOfObservers = new ArrayList<>();
@@ -20,6 +21,18 @@ public class UserServiceHandlerSubject implements Subject<BigDecimal, UserModel>
      */
     @Override
     public void removeObserver(Observer<BigDecimal, UserModel> observer) { this.listOfObservers.remove(observer); }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Map<BigDecimal, UserModel> notifyObservers() {
+        Map<BigDecimal, UserModel> users = null;
+        for (Observer<BigDecimal, UserModel> observer: listOfObservers) {
+            users = observer.updateServiceHandler();
+        }
+        return users;
+    }
 
     /**
      * {@inheritDoc}
@@ -43,5 +56,17 @@ public class UserServiceHandlerSubject implements Subject<BigDecimal, UserModel>
             result = observer.updateServiceHandler(id, userModel);
         }
         return result;
+    }
+
+    public Map<BigDecimal, UserModel> checkUser() {
+        return notifyObservers();
+    }
+
+    public boolean createUser(UserModel userModel) {
+        return notifyObservers(null, userModel);
+    }
+
+    public UserModel getUserAfterCreation(BigDecimal id) {
+        return notifyObservers(id);
     }
 }

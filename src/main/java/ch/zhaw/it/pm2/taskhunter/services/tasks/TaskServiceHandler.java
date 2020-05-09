@@ -36,6 +36,16 @@ public class TaskServiceHandler implements DataInterface<BigDecimal, TaskModel>,
      * {@inheritDoc}
      */
     @Override
+    public Map<BigDecimal, TaskModel> updateServiceHandler() {
+        Map<BigDecimal, TaskModel> tasks = null;
+        tasks = get();
+        return tasks;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     public TaskModel updateServiceHandler(BigDecimal id) {
         TaskModel task = null;
         if (id != null) {

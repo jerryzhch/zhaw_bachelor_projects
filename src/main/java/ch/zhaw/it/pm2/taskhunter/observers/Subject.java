@@ -3,6 +3,7 @@ package ch.zhaw.it.pm2.taskhunter.observers;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 /**
  * The Subject interface defines the general fields of a subject class
@@ -23,6 +24,11 @@ public interface Subject<T, O> {
      * @param observer is the context of the object which wants to unregister from observing the subject
      */
     void removeObserver(Observer<T, O> observer);
+
+    /**
+     * Notifies all registered observers
+     */
+    Map<T, O> notifyObservers();
 
     /**
      * Notifies all registered observers

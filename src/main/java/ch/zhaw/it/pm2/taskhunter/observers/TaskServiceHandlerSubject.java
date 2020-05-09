@@ -5,6 +5,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class TaskServiceHandlerSubject implements Subject<BigDecimal, TaskModel> {
     private List<Observer<BigDecimal, TaskModel>> listOfObservers = new ArrayList<>();
@@ -20,6 +21,18 @@ public class TaskServiceHandlerSubject implements Subject<BigDecimal, TaskModel>
      */
     @Override
     public void removeObserver(Observer<BigDecimal, TaskModel> observer) { this.listOfObservers.remove(observer); }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Map<BigDecimal, TaskModel> notifyObservers() {
+        Map<BigDecimal, TaskModel> tasks = null;
+        for (Observer<BigDecimal, TaskModel> observer: listOfObservers) {
+            tasks = observer.updateServiceHandler();
+        }
+        return tasks;
+    }
 
     /**
      * {@inheritDoc}
