@@ -17,8 +17,8 @@ public class GuiController {
     private UserModel userModel;
     private GuiHandler handler;
 
-    public GuiController(){
-        handler = new GuiHandler();
+    public void setHandler(GuiHandler guiHandler) {
+        handler = guiHandler;
     }
 
     @FXML
@@ -232,7 +232,6 @@ public class GuiController {
 
     @FXML
     public void createTask() {
-        handler = new GuiHandler();
         handler.makeTask();
     }
 

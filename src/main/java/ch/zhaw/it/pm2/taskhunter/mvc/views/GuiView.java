@@ -1,27 +1,40 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.views;
 
+import ch.zhaw.it.pm2.taskhunter.App;
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
+import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
+import ch.zhaw.it.pm2.taskhunter.services.organisations.OrganisationServiceHandler;
+import ch.zhaw.it.pm2.taskhunter.services.tasks.TaskServiceHandler;
+import ch.zhaw.it.pm2.taskhunter.services.users.UserServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
-import ch.zhaw.it.pm2.taskhunter.utility.JsonHelper;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
-import java.math.BigDecimal;
-
 public class GuiView extends Application {
 
     private FileIO fileIo = new FileIO();
+
+    private OrganizationServiceHandlerSubject organizationServiceHandlerSubject = new OrganizationServiceHandlerSubject();
+    private UserServiceHandlerSubject userServiceHandlerSubject = new UserServiceHandlerSubject();
+    private TaskServiceHandlerSubject taskServiceHandlerSubject = new TaskServiceHandlerSubject();
+
     private GenericApi userApi = new GenericApi(fileIo, "res/users");
     private GenericApi taskApi = new GenericApi(fileIo, "res/taks");
     private GenericApi projectApi = new GenericApi(fileIo, "res/project");
     private GenericApi organizationApi = new GenericApi(fileIo, "res/organizations");
-    //TODO: Initialize ServiceHandlers here!
+
+    private OrganisationServiceHandler organisationServiceHandler = new OrganisationServiceHandler(organizationApi, organizationServiceHandlerSubject);
+    private UserServiceHandler userServiceHandler = new UserServiceHandler(userApi, userServiceHandlerSubject);
+    private TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi, taskServiceHandlerSubject);
+
+    private GuiHandler guiHandler = new GuiHandler(organizationServiceHandlerSubject, userServiceHandlerSubject, taskServiceHandlerSubject);
 
     public static void run(String[] args) {
         launch(args);
@@ -39,6 +52,7 @@ public class GuiView extends Application {
             Scene scene = new Scene(rootPane);
 
             GuiController guiController = loader.getController();
+            guiController.setHandler(guiHandler);
 
             GuiHandler.setController(guiController);
 

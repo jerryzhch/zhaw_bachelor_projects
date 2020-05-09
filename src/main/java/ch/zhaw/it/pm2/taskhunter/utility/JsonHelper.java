@@ -39,10 +39,6 @@ public class JsonHelper {
         return element;
     }
 
-    public static void main(String[] args) {
-        GenericApi u = new GenericApi("res/users");
-        u.post(new JsonHelper().createExampleUserJson());
-    }
     /**
      * Generates an example of a user and stringifies it
      *

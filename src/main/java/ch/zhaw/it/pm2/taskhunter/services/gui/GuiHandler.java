@@ -9,6 +9,9 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListPropert
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
+import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import ch.zhaw.it.pm2.taskhunter.services.tasks.TaskServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.services.users.UserServiceHandler;
@@ -32,11 +35,16 @@ public class GuiHandler {
 
     private String currentOrganization;
     private String currentUser;
-    private final GenericApi organizationsApi = new GenericApi("res/organizations");
-    private final GenericApi usersApi = new GenericApi("res/users");
-    private final GenericApi tasksApi = new GenericApi("res/tasks");
-    private final TaskServiceHandler taskServiceHandler = new TaskServiceHandler(tasksApi);
-    private final UserServiceHandler userServiceHandler = new UserServiceHandler(usersApi);
+
+//    private final GenericApi organizationsApi = new GenericApi("res/organizations");
+//    private final GenericApi usersApi = new GenericApi("res/users");
+//    private final GenericApi tasksApi = new GenericApi("res/tasks");
+//    private final TaskServiceHandler taskServiceHandler = new TaskServiceHandler(tasksApi);
+//    private final UserServiceHandler userServiceHandler = new UserServiceHandler(usersApi);
+
+    private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
+    private final UserServiceHandlerSubject userServiceHandlerSubject;
+    private final TaskServiceHandlerSubject taskServiceHandlerSubject;
 
     public static GuiController controller;
 
@@ -48,6 +56,12 @@ public class GuiHandler {
 
     public static void setUserModel(UserModel user) {
         userModel = user;
+    }
+
+    public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
+        this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
+        this.userServiceHandlerSubject = userServiceHandlerSubject;
+        this.taskServiceHandlerSubject = taskServiceHandlerSubject;
     }
 
     /**
@@ -127,36 +141,41 @@ public class GuiHandler {
             controller.login_error.setText("Organization name too small");
             return false;
         }
-        Map<BigDecimal, JsonElement> orgMap = organizationsApi.get();
-        int mapSize = orgMap.size();
-        if (mapSize == 0) {
-            // no organization there, make user admin
-        } else {
-            if (checkIfOrgExist(orgMap, org_key)) {
-                if (checkIfUserExist(usersApi.get(), username, password, org_key)) {
-                    this.currentUser = username;
-                    this.currentOrganization = org_key;
-                    return true;
-                }
-            } else {
-                // make new user
-            }
-            // make new user
-        }
+
+
+        OrganizationModel organization = organizationServiceHandlerSubject.checkLogin(org_key);
+
+        System.out.println(organization);
+//        Map<BigDecimal, JsonElement> orgMap = organizationsApi.get();
+//        int mapSize = orgMap.size();
+//        if (mapSize == 0) {
+//            // no organization there, make user admin
+//        } else {
+//            if (checkIfOrgExist(orgMap, org_key)) {
+//                if (checkIfUserExist(usersApi.get(), username, password, org_key)) {
+//                    this.currentUser = username;
+//                    this.currentOrganization = org_key;
+//                    return true;
+//                }
+//            } else {
+//                // make new user
+//            }
+//            // make new user
+//        }
         return false;
     }
 
-    private boolean checkIfOrgExist(Map<BigDecimal, JsonElement> orgMap, String org_key) {
-        for (JsonElement orgMapValue : orgMap.values()) {
-            OrganizationModel orgObject = new Gson().fromJson(orgMapValue.getAsJsonObject(), OrganizationModel.class);
-            if (org_key.equals(orgObject.getOrganizationKey())) {
-                return true;
-            }
-        }
-        controller.login_error.setText("Organization key doesn't exist. Creating Organization and making the provided " +
-                "user credentials as admin");
-        return false;
-    }
+//    private boolean checkIfOrgExist(Map<BigDecimal, JsonElement> orgMap, String org_key) {
+//        for (JsonElement orgMapValue : orgMap.values()) {
+//            OrganizationModel orgObject = new Gson().fromJson(orgMapValue.getAsJsonObject(), OrganizationModel.class);
+//            if (org_key.equals(orgObject.getOrganizationKey())) {
+//                return true;
+//            }
+//        }
+//        controller.login_error.setText("Organization key doesn't exist. Creating Organization and making the provided " +
+//                "user credentials as admin");
+//        return false;
+//    }
 
     private boolean checkIfUserExist(Map<BigDecimal, JsonElement> usersMap, String username, String password, String org_key) {
         for (JsonElement userMapValue : usersMap.values()) {
@@ -220,18 +239,18 @@ public class GuiHandler {
             List<String> skillsList = new ArrayList<>(Arrays.asList(skills.trim().split(";;")));
 
             // Create required TaskModel Properties;
-            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganization, null, "");
-            TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(tasksApi.get().size() + 1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
-            TaskListProperties taskListProperties = new TaskListProperties(new ArrayList<>(), skillsList);
-            SimpleBooleanProperty isOccupied = new SimpleBooleanProperty(false);
+//            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganization, null, "");
+//            TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(tasksApi.get().size() + 1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
+//            TaskListProperties taskListProperties = new TaskListProperties(new ArrayList<>(), skillsList);
+//            SimpleBooleanProperty isOccupied = new SimpleBooleanProperty(false);
 
             // Create TaskModel
-            TaskModel taskModel = new TaskModel(taskStringProperties, taskObjectProperties, taskListProperties, isOccupied);
+//            TaskModel taskModel = new TaskModel(taskStringProperties, taskObjectProperties, taskListProperties, isOccupied);
 
             // Store TaskModel
-            taskServiceHandler.post(taskModel);
+//            taskServiceHandler.post(taskModel);
 
-            showTask("" + taskModel.getTaskId(), title, points, description, project, "TODO");
+//            showTask("" + taskModel.getTaskId(), title, points, description, project, "TODO");
 
             controller.create_task_error.setText("Successfully Created Task");
 
@@ -316,13 +335,13 @@ public class GuiHandler {
                         @Override
                         public void handle(MouseEvent e) {
                             moveToInProgress(newTask);
-                            GenericApi taskApi = new GenericApi("res/tasks");
-                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-                            taskModel.setTaskOccupied(true);
-                            taskModel.setTaskOccupiedBy(userModel.getUsername());
-                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
-                            taskServiceHandler.put(taskModel);
+//                            GenericApi taskApi = new GenericApi("res/tasks");
+//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+//                            taskModel.setTaskOccupied(true);
+//                            taskModel.setTaskOccupiedBy(userModel.getUsername());
+//                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
+//                            taskServiceHandler.put(taskModel);
                         }
                     }
             );
@@ -336,17 +355,17 @@ public class GuiHandler {
 
                             moveToDone(newTask);
 
-                            GenericApi taskApi = new GenericApi("res/tasks");
-                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-                            taskModel.setTaskCategory(TaskTypes.DONE);
-                            taskServiceHandler.put(taskModel);
-
-                            int newBalance = Integer.parseInt("" + userModel.getExperiencePoints()) + points;
-                            GenericApi userApi = new GenericApi("res/users");
-                            UserServiceHandler userServiceHandler = new UserServiceHandler(userApi);
-                            userModel.setExperiencePoints(new BigDecimal(newBalance));
-                            userServiceHandler.put(userModel);
+//                            GenericApi taskApi = new GenericApi("res/tasks");
+//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+//                            taskModel.setTaskCategory(TaskTypes.DONE);
+//                            taskServiceHandler.put(taskModel);
+//
+//                            int newBalance = Integer.parseInt("" + userModel.getExperiencePoints()) + points;
+//                            GenericApi userApi = new GenericApi("res/users");
+//                            UserServiceHandler userServiceHandler = new UserServiceHandler(userApi);
+//                            userModel.setExperiencePoints(new BigDecimal(newBalance));
+//                            userServiceHandler.put(userModel);
 
                         }
                     }
@@ -360,12 +379,12 @@ public class GuiHandler {
                     new EventHandler<MouseEvent>() {
                         @Override
                         public void handle(MouseEvent e) {
-                            moveToInProgress(newTask);
-                            GenericApi taskApi = new GenericApi("res/tasks");
-                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
-                            taskServiceHandler.put(taskModel);
+//                            moveToInProgress(newTask);
+//                            GenericApi taskApi = new GenericApi("res/tasks");
+//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+//                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
+//                            taskServiceHandler.put(taskModel);
                         }
 
                     }
@@ -392,18 +411,18 @@ public class GuiHandler {
             controller.create_user_error.setText("Minimum 8 characters is required for Password");
             return;
         }
-        BigDecimal newId = new BigDecimal(usersApi.get().size() + 1);
-        List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)),
-                new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
-        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(name, "", "", "", "", password));
-        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0),
-                new WalletModel(newId, newBalanceModel),
-                new AddressModel(new BigDecimal(0), "", "", "", "", ""));
-        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
-
-        UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
-
-        userServiceHandler.post(newUserModel);
+//        BigDecimal newId = new BigDecimal(usersApi.get().size() + 1);
+//        List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)),
+//                new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
+//        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(name, "", "", "", "", password));
+//        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0),
+//                new WalletModel(newId, newBalanceModel),
+//                new AddressModel(new BigDecimal(0), "", "", "", "", ""));
+//        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(new ArrayList<>(), new ArrayList<>(), new ArrayList<>()));
+//
+//        UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
+//
+//        userServiceHandler.post(newUserModel);
 
         controller.create_user_error.setText("Successfully Created User");
     }
