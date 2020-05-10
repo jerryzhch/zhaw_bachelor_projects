@@ -223,7 +223,7 @@ public class GuiHandler {
         Text skillsTitle = new Text();
         newTask.getChildren().add(skillsTitle);
         skillsTitle.getStyleClass().add("small-text-tasks");
-        skillsTitle.setText("Skills");
+        skillsTitle.setText("Skills Needed:");
 
         Text skillsBody = new Text();
         newTask.getChildren().add(skillsBody);
@@ -231,7 +231,7 @@ public class GuiHandler {
         String skillList = "";
         int count = 0;
         for(String skill: skills){
-            if(count <= 3){
+            if(count < 2){
                 skillList = skillList + skill.trim()+"\n";
                 count++;
             }else{
