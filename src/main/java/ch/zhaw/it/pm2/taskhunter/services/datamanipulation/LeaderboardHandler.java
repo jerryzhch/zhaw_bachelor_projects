@@ -2,14 +2,9 @@ package ch.zhaw.it.pm2.taskhunter.services.datamanipulation;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 
-import java.text.Collator;
-import java.text.Normalizer;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class LeaderboardHandler {
-    private List<UserModel> usersWithinOrganisation;
 
     private LeaderboardHandler() {
     }
