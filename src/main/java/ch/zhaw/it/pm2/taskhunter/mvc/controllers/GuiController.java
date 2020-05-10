@@ -88,13 +88,13 @@ public class GuiController {
     private Button leaderButton;
 
     @FXML
-    private Button newTasksButton;
+    public Button newTasksButton;
 
     @FXML
-    private Button newUsersButton;
+    public Button newUsersButton;
 
     @FXML
-    private Button newProjectButton;
+    public Button newProjectButton;
 
     @FXML
     private Button profileButton;
