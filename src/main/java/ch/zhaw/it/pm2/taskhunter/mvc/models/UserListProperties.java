@@ -70,10 +70,6 @@ public class UserListProperties {
         this.roles.set(new SimpleListProperty<>(FXCollections.observableArrayList(rolesList)));
     }
 
-    public void setPrivilegesList(List<PrivilegeModel> privilegesList) {
-        this.privileges.set(new SimpleListProperty<>(FXCollections.observableArrayList(privilegesList)));
-    }
-
     public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {
         this.currentTasks.set(currentTasks);
     }

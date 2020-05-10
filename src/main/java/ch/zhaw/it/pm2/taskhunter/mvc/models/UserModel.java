@@ -209,8 +209,8 @@ public class UserModel {
         this.userListProperties.setRolesList(rolesList);
     }
 
-    public void setPrivilegesList(List<PrivilegeModel> privilegesList) {
-        this.userListProperties.setPrivilegesList(privilegesList);
+    public void setPrivilegesList(List<RoleModel> privilegesList) {
+        this.userListProperties.setRolesList(privilegesList);
     }
 
     public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {
