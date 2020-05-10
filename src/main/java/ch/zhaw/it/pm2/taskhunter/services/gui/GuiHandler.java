@@ -130,7 +130,7 @@ public class GuiHandler {
             // Store TaskModel
 //            taskServiceHandler.post(taskModel);
 
-//            showTask("" + taskModel.getTaskId(), title, points, description, project, "TODO");
+           showTask("", title, points, description, project, "TODO");
 
             controller.create_task_error.setText("Successfully Created Task");
 
@@ -303,10 +303,10 @@ public class GuiHandler {
         String name = controller.new_project_name.getText();
         String description = controller.new_project_description.getText();
 
-        //TODO: create user model
+        //TODO: create project model
         UserModel newProjectModel = null;
 
-        controller.create_user_error.setText("Succesfully Created Project");
+        controller.create_project_error.setText("Succesfully Created Project");
     }
 
     /**
