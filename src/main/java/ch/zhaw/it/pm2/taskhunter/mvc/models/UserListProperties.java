@@ -16,11 +16,13 @@ public class UserListProperties {
     private final SimpleListProperty<PrivilegeModel> privileges;
     private final SimpleListProperty<BigDecimal> currentTasks;
     private final SimpleListProperty<String> organizations;
+    private final SimpleListProperty<String> skills;
 
     public UserListProperties(UserListCriteria userListCriteria) {
         this.privileges = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getPrivileges()));
         this.currentTasks = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getCurrentTasks()));
         this.organizations = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getOrganizations()));
+        this.skills = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getSkills()));
     }
 
     /*
@@ -38,6 +40,8 @@ public class UserListProperties {
         return organizations.get();
     }
 
+    public ObservableList<String> getSkills() { return skills.get(); }
+
     /*
      * The properties.
      * */
@@ -52,6 +56,8 @@ public class UserListProperties {
     public SimpleListProperty<String> organizationsProperty() {
         return organizations;
     }
+
+    public SimpleListProperty<String> skillsProperty() { return skills; }
 
     /*
      * The setter methods.

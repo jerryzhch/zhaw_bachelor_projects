@@ -3,6 +3,7 @@
 <?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
@@ -124,11 +125,11 @@
                         </VBox>
                         <Pane prefHeight="720.0" prefWidth="1069.0">
                             <children>
-                                <VBox fx:id="mainPage" maxWidth="1074.0" prefHeight="721.0" prefWidth="1074.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
+                                <VBox fx:id="mainPage" maxWidth="1074.0" prefHeight="721.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
                                     <children>
-                                        <Pane prefHeight="72.0" prefWidth="471.0">
+                                        <Pane prefHeight="72.0" prefWidth="1035.0">
                                             <children>
-                                                <Text layoutX="11.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Current Point Balance:" wrappingWidth="276.66655476888036">
+                                                <Text layoutX="11.0" layoutY="56.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Current Point Balance:" wrappingWidth="276.66655476888036">
                                                     <font>
                                                         <Font name="Segoe UI Historic" size="26.0" />
                                                     </font>
@@ -140,7 +141,7 @@
                                                 </Text>
                                             </children>
                                         </Pane>
-                                        <Pane prefHeight="615.0" prefWidth="1072.0">
+                                        <Pane prefHeight="615.0">
                                             <children>
                                                 <ScrollPane hbarPolicy="NEVER" layoutX="10.0" layoutY="105.0" prefHeight="470.0" prefWidth="320.0" style="-fx-background-color: white;" styleClass="task-lists" stylesheets="@../../css/stylesheet.css" vbarPolicy="ALWAYS">
                                                     <content>
@@ -233,7 +234,7 @@
                                         </Pane>
                                     </children>
                                 </VBox>
-                                <VBox fx:id="newTasksPage" layoutX="1.0" maxWidth="1052.0" prefHeight="720.0" prefWidth="1052.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
+                                <VBox fx:id="newTasksPage" layoutX="1.0" maxWidth="1052.0" prefHeight="720.0" prefWidth="1052.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
                                     <children>
                                         <Pane prefHeight="105.0" prefWidth="1050.0">
                                             <children>
@@ -287,7 +288,7 @@
                                                                 <Insets bottom="7.0" left="5.0" right="5.0" top="1.0" />
                                                             </VBox.margin>
                                                         </TextField>
-                                                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Skills Required" wrappingWidth="114.80339622497559">
+                                                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Skills Required (use &quot;;;&quot; to separate values)" wrappingWidth="594.803373336792">
                                                             <VBox.margin>
                                                                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                                             </VBox.margin>
@@ -449,12 +450,12 @@
                                                                 <Font name="Segoe UI Historic" size="16.0" />
                                                             </font>
                                                         </Text>
-                                                        <TextField fx:id="newUserRole">
-                                                            <VBox.margin>
-                                                                <Insets bottom="7.0" left="5.0" right="5.0" top="1.0" />
-                                                            </VBox.margin>
-                                                        </TextField>
-                                                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="User Skills" wrappingWidth="114.80339622497559">
+                                          <ComboBox fx:id="newUserRole" prefHeight="25.0" prefWidth="989.0">
+                                             <opaqueInsets>
+                                                <Insets left="5.0" right="5.0" />
+                                             </opaqueInsets>
+                                          </ComboBox>
+                                                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="User Skills (use &quot;;;&quot; to separate items)" wrappingWidth="404.1366558074951">
                                                             <VBox.margin>
                                                                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                                                             </VBox.margin>
@@ -567,7 +568,7 @@
                 </HBox>
             </children>
         </Pane>
-        <Pane fx:id="welcome" prefHeight="720.0" prefWidth="1200.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css" visible="true">
+        <Pane fx:id="welcome" layoutX="1.0" prefHeight="720.0" prefWidth="1200.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css" visible="false">
             <children>
                 <Text fill="WHITE" layoutX="449.0" layoutY="212.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TaskHunter" textAlignment="CENTER" wrappingWidth="343.46990394592285">
                     <font>
@@ -598,12 +599,12 @@
                         </Pane>
                         <Pane>
                             <children>
-                                <Text fill="WHITE" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password" wrappingWidth="199.0">
+                                <Text fill="WHITE" layoutY="25.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password" wrappingWidth="199.0">
                                     <font>
                                         <Font name="Segoe UI Historic" size="16.0" />
                                     </font>
                                 </Text>
-                                <PasswordField fx:id="password" layoutY="23.0" prefHeight="25.0" prefWidth="316.0" />
+                                <PasswordField fx:id="password" layoutY="29.0" prefHeight="25.0" prefWidth="316.0" />
                             </children>
                         </Pane>
                     </children>
