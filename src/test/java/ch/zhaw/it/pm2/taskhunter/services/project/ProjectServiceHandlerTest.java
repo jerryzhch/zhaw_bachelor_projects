@@ -15,6 +15,10 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
+/**
+ * ProjectServiceHandlerTest class to test the ProjectServiceHandler getter functionalities (model conversion).
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 class ProjectServiceHandlerTest {
 
     @Mock
