@@ -25,8 +25,8 @@ public class UserModel {
         this.userListProperties = userListProperties;
     }
 
-    public UserModel(UserStringCriteria userStringCriteria, UserObjectCriteria userObjectCriteria, UserListCriteria userListCriteria){
-        this.userStringProperties =  new UserStringProperties(userStringCriteria);
+    public UserModel(UserStringCriteria userStringCriteria, UserObjectCriteria userObjectCriteria, UserListCriteria userListCriteria) {
+        this.userStringProperties = new UserStringProperties(userStringCriteria);
         this.userObjectProperties = new UserObjectProperties(userObjectCriteria);
         this.userListProperties = new UserListProperties(userListCriteria);
     }
@@ -80,7 +80,9 @@ public class UserModel {
         return this.userStringProperties.usernameProperty();
     }
 
-    public SimpleStringProperty firstNameProperty() { return this.userStringProperties.firstNameProperty(); }
+    public SimpleStringProperty firstNameProperty() {
+        return this.userStringProperties.firstNameProperty();
+    }
 
     public SimpleStringProperty phoneProperty() {
         return this.userStringProperties.phoneProperty();
@@ -183,6 +185,10 @@ public class UserModel {
         return this.userListProperties.getOrganizations();
     }
 
+    public ObservableList<String> getSkills() {
+        return this.userListProperties.getSkills();
+    }
+
     /*
      * The list properties.
      * */
@@ -198,11 +204,15 @@ public class UserModel {
         return this.userListProperties.organizationsProperty();
     }
 
+    public SimpleListProperty<String> skillsProperty() {
+        return this.userListProperties.skillsProperty();
+    }
+
     /*
      * The list setter methods.
      * */
-    public void setRoles(ObservableList<RoleModel> roles) {
-        this.userListProperties.setRoles(roles);
+    public void setSkills(List<String> skills) {
+        this.userListProperties.setSkills(skills);
     }
 
     public void setRolesList(List<RoleModel> rolesList) {
