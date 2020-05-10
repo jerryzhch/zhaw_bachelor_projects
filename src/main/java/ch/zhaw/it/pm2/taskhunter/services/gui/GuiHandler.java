@@ -182,15 +182,13 @@ public class GuiHandler {
             TaskModel taskModel = new TaskModel(taskStringProperties, taskObjectProperties, taskListProperties, isOccupied);
 
             // Store TaskModel
-            taskServiceHandlerSubject.notifyObservers(null, taskModel);
-
+            if (taskServiceHandlerSubject.notifyObservers(null, taskModel)) {
+                showTask(Integer.toString(getAllTask().size()), title, points, description, projectname, taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
+                controller.createTaskError.setText("Successfully Created Task");
+            }
             // TODO: Update ProjectList and Store
             // Update ProjectList
 
-
-            showTask("", title, points, description, projectname, taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
-
-            controller.createTaskError.setText("Successfully Created Task");
             resetTaskCreationFields();
         } else {
             controller.createTaskError.setText(verify);
