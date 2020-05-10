@@ -234,7 +234,7 @@
                                         </Pane>
                                     </children>
                                 </VBox>
-                                <VBox fx:id="newTasksPage" layoutX="1.0" maxWidth="1052.0" prefHeight="720.0" prefWidth="1052.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
+                                <VBox fx:id="newTasksPage" layoutX="1.0" maxWidth="1052.0" prefHeight="720.0" prefWidth="1052.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
                                     <children>
                                         <Pane prefHeight="105.0" prefWidth="1050.0">
                                             <children>
@@ -306,11 +306,11 @@
                                                 <Font name="Segoe UI Historic" size="16.0" />
                                              </font>
                                           </Text>
-                                          <TextField fx:id="newTaskProject" prefHeight="25.0" prefWidth="971.0">
-                                             <VBox.margin>
-                                                <Insets bottom="2.0" left="5.0" right="5.0" top="2.0" />
-                                             </VBox.margin>
-                                          </TextField>
+                                          <ComboBox fx:id="newTaskProject" prefHeight="25.0" prefWidth="210.0">
+                                             <opaqueInsets>
+                                                <Insets left="5.0" />
+                                             </opaqueInsets>
+                                          </ComboBox>
                                                     </children>
                                                 </VBox>
                                                 <Pane layoutX="25.0" layoutY="535.0" prefHeight="38.0">
@@ -501,7 +501,7 @@
                                         </Pane>
                                     </children>
                                 </VBox>
-                        <VBox fx:id="newProjectPage" maxWidth="1050.0" prefHeight="720.0" prefWidth="1050.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css" visible="false">
+                        <VBox fx:id="newProjectPage" maxWidth="1050.0" prefHeight="720.0" prefWidth="1050.0" style="-fx-background-color: white;" styleClass="center-panel" stylesheets="@../../css/stylesheet.css">
                            <children>
                               <Pane prefHeight="105.0" prefWidth="1050.0">
                                  <children>
@@ -542,6 +542,19 @@
                                                 <Insets bottom="7.0" left="5.0" right="5.0" top="1.0" />
                                              </VBox.margin>
                                           </TextField>
+                                          <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Manager" wrappingWidth="114.80339622497559">
+                                             <font>
+                                                <Font name="Segoe UI Historic" size="16.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets left="5.0" />
+                                             </VBox.margin>
+                                          </Text>
+                                          <ComboBox fx:id="newProjectManager" prefWidth="150.0">
+                                             <VBox.margin>
+                                                <Insets left="5.0" />
+                                             </VBox.margin>
+                                          </ComboBox>
                                        </children>
                                     </VBox>
                                     <Pane layoutX="25.0" layoutY="535.0" prefHeight="38.0">
@@ -568,7 +581,7 @@
                 </HBox>
             </children>
         </Pane>
-        <Pane fx:id="welcome" layoutX="1.0" prefHeight="720.0" prefWidth="1200.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css" visible="true">
+        <Pane fx:id="welcome" layoutX="1.0" prefHeight="720.0" prefWidth="1200.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css" visible="false">
             <children>
                 <Text fill="WHITE" layoutX="449.0" layoutY="212.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TaskHunter" textAlignment="CENTER" wrappingWidth="343.46990394592285">
                     <font>

@@ -20,6 +20,7 @@ import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -124,6 +125,23 @@ public class GuiHandler {
     }
 
     /**
+     * Shows all projects in the dropdown menue
+    */
+    public void pupulateProjectList(){
+        controller.newTaskProject.getItems().removeAll(0,controller.newTaskProject.getItems().size());
+
+        ObservableList<ProjectModel> projectList = currentOrganizationModel.getOrganizationProjectList();
+        
+        ArrayList<String> nameList = new ArrayList<String>();
+        for(ProjectModel mod : projectList){
+            nameList.add(mod.getProjectName());
+        }
+        System.out.println(nameList);
+        controller.newTaskProject.setItems(FXCollections.observableArrayList(nameList));
+    }
+
+
+    /**
      * Takes input values from GUI and generates a task object to be stored on network
      * If values entered are not volalit shows eeror message on GUI
      */
@@ -131,7 +149,7 @@ public class GuiHandler {
         String title = controller.newTaskTitle.getText();
         String pointsString = controller.newTaskPoints.getText();
         String description = controller.newTaskDescription.getText();
-        String projectname = controller.newTaskProject.getText();
+        String projectname = (String) controller.newTaskProject.getValue();
         String skills = controller.newTaskSkills.getText();
 
         if (!checkIfProjectNameExists(projectname)) {
