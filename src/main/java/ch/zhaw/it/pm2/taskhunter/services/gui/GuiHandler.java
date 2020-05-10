@@ -25,7 +25,7 @@ import java.util.Map;
 
 public class GuiHandler {
 
-    private String currentOrganization;
+    private String currentOrganization; // TODO: rename to currentOrganizationKey
     private String currentUser;
 
     private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
