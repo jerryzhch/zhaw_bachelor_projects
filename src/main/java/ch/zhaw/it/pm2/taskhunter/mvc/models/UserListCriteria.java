@@ -6,6 +6,7 @@ import java.util.List;
 
 /**
  * UserListCriteria object to bundle all the List type user informations.
+ *
  * @author: Tirabassi, Luca (tirabluc)
  */
 public class UserListCriteria {
@@ -13,11 +14,13 @@ public class UserListCriteria {
     private final List<PrivilegeModel> privileges;
     private final List<BigDecimal> currentTasks;
     private final List<String> organizations;
+    private final List<String> skills;
 
-    public UserListCriteria(List<PrivilegeModel> privileges, List<BigDecimal> currentTasks, List<String> organizations) {
+    public UserListCriteria(List<PrivilegeModel> privileges, List<BigDecimal> currentTasks, List<String> organizations, List<String> skills) {
         this.privileges = privileges;
         this.currentTasks = currentTasks;
         this.organizations = organizations;
+        this.skills = skills;
     }
 
     public List<PrivilegeModel> getPrivileges() {
@@ -31,4 +34,6 @@ public class UserListCriteria {
     public List<String> getOrganizations() {
         return organizations;
     }
+
+    public List<String> getSkills() { return skills; }
 }
