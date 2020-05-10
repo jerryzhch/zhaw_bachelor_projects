@@ -11,7 +11,6 @@ import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -93,19 +92,7 @@ public class GuiHandler {
                 showUserOnLeaderboard(user.getUsername(), user.getPrivileges().get(0).privilegeNameProperty().getValue(), "" + user.getExperiencePoints());
             }
 
-                /*
-
-                //TODO: get real task list
-                List<TaskModel> taskList = null;
-                
-                //TODO: set user role 
-                for (TaskModel task : taskList){
-                    if (task.getTaskOrganisationKey().equals(currentOrganization)){
-                        showTask(task.getTaskName(), Integer.parseInt("" +task.getTaskPoints()), task.getTaskDescription(), "" + task.getTaskCategory());
-                
-                    }
-                }
-            */
+            resetLoginFields();
 
             return true;
         }
@@ -304,22 +291,14 @@ public class GuiHandler {
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeUser() {
-        String name = controller.newUserName.getText();
-        String role = (String) controller.newUserRole.getValue();
-        String skills = controller.newUserSkills.getText();
+        String username = controller.newUserName.getText();
+        String userRole = controller.newUserRole.getText();
+        String userSkills = controller.newUserSkills.getText();
         String password = controller.newUserPassword.getText();
 
-        if (name == null || name.length() < 4) {
-            controller.createUserError.setText("Minimum 4 characters is required for Username");
-            return;
+        if (validateUserCreationEntries()) {
+            createUser(username, password, currentOrganization);
         }
-        if (password == null || password.length() < 8) {
-            controller.createUserError.setText("Minimum 8 characters is required for Password");
-            return;
-        }
-
-        //TODO: Maybe we need to pass role and skills here later
-        createUser(name, password, currentOrganization);
     }
 
     /**
@@ -410,7 +389,7 @@ public class GuiHandler {
     }
 
     private boolean checkLogin(String orgKey, String username, String password) {
-        if (validateLoginEntries(orgKey, username, password)) {
+        if (validateLoginEntries()) {
             String passwordHash = PasswordEncryption.encryptPassword(password);
             if (mapOfAllOrgs.size() == 0) {
                 // create new org and user
@@ -455,26 +434,56 @@ public class GuiHandler {
         return false;
     }
 
-    private boolean validateLoginEntries(String orgKey, String username, String password) {
-        if (username.length() < 4) {
-            // username to small
+    private boolean validateLoginEntries() {
+        if (controller.username.getText().length() < 3) {
             controller.username.setText("");
             controller.loginError.setText("Username too small");
             return false;
         }
-        if (password.length() < 8) {
-            // password to small
+        if (controller.password.getText().length() < 8) {
             controller.password.setText("");
             controller.loginError.setText("Password too small");
             return false;
         }
-        if (orgKey.length() < 4) {
+        if (controller.orgKey.getText().length() < 4) {
             controller.orgKey.setText("");
             controller.loginError.setText("Organization name too small");
             return false;
         }
         return true;
     }
+
+    private boolean validateUserCreationEntries() {
+        if (controller.newUserName.getText().length() < 3) {
+            controller.newUserName.setText("");
+            controller.createUserError.setText("Username too small");
+            return false;
+        }
+        if (controller.newUserPassword.getText().length() < 8) {
+            controller.newUserPassword.setText("");
+            controller.createUserError.setText("Password too small");
+            return false;
+        }
+
+        for (UserModel existingUser : mapOfAllUsers.values()) {
+            if (controller.newUserName.getText().equals(existingUser.getUsername())) {
+                controller.createUserError.setText("Username is already taken. Choose another one please");
+                return false;
+            }
+        }
+
+        try {
+            if (controller.newUserRole.getText().equals("")) {
+                controller.newUserRole.setText("MEMBER");
+            }
+            RoleTypes.valueOf(controller.newUserRole.getText().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            controller.createUserError.setText("Please provide a valid user role");
+            return false;
+        }
+        return true;
+    }
+
 
     private boolean checkIfUserExistsInGeneral(String username) {
         Map<BigDecimal, UserModel> users = getAllUsers();
@@ -580,24 +589,35 @@ public class GuiHandler {
 
     private UserModel createUser(String username, String password, String orgKey) {
         BigDecimal newId = new BigDecimal(mapOfAllUsers.size() + 1);
-        List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)),
-                new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
+
+        List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)), new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
+
+        //TODO: User does not need an address
         UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username, "", "", "", "", password));
-        //TODO: User does not need an address (privacy)!
-        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0),
-                new WalletModel(newId, newBalanceModel),
-                new AddressModel(newId, "", "", "", "", ""));
-        List<String> newOrganizationList = new ArrayList<>();
+        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel), new AddressModel(newId, "", "", "", "", ""));
+
         List<PrivilegeModel> newPrivilegeList = new ArrayList<>();
-        newPrivilegeList.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
-        newOrganizationList.add(currentOrganization);
 
-        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList));
+        if (!controller.newUserRole.getText().equals("")) {
+            newPrivilegeList.add(new PrivilegeModel(orgKey, controller.newUserRole.getText().toUpperCase()));
+        } else {
+            newPrivilegeList.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
+        }
 
+        List<String> newOrganizationList = new ArrayList<>();
+        newOrganizationList.add(orgKey);
+
+        List<String> newSkillsList = new ArrayList<>();
+        newSkillsList.add("Pick cotton");
+
+        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList, newSkillsList));
+
+        //TODO: This is not good. What if there is an error in the creation of the user model? Than the user won't get a message in the gui
         UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
 
         if (userServiceHandlerSubject.createUser(newUserModel)) {
-            controller.createUserError.setText("Successfully Created User");
+            controller.createUserError.setText("User created successfully");
+            resetUserCreationFields();
         } else {
             controller.createUserError.setText("Could not create user");
         }
@@ -687,6 +707,19 @@ public class GuiHandler {
         );
 
         button.setText("REOPEN");
+    }
+
+    private void resetLoginFields() {
+        controller.orgKey.setText("");
+        controller.username.setText("");
+        controller.password.setText("");
+    }
+
+    private void resetUserCreationFields() {
+        controller.newUserName.setText("");
+        controller.newUserRole.setText("");
+        controller.newUserSkills.setText("");
+        controller.newUserPassword.setText("");
     }
 
 }
