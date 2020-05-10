@@ -20,6 +20,7 @@ import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -90,7 +91,11 @@ public class GuiHandler {
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(false);
                 controller.newProjectButton.setVisible(false);
-            } else {
+            } else if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("PROJECT_MANAGER")){
+                controller.newUsersButton.setVisible(false);
+                controller.newTasksButton.setVisible(true);
+                controller.newProjectButton.setVisible(false);
+            }else{
                 controller.newUsersButton.setVisible(true);
                 controller.newTasksButton.setVisible(true);
                 controller.newProjectButton.setVisible(true);
@@ -106,17 +111,39 @@ public class GuiHandler {
             List<TaskModel> allTasksInOrg = new ArrayList<>(getAllTasksFromOneOrganization());
             for (TaskModel taskModel : allTasksInOrg) {
                 if (!taskModel.isTaskOccupied()) {
-                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), TaskTypes.TODO);
+                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(),taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
                 } else if (taskModel.getTaskOccupiedBy().equals(currentUser)) {
-                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), taskModel.getTaskCategory());
+                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(),taskModel.getTaskSkillRequirements(), taskModel.getTaskCategory());
                 }
             }
             resetLoginFields();
+
+            List<String> skillList = currentUserModel.getSkills();
+            for(String skill: skillList){
+                showUserSkill(skill);
+            }
 
             return true;
         }
         return false;
     }
+
+    /**
+     * Shows all projects in the dropdown menue
+    */
+    public void pupulateProjectList(){
+        controller.newTaskProject.getItems().removeAll(0,controller.newTaskProject.getItems().size());
+
+        ObservableList<ProjectModel> projectList = currentOrganizationModel.getOrganizationProjectList();
+        
+        ArrayList<String> nameList = new ArrayList<String>();
+        for(ProjectModel mod : projectList){
+            nameList.add(mod.getProjectName());
+        }
+        
+        controller.newTaskProject.setItems(FXCollections.observableArrayList(nameList));
+    }
+
 
     /**
      * Takes input values from GUI and generates a task object to be stored on network
@@ -126,7 +153,7 @@ public class GuiHandler {
         String title = controller.newTaskTitle.getText();
         String pointsString = controller.newTaskPoints.getText();
         String description = controller.newTaskDescription.getText();
-        String projectname = controller.newTaskProject.getText();
+        String projectname = (String) controller.newTaskProject.getValue();
         String skills = controller.newTaskSkills.getText();
 
         if (!checkIfProjectNameExists(projectname)) {
@@ -162,7 +189,7 @@ public class GuiHandler {
             // Update ProjectList
 
 
-            showTask("", title, points, description, projectname, TaskTypes.TODO);
+            showTask("", title, points, description, projectname,taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
 
             controller.createTaskError.setText("Successfully Created Task");
 
@@ -178,7 +205,7 @@ public class GuiHandler {
      * @param points      points value of the task
      * @param description description of the task
      */
-    public void showTask(String id, String title, int points, String description, String project, TaskTypes stage) {
+    public void showTask(String id, String title, int points, String description, String project, List<String> skills, TaskTypes stage) {
 
         Pane newTask = new Pane();
         newTask.setPrefSize(300.0, 100.0);
@@ -195,6 +222,27 @@ public class GuiHandler {
         newTask.getChildren().add(pointsText);
         pointsText.getStyleClass().add("large-text-tasks");
         pointsText.setText("POINTS: " + points);
+
+        Text skillsTitle = new Text();
+        newTask.getChildren().add(skillsTitle);
+        skillsTitle.getStyleClass().add("small-text-tasks");
+        skillsTitle.setText("Skills Needed:");
+
+        Text skillsBody = new Text();
+        newTask.getChildren().add(skillsBody);
+        skillsBody.getStyleClass().add("small-text-tasks");
+        String skillList = "";
+        int count = 0;
+        for(String skill: skills){
+            if(count < 2){
+                skillList = skillList + skill.trim()+"\n";
+                count++;
+            }else{
+                skillList = skillList + " ...";
+                break;
+            }
+        }
+        skillsBody.setText(skillList);
 
         Text projectName = new Text();
         projectName.setText("Project:" + project);
@@ -225,6 +273,12 @@ public class GuiHandler {
 
         pointsText.setLayoutX(150);
         pointsText.setLayoutY(13);
+
+        skillsTitle.setLayoutX(150);
+        skillsTitle.setLayoutY(25);
+
+        skillsBody.setLayoutX(150);
+        skillsBody.setLayoutY(40);
 
         projectName.setLayoutX(6);
         projectName.setLayoutY(25);
@@ -325,7 +379,19 @@ public class GuiHandler {
 
         if (validateUserCreationEntries()) {
             createUser(username, password, currentOrganizationKey);
+            showUserOnLeaderboard(username, userRole, "0");
         }
+    }
+
+     /**
+     * Shows all projects in the dropdown menue
+    */
+    public void pupulateProjectManagerList(){
+        controller.newProjectManager.getItems().removeAll(0,controller.newProjectManager.getItems().size());
+
+        List<String> nameList = listOfAllProjectManagersWithinOrg();
+        
+        controller.newProjectManager.setItems(FXCollections.observableArrayList(nameList));
     }
 
     /**
@@ -334,6 +400,7 @@ public class GuiHandler {
     public void makeProject() {
         String name = controller.newProjectName.getText();
         String description = controller.newProjectDescription.getText();
+        String manager = (String) controller.newProjectManager.getValue();
 
         if (name == null || name.length() < 4) {
             controller.createProjectError.setText("Minimum 4 characters is required for Project name");
@@ -343,8 +410,12 @@ public class GuiHandler {
             controller.createProjectError.setText("Minimum 8 characters is required for Description");
             return;
         }
+        if (manager == null || description.length() < 8) {
+            controller.createProjectError.setText("Set a project manager");
+            return;
+        }
 
-        ProjectModel newProjectModel = new ProjectModel(name, description, currentOrganizationKey, currentUser, new BigDecimal(123456), new ArrayList<>());
+        ProjectModel newProjectModel = new ProjectModel(name, description, currentOrganizationKey, manager, new BigDecimal(123456), new ArrayList<>());
 
         //TODO: replace with ServiceHandler
         new GenericApi(new FileIO(), "res/projects").post(FxGson.create().toJson(newProjectModel));

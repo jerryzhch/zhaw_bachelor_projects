@@ -153,6 +153,7 @@ public class GuiController {
         newUsersPage.setVisible(false);
         newProjectPage.setVisible(false);
         profilePage.setVisible(false);
+        handler.pupulateProjectList();
     }
 
     ;
@@ -189,6 +190,7 @@ public class GuiController {
         newUsersPage.setVisible(false);
         newProjectPage.setVisible(true);
         profilePage.setVisible(false);
+        handler.pupulateProjectManagerList();
     }
 
     ;
@@ -224,7 +226,7 @@ public class GuiController {
     public TextField newTaskSkills;
 
     @FXML
-    public TextField newTaskProject;
+    public ComboBox newTaskProject;
 
     @FXML
     private Button createTask;
@@ -247,7 +249,7 @@ public class GuiController {
     public TextField newUserSkills;
 
     @FXML
-    public TextField newUserPassword;
+    public PasswordField newUserPassword;
 
     @FXML
     private Button createUser;
@@ -280,6 +282,9 @@ public class GuiController {
 
     @FXML
     private Button createProject;
+
+    @FXML
+    public ComboBox newProjectManager;
 
     @FXML
     public Text createProjectError;
