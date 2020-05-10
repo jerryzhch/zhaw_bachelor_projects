@@ -118,7 +118,10 @@ public class GuiHandler {
             }
             resetLoginFields();
 
-            //List<String> skills = userModel.
+            List<String> skillList = currentUserModel.getSkills();
+            for(String skill: skillList){
+                showUserSkill(skill);
+            }
 
             return true;
         }
