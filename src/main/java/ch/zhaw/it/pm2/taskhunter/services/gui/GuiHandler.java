@@ -135,7 +135,7 @@ public class GuiHandler {
         for(ProjectModel mod : projectList){
             nameList.add(mod.getProjectName());
         }
-        System.out.println(nameList);
+        
         controller.newTaskProject.setItems(FXCollections.observableArrayList(nameList));
     }
 
@@ -350,12 +350,26 @@ public class GuiHandler {
         }
     }
 
+     /**
+     * Shows all projects in the dropdown menue
+    */
+    public void pupulateProjectManagerList(){
+        controller.newProjectManager.getItems().removeAll(0,controller.newProjectManager.getItems().size());
+
+        List<String> nameList = listOfAllProjectManagersWithinOrg();
+        System.out.println(nameList.size());
+        System.out.println(nameList.get(0));
+        
+        controller.newProjectManager.setItems(FXCollections.observableArrayList(nameList));
+    }
+
     /**
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeProject() {
         String name = controller.newProjectName.getText();
         String description = controller.newProjectDescription.getText();
+        String manager = (String) controller.newProjectManager.getValue();
 
         if (name == null || name.length() < 4) {
             controller.createProjectError.setText("Minimum 4 characters is required for Project name");
@@ -365,8 +379,12 @@ public class GuiHandler {
             controller.createProjectError.setText("Minimum 8 characters is required for Description");
             return;
         }
+        if (manager == null || description.length() < 8) {
+            controller.createProjectError.setText("Set a project manager");
+            return;
+        }
 
-        ProjectModel newProjectModel = new ProjectModel(name, description, currentOrganizationKey, currentUser, new BigDecimal(123456), new ArrayList<>());
+        ProjectModel newProjectModel = new ProjectModel(name, description, currentOrganizationKey, manager, new BigDecimal(123456), new ArrayList<>());
 
         //TODO: replace with ServiceHandler
         new GenericApi(new FileIO(), "res/projects").post(FxGson.create().toJson(newProjectModel));
@@ -809,7 +827,7 @@ public class GuiHandler {
             loop2:
             for (RoleModel roleModelOfUser : userModel.getRoles()) {
                 if (currentOrganizationKey.equals(roleModelOfUser.getOrganizationKey()) &&
-                        roleModelOfUser.roleNameProperty().equals(RoleTypes.PROJECT_MANAGER.getText())) {
+                        roleModelOfUser.getRoleName().equals(RoleTypes.PROJECT_MANAGER.getText())) {
                     userNames.add(userModel.getUsername());
                     break loop2;
                 }
