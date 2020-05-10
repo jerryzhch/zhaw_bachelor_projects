@@ -31,15 +31,13 @@ import javafx.scene.text.Text;
 import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
+import java.util.*; // TODO: CLEAN CODE!!
 import java.util.logging.Logger;
 
 public class GuiHandler {
 
     private String currentOrganizationKey = "";
+    //TODO: Incorrect naming (should be currentUserName) and can also be retrieved over currentUserModel!
     private String currentUser;
     private UserModel currentUserModel;
     private OrganizationModel currentOrganizationModel;
@@ -93,11 +91,11 @@ public class GuiHandler {
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(false);
                 controller.newProjectButton.setVisible(false);
-            } else if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("PROJECT_MANAGER")){
+            } else if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("PROJECT_MANAGER")) {
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(true);
                 controller.newProjectButton.setVisible(false);
-            }else{
+            } else {
                 controller.newUsersButton.setVisible(true);
                 controller.newTasksButton.setVisible(true);
                 controller.newProjectButton.setVisible(true);
@@ -113,15 +111,15 @@ public class GuiHandler {
             List<TaskModel> allTasksInOrg = new ArrayList<>(getAllTasksFromOneOrganization());
             for (TaskModel taskModel : allTasksInOrg) {
                 if (!taskModel.isTaskOccupied()) {
-                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(),taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
+                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), taskModel.getTaskSkillRequirements(), taskModel.getTaskCategory());
                 } else if (taskModel.getTaskOccupiedBy().equals(currentUser)) {
-                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(),taskModel.getTaskSkillRequirements(), taskModel.getTaskCategory());
+                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), taskModel.getTaskSkillRequirements(), taskModel.getTaskCategory());
                 }
             }
             resetLoginFields();
 
             List<String> skillList = currentUserModel.getSkills();
-            for(String skill: skillList){
+            for (String skill : skillList) {
                 showUserSkill(skill);
             }
 
@@ -132,17 +130,17 @@ public class GuiHandler {
 
     /**
      * Shows all projects in the dropdown menue
-    */
-    public void pupulateProjectList(){
-        controller.newTaskProject.getItems().removeAll(0,controller.newTaskProject.getItems().size());
+     */
+    public void pupulateProjectList() {
+        controller.newTaskProject.getItems().removeAll(0, controller.newTaskProject.getItems().size());
 
         ObservableList<ProjectModel> projectList = currentOrganizationModel.getOrganizationProjectList();
-        
+
         ArrayList<String> nameList = new ArrayList<String>();
-        for(ProjectModel mod : projectList){
+        for (ProjectModel mod : projectList) {
             nameList.add(mod.getProjectName());
         }
-        
+
         controller.newTaskProject.setItems(FXCollections.observableArrayList(nameList));
     }
 
@@ -164,6 +162,7 @@ public class GuiHandler {
             return;
         }
 
+        //TODO: Do this naming lake the rest of the validation methods
         String verify = verifyInputsForTaskCreation(title, pointsString, description, skills);
 
         if (verify.equals("ok")) {
@@ -186,16 +185,14 @@ public class GuiHandler {
             TaskModel taskModel = new TaskModel(taskStringProperties, taskObjectProperties, taskListProperties, isOccupied);
 
             // Store TaskModel
-            taskServiceHandlerSubject.notifyObservers(null, taskModel);
-
+            if (taskServiceHandlerSubject.notifyObservers(null, taskModel)) {
+                showTask(Integer.toString(getAllTask().size()), title, points, description, projectname, taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
+                controller.createTaskError.setText("Successfully Created Task");
+            }
             // TODO: Update ProjectList and Store
             // Update ProjectList
 
-
-            showTask("", title, points, description, projectname,taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
-
-            controller.createTaskError.setText("Successfully Created Task");
-
+            resetTaskCreationFields();
         } else {
             controller.createTaskError.setText(verify);
         }
@@ -236,11 +233,11 @@ public class GuiHandler {
         skillsBody.getStyleClass().add("small-text-tasks");
         String skillList = "";
         int count = 0;
-        for(String skill: skills){
-            if(count < 2){
-                skillList = skillList + skill.trim()+"\n";
+        for (String skill : skills) {
+            if (count < 2) {
+                skillList = skillList + skill.trim() + "\n";
                 count++;
-            }else{
+            } else {
                 skillList = skillList + " ...";
                 break;
             }
@@ -304,13 +301,6 @@ public class GuiHandler {
                         public void handle(MouseEvent e) {
                             logger.info("User accepted task.");
                             moveToInProgress(newTask);
-//                            GenericApi taskApi = new GenericApi("res/tasks");
-//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-//                            taskModel.setTaskOccupied(true);
-//                            taskModel.setTaskOccupiedBy(userModel.getUsername());
-//                            taskModel.setTaskCategory(TaskTypes.INPROGRESS);
-//                            taskServiceHandler.put(taskModel);
                         }
                     }
             );
@@ -323,43 +313,15 @@ public class GuiHandler {
                         public void handle(MouseEvent e) {
                             logger.info("User closed task.");
                             moveToDone(newTask);
-
-//                            GenericApi taskApi = new GenericApi("res/tasks");
-//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-//                            taskModel.setTaskCategory(TaskTypes.DONE);
-//                            taskServiceHandler.put(taskModel);
-//
-//                            int newBalance = Integer.parseInt("" + userModel.getExperiencePoints()) + points;
-//                            GenericApi userApi = new GenericApi("res/users");
-//                            UserServiceHandler userServiceHandler = new UserServiceHandler(userApi);
-//                            userModel.setExperiencePoints(new BigDecimal(newBalance));
-//                            userServiceHandler.put(userModel);
-
                         }
                     }
             );
             accept.setText("CLOSE");
         } else {
-
             controller.doneBox.getChildren().add(newTask);
             controller.inProgressBox.setMinHeight(controller.doneBox.getChildren().size() * 130.0);
-            accept.setOnMouseClicked(
-                    new EventHandler<MouseEvent>() {
-                        @Override
-                        public void handle(MouseEvent e) {
-                            logger.info("User reopened task.");
-//                            moveToInProgress(newTask);
-//                            GenericApi taskApi = new GenericApi("res/tasks");
-//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-//                            taskModel.setTaskCategory(TaskTypes.INPROGRESS);
-//                            taskServiceHandler.put(taskModel);
-                        }
 
-                    }
-            );
-            accept.setText("REOPEN");
+            accept.setVisible(false);
         }
         newTask.setLayoutY(newTask.getLayoutY() + 10);
     }
@@ -388,14 +350,14 @@ public class GuiHandler {
         }
     }
 
-     /**
+    /**
      * Shows all projects in the dropdown menue
-    */
-    public void pupulateProjectManagerList(){
-        controller.newProjectManager.getItems().removeAll(0,controller.newProjectManager.getItems().size());
+     */
+    public void pupulateProjectManagerList() {
+        controller.newProjectManager.getItems().removeAll(0, controller.newProjectManager.getItems().size());
 
         List<String> nameList = listOfAllProjectManagersWithinOrg();
-        
+
         controller.newProjectManager.setItems(FXCollections.observableArrayList(nameList));
     }
 
@@ -599,7 +561,6 @@ public class GuiHandler {
         return true;
     }
 
-
     private boolean checkIfUserExistsInGeneral(String username) {
         Map<BigDecimal, UserModel> users = getAllUsers();
         if (users.values().size() != 0) {
@@ -775,7 +736,7 @@ public class GuiHandler {
         int strLen = title.length();
         for (int i = 0; i < strLen; i++) {
             if (Character.isWhitespace(title.charAt(i))) {
-                return "Title can contain whitespaces";
+                return "Title can not contain whitespaces";
             }
         }
 
@@ -801,38 +762,81 @@ public class GuiHandler {
         return "ok";
     }
 
-    private void moveToInProgress(Pane task) {
-        controller.toDoBox.getChildren().remove(task);
-        controller.inProgressBox.getChildren().add(task);
+    //TODO: Duplicate in moveToInProgress and moveToDone
+    private void moveToInProgress(Pane taskGuiReference) {
+        BigDecimal taskId = new BigDecimal(taskGuiReference.getId());
+        TaskModel task = taskServiceHandlerSubject.notifyObservers(taskId);
 
-        Button button = (Button) task.lookup("#" + task.getId() + "_button");
+        //TODO: If task or currentUserModel are null we need an error handling here
+        if (task != null) {
+            task.setTaskOccupied(true);
+            task.setTaskOccupiedBy(currentUserModel.getUsername());
+            task.setTaskCategory(TaskTypes.IN_PROGRESS);
+            task.setTaskActionButtonText("CLOSE");
+            if (taskServiceHandlerSubject.notifyObservers(taskId, task)) {
+                //TODO: Logger here that update of task was successful
+            }
+        }
+
+        if (currentUserModel != null) {
+            currentUserModel.getCurrentTasks().add(taskId);
+            if (userServiceHandlerSubject.notifyObservers(currentUserModel.getUserId(), currentUserModel)) {
+                //TODO: Logger here that update of user was successful
+            }
+        }
+
+        controller.toDoBox.getChildren().remove(taskGuiReference);
+        controller.inProgressBox.getChildren().add(taskGuiReference);
+
+        Button button = (Button) taskGuiReference.lookup("#" + taskGuiReference.getId() + "_button");
         button.setOnMouseClicked(
                 new EventHandler<MouseEvent>() {
                     @Override
                     public void handle(MouseEvent e) {
-                        moveToDone(task);
+                        moveToDone(taskGuiReference);
                     }
                 }
         );
+        //TODO: Maybe use setTaskActionButtonText of taskModel here?
         button.setText("CLOSE");
     }
 
-    private void moveToDone(Pane task) {
-        controller.inProgressBox.getChildren().remove(task);
-        controller.doneBox.getChildren().add(task);
+    private void moveToDone(Pane taskGuiReference) {
 
-        Button button = (Button) task.lookup("#" + task.getId() + "_button");
+        BigDecimal taskId = new BigDecimal(taskGuiReference.getId());
+        TaskModel task = taskServiceHandlerSubject.notifyObservers(taskId);
 
-        button.setOnMouseClicked(
-                new EventHandler<MouseEvent>() {
-                    @Override
-                    public void handle(MouseEvent e) {
-                        moveToInProgress(task);
-                    }
+        if (task != null) {
+            task.setTaskOccupied(false);
+            task.setTaskOccupiedBy("");
+            task.setTaskCategory(TaskTypes.DONE);
+            task.setTaskActionButtonText("DONE");
+            if (taskServiceHandlerSubject.notifyObservers(taskId, task)) {
+                //TODO: Logger here that update of task was successful
+            }
+        }
+
+        if (currentUserModel != null) {
+            Iterator<BigDecimal> taskIterator = currentUserModel.getCurrentTasks().iterator();
+            while (taskIterator.hasNext()) {
+                BigDecimal id = taskIterator.next();
+                if (taskId.equals(id)) {
+                    taskIterator.remove();
+                    break;
                 }
-        );
+            }
+            BigDecimal experiencePoints = currentUserModel.getExperiencePoints();
+            currentUserModel.setExperiencePoints(currentUserModel.getExperiencePoints().add(task.getTaskPoints()));
+            if (userServiceHandlerSubject.notifyObservers(currentUserModel.getUserId(), currentUserModel)) {
+                //TODO: Logger here that update of user was successful
+            }
+        }
 
-        button.setText("REOPEN");
+        controller.inProgressBox.getChildren().remove(taskGuiReference);
+        controller.doneBox.getChildren().add(taskGuiReference);
+
+        Button button = (Button) taskGuiReference.lookup("#" + taskGuiReference.getId() + "_button");
+        button.setVisible(false);
     }
 
     private boolean checkIfProjectNameExists(String projectName) {
@@ -856,6 +860,14 @@ public class GuiHandler {
         controller.newUserSkills.setText("");
         controller.newUserPassword.setText("");
         controller.newUserRole.setValue(null);
+    }
+
+    private void resetTaskCreationFields() {
+        controller.newTaskTitle.setText("");
+        controller.newTaskPoints.setText("");
+        controller.newTaskDescription.setText("");
+        controller.newTaskSkills.setText("");
+        // controller.newTaskProject.setText(null);
     }
 
     private List<String> listOfAllProjectManagersWithinOrg() {
