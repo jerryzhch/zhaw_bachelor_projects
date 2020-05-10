@@ -8,6 +8,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
@@ -36,7 +37,7 @@ public class GuiHandler {
 
     public static GuiController controller;
 
-    private static UserModel currentUserModel; // TODO: why static??
+    private UserModel currentUserModel;
 
     public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
         this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
@@ -51,7 +52,7 @@ public class GuiHandler {
         controller = contr;
     }
 
-    public static void setCurrentUserModel(UserModel user) {
+    public void setCurrentUserModel(UserModel user) {
         currentUserModel = user;
     }
 
@@ -68,15 +69,15 @@ public class GuiHandler {
         //TODO: Make login
         if (checkLogin(orgKey, username, password)) {
             controller.initializeModel(currentUserModel);
+
+            List<UserModel> allUsers = new ArrayList(getAllUsers().values());
+            List<UserModel> userList = LeaderboardHandler.sortUserList(allUsers);
+
+            for (UserModel user : userList){
+                showUserOnLeaderboard(user.getUsername(), user.getPrivileges().get(0).privilegeNameProperty().getValue(), "" + user.getExperiencePoints());
+            }
+
                 /*
-                
-                List<UserModel> userList = LeaderboardHandler.sortUserList(null);
-
-                //TODO: set user role 
-                for (UserModel user : userList){
-                    showUserOnLeaderboard(user.getUsername(), user.getFirstName(), "" + user.getExperiencePoints());
-                }
-
 
                 //TODO: get real task list
                 List<TaskModel> taskList = null;
@@ -350,7 +351,7 @@ public class GuiHandler {
         Pane namePane = new Pane();
         namePane.setPrefSize(450, 20.0);
         Text nameText = new Text();
-        nameText.setText("NAME");
+        nameText.setText(name);
         namePane.getChildren().add(nameText);
         user.getChildren().add(namePane);
         nameText.getStyleClass().add("large-text-tasks");
@@ -358,7 +359,7 @@ public class GuiHandler {
         Pane rolePane = new Pane();
         rolePane.setPrefSize(360, 20.0);
         Text roleText = new Text();
-        roleText.setText("ROLE");
+        roleText.setText(role);
         rolePane.getChildren().add(roleText);
         user.getChildren().add(rolePane);
         roleText.getStyleClass().add("large-text-tasks");
@@ -366,7 +367,7 @@ public class GuiHandler {
         Pane pointPane = new Pane();
         pointPane.setPrefSize(300, 20.0);
         Text pointsText = new Text();
-        pointsText.setText("POINTS");
+        pointsText.setText(points);
         pointPane.getChildren().add(pointsText);
         user.getChildren().add(pointPane);
         pointsText.getStyleClass().add("large-text-tasks");
