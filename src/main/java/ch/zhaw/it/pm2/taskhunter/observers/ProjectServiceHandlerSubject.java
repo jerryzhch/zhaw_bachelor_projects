@@ -1,60 +1,62 @@
 package ch.zhaw.it.pm2.taskhunter.observers;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.services.project.ProjectServiceHandler;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 public class ProjectServiceHandlerSubject implements Subject<BigDecimal, ProjectModel>{
-
+    private List<Observer<BigDecimal, ProjectModel>> listOfObservers = new ArrayList<>();
 
     /**
-     * Registers an observer
-     *
-     * @param observer is the context of the object which wants to observe the subject
+     * {@inheritDoc}
      */
     @Override
-    public void registerObserver(Observer<BigDecimal, ProjectModel> observer) {
-
-    }
+    public void registerObserver(Observer<BigDecimal, ProjectModel> observer) { this.listOfObservers.add(observer); }
 
     /**
-     * Unregisters an observer
-     *
-     * @param observer is the context of the object which wants to unregister from observing the subject
+     * {@inheritDoc}
      */
     @Override
-    public void removeObserver(Observer<BigDecimal, ProjectModel> observer) {
-
-    }
+    public void removeObserver(Observer<BigDecimal, ProjectModel> observer) { this.listOfObservers.remove(observer); }
 
     /**
-     * Notifies all registered observers
+     * {@inheritDoc}
      */
     @Override
     public Map<BigDecimal, ProjectModel> notifyObservers() {
-        return null;
+        Map<BigDecimal, ProjectModel> projects = null;
+        for (Observer<BigDecimal, ProjectModel> observer: listOfObservers) {
+            projects = observer.updateServiceHandler();
+        }
+        return projects;
     }
 
     /**
-     * Notifies all registered observers
-     *
-     * @param id
+     * {@inheritDoc}
      */
     @Override
     public ProjectModel notifyObservers(BigDecimal id) {
-        return null;
+        ProjectModel project = null;
+        for (Observer<BigDecimal, ProjectModel> observer: listOfObservers) {
+            project = observer.updateServiceHandler(id);
+        }
+        return project;
     }
 
     /**
-     * Notifies all registered observers
-     *
-     * @param id
-     * @param organzitationModel
+     * {@inheritDoc}
      */
     @Override
-    public boolean notifyObservers(BigDecimal id, ProjectModel organzitationModel) {
-        return false;
+    public boolean notifyObservers(BigDecimal id, ProjectModel projectModel) {
+        boolean result = false;
+        for (Observer<BigDecimal, ProjectModel> observer: listOfObservers) {
+            result = observer.updateServiceHandler(id, projectModel);
+        }
+        return result;
     }
 }
