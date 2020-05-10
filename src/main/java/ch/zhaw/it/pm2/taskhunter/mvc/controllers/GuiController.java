@@ -74,7 +74,7 @@ public class GuiController {
     //userModel.experiencePointsProperty().getName()
     private void setFxmlBindingsUser() {
         userDataName.textProperty().bind(userModel.usernameProperty());
-        userDataRole.textProperty().bind(userModel.privilegesProperty().get(0).privilegeNameProperty());
+        userDataRole.textProperty().bind(userModel.rolesProperty().get(0).roleNameProperty());
         profilePoints.textProperty().bind(userModel.experiencePointsProperty().asString());
         userDataPoints.textProperty().bind(userModel.experiencePointsProperty().asString());
     }
