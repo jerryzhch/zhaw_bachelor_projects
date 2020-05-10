@@ -134,7 +134,7 @@
                                                         <Font name="Segoe UI Historic" size="26.0" />
                                                     </font>
                                                 </Text>
-                                                <Text fx:id="userDataPoints" layoutX="270.0" layoutY="46.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="97.6666259765625">
+                                                <Text fx:id="userDataPoints" layoutX="270.0" layoutY="56.0" strokeType="OUTSIDE" strokeWidth="0.0" wrappingWidth="97.6666259765625">
                                                     <font>
                                                         <Font name="System Bold" size="26.0" />
                                                     </font>
@@ -592,12 +592,12 @@
         </Pane>
         <Pane fx:id="welcome" layoutX="1.0" prefHeight="720.0" prefWidth="1200.0" styleClass="welcome-page" stylesheets="@../../css/stylesheet.css">
             <children>
-                <Text fill="WHITE" layoutX="449.0" layoutY="212.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TaskHunter" textAlignment="CENTER" wrappingWidth="343.46990394592285">
+                <Text fill="WHITE" layoutX="428.0" layoutY="211.0" strokeType="OUTSIDE" strokeWidth="0.0" text="TaskHunter" textAlignment="CENTER" wrappingWidth="343.46990394592285">
                     <font>
                         <Font name="Segoe Script" size="51.0" />
                     </font>
                 </Text>
-                <VBox layoutX="462.0" layoutY="318.0" prefHeight="144.0" prefWidth="318.0">
+                <VBox layoutX="441.0" layoutY="322.0" prefHeight="144.0" prefWidth="318.0">
                     <children>
                         <Pane>
                             <children>
@@ -626,14 +626,14 @@
                                         <Font name="Segoe UI Historic" size="16.0" />
                                     </font>
                                 </Text>
-                                <PasswordField fx:id="password" layoutY="29.0" prefHeight="25.0" prefWidth="316.0" />
+                                <PasswordField fx:id="password" layoutX="1.0" layoutY="34.0" prefHeight="25.0" prefWidth="316.0" />
                             </children>
                         </Pane>
                     </children>
                 </VBox>
-                <Button fx:id="loginButton" layoutX="460.0" layoutY="568.0" mnemonicParsing="false" onMouseClicked="#login" prefHeight="32.0" prefWidth="320.0" styleClass="button-login" stylesheets="@../../css/stylesheet.css" text="Login" />
+                <Button fx:id="loginButton" layoutX="440.0" layoutY="567.0" mnemonicParsing="false" onMouseClicked="#login" prefHeight="32.0" prefWidth="320.0" styleClass="button-login" stylesheets="@../../css/stylesheet.css" text="Login" />
                 <Text fx:id="loginError" layoutX="522.0" layoutY="502.0" strokeType="OUTSIDE" strokeWidth="0.0" textAlignment="CENTER" wrappingWidth="199.0" />
-            <Text fill="WHITE" layoutX="462.0" layoutY="276.0" strokeType="OUTSIDE" strokeWidth="0.0" text="To create a new account or organization, fill out the fields and click login" textAlignment="CENTER" wrappingWidth="314.8033561706543">
+            <Text fill="WHITE" layoutX="443.0" layoutY="271.0" strokeType="OUTSIDE" strokeWidth="0.0" text="To create a new account or organization, fill out the fields and click login" textAlignment="CENTER" wrappingWidth="314.8033561706543">
                <font>
                   <Font name="Segoe UI Historic" size="12.0" />
                </font>
