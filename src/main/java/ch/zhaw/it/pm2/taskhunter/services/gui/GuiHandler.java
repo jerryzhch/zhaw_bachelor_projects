@@ -787,7 +787,7 @@ public class GuiHandler {
             loop2:
             for (RoleModel roleModelOfUser : userModel.getRoles()) {
                 if (currentOrganizationKey.equals(roleModelOfUser.getOrganizationKey()) &&
-                        roleModelOfUser.roleNameProperty().equals(RoleTypes.PROJECT_MANAGER.getText())) {
+                        roleModelOfUser.getRoleName().equals(RoleTypes.PROJECT_MANAGER.getText())) {
                     userNames.add(userModel.getUsername());
                     break loop2;
                 }
