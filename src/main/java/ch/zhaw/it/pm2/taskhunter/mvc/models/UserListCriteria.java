@@ -11,20 +11,20 @@ import java.util.List;
  */
 public class UserListCriteria {
 
-    private final List<PrivilegeModel> privileges;
+    private final List<RoleModel> roles;
     private final List<BigDecimal> currentTasks;
     private final List<String> organizations;
     private final List<String> skills;
 
-    public UserListCriteria(List<PrivilegeModel> privileges, List<BigDecimal> currentTasks, List<String> organizations, List<String> skills) {
-        this.privileges = privileges;
+    public UserListCriteria(List<RoleModel> roles, List<BigDecimal> currentTasks, List<String> organizations, List<String> skills) {
+        this.roles = roles;
         this.currentTasks = currentTasks;
         this.organizations = organizations;
         this.skills = skills;
     }
 
-    public List<PrivilegeModel> getPrivileges() {
-        return privileges;
+    public List<RoleModel> getRoles() {
+        return roles;
     }
 
     public List<BigDecimal> getCurrentTasks() {
