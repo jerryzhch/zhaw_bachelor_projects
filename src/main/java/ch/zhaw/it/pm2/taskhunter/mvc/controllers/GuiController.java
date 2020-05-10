@@ -11,11 +11,14 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 
+import java.util.logging.Logger;
+
 
 public class GuiController {
 
     private UserModel userModel;
     private GuiHandler handler;
+    private static final Logger logger = Logger.getLogger(GuiController.class.getName());
 
     public void setHandler(final GuiHandler guiHandler) {
         handler = guiHandler;
@@ -41,6 +44,7 @@ public class GuiController {
 
     @FXML
     public void login() {
+        logger.info("User clicked on login.");
         final boolean canLogin = handler.login();
         if (canLogin) {
             loginError.setText("");
@@ -123,6 +127,7 @@ public class GuiController {
 
     @FXML
     public void showMain() {
+        logger.info("User clicked on TASKS.");
         mainPage.setVisible(true);
         leaderPage.setVisible(false);
         newTasksPage.setVisible(false);
@@ -135,6 +140,7 @@ public class GuiController {
 
     @FXML
     public void showLeader() {
+        logger.info("User clicked on LEADERBOARD.");
         mainPage.setVisible(false);
         leaderPage.setVisible(true);
         newTasksPage.setVisible(false);
@@ -147,6 +153,7 @@ public class GuiController {
 
     @FXML
     public void showNewTasks() {
+        logger.info("User clicked on CREATE TASKS.");
         mainPage.setVisible(false);
         leaderPage.setVisible(false);
         newTasksPage.setVisible(true);
@@ -160,6 +167,7 @@ public class GuiController {
 
     @FXML
     public void showNewUsers() {
+        logger.info("User clicked on CREATE USER.");
         mainPage.setVisible(false);
         leaderPage.setVisible(false);
         newTasksPage.setVisible(false);
@@ -172,6 +180,7 @@ public class GuiController {
 
     @FXML
     public void showProfile() {
+        logger.info("User clicked on PROFILE.");
         mainPage.setVisible(false);
         leaderPage.setVisible(false);
         newTasksPage.setVisible(false);
@@ -184,6 +193,7 @@ public class GuiController {
 
     @FXML
     public void showNewProject() {
+        logger.info("User clicked on CREATE PROJECT.");
         mainPage.setVisible(false);
         leaderPage.setVisible(false);
         newTasksPage.setVisible(false);
@@ -207,6 +217,7 @@ public class GuiController {
 
     @FXML
     public void clickedBack() {
+        logger.info("User clicked on BACK.");
         welcome.setVisible(true);
         main.setVisible(false);
         handler.clearLeaderboard();

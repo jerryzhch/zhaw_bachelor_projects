@@ -35,6 +35,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 public class GuiHandler {
 
@@ -52,6 +53,7 @@ public class GuiHandler {
     private Map<BigDecimal, TaskModel> mapOfAllTasks;
 
     public static GuiController controller;
+    private static final Logger logger = Logger.getLogger(GuiHandler.class.getName());
 
     public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, ProjectServiceHandlerSubject projectServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
         this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
@@ -150,6 +152,7 @@ public class GuiHandler {
      * If values entered are not volalit shows eeror message on GUI
      */
     public void makeTask() {
+        logger.info("User clicked on create task.");
         String title = controller.newTaskTitle.getText();
         String pointsString = controller.newTaskPoints.getText();
         String description = controller.newTaskDescription.getText();
@@ -299,6 +302,7 @@ public class GuiHandler {
                     new EventHandler<MouseEvent>() {
                         @Override
                         public void handle(MouseEvent e) {
+                            logger.info("User accepted task.");
                             moveToInProgress(newTask);
 //                            GenericApi taskApi = new GenericApi("res/tasks");
 //                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
@@ -317,7 +321,7 @@ public class GuiHandler {
                     new EventHandler<MouseEvent>() {
                         @Override
                         public void handle(MouseEvent e) {
-
+                            logger.info("User closed task.");
                             moveToDone(newTask);
 
 //                            GenericApi taskApi = new GenericApi("res/tasks");
@@ -344,6 +348,7 @@ public class GuiHandler {
                     new EventHandler<MouseEvent>() {
                         @Override
                         public void handle(MouseEvent e) {
+                            logger.info("User reopened task.");
 //                            moveToInProgress(newTask);
 //                            GenericApi taskApi = new GenericApi("res/tasks");
 //                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
@@ -398,6 +403,7 @@ public class GuiHandler {
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeProject() {
+        logger.info("User clicked on create project.");
         String name = controller.newProjectName.getText();
         String description = controller.newProjectDescription.getText();
         String manager = (String) controller.newProjectManager.getValue();
@@ -708,6 +714,7 @@ public class GuiHandler {
     }
 
     private UserModel createUser(String username, String password, String orgKey) {
+        logger.info("User clicked on create user.");
         BigDecimal newId = new BigDecimal(mapOfAllUsers.size() + 1);
 
         List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)), new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
