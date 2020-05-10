@@ -4,6 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -29,7 +30,7 @@ public class GuiController {
     public TextField username;
 
     @FXML
-    public TextField password;
+    public PasswordField password;
 
     @FXML
     private Button login_button;
