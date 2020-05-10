@@ -51,7 +51,7 @@ public class OrganizationServiceHandlerSubject implements Subject<String, Organi
      * {@inheritDoc}
      */
     @Override
-    public boolean notifyObservers(String id, OrganizationModel organizationModel) {
+    public boolean notifyObservers(String orgKey, OrganizationModel organizationModel) {
         boolean result = false;
         for (Observer<String, OrganizationModel> observer: listOfObservers) {
             result = observer.updateServiceHandler(orgKey, organizationModel);
