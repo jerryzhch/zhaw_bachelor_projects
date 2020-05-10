@@ -11,7 +11,6 @@ import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -592,7 +591,10 @@ public class GuiHandler {
         newPrivilegeList.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
         newOrganizationList.add(currentOrganization);
 
-        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList));
+        List<String> newSkillsList = new ArrayList<>();
+        newSkillsList.add("Pick cotton");
+
+        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList, newSkillsList));
 
         UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
 
