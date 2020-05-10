@@ -10,6 +10,8 @@ import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -67,14 +69,20 @@ public class GuiHandler {
         String username = controller.username.getText();
         String password = controller.password.getText();
 
+
         //TODO: Make login
         if (checkLogin(orgKey, username, password)) {
             controller.initializeModel(currentUserModel);
+            controller.newUserRole.setItems(FXCollections.observableArrayList("ADMIN","PROJECT_MANAGER","MEMBER"));
 
-            if (!currentUserModel.getPrivileges().get(0).privilegeNameProperty().getValue().equals("ADMIN")){
+            if (currentUserModel.getPrivileges().get(0).privilegeNameProperty().getValue().equals("Member")){
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(false);
                 controller.newProjectButton.setVisible(false);
+            }else{
+                controller.newUsersButton.setVisible(true);
+                controller.newTasksButton.setVisible(true);
+                controller.newProjectButton.setVisible(true);
             }
 
             List<UserModel> allUsers = new ArrayList(getAllUsers().values());
@@ -296,7 +304,7 @@ public class GuiHandler {
      */
     public void makeUser() {
         String name = controller.newUserName.getText();
-        String role = controller.newUserRole.getText();
+        String role = (String) controller.newUserRole.getValue();
         String skills = controller.newUserSkills.getText();
         String password = controller.newUserPassword.getText();
 

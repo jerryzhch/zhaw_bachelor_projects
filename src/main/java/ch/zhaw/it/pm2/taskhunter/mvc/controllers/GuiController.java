@@ -4,6 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
@@ -240,7 +241,7 @@ public class GuiController {
     public TextField newUserName;
 
     @FXML
-    public TextField newUserRole;
+    public ComboBox newUserRole;
 
     @FXML
     public TextField newUserSkills;
