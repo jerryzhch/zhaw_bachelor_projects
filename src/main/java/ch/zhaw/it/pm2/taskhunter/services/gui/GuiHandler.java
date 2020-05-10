@@ -11,6 +11,7 @@ import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import javafx.event.EventHandler;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
@@ -282,6 +283,15 @@ public class GuiHandler {
     }
 
     /**
+     * removes all task elements
+    */
+    public void clearTasks(){
+        controller.toDoBox.getChildren().clear();
+        controller.inProgressBox.getChildren().clear();
+        controller.doneBox.getChildren().clear();
+    }
+
+    /**
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeUser() {
@@ -380,6 +390,14 @@ public class GuiHandler {
 
         controller.leaderboard.getChildren().add(user);
 
+    }
+
+    /**
+     * removes all leaderbord elements
+    */
+    public void clearLeaderboard(){
+        List<Node> children = controller.leaderboard.getChildren();
+        controller.leaderboard.getChildren().remove(1, children.size());
     }
 
     private boolean checkLogin(String orgKey, String username, String password) {

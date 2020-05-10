@@ -206,6 +206,8 @@ public class GuiController {
     public void clickedBack() {
         welcome.setVisible(true);
         main.setVisible(false);
+        handler.clearLeaderboard();
+        handler.clearTasks();
     }
 
     @FXML
