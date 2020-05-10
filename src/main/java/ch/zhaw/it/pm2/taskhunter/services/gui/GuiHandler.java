@@ -70,6 +70,12 @@ public class GuiHandler {
         if (checkLogin(orgKey, username, password)) {
             controller.initializeModel(currentUserModel);
 
+            if (!currentUserModel.getPrivileges().get(0).privilegeNameProperty().getValue().equals("ADMIN")){
+                controller.newUsersButton.setVisible(false);
+                controller.newTasksButton.setVisible(false);
+                controller.newProjectButton.setVisible(false);
+            }
+
             List<UserModel> allUsers = new ArrayList(getAllUsers().values());
             List<UserModel> userList = LeaderboardHandler.sortUserList(allUsers);
 
