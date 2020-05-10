@@ -9,9 +9,10 @@ import com.google.gson.Gson;
 import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.Map;
 
-public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectModel>, Observer<String, ProjectModel> {
+public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectModel>, Observer<BigDecimal, ProjectModel> {
 
     private final ApiInterface api;
     private final ProjectServiceHandlerSubject projectServiceHandlerSubject;
@@ -33,7 +34,7 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
      */
     @Override
     public ProjectModel get(BigDecimal id) {
-        return null;
+        return gson.fromJson(api.get(id), ProjectModel.class);
     }
 
     /**
@@ -43,7 +44,12 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
      */
     @Override
     public Map<BigDecimal, ProjectModel> get() {
-        return null;
+        Map<BigDecimal, String> projectsJson = api.get();
+        Map<BigDecimal, ProjectModel> projects = new HashMap<>();
+        projectsJson.forEach((projectId, project) -> {
+            projects.put(projectId, gson.fromJson(project, ProjectModel.class));
+        });
+        return projects;
     }
 
     /**
@@ -54,7 +60,7 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
      */
     @Override
     public boolean post(ProjectModel newRec) {
-        return false;
+        return api.post(gson.toJson(newRec));
     }
 
     /**
@@ -65,7 +71,7 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
      */
     @Override
     public boolean delete(BigDecimal id) {
-        return false;
+        return api.delete(id);
     }
 
     /**
@@ -76,15 +82,18 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
      */
     @Override
     public boolean put(ProjectModel record) {
-        return false;
+        return api.put(record.getProjectId(), gson.toJson(record));
     }
 
     /**
      * Triggers creation or update of an given model object
      */
     @Override
-    public Map<String, ProjectModel> updateServiceHandler() {
-        return null;
+    public Map<BigDecimal, ProjectModel> updateServiceHandler() {
+        Map<BigDecimal, ProjectModel> projects = null;
+        projects = get();
+
+        return projects;
     }
 
     /**
@@ -93,18 +102,30 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
      * @param id is a id
      */
     @Override
-    public ProjectModel updateServiceHandler(String id) {
-        return null;
+    public ProjectModel updateServiceHandler(BigDecimal id) {
+        ProjectModel project = null;
+        if (id != null) {
+            project = get(id);
+        }
+
+        return project;
     }
 
     /**
      * Triggers creation or update of an given model object
      *
      * @param id
-     * @param model is a {@link T} instance
+     * @param model is a {@link ProjectModel} instance
      */
     @Override
-    public boolean updateServiceHandler(String id, ProjectModel model) {
-        return false;
+    public boolean updateServiceHandler(BigDecimal id, ProjectModel model) {
+        boolean result = false;
+        if (id != null && model != null) {
+            result = put(model);
+        } else if (id == null && model != null) {
+            result = post(model);
+        }
+
+        return result;
     }
 }
