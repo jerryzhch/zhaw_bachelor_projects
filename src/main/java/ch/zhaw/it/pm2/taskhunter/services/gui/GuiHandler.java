@@ -91,7 +91,11 @@ public class GuiHandler {
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(false);
                 controller.newProjectButton.setVisible(false);
-            } else {
+            } else if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("PROJECT_MANAGER")){
+                controller.newUsersButton.setVisible(false);
+                controller.newTasksButton.setVisible(true);
+                controller.newProjectButton.setVisible(false);
+            }else{
                 controller.newUsersButton.setVisible(true);
                 controller.newTasksButton.setVisible(true);
                 controller.newProjectButton.setVisible(true);
