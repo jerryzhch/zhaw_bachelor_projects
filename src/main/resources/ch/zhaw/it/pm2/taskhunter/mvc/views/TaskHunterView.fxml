@@ -485,11 +485,11 @@
                                                                 <Font name="Segoe UI Historic" size="16.0" />
                                                             </font>
                                                         </Text>
-                                                        <TextField fx:id="newUserPassword">
+                                                        <PasswordField fx:id="newUserPassword">
                                                             <VBox.margin>
                                                                 <Insets bottom="7.0" left="5.0" right="5.0" top="1.0" />
                                                             </VBox.margin>
-                                                        </TextField>
+                                                        </PasswordField>
                                                     </children>
                                                 </VBox>
                                             </children>

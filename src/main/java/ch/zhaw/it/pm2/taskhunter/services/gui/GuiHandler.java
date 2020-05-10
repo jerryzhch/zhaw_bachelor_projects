@@ -118,6 +118,8 @@ public class GuiHandler {
             }
             resetLoginFields();
 
+            //List<String> skills = userModel.
+
             return true;
         }
         return false;
@@ -347,6 +349,7 @@ public class GuiHandler {
 
         if (validateUserCreationEntries()) {
             createUser(username, password, currentOrganizationKey);
+            showUserOnLeaderboard(username, userRole, "0");
         }
     }
 

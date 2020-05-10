@@ -249,7 +249,7 @@ public class GuiController {
     public TextField newUserSkills;
 
     @FXML
-    public TextField newUserPassword;
+    public PasswordField newUserPassword;
 
     @FXML
     private Button createUser;
