@@ -76,7 +76,8 @@ public class GuiHandler {
                 controller.newProjectButton.setVisible(false);
             }
 
-            List<UserModel> allUsers = new ArrayList(getAllUsers().values());
+
+            List<UserModel> allUsers = new ArrayList(getAllUsersFromOneOrganization());
             List<UserModel> userList = LeaderboardHandler.sortUserList(allUsers);
 
             for (UserModel user : userList){
@@ -529,6 +530,18 @@ public class GuiHandler {
 
     private Map<BigDecimal, UserModel> getAllUsers() {
         return userServiceHandlerSubject.checkUser();
+    }
+
+    private List<UserModel> getAllUsersFromOneOrganization() {
+        List<UserModel> usersInSameOrgList = new ArrayList<>();
+        for (UserModel userModel : getAllUsers().values()) {
+            for (String org : userModel.getOrganizations()){
+                if (org.equals(currentOrganization)) {
+                    usersInSameOrgList.add(userModel);
+                }
+            }
+        }
+        return usersInSameOrgList;
     }
 
     private Map<BigDecimal, TaskModel> getAllTask() {
