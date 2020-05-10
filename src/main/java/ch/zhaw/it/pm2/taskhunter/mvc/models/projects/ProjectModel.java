@@ -8,7 +8,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**
@@ -20,17 +19,15 @@ public class ProjectModel {
     private final SimpleStringProperty projectName;
     private final SimpleStringProperty projectDescription;
     private final SimpleStringProperty projectOrganisationKey;
-    private final SimpleStringProperty nameOfprojectManager;
-    private final SimpleObjectProperty<Date> projectTimeCreation;
+    private final SimpleStringProperty nameOfProjectManager;
     private final SimpleObjectProperty<BigDecimal> projectId;
     private final SimpleListProperty<TaskModel> projectTaskList;
 
-    public ProjectModel(String projectName, String projectDescription, String projectOrganisationKey, String nameOfprojectManager, Date projectTimeCreation, BigDecimal projectId, List<TaskModel> projectTaskList) {
+    public ProjectModel(String projectName, String projectDescription, String projectOrganisationKey, String nameOfprojectManager, BigDecimal projectId, List<TaskModel> projectTaskList) {
         this.projectName = new SimpleStringProperty(projectName);
         this.projectDescription = new SimpleStringProperty(projectDescription);
         this.projectOrganisationKey = new SimpleStringProperty(projectOrganisationKey);
-        this.nameOfprojectManager = new SimpleStringProperty(nameOfprojectManager);
-        this.projectTimeCreation = new SimpleObjectProperty<>(projectTimeCreation);
+        this.nameOfProjectManager = new SimpleStringProperty(nameOfprojectManager);
         this.projectId = new SimpleObjectProperty<>(projectId);
         this.projectTaskList = new SimpleListProperty<>(FXCollections.observableArrayList(projectTaskList));
     }
@@ -49,15 +46,11 @@ public class ProjectModel {
     }
 
     public String getProjectManager() {
-        return nameOfprojectManager.get();
+        return nameOfProjectManager.get();
     }
 
     public BigDecimal getProjectId() {
         return projectId.get();
-    }
-
-    public Date getProjectTimeCreation() {
-        return projectTimeCreation.get();
     }
 
     public ObservableList<TaskModel> getProjectTaskList() {
@@ -79,11 +72,7 @@ public class ProjectModel {
     }
 
     public SimpleStringProperty projectManagerProperty() {
-        return nameOfprojectManager;
-    }
-
-    public SimpleObjectProperty<Date> projectTimeCreationProperty() {
-        return projectTimeCreation;
+        return nameOfProjectManager;
     }
 
     public SimpleObjectProperty<BigDecimal> projectIdProperty() {
@@ -109,11 +98,7 @@ public class ProjectModel {
     }
 
     public void setProjectManager(String projectManager) {
-        this.nameOfprojectManager.set(projectManager);
-    }
-
-    public void setProjectTimeCreation(Date projectTimeCreation) {
-        this.projectTimeCreation.set(projectTimeCreation);
+        this.nameOfProjectManager.set(projectManager);
     }
 
     public void setProjectId(BigDecimal projectId) {

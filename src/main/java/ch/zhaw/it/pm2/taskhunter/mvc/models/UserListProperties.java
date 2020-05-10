@@ -13,21 +13,23 @@ import java.util.List;
  */
 public class UserListProperties {
 
-    private final SimpleListProperty<PrivilegeModel> privileges;
+    private final SimpleListProperty<RoleModel> roles;
     private final SimpleListProperty<BigDecimal> currentTasks;
     private final SimpleListProperty<String> organizations;
+    private final SimpleListProperty<String> skills;
 
     public UserListProperties(UserListCriteria userListCriteria) {
-        this.privileges = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getPrivileges()));
+        this.roles = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getRoles()));
         this.currentTasks = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getCurrentTasks()));
         this.organizations = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getOrganizations()));
+        this.skills = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getSkills()));
     }
 
     /*
      * The getter methods.
      * */
-    public ObservableList<PrivilegeModel> getPrivileges() {
-        return privileges.get();
+    public ObservableList<RoleModel> getRoles() {
+        return roles.get();
     }
 
     public ObservableList<BigDecimal> getCurrentTasks() {
@@ -38,11 +40,13 @@ public class UserListProperties {
         return organizations.get();
     }
 
+    public ObservableList<String> getSkills() { return skills.get(); }
+
     /*
      * The properties.
      * */
-    public SimpleListProperty<PrivilegeModel> privilegesProperty() {
-        return privileges;
+    public SimpleListProperty<RoleModel> rolesProperty() {
+        return roles;
     }
 
     public SimpleListProperty<BigDecimal> currentTasksProperty() {
@@ -53,15 +57,17 @@ public class UserListProperties {
         return organizations;
     }
 
+    public SimpleListProperty<String> skillsProperty() { return skills; }
+
     /*
      * The setter methods.
      * */
-    public void setPrivileges(ObservableList<PrivilegeModel> privileges) {
-        this.privileges.set(privileges);
+    public void setRoles(ObservableList<RoleModel> roles) {
+        this.roles.set(roles);
     }
 
-    public void setPrivilegesList(List<PrivilegeModel> privilegesList) {
-        this.privileges.set(new SimpleListProperty<>(FXCollections.observableArrayList(privilegesList)));
+    public void setRolesList(List<RoleModel> rolesList) {
+        this.roles.set(new SimpleListProperty<>(FXCollections.observableArrayList(rolesList)));
     }
 
     public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {
