@@ -12,6 +12,7 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectPrope
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
@@ -44,6 +45,7 @@ public class GuiHandler {
 
     private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
     private final UserServiceHandlerSubject userServiceHandlerSubject;
+    private final ProjectServiceHandlerSubject projectServiceHandlerSubject;
     private final TaskServiceHandlerSubject taskServiceHandlerSubject;
     private Map<BigDecimal, UserModel> mapOfAllUsers;
     private Map<String, OrganizationModel> mapOfAllOrgs;
@@ -51,9 +53,10 @@ public class GuiHandler {
 
     public static GuiController controller;
 
-    public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
+    public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, ProjectServiceHandlerSubject projectServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
         this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
         this.userServiceHandlerSubject = userServiceHandlerSubject;
+        this.projectServiceHandlerSubject = projectServiceHandlerSubject;
         this.taskServiceHandlerSubject = taskServiceHandlerSubject;
         this.mapOfAllUsers = userServiceHandlerSubject.checkUser();
         this.mapOfAllOrgs = organizationServiceHandlerSubject.checkOrganization();
