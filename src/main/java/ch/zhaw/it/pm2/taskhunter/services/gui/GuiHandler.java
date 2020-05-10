@@ -61,12 +61,12 @@ public class GuiHandler {
      * @return whether the log-in worked, if not returns error message
      */
     public boolean login() {
-        String org_key = controller.org_key.getText();
+        String orgKey = controller.orgKey.getText();
         String username = controller.username.getText();
         String password = controller.password.getText();
 
         //TODO: Make login
-        if (checkLogin(org_key, username, password)) {
+        if (checkLogin(orgKey, username, password)) {
             controller.initializeModel(currentUserModel);
                 /*
                 
@@ -100,11 +100,11 @@ public class GuiHandler {
      * If values entered are not volalit shows eeror message on GUI
      */
     public void makeTask() {
-        String title = controller.new_task_title.getText();
-        String pointsString = controller.new_task_points.getText();
-        String description = controller.new_task_description.getText();
-        String project = controller.new_task_project.getText();
-        String skills = controller.new_task_skills.getText();
+        String title = controller.newTaskTitle.getText();
+        String pointsString = controller.newTaskPoints.getText();
+        String description = controller.newTaskDescription.getText();
+        String project = controller.newTaskProject.getText();
+        String skills = controller.newTaskSkills.getText();
 
         String verify = verifyInputs(title, pointsString, description, skills);
 
@@ -132,10 +132,10 @@ public class GuiHandler {
 
            showTask("", title, points, description, project, "TODO");
 
-            controller.create_task_error.setText("Successfully Created Task");
+            controller.createTaskError.setText("Successfully Created Task");
 
         } else {
-            controller.create_task_error.setText(verify);
+            controller.createTaskError.setText(verify);
         }
 
     }
@@ -199,10 +199,10 @@ public class GuiHandler {
         projectName.setLayoutY(25);
 
         descriptionTitle.setLayoutX(6);
-        descriptionTitle.setLayoutY(32);
+        descriptionTitle.setLayoutY(40);
 
         descriptionBody.setLayoutX(6);
-        descriptionBody.setLayoutY(43);
+        descriptionBody.setLayoutY(51);
 
         accept.setLayoutX(100);
         accept.setLayoutY(70);
@@ -220,7 +220,7 @@ public class GuiHandler {
 //                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
 //                            taskModel.setTaskOccupied(true);
 //                            taskModel.setTaskOccupiedBy(userModel.getUsername());
-//                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
+//                            taskModel.setTaskCategory(TaskTypes.INPROGRESS);
 //                            taskServiceHandler.put(taskModel);
                         }
                     }
@@ -263,7 +263,7 @@ public class GuiHandler {
 //                            GenericApi taskApi = new GenericApi("res/tasks");
 //                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
 //                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-//                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
+//                            taskModel.setTaskCategory(TaskTypes.INPROGRESS);
 //                            taskServiceHandler.put(taskModel);
                         }
 
@@ -278,17 +278,17 @@ public class GuiHandler {
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeUser() {
-        String name = controller.new_user_name.getText();
-        String role = controller.new_user_role.getText();
-        String skills = controller.new_user_skills.getText();
-        String password = controller.new_user_password.getText();
+        String name = controller.newUserName.getText();
+        String role = controller.newUserRole.getText();
+        String skills = controller.newUserSkills.getText();
+        String password = controller.newUserPassword.getText();
 
         if (name == null || name.length() < 4) {
-            controller.create_user_error.setText("Minimum 4 characters is required for Username");
+            controller.createUserError.setText("Minimum 4 characters is required for Username");
             return;
         }
         if (password == null || password.length() < 8) {
-            controller.create_user_error.setText("Minimum 8 characters is required for Password");
+            controller.createUserError.setText("Minimum 8 characters is required for Password");
             return;
         }
 
@@ -300,13 +300,13 @@ public class GuiHandler {
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeProject() {
-        String name = controller.new_project_name.getText();
-        String description = controller.new_project_description.getText();
+        String name = controller.newProjectName.getText();
+        String description = controller.newProjectDescription.getText();
 
         //TODO: create project model
         UserModel newProjectModel = null;
 
-        controller.create_project_error.setText("Succesfully Created Project");
+        controller.createProjectError.setText("Succesfully Created Project");
     }
 
     /**
@@ -314,7 +314,7 @@ public class GuiHandler {
      */
     public void showUserSkill(String skillName) {
         Text skill = new Text();
-        controller.profile_skills.getChildren().add(skill);
+        controller.profileSkills.getChildren().add(skill);
         skill.getStyleClass().add("large-text-tasks");
         skill.setText(skillName);
     }
@@ -324,7 +324,7 @@ public class GuiHandler {
      * Currently only poitns are supported
      */
     public void showUserWallet(int points) {
-        controller.profile_points.setText("" + points);
+        controller.profilePoints.setText("" + points);
 
     }
 
@@ -375,68 +375,68 @@ public class GuiHandler {
 
     }
 
-    private boolean checkLogin(String org_key, String username, String password) {
-        if (validateLoginEntries(org_key, username, password)) {
+    private boolean checkLogin(String orgKey, String username, String password) {
+        if (validateLoginEntries(orgKey, username, password)) {
             String passwordHash = PasswordEncryption.encryptPassword(password);
             if (mapOfAllOrgs.size() == 0) {
                 // create new org and user
-                createOrganizationAndStore(org_key);
-                setCurrentUserModel(createUser(username, password, org_key));
+                createOrganizationAndStore(orgKey);
+                setCurrentUserModel(createUser(username, password, orgKey));
 
                 return true;
             }
-            if (checkIfOrgExist(mapOfAllOrgs, org_key)) {
-                this.currentOrganization = org_key;
+            if (checkIfOrgExist(mapOfAllOrgs, orgKey)) {
+                this.currentOrganization = orgKey;
                 if (checkIfUserExists(username)) {
-                    if (checkIfUserBelongsToOrg(org_key, username)) {
+                    if (checkIfUserBelongsToOrg(orgKey, username)) {
                         if (passwordHash.equals(getUserModelFromUsername(username).getPasswordHash())) {
                             setCurrentUserModel(getUserModelFromUsername(username));
                             this.currentUser = username;
                             return true;
                         }
-                        controller.login_error.setText("Wrong Password");
+                        controller.loginError.setText("Wrong Password");
                         return false;
                     }
-                    controller.login_error.setText("This user doesn't belong to this organization");
+                    controller.loginError.setText("This user doesn't belong to this organization");
                     return false; // user doesn't belong in this org
                 }
                 // there is already an admin in this org, no login allowed
-                controller.login_error.setText("This user hasn't been created and  doesn't belong to this organization");
+                controller.loginError.setText("This user hasn't been created and  doesn't belong to this organization");
                 return false;
             } else if (checkIfUserExistsInGeneral(username)) {
                 // create org
-                createOrganizationAndStore(org_key);
+                createOrganizationAndStore(orgKey);
 
                 // set user as admin in new org
-                setUserRole(org_key, username);
+                setUserRole(orgKey, username);
                 setCurrentUserModel(getUserModelFromUsername(username));
                 return true;
             } else {
                 // create user and org
-                createOrganizationAndStore(org_key);
-                setCurrentUserModel(createUser(username, password, org_key));
+                createOrganizationAndStore(orgKey);
+                setCurrentUserModel(createUser(username, password, orgKey));
                 return true;
             }
         }
         return false;
     }
 
-    private boolean validateLoginEntries(String org_key, String username, String password) {
+    private boolean validateLoginEntries(String orgKey, String username, String password) {
         if (username.length() < 4) {
             // username to small
             controller.username.setText("");
-            controller.login_error.setText("Username too small");
+            controller.loginError.setText("Username too small");
             return false;
         }
         if (password.length() < 8) {
             // password to small
             controller.password.setText("");
-            controller.login_error.setText("Password too small");
+            controller.loginError.setText("Password too small");
             return false;
         }
-        if (org_key.length() < 4) {
-            controller.org_key.setText("");
-            controller.login_error.setText("Organization name too small");
+        if (orgKey.length() < 4) {
+            controller.orgKey.setText("");
+            controller.loginError.setText("Organization name too small");
             return false;
         }
         return true;
@@ -454,13 +454,13 @@ public class GuiHandler {
         return false;
     }
 
-    private boolean checkIfOrgExist(Map<String, OrganizationModel> orgMap, String org_key) {
+    private boolean checkIfOrgExist(Map<String, OrganizationModel> orgMap, String orgKey) {
         for (OrganizationModel org : orgMap.values()) {
-            if (org_key.equals(org.getOrganizationKey())) {
+            if (orgKey.equals(org.getOrganizationKey())) {
                 return true;
             }
         }
-        controller.login_error.setText("Organization key doesn't exist. Creating Organization and making the provided " +
+        controller.loginError.setText("Organization key doesn't exist. Creating Organization and making the provided " +
                 "user credentials as admin");
         return false;
     }
@@ -476,19 +476,19 @@ public class GuiHandler {
         return false;
     }
 
-    private boolean checkIfUserBelongsToOrg(String org_key, String username) {
+    private boolean checkIfUserBelongsToOrg(String orgKey, String username) {
         if (mapOfAllUsers.values().size() != 0) {
             for (UserModel user : mapOfAllUsers.values()) {
                 if (user.getUsername().equals(username)) {
                     for (String belongingOrg : user.getOrganizations()) {
-                        if (belongingOrg.equals(org_key)) {
+                        if (belongingOrg.equals(orgKey)) {
                             return true;
                         }
                     }
                 }
             }
         }
-        controller.login_error.setText("User doesn't belong to organisation " + org_key);
+        controller.loginError.setText("User doesn't belong to organisation " + orgKey);
         return false;
     }
 
@@ -502,11 +502,11 @@ public class GuiHandler {
         return userFound;
     }
 
-    private void setUserRole(String org_key, String username) {
+    private void setUserRole(String orgKey, String username) {
         for (UserModel user : mapOfAllUsers.values()) {
             if (user.getUsername().equals(username)) {
                 List<PrivilegeModel> currentUserPrivileges = user.getPrivileges();
-                currentUserPrivileges.add(new PrivilegeModel(org_key, RoleTypes.ADMIN.getText()));
+                currentUserPrivileges.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
                 user.setPrivilegesList(currentUserPrivileges);
                 // TODO: UserModel update in JSON, when existing creates new Org
             }
@@ -532,7 +532,7 @@ public class GuiHandler {
         return organizationServiceHandlerSubject.checkOrganization();
     }
 
-    private UserModel createUser(String username, String password, String org_key) {
+    private UserModel createUser(String username, String password, String orgKey) {
         BigDecimal newId = new BigDecimal(mapOfAllUsers.size() + 1);
         List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)),
                 new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
@@ -543,7 +543,7 @@ public class GuiHandler {
                 new AddressModel(newId, "", "", "", "", ""));
         List<String> newOrganizationList = new ArrayList<>();
         List<PrivilegeModel> newPrivilegeList = new ArrayList<>();
-        newPrivilegeList.add(new PrivilegeModel(org_key, RoleTypes.ADMIN.getText()));
+        newPrivilegeList.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
         newOrganizationList.add(currentOrganization);
 
         UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList));
@@ -551,25 +551,25 @@ public class GuiHandler {
         UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
 
         if (userServiceHandlerSubject.createUser(newUserModel)) {
-            controller.create_user_error.setText("Successfully Created User");
+            controller.createUserError.setText("Successfully Created User");
         } else {
-            controller.create_user_error.setText("Could not create user");
+            controller.createUserError.setText("Could not create user");
         }
         updateAllMaps(); // necessary since res folder changes dynamically
         return newUserModel;
     }
 
-    private void createOrganizationAndStore(String org_key) {
+    private void createOrganizationAndStore(String orgKey) {
         BigDecimal newId = new BigDecimal(mapOfAllOrgs.size() + 1);
         AddressModel address = new AddressModel(newId, "", "", "", "", "");
 
-        OrganizationModel newOrganizationModel = new OrganizationModel(newId, org_key, "", address, new ArrayList<>());
-        this.currentOrganization = org_key;
+        OrganizationModel newOrganizationModel = new OrganizationModel(newId, orgKey, "", address, new ArrayList<>());
+        this.currentOrganization = orgKey;
 
         if (organizationServiceHandlerSubject.createOrganization(newOrganizationModel)) {
-            controller.create_user_error.setText("Successfully Organization");
+            controller.createUserError.setText("Successfully Organization");
         } else {
-            controller.create_user_error.setText("Could not create Organization");
+            controller.createUserError.setText("Could not create Organization");
         }
         updateAllMaps();
     }
