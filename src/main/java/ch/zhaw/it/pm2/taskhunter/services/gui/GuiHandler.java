@@ -390,8 +390,6 @@ public class GuiHandler {
         controller.newProjectManager.getItems().removeAll(0,controller.newProjectManager.getItems().size());
 
         List<String> nameList = listOfAllProjectManagersWithinOrg();
-        System.out.println(nameList.size());
-        System.out.println(nameList.get(0));
         
         controller.newProjectManager.setItems(FXCollections.observableArrayList(nameList));
     }
