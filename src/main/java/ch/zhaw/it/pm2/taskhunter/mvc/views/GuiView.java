@@ -4,10 +4,12 @@ import ch.zhaw.it.pm2.taskhunter.App;
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import ch.zhaw.it.pm2.taskhunter.services.organisations.OrganisationServiceHandler;
+import ch.zhaw.it.pm2.taskhunter.services.project.ProjectServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.services.tasks.TaskServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.services.users.UserServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
@@ -21,8 +23,10 @@ public class GuiView extends Application {
 
     private FileIO fileIo = new FileIO();
 
+    //TODO: Are this datafields all final?
     private OrganizationServiceHandlerSubject organizationServiceHandlerSubject = new OrganizationServiceHandlerSubject();
     private UserServiceHandlerSubject userServiceHandlerSubject = new UserServiceHandlerSubject();
+    private ProjectServiceHandlerSubject projectServiceHandlerSubject = new ProjectServiceHandlerSubject();
     private TaskServiceHandlerSubject taskServiceHandlerSubject = new TaskServiceHandlerSubject();
 
     private GenericApi userApi = new GenericApi(fileIo, "res/users");
@@ -32,9 +36,10 @@ public class GuiView extends Application {
 
     private OrganisationServiceHandler organisationServiceHandler = new OrganisationServiceHandler(organizationApi, organizationServiceHandlerSubject);
     private UserServiceHandler userServiceHandler = new UserServiceHandler(userApi, userServiceHandlerSubject);
+    private ProjectServiceHandler projectServiceHandler = new ProjectServiceHandler(projectApi, projectServiceHandlerSubject);
     private TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi, taskServiceHandlerSubject);
 
-    private GuiHandler guiHandler = new GuiHandler(organizationServiceHandlerSubject, userServiceHandlerSubject, taskServiceHandlerSubject);
+    private GuiHandler guiHandler = new GuiHandler(organizationServiceHandlerSubject, userServiceHandlerSubject, projectServiceHandlerSubject, taskServiceHandlerSubject);
 
     public static void run(String[] args) {
         launch(args);

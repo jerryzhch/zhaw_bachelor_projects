@@ -14,7 +14,8 @@ import java.util.Map;
 
 /**
  * ProjectServiceHandler handling the API calls for ProjectModel
- * @author: Tirabassi, Luca (tirabluc)
+ *
+ * @author Luca Tirabassi (tirabluc)
  */
 public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectModel>, Observer<BigDecimal, ProjectModel> {
 
@@ -27,7 +28,46 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
         this.projectServiceHandlerSubject = projectServiceHandlerSubject;
         this.gson = FxGson.create();
 
-        projectServiceHandlerSubject.registerObserver(this);
+        this.projectServiceHandlerSubject.registerObserver(this);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Map<BigDecimal, ProjectModel> updateServiceHandler() {
+        Map<BigDecimal, ProjectModel> projects = null;
+        projects = get();
+
+        return projects;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public ProjectModel updateServiceHandler(BigDecimal id) {
+        ProjectModel project = null;
+        if (id != null) {
+            project = get(id);
+        }
+
+        return project;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean updateServiceHandler(BigDecimal id, ProjectModel model) {
+        boolean result = false;
+        if (id != null && model != null) {
+            result = put(model);
+        } else if (id == null && model != null) {
+            result = post(model);
+        }
+
+        return result;
     }
 
     /**
@@ -87,49 +127,5 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
     @Override
     public boolean put(ProjectModel record) {
         return api.put(record.getProjectId(), gson.toJson(record));
-    }
-
-    /**
-     * Triggers creation or update of an given model object
-     */
-    @Override
-    public Map<BigDecimal, ProjectModel> updateServiceHandler() {
-        Map<BigDecimal, ProjectModel> projects = null;
-        projects = get();
-
-        return projects;
-    }
-
-    /**
-     * Triggers creation or update of an given model object
-     *
-     * @param id is a id
-     */
-    @Override
-    public ProjectModel updateServiceHandler(BigDecimal id) {
-        ProjectModel project = null;
-        if (id != null) {
-            project = get(id);
-        }
-
-        return project;
-    }
-
-    /**
-     * Triggers creation or update of an given model object
-     *
-     * @param id
-     * @param model is a {@link ProjectModel} instance
-     */
-    @Override
-    public boolean updateServiceHandler(BigDecimal id, ProjectModel model) {
-        boolean result = false;
-        if (id != null && model != null) {
-            result = put(model);
-        } else if (id == null && model != null) {
-            result = post(model);
-        }
-
-        return result;
     }
 }
