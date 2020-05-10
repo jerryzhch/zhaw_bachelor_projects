@@ -9,6 +9,7 @@ import java.util.List;
 
 /**
  * UserListProperties class to bundle all the SimpleListProperty types from the user.
+ *
  * @author: Tirabassi, Luca (tirabluc)
  */
 public class UserListProperties {
@@ -40,7 +41,9 @@ public class UserListProperties {
         return organizations.get();
     }
 
-    public ObservableList<String> getSkills() { return skills.get(); }
+    public ObservableList<String> getSkills() {
+        return skills.get();
+    }
 
     /*
      * The properties.
@@ -57,17 +60,19 @@ public class UserListProperties {
         return organizations;
     }
 
-    public SimpleListProperty<String> skillsProperty() { return skills; }
+    public SimpleListProperty<String> skillsProperty() {
+        return skills;
+    }
 
     /*
      * The setter methods.
      * */
-    public void setRoles(ObservableList<RoleModel> roles) {
-        this.roles.set(roles);
+    public void setRolesList(List<RoleModel> roles) {
+        this.roles.set(FXCollections.observableArrayList(roles));
     }
 
-    public void setRolesList(List<RoleModel> rolesList) {
-        this.roles.set(new SimpleListProperty<>(FXCollections.observableArrayList(rolesList)));
+    public void setSkills(List<String> skills) {
+        this.skills.set((FXCollections.observableArrayList(skills)));
     }
 
     public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {
