@@ -13,27 +13,23 @@ public class UserObjectProperties {
     private final SimpleObjectProperty<BigDecimal> userId;
     private final SimpleObjectProperty<BigDecimal> experiencePoints;
     private final SimpleObjectProperty<WalletModel> wallet;
-    private final SimpleObjectProperty<AddressModel> address;
 
-    public UserObjectProperties(SimpleObjectProperty<BigDecimal> userId, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleObjectProperty<WalletModel> wallet, SimpleObjectProperty<AddressModel> address) {
+    public UserObjectProperties(SimpleObjectProperty<BigDecimal> userId, SimpleObjectProperty<BigDecimal> experiencePoints, SimpleObjectProperty<WalletModel> wallet) {
         this.userId = userId;
         this.experiencePoints = experiencePoints;
         this.wallet = wallet;
-        this.address = address;
     }
 
     public UserObjectProperties(BigDecimal userId, BigDecimal experiencePoints, WalletModel wallet, AddressModel address){
         this.userId = new SimpleObjectProperty<>(userId);
         this.experiencePoints = new SimpleObjectProperty<>(experiencePoints);
         this.wallet = new SimpleObjectProperty<>(wallet);
-        this.address = new SimpleObjectProperty<>(address);
     }
 
     public UserObjectProperties(UserObjectCriteria userObjectCriteria){
         this.userId = new SimpleObjectProperty<>(userObjectCriteria.getUserId());
         this.experiencePoints = new SimpleObjectProperty<>(userObjectCriteria.getExperiencePoints());
         this.wallet = new SimpleObjectProperty<>(userObjectCriteria.getWallet());
-        this.address = new SimpleObjectProperty<>(userObjectCriteria.getAddress());
     }
 
     /*
@@ -52,10 +48,6 @@ public class UserObjectProperties {
         return wallet.get();
     }
 
-    public AddressModel getAddress() {
-        return address.get();
-    }
-
     /*
     * The properties.
     * */
@@ -65,10 +57,6 @@ public class UserObjectProperties {
 
     public SimpleObjectProperty<WalletModel> walletProperty() {
         return wallet;
-    }
-
-    public SimpleObjectProperty<AddressModel> addressProperty() {
-        return address;
     }
 
     public SimpleObjectProperty<BigDecimal> userIdProperty() {
@@ -88,10 +76,6 @@ public class UserObjectProperties {
 
     public void setWallet(WalletModel wallet) {
         this.wallet.set(wallet);
-    }
-
-    public void setAddress(AddressModel address) {
-        this.address.set(address);
     }
 
     /**

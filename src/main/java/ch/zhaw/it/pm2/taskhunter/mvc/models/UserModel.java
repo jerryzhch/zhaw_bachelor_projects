@@ -136,9 +136,6 @@ public class UserModel {
         return userObjectProperties.getWallet();
     }
 
-    public AddressModel getAddress() {
-        return userObjectProperties.getAddress();
-    }
 
     /*
      * The Object properties.
@@ -149,10 +146,6 @@ public class UserModel {
 
     public SimpleObjectProperty<WalletModel> walletProperty() {
         return userObjectProperties.walletProperty();
-    }
-
-    public SimpleObjectProperty<AddressModel> addressProperty() {
-        return userObjectProperties.addressProperty();
     }
 
     public SimpleObjectProperty<BigDecimal> userIdProperty() {
@@ -172,10 +165,6 @@ public class UserModel {
 
     public void setWallet(WalletModel wallet) {
         userObjectProperties.setWallet(wallet);
-    }
-
-    public void setAddress(AddressModel address) {
-        userObjectProperties.setAddress(address);
     }
 
 
