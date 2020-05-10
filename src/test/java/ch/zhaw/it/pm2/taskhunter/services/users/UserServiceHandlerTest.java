@@ -19,7 +19,10 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
-
+/**
+ * UserServiceHandlerTest class to test the UserServiceHandler getter functionalities (model conversion).
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 class UserServiceHandlerTest {
 
     @Mock
