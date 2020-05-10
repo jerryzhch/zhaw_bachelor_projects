@@ -182,8 +182,8 @@ public class UserModel {
     /*
      * The list getter methods.
      * */
-    public ObservableList<PrivilegeModel> getPrivileges() {
-        return this.userListProperties.getPrivileges();
+    public ObservableList<RoleModel> getRoles() {
+        return this.userListProperties.getRoles();
     }
 
     public ObservableList<BigDecimal> getCurrentTasks() {
@@ -197,8 +197,8 @@ public class UserModel {
     /*
      * The list properties.
      * */
-    public SimpleListProperty<PrivilegeModel> privilegesProperty() {
-        return this.userListProperties.privilegesProperty();
+    public SimpleListProperty<RoleModel> rolesProperty() {
+        return this.userListProperties.rolesProperty();
     }
 
     public SimpleListProperty<BigDecimal> currentTasksProperty() {
@@ -212,12 +212,12 @@ public class UserModel {
     /*
      * The list setter methods.
      * */
-    public void setPrivileges(ObservableList<PrivilegeModel> privileges) {
-        this.userListProperties.setPrivileges(privileges);
+    public void setRoles(ObservableList<RoleModel> roles) {
+        this.userListProperties.setRoles(roles);
     }
 
-    public void setPrivilegesList(List<PrivilegeModel> privilegesList) {
-        this.userListProperties.setPrivilegesList(privilegesList);
+    public void setRolesList(List<RoleModel> rolesList) {
+        this.userListProperties.setRolesList(rolesList);
     }
 
     public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {

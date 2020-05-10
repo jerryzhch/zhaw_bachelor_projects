@@ -70,7 +70,7 @@ public class GuiHandler {
         if (checkLogin(orgKey, username, password)) {
             controller.initializeModel(currentUserModel);
 
-            if (!currentUserModel.getPrivileges().get(0).privilegeNameProperty().getValue().equals("ADMIN")){
+            if (!currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("ADMIN")){
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(false);
                 controller.newProjectButton.setVisible(false);
@@ -81,7 +81,7 @@ public class GuiHandler {
             List<UserModel> userList = LeaderboardHandler.sortUserList(allUsers);
 
             for (UserModel user : userList){
-                showUserOnLeaderboard(user.getUsername(), user.getPrivileges().get(0).privilegeNameProperty().getValue(), "" + user.getExperiencePoints());
+                showUserOnLeaderboard(user.getUsername(), user.getRoles().get(0).roleNameProperty().getValue(), "" + user.getExperiencePoints());
             }
 
                 /*
@@ -513,9 +513,9 @@ public class GuiHandler {
     private void setUserRole(String orgKey, String username) {
         for (UserModel user : mapOfAllUsers.values()) {
             if (user.getUsername().equals(username)) {
-                List<PrivilegeModel> currentUserPrivileges = user.getPrivileges();
-                currentUserPrivileges.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
-                user.setPrivilegesList(currentUserPrivileges);
+                List<RoleModel> currentUserRoles = user.getRoles();
+                currentUserRoles.add(new RoleModel(orgKey, RoleTypes.ADMIN.getText()));
+                user.setRolesList(currentUserRoles);
                 // TODO: UserModel update in JSON, when existing creates new Org
             }
         }
@@ -562,11 +562,11 @@ public class GuiHandler {
                 new WalletModel(newId, newBalanceModel),
                 new AddressModel(newId, "", "", "", "", ""));
         List<String> newOrganizationList = new ArrayList<>();
-        List<PrivilegeModel> newPrivilegeList = new ArrayList<>();
-        newPrivilegeList.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
+        List<RoleModel> newRoleList = new ArrayList<>();
+        newRoleList.add(new RoleModel(orgKey, RoleTypes.ADMIN.getText()));
         newOrganizationList.add(currentOrganization);
 
-        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList));
+        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newRoleList, new ArrayList<>(), newOrganizationList));
 
         UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
 
