@@ -28,6 +28,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 import org.hildan.fxgson.FxGson;
 
+import javax.management.relation.Role;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -83,7 +84,7 @@ public class GuiHandler {
         if (checkLogin(orgKey, username, password)) {
             controller.initializeModel(currentUserModel);
 
-            if (currentUserModel.getPrivileges().get(0).privilegeNameProperty().getValue().equals("MEMBER")) {
+            if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("MEMBER")) {
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(false);
                 controller.newProjectButton.setVisible(false);
@@ -93,11 +94,11 @@ public class GuiHandler {
                 controller.newProjectButton.setVisible(true);
             }
 
-            List<UserModel> allUsersInOrg = new ArrayList(getAllUsersFromOneOrganization());
-            List<UserModel> userList = LeaderboardHandler.sortUserList(allUsersInOrg);
+            List<UserModel> allUsers = new ArrayList(getAllUsersFromOneOrganization());
+            List<UserModel> userList = LeaderboardHandler.sortUserList(allUsers);
 
-            for (UserModel user : userList) {
-                showUserOnLeaderboard(user.getUsername(), user.getPrivileges().get(0).privilegeNameProperty().getValue(), "" + user.getExperiencePoints());
+            for (UserModel user : userList){
+                showUserOnLeaderboard(user.getUsername(), user.getRoles().get(0).roleNameProperty().getValue(), "" + user.getExperiencePoints());
             }
 
             List<TaskModel> allTasksInOrg = new ArrayList<>(getAllTasksFromOneOrganization());
@@ -584,9 +585,9 @@ public class GuiHandler {
     private void setUserRole(String orgKey, String username) {
         for (UserModel user : mapOfAllUsers.values()) {
             if (user.getUsername().equals(username)) {
-                List<PrivilegeModel> currentUserPrivileges = user.getPrivileges();
-                currentUserPrivileges.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
-                user.setPrivilegesList(currentUserPrivileges);
+                List<RoleModel> currentUserRoles = user.getRoles();
+                currentUserRoles.add(new RoleModel(orgKey, RoleTypes.ADMIN.getText()));
+                user.setRolesList(currentUserRoles);
                 // TODO: UserModel update in JSON, when existing creates new Org
             }
         }
@@ -638,25 +639,23 @@ public class GuiHandler {
 
         List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)), new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
 
-        //TODO: User does not need an address
-        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username, "", "", "", "", password));
-        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel), new AddressModel(newId, "", "", "", "", ""));
-
-        List<PrivilegeModel> newPrivilegeList = new ArrayList<>();
+        List<RoleModel> newRoleList = new ArrayList<>();
         String userRole = (String) controller.newUserRole.getValue();
         if (!(userRole == null)) {
-            newPrivilegeList.add(new PrivilegeModel(orgKey, ((String) controller.newUserRole.getValue()).toUpperCase()));
+            newRoleList.add(new RoleModel(orgKey, ((String) controller.newUserRole.getValue()).toUpperCase()));
         } else {
-            newPrivilegeList.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
+            newRoleList.add(new RoleModel(orgKey, RoleTypes.ADMIN.getText()));
         }
-
         List<String> newOrganizationList = new ArrayList<>();
         newOrganizationList.add(orgKey);
-
         List<String> newSkillsList = new ArrayList<>();
         newSkillsList.add("Pick cotton");
 
-        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList, newSkillsList));
+        //TODO: User does not need an address (privacy)!
+        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newRoleList, new ArrayList<>(), newOrganizationList, newSkillsList));
+        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel), new AddressModel(newId, "", "", "", "", ""));
+        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username, "", "", "", "", password));
+
 
         //TODO: This is not good. What if there is an error in the creation of the user model? Than the user won't get a message in the gui
         UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
