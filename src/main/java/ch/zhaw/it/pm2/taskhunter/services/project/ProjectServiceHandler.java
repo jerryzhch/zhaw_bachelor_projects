@@ -12,6 +12,10 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * ProjectServiceHandler handling the API calls for ProjectModel
+ * @author: Tirabassi, Luca (tirabluc)
+ */
 public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectModel>, Observer<BigDecimal, ProjectModel> {
 
     private final ApiInterface api;
