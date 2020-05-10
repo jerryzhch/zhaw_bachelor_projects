@@ -111,9 +111,9 @@ public class GuiHandler {
             List<TaskModel> allTasksInOrg = new ArrayList<>(getAllTasksFromOneOrganization());
             for (TaskModel taskModel : allTasksInOrg) {
                 if (!taskModel.isTaskOccupied()) {
-                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), TaskTypes.TODO);
+                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(),taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
                 } else if (taskModel.getTaskOccupiedBy().equals(currentUser)) {
-                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), taskModel.getTaskCategory());
+                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(),taskModel.getTaskSkillRequirements(), taskModel.getTaskCategory());
                 }
             }
             resetLoginFields();
@@ -186,7 +186,7 @@ public class GuiHandler {
             // Update ProjectList
 
 
-            showTask("", title, points, description, projectname, TaskTypes.TODO);
+            showTask("", title, points, description, projectname,taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
 
             controller.createTaskError.setText("Successfully Created Task");
 
@@ -202,7 +202,7 @@ public class GuiHandler {
      * @param points      points value of the task
      * @param description description of the task
      */
-    public void showTask(String id, String title, int points, String description, String project, TaskTypes stage) {
+    public void showTask(String id, String title, int points, String description, String project, List<String> skills, TaskTypes stage) {
 
         Pane newTask = new Pane();
         newTask.setPrefSize(300.0, 100.0);
@@ -219,6 +219,27 @@ public class GuiHandler {
         newTask.getChildren().add(pointsText);
         pointsText.getStyleClass().add("large-text-tasks");
         pointsText.setText("POINTS: " + points);
+
+        Text skillsTitle = new Text();
+        newTask.getChildren().add(skillsTitle);
+        skillsTitle.getStyleClass().add("small-text-tasks");
+        skillsTitle.setText("Skills");
+
+        Text skillsBody = new Text();
+        newTask.getChildren().add(skillsBody);
+        skillsBody.getStyleClass().add("small-text-tasks");
+        String skillList = "";
+        int count = 0;
+        for(String skill: skills){
+            if(count <= 3){
+                skillList = skillList + skill.trim()+"\n";
+                count++;
+            }else{
+                skillList = skillList + " ...";
+                break;
+            }
+        }
+        skillsBody.setText(skillList);
 
         Text projectName = new Text();
         projectName.setText("Project:" + project);
@@ -249,6 +270,12 @@ public class GuiHandler {
 
         pointsText.setLayoutX(150);
         pointsText.setLayoutY(13);
+
+        skillsTitle.setLayoutX(150);
+        skillsTitle.setLayoutY(25);
+
+        skillsBody.setLayoutX(150);
+        skillsBody.setLayoutY(40);
 
         projectName.setLayoutX(6);
         projectName.setLayoutY(25);
