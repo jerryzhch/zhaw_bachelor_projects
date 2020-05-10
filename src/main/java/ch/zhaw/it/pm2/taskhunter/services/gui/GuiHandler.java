@@ -30,7 +30,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
 import org.hildan.fxgson.FxGson;
 
-import javax.management.relation.Role;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -105,7 +104,7 @@ public class GuiHandler {
             List<UserModel> allUsers = new ArrayList(getAllUsersFromOneOrganization());
             List<UserModel> userList = LeaderboardHandler.sortUserList(allUsers);
 
-            for (UserModel user : userList){
+            for (UserModel user : userList) {
                 showUserOnLeaderboard(user.getUsername(), user.getRoles().get(0).roleNameProperty().getValue(), "" + user.getExperiencePoints());
             }
 
@@ -803,4 +802,19 @@ public class GuiHandler {
         controller.newUserRole.setValue(null);
     }
 
+    private List<String> listOfAllProjectManagersWithinOrg() {
+        List<String> userNames = new ArrayList<>();
+        loop1:
+        for (UserModel userModel : getAllUsers().values()) {
+            loop2:
+            for (RoleModel roleModelOfUser : userModel.getRoles()) {
+                if (currentOrganizationKey.equals(roleModelOfUser.getOrganizationKey()) &&
+                        roleModelOfUser.roleNameProperty().equals(RoleTypes.PROJECT_MANAGER.getText())) {
+                    userNames.add(userModel.getUsername());
+                    break loop2;
+                }
+            }
+        }
+        return userNames;
+    }
 }
