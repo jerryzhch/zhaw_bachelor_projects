@@ -2,11 +2,11 @@ package ch.zhaw.it.pm2.taskhunter.mvc.controllers;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
-import javafx.beans.Observable;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
@@ -17,50 +17,53 @@ public class GuiController {
     private UserModel userModel;
     private GuiHandler handler;
 
+    public void setHandler(final GuiHandler guiHandler) {
+        handler = guiHandler;
+    }
 
     @FXML
     public Pane welcome;
 
     @FXML
-    public TextField org_key;
+    public TextField orgKey;
 
     @FXML
     public TextField username;
 
     @FXML
-    public TextField password;
+    public PasswordField password;
 
     @FXML
-    private Button login_button;
+    private Button loginButton;
 
     @FXML
-    public Text login_error;
+    public Text loginError;
 
     @FXML
     public void login() {
-        handler = new GuiHandler();
-        boolean canLogin = handler.login();
+        final boolean canLogin = handler.login();
         if (canLogin) {
+            loginError.setText("");
             welcome.setVisible(false);
             main.setVisible(true);
-            main_page.setVisible(true);
-            leader_page.setVisible(false);
-            new_tasks_page.setVisible(false);
-            new_users_page.setVisible(false);
-            profile_page.setVisible(false);
+            mainPage.setVisible(true);
+            leaderPage.setVisible(false);
+            newTasksPage.setVisible(false);
+            newUsersPage.setVisible(false);
+            profilePage.setVisible(false);
         }
     }
 
     @FXML
-    public Text user_data_name;
+    public Text userDataName;
 
     @FXML
-    public Text user_data_role;
+    public Text userDataRole;
 
     @FXML
-    public Text user_data_points;
+    public Text userDataPoints;
 
-    public void initializeModel(UserModel model) {
+    public void initializeModel(final UserModel model) {
         userModel = model;
         setFxmlBindingsUser();
     }
@@ -70,123 +73,122 @@ public class GuiController {
      */
     //userModel.experiencePointsProperty().getName()
     private void setFxmlBindingsUser() {
-        user_data_name.textProperty().bind(userModel.firstNameProperty());
-        user_data_role.textProperty().bind(userModel.privilegesProperty().get(0).privilegeNameProperty()); //TODO: set to role property
-        profile_points.textProperty().bind(userModel.experiencePointsProperty().asString());
-        user_data_points.textProperty().bind(userModel.experiencePointsProperty().asString());
-        //user_data_points.textProperty().bind(userModel.experiencePointsProperty());
+        userDataName.textProperty().bind(userModel.usernameProperty());
+        userDataRole.textProperty().bind(userModel.privilegesProperty().get(0).privilegeNameProperty());
+        profilePoints.textProperty().bind(userModel.experiencePointsProperty().asString());
+        userDataPoints.textProperty().bind(userModel.experiencePointsProperty().asString());
     }
 
     @FXML
     public Pane main;
 
     @FXML
-    private Button main_button;
+    private Button mainButton;
 
     @FXML
-    private Button leader_button;
+    private Button leaderButton;
 
     @FXML
-    private Button new_tasks_button;
+    public Button newTasksButton;
 
     @FXML
-    private Button new_users_button;
+    public Button newUsersButton;
 
     @FXML
-    private Button new_project_button;
+    public Button newProjectButton;
 
     @FXML
-    private Button profile_button;
+    private Button profileButton;
 
     @FXML
-    private Button back_button;
+    private Button backButton;
 
     @FXML
-    private VBox main_page;
+    private VBox mainPage;
 
     @FXML
-    private VBox leader_page;
+    private VBox leaderPage;
 
     @FXML
-    private VBox new_tasks_page;
+    private VBox newTasksPage;
 
     @FXML
-    private VBox new_users_page;
+    private VBox newUsersPage;
 
     @FXML
-    private VBox new_project_page;
+    private VBox newProjectPage;
 
     @FXML
-    private VBox profile_page;
+    private VBox profilePage;
 
     @FXML
-    public void show_main() {
-        main_page.setVisible(true);
-        leader_page.setVisible(false);
-        new_tasks_page.setVisible(false);
-        new_users_page.setVisible(false);
-        new_project_page.setVisible(false);
-        profile_page.setVisible(false);
+    public void showMain() {
+        mainPage.setVisible(true);
+        leaderPage.setVisible(false);
+        newTasksPage.setVisible(false);
+        newUsersPage.setVisible(false);
+        newProjectPage.setVisible(false);
+        profilePage.setVisible(false);
     }
 
     ;
 
     @FXML
-    public void show_leader() {
-        main_page.setVisible(false);
-        leader_page.setVisible(true);
-        new_tasks_page.setVisible(false);
-        new_users_page.setVisible(false);
-        new_project_page.setVisible(false);
-        profile_page.setVisible(false);
+    public void showLeader() {
+        mainPage.setVisible(false);
+        leaderPage.setVisible(true);
+        newTasksPage.setVisible(false);
+        newUsersPage.setVisible(false);
+        newProjectPage.setVisible(false);
+        profilePage.setVisible(false);
     }
 
     ;
 
     @FXML
-    public void show_new_tasks() {
-        main_page.setVisible(false);
-        leader_page.setVisible(false);
-        new_tasks_page.setVisible(true);
-        new_users_page.setVisible(false);
-        new_project_page.setVisible(false);
-        profile_page.setVisible(false);
+    public void showNewTasks() {
+        mainPage.setVisible(false);
+        leaderPage.setVisible(false);
+        newTasksPage.setVisible(true);
+        newUsersPage.setVisible(false);
+        newProjectPage.setVisible(false);
+        profilePage.setVisible(false);
     }
 
     ;
 
     @FXML
-    public void show_new_users() {
-        main_page.setVisible(false);
-        leader_page.setVisible(false);
-        new_tasks_page.setVisible(false);
-        new_users_page.setVisible(true);
-        new_project_page.setVisible(false);
-        profile_page.setVisible(false);
+    public void showNewUsers() {
+        mainPage.setVisible(false);
+        leaderPage.setVisible(false);
+        newTasksPage.setVisible(false);
+        newUsersPage.setVisible(true);
+        newProjectPage.setVisible(false);
+        profilePage.setVisible(false);
     }
 
     ;
 
     @FXML
-    public void show_profile() {
-        main_page.setVisible(false);
-        leader_page.setVisible(false);
-        new_tasks_page.setVisible(false);
-        new_users_page.setVisible(false);
-        new_project_page.setVisible(false);
-        profile_page.setVisible(true);
+    public void showProfile() {
+        mainPage.setVisible(false);
+        leaderPage.setVisible(false);
+        newTasksPage.setVisible(false);
+        newUsersPage.setVisible(false);
+        newProjectPage.setVisible(false);
+        profilePage.setVisible(true);
     }
 
     ;
 
     @FXML
-    public void show_new_project() {
-        main_page.setVisible(false);
-        leader_page.setVisible(false);
-        new_tasks_page.setVisible(false);
-        new_users_page.setVisible(false);
-        new_project_page.setVisible(true);
-        profile_page.setVisible(false);
+    public void showNewProject() {
+        mainPage.setVisible(false);
+        leaderPage.setVisible(false);
+        newTasksPage.setVisible(false);
+        newUsersPage.setVisible(false);
+        newProjectPage.setVisible(true);
+        profilePage.setVisible(false);
     }
 
     ;
@@ -205,52 +207,53 @@ public class GuiController {
     public void clickedBack() {
         welcome.setVisible(true);
         main.setVisible(false);
+        handler.clearLeaderboard();
+        handler.clearTasks();
     }
 
     @FXML
-    public TextField new_task_title;
+    public TextField newTaskTitle;
 
     @FXML
-    public TextField new_task_points;
+    public TextField newTaskPoints;
 
     @FXML
-    public TextField new_task_description;
+    public TextField newTaskDescription;
 
     @FXML
-    public TextField new_task_skills;
+    public TextField newTaskSkills;
 
     @FXML
-    public TextField new_task_project;
+    public TextField newTaskProject;
 
     @FXML
-    private Button create_task;
+    private Button createTask;
 
     @FXML
-    public Text create_task_error;
+    public Text createTaskError;
 
     @FXML
     public void createTask() {
-        handler = new GuiHandler();
         handler.makeTask();
     }
 
     @FXML
-    public TextField new_user_name;
+    public TextField newUserName;
 
     @FXML
-    public TextField new_user_role;
+    public ComboBox newUserRole;
 
     @FXML
-    public TextField new_user_skills;
+    public TextField newUserSkills;
 
     @FXML
-    public TextField new_user_password;
+    public TextField newUserPassword;
 
     @FXML
-    private Button create_user;
+    private Button createUser;
 
     @FXML
-    public Text create_user_error;
+    public Text createUserError;
 
     @FXML
     public void createUser() {
@@ -261,25 +264,25 @@ public class GuiController {
     public VBox leaderboard;
 
     @FXML
-    public VBox profile_skills;
+    public VBox profileSkills;
 
     @FXML
-    public Text profile_skill;
+    public Text profileSkill;
 
     @FXML
-    public Text profile_points;
+    public Text profilePoints;
 
     @FXML
-    public TextField new_project_name;
+    public TextField newProjectName;
 
     @FXML
-    public TextField new_project_description;
+    public TextField newProjectDescription;
 
     @FXML
-    private Button create_project;
+    private Button createProject;
 
     @FXML
-    public Text create_project_error;
+    public Text createProjectError;
 
     @FXML
     public void createProject() {

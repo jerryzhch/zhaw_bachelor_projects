@@ -12,7 +12,7 @@ public class TaskStringProperties {
     private final SimpleStringProperty taskDescription;
     private final SimpleStringProperty taskActionButtonText;
     private final SimpleStringProperty taskOrganisationKey;
-    private final SimpleStringProperty taskProjectBelongingId;
+    private final SimpleStringProperty taskProjectBelongingName;
     private final SimpleStringProperty taskOccupiedBy;
 
     public TaskStringProperties(String taskName,
@@ -24,7 +24,7 @@ public class TaskStringProperties {
         this.taskDescription = new SimpleStringProperty(taskDescription);
         this.taskActionButtonText = new SimpleStringProperty(taskActionButtonText);
         this.taskOrganisationKey = new SimpleStringProperty(taskOrganisationKey);
-        this.taskProjectBelongingId = new SimpleStringProperty(taskProjectBelongingId);
+        this.taskProjectBelongingName = new SimpleStringProperty(taskProjectBelongingId);
         this.taskOccupiedBy = new SimpleStringProperty(taskOccupiedBy);
     }
 
@@ -46,7 +46,7 @@ public class TaskStringProperties {
     }
 
     public String getTaskProjectBelongingId() {
-        return taskProjectBelongingId.get();
+        return taskProjectBelongingName.get();
     }
 
     public String getTaskOccupiedBy() {
@@ -72,7 +72,7 @@ public class TaskStringProperties {
     }
 
     public SimpleStringProperty TaskProjectBelongingIdProperty() {
-        return taskProjectBelongingId;
+        return taskProjectBelongingName;
     }
 
     public SimpleStringProperty taskOccupiedByProperty() {
@@ -97,7 +97,7 @@ public class TaskStringProperties {
     }
 
     public void setTaskProjectBelongingId(String taskProjectBelongingId) {
-        this.taskProjectBelongingId.set(taskProjectBelongingId);
+        this.taskProjectBelongingName.set(taskProjectBelongingId);
     }
 
     public void setTaskOccupiedBy(String taskOccupiedBy) {

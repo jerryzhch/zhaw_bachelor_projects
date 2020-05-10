@@ -1,26 +1,32 @@
 package ch.zhaw.it.pm2.taskhunter.services.gui;
 
+import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
+import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.*;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskListProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskObjectProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.taskproperties.TaskStringProperties;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
+import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
-import ch.zhaw.it.pm2.taskhunter.services.tasks.TaskServiceHandler;
-import ch.zhaw.it.pm2.taskhunter.services.users.UserServiceHandler;
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
+import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.collections.FXCollections;
 import javafx.event.EventHandler;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.text.Text;
+import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -30,23 +36,35 @@ import java.util.Map;
 
 public class GuiHandler {
 
-    private String currentOrganization;
+    private String currentOrganizationKey = "";
     private String currentUser;
-    private final GenericApi organizationsApi = new GenericApi("res/organizations");
-    private final GenericApi usersApi = new GenericApi("res/users");
-    private final GenericApi tasksApi = new GenericApi("res/tasks");
-    private final TaskServiceHandler taskServiceHandler = new TaskServiceHandler(tasksApi);
+    private UserModel currentUserModel;
+    private OrganizationModel currentOrganizationModel;
+
+    private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
+    private final UserServiceHandlerSubject userServiceHandlerSubject;
+    private final TaskServiceHandlerSubject taskServiceHandlerSubject;
+    private Map<BigDecimal, UserModel> mapOfAllUsers;
+    private Map<String, OrganizationModel> mapOfAllOrgs;
+    private Map<BigDecimal, TaskModel> mapOfAllTasks;
 
     public static GuiController controller;
 
-    private static UserModel userModel;
+    public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
+        this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
+        this.userServiceHandlerSubject = userServiceHandlerSubject;
+        this.taskServiceHandlerSubject = taskServiceHandlerSubject;
+        this.mapOfAllUsers = userServiceHandlerSubject.checkUser();
+        this.mapOfAllOrgs = organizationServiceHandlerSubject.checkOrganization();
+        this.mapOfAllTasks = taskServiceHandlerSubject.notifyObservers();
+    }
 
     public static void setController(GuiController contr) {
         controller = contr;
     }
 
-    public static void setUserModel(UserModel user) {
-        userModel = user;
+    public void setCurrentUserModel(UserModel user) {
+        currentUserModel = user;
     }
 
     /**
@@ -55,143 +73,45 @@ public class GuiHandler {
      * @return whether the log-in worked, if not returns error message
      */
     public boolean login() {
-        String org_key = controller.org_key.getText();
+        String orgKey = controller.orgKey.getText();
         String username = controller.username.getText();
         String password = controller.password.getText();
 
-        controller.initializeModel(userModel);
-
-        this.currentUser = username;
-        this.currentOrganization = org_key;
+        controller.newUserRole.setItems(FXCollections.observableArrayList("ADMIN", "PROJECT_MANAGER", "MEMBER"));
 
         //TODO: Make login
-        if (checkLogin()) {
-                /*
-                
-                List<UserModel> userList = LeaderboardHandler.sortUserList(null);
+        if (checkLogin(orgKey, username, password)) {
+            controller.initializeModel(currentUserModel);
 
-                //TODO: set user role 
-                for (UserModel user : userList){
-                    showUserOnLeaderboard(user.getUsername(), user.getFirstName(), "" + user.getExperiencePoints());
-                }
-
-
-                //TODO: get real task list
-                List<TaskModel> taskList = null;
-                
-                //TODO: set user role 
-                for (TaskModel task : taskList){
-                    if (task.getTaskOrganisationKey().equals(currentOrganization)){
-                        showTask(task.getTaskName(), Integer.parseInt("" +task.getTaskPoints()), task.getTaskDescription(), "" + task.getTaskCategory());
-                
-                    }
-                }
-            */
-
-
-            //populate GUI with user data
-            showTask("task_id_1", "TEST_1", 20, "Test if a testing task passes the test", "TaskHunter", "TODO");
-            showTask("task_id_2", "TEST_2", 20, "Test if a testing task passes the test", "TaskHunter", "INPROGRESS");
-            showUserOnLeaderboard("TEST_USER_1", "DevOps", "180");
-            showUserOnLeaderboard("TEST_USER_2", "Designer", "165");
-            showUserSkill("TEST_SKILL_1");
-            showUserSkill("TEST_SKILL_2");
-            // showUserWallet(42); --> causes target invocation exception
-
-            return true;
-        } else {
-            controller.login_error.setText("Credentials not valid");
-            return false;
-        }
-    }
-
-    private boolean checkLogin() {
-        String org_key = controller.org_key.getText();
-        String username = controller.username.getText();
-        String password = controller.password.getText();
-        if (username.length() < 4) {
-            // username to small
-            controller.username.setText("");
-            controller.login_error.setText("Username too small");
-            return false;
-        }
-        if (password.length() < 8) {
-            // password to small
-            controller.password.setText("");
-            controller.login_error.setText("Password too small");
-            return false;
-        }
-        if (org_key.length() < 4) {
-            controller.org_key.setText("");
-            controller.login_error.setText("Organization name too small");
-            return false;
-        }
-        Map<BigDecimal, JsonElement> orgMap = organizationsApi.get();
-        int mapSize = orgMap.size();
-        if (mapSize == 0) {
-            // no organization there, make user admin
-        } else {
-            if (checkIfOrgExist(orgMap, org_key)) {
-                if (checkIfUserExist(usersApi.get(), username, password, org_key)) {
-                    this.currentUser = username;
-                    this.currentOrganization = org_key;
-                    return true;
-                }
+            if (currentUserModel.getPrivileges().get(0).privilegeNameProperty().getValue().equals("MEMBER")) {
+                controller.newUsersButton.setVisible(false);
+                controller.newTasksButton.setVisible(false);
+                controller.newProjectButton.setVisible(false);
             } else {
-                // make new user
+                controller.newUsersButton.setVisible(true);
+                controller.newTasksButton.setVisible(true);
+                controller.newProjectButton.setVisible(true);
             }
-            // make new user
-        }
-        return false;
-    }
 
-    private boolean checkIfOrgExist(Map<BigDecimal, JsonElement> orgMap, String org_key) {
-        for (JsonElement orgMapValue : orgMap.values()) {
-            OrganizationModel orgObject = new Gson().fromJson(orgMapValue.getAsJsonObject(), OrganizationModel.class);
-            if (org_key.equals(orgObject.getOrganizationKey())) {
-                return true;
+            List<UserModel> allUsersInOrg = new ArrayList(getAllUsersFromOneOrganization());
+            List<UserModel> userList = LeaderboardHandler.sortUserList(allUsersInOrg);
+
+            for (UserModel user : userList) {
+                showUserOnLeaderboard(user.getUsername(), user.getPrivileges().get(0).privilegeNameProperty().getValue(), "" + user.getExperiencePoints());
             }
-        }
-        controller.login_error.setText("Organization key doesn't exist. Creating Organization and making the provided " +
-                "user credentials as admin");
-        return false;
-    }
 
-    private boolean checkIfUserExist(Map<BigDecimal, JsonElement> usersMap, String username, String password, String org_key) {
-        for (JsonElement userMapValue : usersMap.values()) {
-            UserModel userObject = new Gson().fromJson(userMapValue.getAsJsonObject(), UserModel.class);
-            if (userObject.getUsername().equals(username)) {
-                if (checkIfUserBelongsToOrg(org_key, userObject)) {
-                    if (checkPassword(userObject, password)) {
-                        return true;
-                    }
+            List<TaskModel> allTasksInOrg = new ArrayList<>(getAllTasksFromOneOrganization());
+            for (TaskModel taskModel : allTasksInOrg) {
+                if (!taskModel.isTaskOccupied()) {
+                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), TaskTypes.TODO);
+                } else if (taskModel.getTaskOccupiedBy().equals(currentUser)) {
+                    showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), taskModel.getTaskCategory());
                 }
-                return false;
             }
-        }
-        controller.login_error.setText("User doesn't exist");
-        return false;
-    }
+            resetLoginFields();
 
-    private boolean checkIfUserBelongsToOrg(String org_key, UserModel userObject) {
-        /* List<String> orgListOfUser = userObject.getOrganizations();
-        for (String id : orgListOfUser) {
-            String orgJson = organizationsApi.get(id);
-            OrganizationModel organizationModel = new Gson().fromJson(orgJson, OrganizationModel.class);
-            if (organizationModel.getOrganizationKey().equals(org_key)) {
-                return true;
-            }
-        }
-        controller.login_error.setText("User doesn't belong to organisation " + org_key); */
-        return false;
-    }
-
-    private boolean checkPassword(UserModel userObject, String password) {
-        if (userObject.getPasswordHash().equals(PasswordEncryption.encryptPassword(password))) {
-            // login !
             return true;
         }
-        controller.login_error.setText("Password wrong");
         return false;
     }
 
@@ -200,13 +120,18 @@ public class GuiHandler {
      * If values entered are not volalit shows eeror message on GUI
      */
     public void makeTask() {
-        String title = controller.new_task_title.getText();
-        String pointsString = controller.new_task_points.getText();
-        String description = controller.new_task_description.getText();
-        String project = controller.new_task_project.getText();
-        String skills = controller.new_task_skills.getText();
+        String title = controller.newTaskTitle.getText();
+        String pointsString = controller.newTaskPoints.getText();
+        String description = controller.newTaskDescription.getText();
+        String projectname = controller.newTaskProject.getText();
+        String skills = controller.newTaskSkills.getText();
 
-        String verify = verifyInputs(title, pointsString, description, skills);
+        if (!checkIfProjectNameExists(projectname)) {
+            controller.createTaskError.setText("Provided Project Name doesn't exist");
+            return;
+        }
+
+        String verify = verifyInputsForTaskCreation(title, pointsString, description, skills);
 
         if (verify.equals("ok")) {
             if (description.length() > 45) {
@@ -219,8 +144,8 @@ public class GuiHandler {
             List<String> skillsList = new ArrayList<>(Arrays.asList(skills.trim().split(";;")));
 
             // Create required TaskModel Properties;
-            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganization, null, "");
-            TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(tasksApi.get().size() + 1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
+            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganizationKey, projectname, "");
+            TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(getAllTask().size() + 1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
             TaskListProperties taskListProperties = new TaskListProperties(new ArrayList<>(), skillsList);
             SimpleBooleanProperty isOccupied = new SimpleBooleanProperty(false);
 
@@ -228,26 +153,29 @@ public class GuiHandler {
             TaskModel taskModel = new TaskModel(taskStringProperties, taskObjectProperties, taskListProperties, isOccupied);
 
             // Store TaskModel
-            taskServiceHandler.post(taskModel);
+            taskServiceHandlerSubject.notifyObservers(null, taskModel);
 
-            showTask("" + taskModel.getTaskId(), title, points, description, project, "TODO");
+            // TODO: Update ProjectList and Store
+            // Update ProjectList
 
-            controller.create_task_error.setText("Successfully Created Task");
+
+            showTask("", title, points, description, projectname, TaskTypes.TODO);
+
+            controller.createTaskError.setText("Successfully Created Task");
 
         } else {
-            controller.create_task_error.setText(verify);
+            controller.createTaskError.setText(verify);
         }
-
     }
 
     /**
      * Generates the JavaFX elements of the task object and adds it to the todo list
      *
      * @param title       title of the task
-     * @param points      poitn value of the task
+     * @param points      points value of the task
      * @param description description of the task
      */
-    public void showTask(String id, String title, int points, String description, String project, String stage) {
+    public void showTask(String id, String title, int points, String description, String project, TaskTypes stage) {
 
         Pane newTask = new Pane();
         newTask.setPrefSize(300.0, 100.0);
@@ -299,15 +227,15 @@ public class GuiHandler {
         projectName.setLayoutY(25);
 
         descriptionTitle.setLayoutX(6);
-        descriptionTitle.setLayoutY(32);
+        descriptionTitle.setLayoutY(40);
 
         descriptionBody.setLayoutX(6);
-        descriptionBody.setLayoutY(43);
+        descriptionBody.setLayoutY(51);
 
         accept.setLayoutX(100);
         accept.setLayoutY(70);
 
-        if (stage.equals("TODO")) {
+        if (stage.equals(TaskTypes.TODO)) {
             controller.toDoBox.getChildren().add(newTask);
             controller.toDoBox.setMinHeight(controller.toDoBox.getChildren().size() * 130.0);
             accept.setOnMouseClicked(
@@ -315,17 +243,17 @@ public class GuiHandler {
                         @Override
                         public void handle(MouseEvent e) {
                             moveToInProgress(newTask);
-                            GenericApi taskApi = new GenericApi("res/tasks");
-                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-                            taskModel.setTaskOccupied(true);
-                            taskModel.setTaskOccupiedBy(userModel.getUsername());
-                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
-                            taskServiceHandler.put(taskModel);
+//                            GenericApi taskApi = new GenericApi("res/tasks");
+//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+//                            taskModel.setTaskOccupied(true);
+//                            taskModel.setTaskOccupiedBy(userModel.getUsername());
+//                            taskModel.setTaskCategory(TaskTypes.INPROGRESS);
+//                            taskServiceHandler.put(taskModel);
                         }
                     }
             );
-        } else if ((stage.equals("INPROGRESS"))) {
+        } else if ((stage.equals(TaskTypes.IN_PROGRESS))) {
             controller.inProgressBox.getChildren().add(newTask);
             controller.inProgressBox.setMinHeight(controller.inProgressBox.getChildren().size() * 130.0);
             accept.setOnMouseClicked(
@@ -335,17 +263,17 @@ public class GuiHandler {
 
                             moveToDone(newTask);
 
-                            GenericApi taskApi = new GenericApi("res/tasks");
-                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-                            taskModel.setTaskCategory(TaskTypes.DONE);
-                            taskServiceHandler.put(taskModel);
-
-                            int newBalance = Integer.parseInt("" + userModel.getExperiencePoints()) + points;
-                            GenericApi userApi = new GenericApi("res/users");
-                            UserServiceHandler userServiceHandler = new UserServiceHandler(userApi);
-                            userModel.setExperiencePoints(new BigDecimal(newBalance));
-                            userServiceHandler.put(userModel);
+//                            GenericApi taskApi = new GenericApi("res/tasks");
+//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+//                            taskModel.setTaskCategory(TaskTypes.DONE);
+//                            taskServiceHandler.put(taskModel);
+//
+//                            int newBalance = Integer.parseInt("" + userModel.getExperiencePoints()) + points;
+//                            GenericApi userApi = new GenericApi("res/users");
+//                            UserServiceHandler userServiceHandler = new UserServiceHandler(userApi);
+//                            userModel.setExperiencePoints(new BigDecimal(newBalance));
+//                            userServiceHandler.put(userModel);
 
                         }
                     }
@@ -359,12 +287,12 @@ public class GuiHandler {
                     new EventHandler<MouseEvent>() {
                         @Override
                         public void handle(MouseEvent e) {
-                            moveToInProgress(newTask);
-                            GenericApi taskApi = new GenericApi("res/tasks");
-                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
-                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
-                            taskModel.setTaskCategory(TaskTypes.IN_PROGRESS);
-                            taskServiceHandler.put(taskModel);
+//                            moveToInProgress(newTask);
+//                            GenericApi taskApi = new GenericApi("res/tasks");
+//                            TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi);
+//                            TaskModel taskModel = taskServiceHandler.get(new BigDecimal(newTask.getId()));
+//                            taskModel.setTaskCategory(TaskTypes.INPROGRESS);
+//                            taskServiceHandler.put(taskModel);
                         }
 
                     }
@@ -375,40 +303,66 @@ public class GuiHandler {
     }
 
     /**
+     * removes all task elements
+     */
+    public void clearTasks() {
+        controller.toDoBox.getChildren().clear();
+        controller.inProgressBox.getChildren().clear();
+        controller.doneBox.getChildren().clear();
+    }
+
+    /**
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeUser() {
-        String name = controller.new_user_name.getText();
-        String role = controller.new_user_role.getText();
-        String skills = controller.new_user_skills.getText();
-        String password = controller.new_user_password.getText();
+        String username = controller.newUserName.getText();
+        String userRole = (String) controller.newUserRole.getValue();
+        String userSkills = controller.newUserSkills.getText();
+        String password = controller.newUserPassword.getText();
 
-        //TODO: create user model
-        UserModel newUserModel = null;
-
-        controller.create_user_error.setText("Succesfully Created User");
+        if (validateUserCreationEntries()) {
+            createUser(username, password, currentOrganizationKey);
+        }
     }
 
     /**
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeProject() {
-        String name = controller.new_project_name.getText();
-        String description = controller.new_project_description.getText();
+        String name = controller.newProjectName.getText();
+        String description = controller.newProjectDescription.getText();
 
-        //TODO: create user model
-        UserModel newProjectModel = null;
+        if (name == null || name.length() < 4) {
+            controller.createProjectError.setText("Minimum 4 characters is required for Project name");
+            return;
+        }
+        if (description == null || description.length() < 8) {
+            controller.createProjectError.setText("Minimum 8 characters is required for Description");
+            return;
+        }
 
-        controller.create_user_error.setText("Succesfully Created Project");
+        ProjectModel newProjectModel = new ProjectModel(name, description, currentOrganizationKey, currentUser, new BigDecimal(123456), new ArrayList<>());
+
+        //TODO: replace with ServiceHandler
+        new GenericApi(new FileIO(), "res/projects").post(FxGson.create().toJson(newProjectModel));
+
+        // update Projectlist to organization
+        List<ProjectModel> updatedProjectlist = currentOrganizationModel.getOrganizationProjectList();
+        updatedProjectlist.add(newProjectModel);
+        currentOrganizationModel.setOrganizationProjectList(FXCollections.observableList(updatedProjectlist));
+
+        // Store Update of OrganizationModel
+        organizationServiceHandlerSubject.notifyObservers(currentOrganizationKey, currentOrganizationModel);
+
+        controller.createProjectError.setText("Successfully Created Project");
     }
-
 
     /**
      * Adds a skill to the list of skills in the profile section
      */
     public void showUserSkill(String skillName) {
         Text skill = new Text();
-        controller.profile_skills.getChildren().add(skill);
+        controller.profileSkills.getChildren().add(skill);
         skill.getStyleClass().add("large-text-tasks");
         skill.setText(skillName);
     }
@@ -418,10 +372,9 @@ public class GuiHandler {
      * Currently only poitns are supported
      */
     public void showUserWallet(int points) {
-        controller.profile_points.setText("" + points);
+        controller.profilePoints.setText("" + points);
 
     }
-
 
     /**
      * Creates the JavaFX elements of a new leaderbord entry and adds it to the leaderboard list
@@ -445,7 +398,7 @@ public class GuiHandler {
         Pane namePane = new Pane();
         namePane.setPrefSize(450, 20.0);
         Text nameText = new Text();
-        nameText.setText("NAME");
+        nameText.setText(name);
         namePane.getChildren().add(nameText);
         user.getChildren().add(namePane);
         nameText.getStyleClass().add("large-text-tasks");
@@ -453,7 +406,7 @@ public class GuiHandler {
         Pane rolePane = new Pane();
         rolePane.setPrefSize(360, 20.0);
         Text roleText = new Text();
-        roleText.setText("ROLE");
+        roleText.setText(role);
         rolePane.getChildren().add(roleText);
         user.getChildren().add(rolePane);
         roleText.getStyleClass().add("large-text-tasks");
@@ -461,7 +414,7 @@ public class GuiHandler {
         Pane pointPane = new Pane();
         pointPane.setPrefSize(300, 20.0);
         Text pointsText = new Text();
-        pointsText.setText("POINTS");
+        pointsText.setText(points);
         pointPane.getChildren().add(pointsText);
         user.getChildren().add(pointPane);
         pointsText.getStyleClass().add("large-text-tasks");
@@ -470,7 +423,271 @@ public class GuiHandler {
 
     }
 
-    private String verifyInputs(String title, String points, String description, String skills) {
+    /**
+     * removes all leaderbord elements
+     */
+    public void clearLeaderboard() {
+        List<Node> children = controller.leaderboard.getChildren();
+        controller.leaderboard.getChildren().remove(1, children.size());
+    }
+
+    private boolean checkLogin(String orgKey, String username, String password) {
+        if (validateLoginEntries()) {
+            String passwordHash = PasswordEncryption.encryptPassword(password);
+            if (mapOfAllOrgs.size() == 0) {
+                // create new org and user
+                createOrganizationAndStore(orgKey);
+                setCurrentUserModel(createUser(username, password, orgKey));
+                return true;
+            }
+            if (checkIfOrgExist(mapOfAllOrgs, orgKey)) {
+                this.currentOrganizationKey = orgKey;
+                if (checkIfUserExists(username)) {
+                    if (checkIfUserBelongsToOrg(orgKey, username)) {
+                        if (passwordHash.equals(getUserModelFromUsername(username).getPasswordHash())) {
+                            setCurrentUserModel(getUserModelFromUsername(username));
+                            this.currentUser = username;
+                            return true;
+                        }
+                        controller.loginError.setText("Wrong Password");
+                        return false;
+                    }
+                    controller.loginError.setText("This user doesn't belong to this organization");
+                    return false; // user doesn't belong in this org
+                }
+                // there is already an admin in this org, no login allowed
+                controller.loginError.setText("This user hasn't been created and  doesn't belong to this organization");
+                return false;
+            } else if (checkIfUserExistsInGeneral(username)) {
+                // create org
+                createOrganizationAndStore(orgKey);
+
+                // set user as admin in new org
+                setUserRole(orgKey, username);
+                setCurrentUserModel(getUserModelFromUsername(username));
+                return true;
+            } else {
+                // create user and org
+                createOrganizationAndStore(orgKey);
+                setCurrentUserModel(createUser(username, password, orgKey));
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean validateLoginEntries() {
+        if (controller.username.getText().length() < 3) {
+            controller.username.setText("");
+            controller.loginError.setText("Username too small");
+            return false;
+        }
+        if (controller.password.getText().length() < 8) {
+            controller.password.setText("");
+            controller.loginError.setText("Password too small");
+            return false;
+        }
+        if (controller.orgKey.getText().length() < 4) {
+            controller.orgKey.setText("");
+            controller.loginError.setText("Organization name too small");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean validateUserCreationEntries() {
+        if (controller.newUserName.getText().length() < 3) {
+            controller.newUserName.setText("");
+            controller.createUserError.setText("Username too small");
+            return false;
+        }
+        for (UserModel existingUser : mapOfAllUsers.values()) {
+            if (controller.newUserName.getText().equals(existingUser.getUsername())) {
+                controller.createUserError.setText("Username is already taken. Choose another one please");
+                return false;
+            }
+        }
+        if (controller.newUserPassword.getText().length() < 8) {
+            controller.newUserPassword.setText("");
+            controller.createUserError.setText("Password too small");
+            return false;
+        }
+        if (controller.newUserRole.getValue() == null) {
+            controller.createUserError.setText("Please set role");
+            return false;
+        }
+        return true;
+    }
+
+
+    private boolean checkIfUserExistsInGeneral(String username) {
+        Map<BigDecimal, UserModel> users = getAllUsers();
+        if (users.values().size() != 0) {
+            for (UserModel user : users.values()) {
+                if (user.getUsername().equals(username)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean checkIfOrgExist(Map<String, OrganizationModel> orgMap, String orgKey) {
+        for (OrganizationModel org : orgMap.values()) {
+            if (orgKey.equals(org.getOrganizationKey())) {
+                this.currentOrganizationModel = org;
+                return true;
+            }
+        }
+        controller.loginError.setText("Organization key doesn't exist. Creating Organization and making the provided " +
+                "user credentials as admin");
+        return false;
+    }
+
+    private boolean checkIfUserExists(String username) {
+        if (mapOfAllUsers.values().size() != 0) {
+            for (UserModel user : mapOfAllUsers.values()) {
+                if (user.getUsername().equals(username)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private boolean checkIfUserBelongsToOrg(String orgKey, String username) {
+        if (mapOfAllUsers.values().size() != 0) {
+            for (UserModel user : mapOfAllUsers.values()) {
+                if (user.getUsername().equals(username)) {
+                    for (String belongingOrg : user.getOrganizations()) {
+                        if (belongingOrg.equals(orgKey)) {
+                            return true;
+                        }
+                    }
+                }
+            }
+        }
+        controller.loginError.setText("User doesn't belong to organisation " + orgKey);
+        return false;
+    }
+
+    private UserModel getUserModelFromUsername(String username) {
+        UserModel userFound = null;
+        for (UserModel currentUserModel : mapOfAllUsers.values()) {
+            if (currentUserModel.getUsername().equals(username)) {
+                userFound = currentUserModel;
+            }
+        }
+        return userFound;
+    }
+
+    private void setUserRole(String orgKey, String username) {
+        for (UserModel user : mapOfAllUsers.values()) {
+            if (user.getUsername().equals(username)) {
+                List<PrivilegeModel> currentUserPrivileges = user.getPrivileges();
+                currentUserPrivileges.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
+                user.setPrivilegesList(currentUserPrivileges);
+                // TODO: UserModel update in JSON, when existing creates new Org
+            }
+        }
+
+    }
+
+    private void updateAllMaps() {
+        this.mapOfAllUsers = getAllUsers();
+        this.mapOfAllOrgs = getAllOrgs();
+        this.mapOfAllTasks = getAllTask();
+    }
+
+    private Map<BigDecimal, UserModel> getAllUsers() {
+        return userServiceHandlerSubject.checkUser();
+    }
+
+    private List<UserModel> getAllUsersFromOneOrganization() {
+        List<UserModel> usersInSameOrgList = new ArrayList<>();
+        for (UserModel userModel : getAllUsers().values()) {
+            for (String org : userModel.getOrganizations()) {
+                if (org.equals(currentOrganizationKey)) {
+                    usersInSameOrgList.add(userModel);
+                }
+            }
+        }
+        return usersInSameOrgList;
+    }
+
+    private List<TaskModel> getAllTasksFromOneOrganization() {
+        List<TaskModel> allTasksinSameOrgList = new ArrayList<>();
+        for (TaskModel taskModel : getAllTask().values()) {
+            if (taskModel.getTaskOrganisationKey().equals(currentOrganizationKey)) {
+                allTasksinSameOrgList.add(taskModel);
+            }
+        }
+        return allTasksinSameOrgList;
+    }
+
+    private Map<BigDecimal, TaskModel> getAllTask() {
+        return taskServiceHandlerSubject.notifyObservers();
+    }
+
+    private Map<String, OrganizationModel> getAllOrgs() {
+        return organizationServiceHandlerSubject.checkOrganization();
+    }
+
+    private UserModel createUser(String username, String password, String orgKey) {
+        BigDecimal newId = new BigDecimal(mapOfAllUsers.size() + 1);
+
+        List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)), new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
+
+        //TODO: User does not need an address
+        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username, "", "", "", "", password));
+        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel), new AddressModel(newId, "", "", "", "", ""));
+
+        List<PrivilegeModel> newPrivilegeList = new ArrayList<>();
+        String userRole = (String) controller.newUserRole.getValue();
+        if (!(userRole == null)) {
+            newPrivilegeList.add(new PrivilegeModel(orgKey, ((String) controller.newUserRole.getValue()).toUpperCase()));
+        } else {
+            newPrivilegeList.add(new PrivilegeModel(orgKey, RoleTypes.ADMIN.getText()));
+        }
+
+        List<String> newOrganizationList = new ArrayList<>();
+        newOrganizationList.add(orgKey);
+
+        List<String> newSkillsList = new ArrayList<>();
+        newSkillsList.add("Pick cotton");
+
+        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newPrivilegeList, new ArrayList<>(), newOrganizationList, newSkillsList));
+
+        //TODO: This is not good. What if there is an error in the creation of the user model? Than the user won't get a message in the gui
+        UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
+
+        if (userServiceHandlerSubject.createUser(newUserModel)) {
+            controller.createUserError.setText("User created successfully");
+            resetUserCreationFields();
+        } else {
+            controller.createUserError.setText("Could not create user");
+        }
+        updateAllMaps(); // necessary since res folder changes dynamically
+        return newUserModel;
+    }
+
+    private void createOrganizationAndStore(String orgKey) {
+        BigDecimal newId = new BigDecimal(mapOfAllOrgs.size() + 1);
+        AddressModel address = new AddressModel(newId, "", "", "", "", "");
+
+        OrganizationModel newOrganizationModel = new OrganizationModel(newId, orgKey, "", address, new ArrayList<>());
+        this.currentOrganizationKey = orgKey;
+        this.currentOrganizationModel = newOrganizationModel;
+
+        if (organizationServiceHandlerSubject.createOrganization(newOrganizationModel)) {
+            controller.createUserError.setText("Successfully Organization");
+        } else {
+            controller.createUserError.setText("Could not create Organization");
+        }
+        updateAllMaps();
+    }
+
+    private String verifyInputsForTaskCreation(String title, String points, String description, String skills) {
 
         if (title == null || title.length() <= 0) {
             return "Title can not be null or empty";
@@ -485,8 +702,8 @@ public class GuiHandler {
 
         try {
             Integer.parseInt(points);
-        } catch (Exception e) {
-            return "Points needs to be a number"; // TODO: Needs to be a whole number, I guess?? (from agboojer)
+        } catch (NumberFormatException e) {
+            return "Points needs to be a number";
         }
 
         if (description == null || description.length() <= 0) {
@@ -494,12 +711,12 @@ public class GuiHandler {
         }
 
         if (description.length() > 100) {
-            return "Description must be below 100 Charachters";
+            return "Description must be below 100 Characters";
 
         }
 
         if (skills == null) {
-            return "Skilles shouldn't be empty";
+            return "Skills shouldn't be empty";
         }
 
         return "ok";
@@ -537,6 +754,29 @@ public class GuiHandler {
         );
 
         button.setText("REOPEN");
+    }
+
+    private boolean checkIfProjectNameExists(String projectName) {
+        List<ProjectModel> currentProjectList = organizationServiceHandlerSubject.notifyObservers(currentOrganizationKey).getOrganizationProjectList();
+        for (ProjectModel currentProject : currentProjectList) {
+            if (currentProject.getProjectName().equals(projectName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void resetLoginFields() {
+        controller.orgKey.setText("");
+        controller.username.setText("");
+        controller.password.setText("");
+    }
+
+    private void resetUserCreationFields() {
+        controller.newUserName.setText("");
+        controller.newUserSkills.setText("");
+        controller.newUserPassword.setText("");
+        controller.newUserRole.setValue(null);
     }
 
 }

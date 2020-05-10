@@ -1,26 +1,72 @@
 package ch.zhaw.it.pm2.taskhunter.services.users;
-/**
- * UserServiceHandler class for handling API-Requests for the UserModel.
- * @author: Tirabassi, Luca (tirabluc)
- */
+
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
+import ch.zhaw.it.pm2.taskhunter.observers.Observer;
+import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import com.google.gson.Gson;
-import com.google.gson.JsonElement;
+import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
-public class UserServiceHandler implements DataInterface<UserModel> {
+/**
+ * UserServiceHandler class for handling API-Requests for the UserModel.
+ *
+ * @author Luca Tirabassi (tirabluc)
+ */
+public class UserServiceHandler implements DataInterface<BigDecimal, UserModel>, Observer<BigDecimal, UserModel> {
 
     private final ApiInterface api;
+    private final UserServiceHandlerSubject userServiceHandlerSubject;
     private final Gson gson;
 
-    public UserServiceHandler(ApiInterface api) {
+    public UserServiceHandler(ApiInterface api, UserServiceHandlerSubject userServiceHandlerSubject) {
         this.api = api;
-        this.gson = new Gson();
+        this.userServiceHandlerSubject = userServiceHandlerSubject;
+        this.gson = FxGson.create();
+
+        this.userServiceHandlerSubject.registerObserver(this);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Map<BigDecimal, UserModel> updateServiceHandler() {
+        Map<BigDecimal, UserModel> users = null;
+        users = get();
+        return users;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public UserModel updateServiceHandler(BigDecimal id) {
+        UserModel user = null;
+        if (id != null) {
+            user = get(id);
+        }
+        return user;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean updateServiceHandler(BigDecimal id, UserModel userModel) {
+        boolean result = false;
+        if (id != null && userModel != null) {
+            result = put(userModel);
+        } else if (id == null && userModel != null) {
+            result = post(userModel);
+        }
+
+        return result;
     }
 
     /**

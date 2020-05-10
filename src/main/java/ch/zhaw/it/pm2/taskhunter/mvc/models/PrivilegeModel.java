@@ -1,10 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
-import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
-import javafx.beans.property.StringProperty;
-
-import java.math.BigDecimal;
 
 /**
  * @author: Tirabassi, Luca (tirabluc)
@@ -12,25 +8,25 @@ import java.math.BigDecimal;
  */
 public class PrivilegeModel {
 
-    private final SimpleObjectProperty<BigDecimal> privilegeId;
+    private final SimpleStringProperty organizationKey;
     private final SimpleStringProperty privilegeName;
 
-    public PrivilegeModel(SimpleObjectProperty<BigDecimal> privilegeId, SimpleStringProperty privilegeName) {
-        this.privilegeId = privilegeId;
+    public PrivilegeModel(SimpleStringProperty organizationKey, SimpleStringProperty privilegeName) {
+        this.organizationKey = organizationKey;
         this.privilegeName = privilegeName;
     }
 
-    public PrivilegeModel(BigDecimal privilegeId, String privilegeName){
-        this.privilegeId = new SimpleObjectProperty<>(privilegeId);
+    public PrivilegeModel(String organizationKey, String privilegeName) {
+        this.organizationKey = new SimpleStringProperty(organizationKey);
         this.privilegeName = new SimpleStringProperty(privilegeName);
     }
 
     /*
-    * The getter methods.
-    * */
+     * The getter methods.
+     * */
 
-    public BigDecimal getPrivilegeId() {
-        return privilegeId.get();
+    public String getPrivilegeId() {
+        return organizationKey.get();
     }
 
     public String getPrivilegeName() {
@@ -38,21 +34,21 @@ public class PrivilegeModel {
     }
 
     /*
-    * The Properties
-    * */
+     * The Properties
+     * */
     public SimpleStringProperty privilegeNameProperty() {
         return privilegeName;
     }
 
-    public SimpleObjectProperty<BigDecimal> privilegeIdProperty() {
-        return privilegeId;
+    public SimpleStringProperty privilegeIdProperty() {
+        return organizationKey;
     }
 
     /*
      * Setter methods.
      * */
-    public void setPrivilegeId(BigDecimal privilegeId) {
-        this.privilegeId.set(privilegeId);
+    public void setPrivilegeId(String organizationKey) {
+        this.organizationKey.set(organizationKey);
     }
 
     public void setPrivilegeName(String privilegeName) {
