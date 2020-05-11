@@ -101,12 +101,7 @@ public class GuiHandler {
                 controller.newProjectButton.setVisible(true);
             }
 
-            List<UserModel> allUsers = new ArrayList(getAllUsersFromOneOrganization());
-            List<UserModel> userList = LeaderboardHandler.sortUserList(allUsers);
-
-            for (UserModel user : userList) {
-                showUserOnLeaderboard(user.getUsername(), user.getRoles().get(0).roleNameProperty().getValue(), "" + user.getExperiencePoints());
-            }
+            showUsersOnLeaderboard();
 
             List<TaskModel> allTasksInOrg = new ArrayList<>(getAllTasksFromOneOrganization());
             for (TaskModel taskModel : allTasksInOrg) {
@@ -131,7 +126,7 @@ public class GuiHandler {
     /**
      * Shows all projects in the dropdown menue
      */
-    public void pupulateProjectList() {
+    public void populateProjectList() {
         controller.newTaskProject.getItems().removeAll(0, controller.newTaskProject.getItems().size());
 
         ObservableList<ProjectModel> projectList = currentOrganizationModel.getOrganizationProjectList();
@@ -340,13 +335,11 @@ public class GuiHandler {
      */
     public void makeUser() {
         String username = controller.newUserName.getText();
-        String userRole = (String) controller.newUserRole.getValue();
-        String userSkills = controller.newUserSkills.getText();
         String password = controller.newUserPassword.getText();
 
         if (validateUserCreationEntries()) {
             createUser(username, password, currentOrganizationKey);
-            showUserOnLeaderboard(username, userRole, "0");
+            showUsersOnLeaderboard();
         }
     }
 
@@ -421,56 +414,52 @@ public class GuiHandler {
     /**
      * Creates the JavaFX elements of a new leaderbord entry and adds it to the leaderboard list
      *
-     * @param name   name of the user
-     * @param role   role of the user
-     * @param points how many points teh user has
      */
-    public void showUserOnLeaderboard(String name, String role, String points) {
-
-        HBox user = new HBox();
-        user.setPrefSize(100.0, 30.0);
-        user.setMinSize(100.0, 30.0);
-        user.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
-        user.getStyleClass().add("task-list");
-
-        Pane emptyPane = new Pane();
-        emptyPane.setPrefSize(90, 20.0);
-        user.getChildren().add(emptyPane);
-
-        Pane namePane = new Pane();
-        namePane.setPrefSize(450, 20.0);
-        Text nameText = new Text();
-        nameText.setText(name);
-        namePane.getChildren().add(nameText);
-        user.getChildren().add(namePane);
-        nameText.getStyleClass().add("large-text-tasks");
-
-        Pane rolePane = new Pane();
-        rolePane.setPrefSize(360, 20.0);
-        Text roleText = new Text();
-        roleText.setText(role);
-        rolePane.getChildren().add(roleText);
-        user.getChildren().add(rolePane);
-        roleText.getStyleClass().add("large-text-tasks");
-
-        Pane pointPane = new Pane();
-        pointPane.setPrefSize(300, 20.0);
-        Text pointsText = new Text();
-        pointsText.setText(points);
-        pointPane.getChildren().add(pointsText);
-        user.getChildren().add(pointPane);
-        pointsText.getStyleClass().add("large-text-tasks");
-
-        controller.leaderboard.getChildren().add(user);
-
-    }
-
-    /**
-     * removes all leaderbord elements
-     */
-    public void clearLeaderboard() {
+    public void showUsersOnLeaderboard() {
+        //clear leaderboard first
         List<Node> children = controller.leaderboard.getChildren();
         controller.leaderboard.getChildren().remove(1, children.size());
+
+        List<UserModel> userList = LeaderboardHandler.sortUserList(getAllUsersFromOneOrganization());
+
+        for (UserModel user : userList) {
+            HBox userGuiReference = new HBox();
+            userGuiReference.setPrefSize(100.0, 30.0);
+            userGuiReference.setMinSize(100.0, 30.0);
+            userGuiReference.getStylesheets().add(getClass().getResource("../../css/stylesheet.css").toExternalForm());
+            userGuiReference.getStyleClass().add("task-list");
+
+            Pane emptyPane = new Pane();
+            emptyPane.setPrefSize(90, 20.0);
+            userGuiReference.getChildren().add(emptyPane);
+
+            Pane namePane = new Pane();
+            namePane.setPrefSize(450, 20.0);
+            Text nameText = new Text();
+            nameText.setText(user.getUsername());
+            namePane.getChildren().add(nameText);
+            userGuiReference.getChildren().add(namePane);
+            nameText.getStyleClass().add("large-text-tasks");
+
+            Pane rolePane = new Pane();
+            rolePane.setPrefSize(360, 20.0);
+            Text roleText = new Text();
+            roleText.setText(user.getRoles().get(0).roleNameProperty().getValue());
+            rolePane.getChildren().add(roleText);
+            userGuiReference.getChildren().add(rolePane);
+            roleText.getStyleClass().add("large-text-tasks");
+
+            Pane pointPane = new Pane();
+            pointPane.setPrefSize(300, 20.0);
+            Text pointsText = new Text();
+            pointsText.setText("" + user.getExperiencePoints());
+            pointPane.getChildren().add(pointsText);
+            userGuiReference.getChildren().add(pointPane);
+            pointsText.getStyleClass().add("large-text-tasks");
+
+            controller.leaderboard.getChildren().add(userGuiReference);
+        }
+
     }
 
     private boolean checkLogin(String orgKey, String username, String password) {
@@ -837,6 +826,8 @@ public class GuiHandler {
 
         Button button = (Button) taskGuiReference.lookup("#" + taskGuiReference.getId() + "_button");
         button.setVisible(false);
+
+        showUsersOnLeaderboard();
     }
 
     private boolean checkIfProjectNameExists(String projectName) {

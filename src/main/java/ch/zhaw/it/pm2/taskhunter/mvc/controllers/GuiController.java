@@ -160,7 +160,7 @@ public class GuiController {
         newUsersPage.setVisible(false);
         newProjectPage.setVisible(false);
         profilePage.setVisible(false);
-        handler.pupulateProjectList();
+        handler.populateProjectList();
     }
 
     ;
@@ -220,7 +220,6 @@ public class GuiController {
         logger.info("User clicked on BACK.");
         welcome.setVisible(true);
         main.setVisible(false);
-        handler.clearLeaderboard();
         handler.clearTasks();
     }
 
