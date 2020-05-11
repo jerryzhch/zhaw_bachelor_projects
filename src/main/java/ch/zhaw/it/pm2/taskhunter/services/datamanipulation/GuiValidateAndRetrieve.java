@@ -1,4 +1,221 @@
 package ch.zhaw.it.pm2.taskhunter.services.datamanipulation;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
+import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+
 public class GuiValidateAndRetrieve {
+
+    private Map<BigDecimal, UserModel> mapOfAllUsers;
+    private Map<BigDecimal, TaskModel> mapOfAllTasks;
+    private Map<String, OrganizationModel> mapOfAllOrgs;
+    private String currentOrganizationKey;
+    private OrganizationModel currentOrganizationModel;
+    private final UserServiceHandlerSubject userServiceHandlerSubject;
+    private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
+    private final TaskServiceHandlerSubject taskServiceHandlerSubject;
+
+    public GuiValidateAndRetrieve(
+        Map<BigDecimal, UserModel> mapOfAllUsers, 
+        Map<BigDecimal, TaskModel> mapOfAllTasks,
+        UserServiceHandlerSubject userServiceHandlerSubject,
+        OrganizationServiceHandlerSubject organizationServiceHandlerSubject,
+        TaskServiceHandlerSubject taskServiceHandlerSubject
+    ){
+        this.mapOfAllUsers = mapOfAllUsers;
+        this.mapOfAllTasks = mapOfAllTasks;
+        this.userServiceHandlerSubject = userServiceHandlerSubject;
+        this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
+        this.taskServiceHandlerSubject = taskServiceHandlerSubject;
+    }
+
+    public void setCurrentOrganizationKey(String currentOrganizationKey){
+        this.currentOrganizationKey = currentOrganizationKey;
+    }
+
+    public void setCurrentOrganizationModel(OrganizationModel currentOrganizationModel){
+        this.currentOrganizationModel = currentOrganizationModel;
+    }
+
+
+    
+    public String validateLoginEntries(String username, String password, String orgKey) {
+        if (username.length() < 3) {
+            return "Username too small";
+        }
+        if (password.length() < 8) {
+            return "Password too small";
+        }
+        if (orgKey.length() < 4) {
+            return "Organization name too small";
+        }
+        return "ok";
+    }
+
+    public String validateUserCreationEntries(String newUserName, String newUserPassword, String newUserRole) {
+        if (newUserName.length() < 3) {
+            return "Username too small";
+        }
+        for (UserModel existingUser : mapOfAllUsers.values()) {
+            if (newUserName.equals(existingUser.getUsername())) {
+                return "Username is already taken. Choose another one please";
+            }
+        }
+        if (newUserPassword.length() < 8) {
+            return "Password too small";
+        }
+        if (newUserRole == null) {
+            return "Please set role";
+        }
+        return "ok";
+    }
+
+    public boolean checkIfUserExistInGeneral(String username) {
+        Map<BigDecimal, UserModel> users = getAllUsers();
+        if (users.values().size() != 0) {
+            for (UserModel user : users.values()) {
+                if (user.getUsername().equals(username)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public String checkIfOrgExist(Map<String, OrganizationModel> orgMap, String orgKey) {
+        for (OrganizationModel org : orgMap.values()) {
+            if (orgKey.equals(org.getOrganizationKey())) {
+                this.currentOrganizationModel = org;
+                return "ok";
+            }
+        }
+        return "Organization key doesn't exist. Creating Organization and making the provided user credentials as admin";
+    }
+
+    public boolean checkIfUserExist(String username) {
+        if (mapOfAllUsers.values().size() != 0) {
+            for (UserModel user : mapOfAllUsers.values()) {
+                if (user.getUsername().equals(username)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public String checkIfUserBelongsToOrg(String orgKey, String username) {
+        if (mapOfAllUsers.values().size() != 0) {
+            for (UserModel user : mapOfAllUsers.values()) {
+                if (user.getUsername().equals(username)) {
+                    if (user.getOrganization().equals(orgKey)) {
+                        return "ok";
+                    }
+                }
+            }
+        }
+        return "User doesn't belong to organisation " + orgKey;
+    }
+
+    public UserModel getUserModelFromUsername(String username) {
+        UserModel userFound = null;
+        for (UserModel currentUserModel : mapOfAllUsers.values()) {
+            if (currentUserModel.getUsername().equals(username)) {
+                userFound = currentUserModel;
+            }
+        }
+        return userFound;
+    }
+
+    public List<UserModel> getAllUsersFromOneOrganization() {
+        List<UserModel> usersInSameOrgList = new ArrayList<>();
+        for (UserModel userModel : getAllUsers().values()) {
+            if (userModel.getOrganization().equals(currentOrganizationKey)) {
+                usersInSameOrgList.add(userModel);
+            }
+        }
+        return usersInSameOrgList;
+    }
+
+    public List<TaskModel> getAllTasksFromOneOrganization() {
+        List<TaskModel> allTasksinSameOrgList = new ArrayList<>();
+        for (TaskModel taskModel : getAllTask().values()) {
+            if (taskModel.getTaskOrganisationKey().equals(currentOrganizationKey)) {
+                allTasksinSameOrgList.add(taskModel);
+            }
+        }
+        return allTasksinSameOrgList;
+    }
+
+    public Map<BigDecimal, TaskModel> getAllTask() {
+        return taskServiceHandlerSubject.notifyObservers();
+    }
+
+    public Map<String, OrganizationModel> getAllOrgs() {
+        return organizationServiceHandlerSubject.checkOrganization();
+    }
+
+    public Map<BigDecimal, UserModel> getAllUsers() {
+        return userServiceHandlerSubject.notifyObservers();
+    }
+
+    public String verifyInputsForTaskCreation(String taskName, String points, String description, String skills) {
+
+        if (taskName == null || taskName.length() <= 0) {
+            return "Title can not be null or empty";
+        }
+
+        try {
+            Integer.parseInt(points);
+        } catch (NumberFormatException e) {
+            return "Points needs to be a number";
+        }
+
+        if (description == null || description.length() <= 0) {
+            return "Description can not be null or empty";
+        }
+
+        if (description.length() > 100) {
+            return "Description must be below 100 Characters";
+
+        }
+
+        if (skills == null) {
+            return "Skills shouldn't be empty";
+        }
+
+        return "ok";
+    }
+
+    public boolean checkIfProjectNameExists(String projectName) {
+        List<ProjectModel> currentProjectList = organizationServiceHandlerSubject.notifyObservers(currentOrganizationKey).getOrganizationProjectList();
+        for (ProjectModel currentProject : currentProjectList) {
+            if (currentProject.getProjectName().equals(projectName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public List<String> listOfAllProjectManagersWithinOrg() {
+        List<String> userNames = new ArrayList<>();
+        for (UserModel userModel : getAllUsers().values()) {
+            if (currentOrganizationKey.equals(userModel.getOrganization()) &&
+                    userModel.getRole().equals(RoleTypes.PROJECT_MANAGER.getText())) {
+                userNames.add(userModel.getUsername());
+                break;
+            }
+        }
+        return userNames;
+    }
 }
