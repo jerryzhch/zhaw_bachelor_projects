@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Map;
 
 import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.organizations.OrganizationModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
