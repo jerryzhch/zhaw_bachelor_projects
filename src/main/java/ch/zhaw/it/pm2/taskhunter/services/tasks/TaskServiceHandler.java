@@ -2,7 +2,6 @@ package ch.zhaw.it.pm2.taskhunter.services.tasks;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.observers.Observer;
 import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;

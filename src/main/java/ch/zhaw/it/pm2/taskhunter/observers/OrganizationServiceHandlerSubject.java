@@ -1,6 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.observers;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.organizations.OrganizationModel;
 
 import java.util.ArrayList;
 import java.util.List;
