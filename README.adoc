@@ -46,13 +46,13 @@ Die Entwickler erstellen erstellen für jeden Beitrag (Feature, Bugfix, etc.) ei
 Alle Commit Messages sind am Ende mit der Issue-Nummer zu versehen. Online wird zudem die Issue Karte auf dem Kan Ban Board nach "In Progress" befördert. Nachdem die Funktionaliät im errichteten "Feature-Branch" implementiert wurde, werden in ihn lokal nochmals die Updates aus dem develop-Branch übernommen, um allfällige Merge Konflikte zu lösen. Anschliessend wird gepusht und ein Pull Request eröffnet und bei Bedarf ein Entwicklerkollege als Reviewer einbezogen. Ist der Merge erfolgreich verlaufen, ist die Issue Karte auf "Done" zu verschieben, der Issue zu schliessen und der gemergte Feature-Branch im Remote und lokal zu löschen.
 
 === Applikation Set-up
-Bei dem Erstmaligen starten der Applikation wird ein neuere Admin user und eine neue Organisation erstellt in dem mann die neuen login Information angibt und auf "Log-in" clickt. Dies erstellt automatisch eine neue Organisation un einen Admin User.
+Bei dem initialen starten der Applikation wird nach dem Klick auf den Login-Button ein neuer Administrator und eine neue Organisation erstellt, falls sich ein bisher unbekannter Benutzer mit einer unregistrierten Organisation anmeldet. Falls der Benutzer bereits existiert, wird geprüft ob der eingegebene Organisationsschlüssel, sowie das Passwort korrekt sind.
 
-Um einen neuen Task zu erstellte muss zuerst ein Projekt erstellt werden, dies benötigt wiederum ein Projekt Manager der das Projekt leiten kann. Der Admin muss deshalb zuerst einen neuen User Erstellen, mit der rolle "PROJECT_MANAGER", danach kann ein neues Projekt erstellt werden, was dem neuen Manager zugewiesen wird, jetzt können neue Tasks für dass Projekt erstellt werden. 
+Um einen neuen Task zu erstellen, muss zuerst ein Projekt erstellt werden, welches wiederum einem bestehenden Projekt Manager zugewiesen werden muss, damit dieser das Projekt koordinieren kann. Der Administrator muss deshalb zuerst einen neuen Benutzer mit der Rolle "PROJECT_MANAGER" erstellen, damit er ihm anschliessend bei der Erstellung eines neuen Projekt, dieses gleich zuweisen kann.
 
-Alle Users können tasks akzeptieren, nachdem ein Task von einem User akzeptiert wird ist er nur für den User sichtbar, bei dem schlissen eines Tasks werden die Punkte automatisch dem User überwiesen. Der Task kann danach nicht mehr geöffnet werden.
+Alle Benutzer können Tasks akzeptieren. Nachdem ein Task von einem Benutzer akzeptiert wurde, ist dieser Task bis zu seinem Abschluss nur noch für den Benutzer sichtbar, der ihn akzeptiert hat. Beim Abschluss eines Tasks werden die Punkte automatisch dem Benutzer überwiesen. Der Task kann danach nicht mehr geöffnet werden.
 
-Ein User kann nur einer einzigen Organization angehören, falls eine Person in mehreren Organisationen ist muss sie ein account pro Organisation machen. 
+Ein Benutzer kann nur einer einzigen Organization angehören, falls eine Person in mehreren Organisationen arbeitet, muss in jeder dieser Organisationen ein dedizierter Benutzererstellt werden. Der Benutzername muss sich dabei unterscheiden, da dieser nicht innerhalb der Organisation, sondern global.
 
 === Architektur des Projektcodes (Klassendiagramm)
 
