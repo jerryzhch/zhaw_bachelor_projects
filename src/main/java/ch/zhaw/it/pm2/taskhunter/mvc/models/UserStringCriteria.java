@@ -1,4 +1,4 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias;
+package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 

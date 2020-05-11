@@ -1,6 +1,4 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias;
-
-import ch.zhaw.it.pm2.taskhunter.mvc.models.wallets.WalletModel;
+package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
 import java.math.BigDecimal;
 
