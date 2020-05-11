@@ -18,15 +18,15 @@ import java.util.List;
 public class ProjectModel {
     private final SimpleStringProperty projectName;
     private final SimpleStringProperty projectDescription;
-    private final SimpleStringProperty projectOrganisationKey;
+    private final SimpleStringProperty projectOrganizationKey;
     private final SimpleStringProperty nameOfProjectManager;
     private final SimpleObjectProperty<BigDecimal> projectId;
     private final SimpleListProperty<TaskModel> projectTaskList;
 
-    public ProjectModel(String projectName, String projectDescription, String projectOrganisationKey, String nameOfprojectManager, BigDecimal projectId, List<TaskModel> projectTaskList) {
+    public ProjectModel(String projectName, String projectDescription, String projectOrganizationKey, String nameOfprojectManager, BigDecimal projectId, List<TaskModel> projectTaskList) {
         this.projectName = new SimpleStringProperty(projectName);
         this.projectDescription = new SimpleStringProperty(projectDescription);
-        this.projectOrganisationKey = new SimpleStringProperty(projectOrganisationKey);
+        this.projectOrganizationKey = new SimpleStringProperty(projectOrganizationKey);
         this.nameOfProjectManager = new SimpleStringProperty(nameOfprojectManager);
         this.projectId = new SimpleObjectProperty<>(projectId);
         this.projectTaskList = new SimpleListProperty<>(FXCollections.observableArrayList(projectTaskList));
@@ -41,8 +41,8 @@ public class ProjectModel {
         return projectDescription.get();
     }
 
-    public String getProjectOrganisationKey() {
-        return projectOrganisationKey.get();
+    public String getProjectOrganizationKey() {
+        return projectOrganizationKey.get();
     }
 
     public String getProjectManager() {
@@ -67,8 +67,8 @@ public class ProjectModel {
         return projectDescription;
     }
 
-    public SimpleStringProperty projectOrganisationKeyProperty() {
-        return projectOrganisationKey;
+    public SimpleStringProperty projectOrganizationKeyProperty() {
+        return projectOrganizationKey;
     }
 
     public SimpleStringProperty projectManagerProperty() {
@@ -93,8 +93,8 @@ public class ProjectModel {
         this.projectDescription.set(projectDescription);
     }
 
-    public void setProjectOrganisationKey(String projectOrganisationKey) {
-        this.projectOrganisationKey.set(projectOrganisationKey);
+    public void setProjectOrganizationKey(String projectOrganizationKey) {
+        this.projectOrganizationKey.set(projectOrganizationKey);
     }
 
     public void setProjectManager(String projectManager) {

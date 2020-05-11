@@ -169,7 +169,7 @@ public class GuiValidateAndRetrieve {
                 }
             }
         }
-        return "User doesn't belong to organisation " + orgKey;
+        return "User doesn't belong to organization " + orgKey;
     }
 
     /**
@@ -223,7 +223,7 @@ public class GuiValidateAndRetrieve {
     public List<TaskModel> getAllTasksFromOneOrganization() {
         List<TaskModel> allTasksinSameOrgList = new ArrayList<>();
         for (TaskModel taskModel : getAllTask().values()) {
-            if (taskModel.getTaskOrganisationKey().equals(currentOrganizationKey)) {
+            if (taskModel.getTaskOrganizationKey().equals(currentOrganizationKey)) {
                 allTasksinSameOrgList.add(taskModel);
             }
         }

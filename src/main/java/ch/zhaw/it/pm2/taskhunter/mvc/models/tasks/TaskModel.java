@@ -42,8 +42,8 @@ public class TaskModel {
         return stringProperties.getTaskActionButtonText();
     }
 
-    public String getTaskOrganisationKey() {
-        return stringProperties.getTaskOrganisationKey();
+    public String getTaskOrganizationKey() {
+        return stringProperties.getTaskOrganizationKey();
     }
 
     public String getTaskProjectBelongingId() {
@@ -92,8 +92,8 @@ public class TaskModel {
         this.stringProperties.setTaskActionButtonText(taskActionButtonText);
     }
 
-    public void setTaskOrganisationKey(String taskOrganisationKey) {
-        this.stringProperties.setTaskOrganisationKey(taskOrganisationKey);
+    public void setTaskOrganizationKey(String taskOrganizationKey) {
+        this.stringProperties.setTaskOrganizationKey(taskOrganizationKey);
     }
 
     public void setTaskProjectBelongingId(String taskProjectBelongingId) {

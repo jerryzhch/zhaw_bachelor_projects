@@ -1,4 +1,4 @@
-package ch.zhaw.it.pm2.taskhunter.services.organisations;
+package ch.zhaw.it.pm2.taskhunter.services.organizations;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.organizations.OrganizationModel;
@@ -16,27 +16,27 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.when;
 
 /**
- * OrganisationServiceHandlerTest class to test the OrganisationServiceHandler getter functionalities (model conversion).
+ * OrganizationServiceHandlerTest class to test the OrganizationServiceHandler getter functionalities (model conversion).
  * @author: Tirabassi, Luca (tirabluc)
  */
-class OrganisationServiceHandlerTest {
+class OrganizationServiceHandlerTest {
 
     @Mock
     ApiInterface api;
     @Mock
-    OrganizationServiceHandlerSubject organisationServiceHandlerSubject;
-    OrganisationServiceHandler organisationServiceHandler;
+    OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
+    OrganizationServiceHandler organizationServiceHandler;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.initMocks(this);
-        organisationServiceHandler = new OrganisationServiceHandler(api, organisationServiceHandlerSubject);
+        organizationServiceHandler = new OrganizationServiceHandler(api, organizationServiceHandlerSubject);
         configureApi();
     }
 
     private void configureApi() {
         Map<BigDecimal, String> res = new HashMap<>();
-        String organization = "{\"organizationId\":1,\"organizationKey\":\"ZHAW\",\"organizationName\":\"\",\"organizationProjectList\":[{\"projectName\":\"Project1\",\"projectDescription\":\"Test project\",\"projectOrganisationKey\":\"ZHAW\",\"nameOfProjectManager\":null,\"projectId\":123456,\"projectTaskList\":[]}]}";
+        String organization = "{\"organizationId\":1,\"organizationKey\":\"ZHAW\",\"organizationName\":\"\",\"organizationProjectList\":[{\"projectName\":\"Project1\",\"projectDescription\":\"Test project\",\"projectOrganizationKey\":\"ZHAW\",\"nameOfProjectManager\":null,\"projectId\":123456,\"projectTaskList\":[]}]}";
         res.put(BigDecimal.ONE, organization);
         when(api.get()).thenReturn(res);
         when(api.get("ZHAW")).thenReturn(organization);
@@ -50,7 +50,7 @@ class OrganisationServiceHandlerTest {
 
     @Test
     void testGet() {
-        OrganizationModel organizationModel = organisationServiceHandler.get("ZHAW");
+        OrganizationModel organizationModel = organizationServiceHandler.get("ZHAW");
         assertEquals(BigDecimal.ONE, organizationModel.getOrganizationId());
         assertEquals("ZHAW", organizationModel.getOrganizationKey());
         assertEquals(1, organizationModel.getOrganizationProjectList().size());

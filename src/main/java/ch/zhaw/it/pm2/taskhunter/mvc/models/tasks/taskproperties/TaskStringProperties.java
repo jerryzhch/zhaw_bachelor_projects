@@ -11,19 +11,19 @@ public class TaskStringProperties {
     private final SimpleStringProperty taskName;
     private final SimpleStringProperty taskDescription;
     private final SimpleStringProperty taskActionButtonText;
-    private final SimpleStringProperty taskOrganisationKey;
+    private final SimpleStringProperty taskOrganizationKey;
     private final SimpleStringProperty taskProjectBelongingName;
     private final SimpleStringProperty taskOccupiedBy;
 
     public TaskStringProperties(String taskName,
                                 String taskDescription,
                                 String taskActionButtonText,
-                                String taskOrganisationKey, String taskProjectBelongingId,
+                                String taskOrganizationKey, String taskProjectBelongingId,
                                 String taskOccupiedBy) {
         this.taskName = new SimpleStringProperty(taskName);
         this.taskDescription = new SimpleStringProperty(taskDescription);
         this.taskActionButtonText = new SimpleStringProperty(taskActionButtonText);
-        this.taskOrganisationKey = new SimpleStringProperty(taskOrganisationKey);
+        this.taskOrganizationKey = new SimpleStringProperty(taskOrganizationKey);
         this.taskProjectBelongingName = new SimpleStringProperty(taskProjectBelongingId);
         this.taskOccupiedBy = new SimpleStringProperty(taskOccupiedBy);
     }
@@ -41,8 +41,8 @@ public class TaskStringProperties {
         return taskActionButtonText.get();
     }
 
-    public String getTaskOrganisationKey() {
-        return taskOrganisationKey.get();
+    public String getTaskOrganizationKey() {
+        return taskOrganizationKey.get();
     }
 
     public String getTaskProjectBelongingId() {
@@ -67,8 +67,8 @@ public class TaskStringProperties {
         return taskActionButtonText;
     }
 
-    public SimpleStringProperty taskOrganisationKeyProperty() {
-        return taskOrganisationKey;
+    public SimpleStringProperty taskOrganizationKeyProperty() {
+        return taskOrganizationKey;
     }
 
     public SimpleStringProperty TaskProjectBelongingIdProperty() {
@@ -92,8 +92,8 @@ public class TaskStringProperties {
         this.taskActionButtonText.set(taskActionButtonText);
     }
 
-    public void setTaskOrganisationKey(String taskOrganisationKey) {
-        this.taskOrganisationKey.set(taskOrganisationKey);
+    public void setTaskOrganizationKey(String taskOrganizationKey) {
+        this.taskOrganizationKey.set(taskOrganizationKey);
     }
 
     public void setTaskProjectBelongingId(String taskProjectBelongingId) {

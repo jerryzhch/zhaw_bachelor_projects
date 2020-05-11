@@ -47,7 +47,7 @@ Die Entwickler erstellen erstellen für jeden Beitrag (Feature, Bugfix, etc.) ei
 Alle Commit Messages sind am Ende mit der Issue-Nummer zu versehen. Online wird zudem die Issue Karte auf dem Kan Ban Board nach "In Progress" befördert. Nachdem die Funktionaliät im errichteten "Feature-Branch" implementiert wurde, werden in ihn lokal nochmals die Updates aus dem develop-Branch übernommen, um allfällige Merge Konflikte zu lösen. Anschliessend wird gepusht und ein Pull Request eröffnet und bei Bedarf ein Entwicklerkollege als Reviewer einbezogen. Ist der Merge erfolgreich verlaufen, ist die Issue Karte auf "Done" zu verschieben, der Issue zu schliessen und der gemergte Feature-Branch im Remote und lokal zu löschen.
 
 === Applikation Set-up
-Bei dem initialen starten der Applikation wird nach dem Klick auf den Login-Button ein neuer Administrator und eine neue Organisation erstellt, falls sich ein bisher unbekannter Benutzer mit einer unregistrierten Organisation anmeldet. Falls der Benutzer bereits existiert, wird geprüft ob der eingegebene Organisationsschlüssel, sowie das Passwort korrekt sind.
+Bei dem initialen starten der Applikation wird nach dem Klick auf den Login-Button ein neuer Administrator und eine neue Organization erstellt, falls sich ein bisher unbekannter Benutzer mit einer unregistrierten Organization anmeldet. Falls der Benutzer bereits existiert, wird geprüft ob der eingegebene Organizationsschlüssel, sowie das Passwort korrekt sind.
 
 image::documentation/images/login.png[pdfWidth=60%, width=600px]
 _Bild 1: Die Login-Seite_
@@ -68,7 +68,7 @@ Alle Benutzer können Tasks akzeptieren. Nachdem ein Task von einem Benutzer akz
 image::documentation/images/kanbanboard.png[pdfWidth=60%, width=600px]
 _Bild 5: Das Kanban Board mit allen Tasks_
 
-Ein Benutzer kann nur einer einzigen Organization angehören, falls eine Person in mehreren Organisationen arbeitet, muss in jeder dieser Organisationen ein dedizierter Benutzererstellt werden. Der Benutzername muss sich dabei unterscheiden, da dieser nicht innerhalb der Organisation, sondern global.
+Ein Benutzer kann nur einer einzigen Organization angehören, falls eine Person in mehreren Organizationen arbeitet, muss in jeder dieser Organizationen ein dedizierter Benutzererstellt werden. Der Benutzername muss sich dabei unterscheiden, da dieser nicht innerhalb der Organization, sondern global.
 
 image::documentation/images/learderboard.png[pdfWidth=60%, width=600px]
 _Bild 6: Das Leader Board zeigt die Benutzer mit den meisten Punkten_

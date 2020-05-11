@@ -37,8 +37,8 @@ class TaskServiceHandlerTest {
 
     private void configureApi() {
         Map<BigDecimal, String> res = new HashMap<>();
-        String task1 = "{\"stringProperties\":{\"taskName\":\"Task1\",\"taskDescription\":\"This is the first task.\",\"taskActionButtonText\":\"Accept\",\"taskOrganisationKey\":\"ZHAW\",\"taskProjectBelongingName\":\"Project1\",\"taskOccupiedBy\":\"\"},\"objectProperties\":{\"taskId\":1,\"taskPoints\":500,\"taskCategory\":\"TODO\"},\"listProperties\":{\"taskRoleRequirements\":[],\"taskSkillRequirements\":[\"java\",\"MVC\"]},\"taskOccupied\":false}";
-        String task2 = "{\"stringProperties\":{\"taskName\":\"task2\",\"taskDescription\":\"Task2\",\"taskActionButtonText\":\"Accept\",\"taskOrganisationKey\":\"ZHAW\",\"taskProjectBelongingName\":\"Project1\",\"taskOccupiedBy\":\"\"},\"objectProperties\":{\"taskId\":2,\"taskPoints\":999,\"taskCategory\":\"TODO\"},\"listProperties\":{\"taskRoleRequirements\":[],\"taskSkillRequirements\":[\"MVC\",\"C++\"]},\"taskOccupied\":false}";
+        String task1 = "{\"stringProperties\":{\"taskName\":\"Task1\",\"taskDescription\":\"This is the first task.\",\"taskActionButtonText\":\"Accept\",\"taskOrganizationKey\":\"ZHAW\",\"taskProjectBelongingName\":\"Project1\",\"taskOccupiedBy\":\"\"},\"objectProperties\":{\"taskId\":1,\"taskPoints\":500,\"taskCategory\":\"TODO\"},\"listProperties\":{\"taskRoleRequirements\":[],\"taskSkillRequirements\":[\"java\",\"MVC\"]},\"taskOccupied\":false}";
+        String task2 = "{\"stringProperties\":{\"taskName\":\"task2\",\"taskDescription\":\"Task2\",\"taskActionButtonText\":\"Accept\",\"taskOrganizationKey\":\"ZHAW\",\"taskProjectBelongingName\":\"Project1\",\"taskOccupiedBy\":\"\"},\"objectProperties\":{\"taskId\":2,\"taskPoints\":999,\"taskCategory\":\"TODO\"},\"listProperties\":{\"taskRoleRequirements\":[],\"taskSkillRequirements\":[\"MVC\",\"C++\"]},\"taskOccupied\":false}";
         res.put(BigDecimal.ONE, task1);
         res.put(new BigDecimal(2), task2);
         when(api.get()).thenReturn(res);

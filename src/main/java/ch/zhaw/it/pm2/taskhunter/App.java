@@ -4,10 +4,6 @@
 package ch.zhaw.it.pm2.taskhunter;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.views.GuiView;
-import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.services.organisations.OrganisationServiceHandler;
 import javafx.application.Application;
 
 import java.io.IOException;

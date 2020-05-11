@@ -1,6 +1,5 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.views;
 
-import ch.zhaw.it.pm2.taskhunter.App;
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
@@ -8,7 +7,7 @@ import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
-import ch.zhaw.it.pm2.taskhunter.services.organisations.OrganisationServiceHandler;
+import ch.zhaw.it.pm2.taskhunter.services.organizations.OrganizationServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.services.project.ProjectServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.services.tasks.TaskServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.services.users.UserServiceHandler;
@@ -34,7 +33,7 @@ public class GuiView extends Application {
     private GenericApi projectApi = new GenericApi(fileIo, "res/projects");
     private GenericApi organizationApi = new GenericApi(fileIo, "res/organizations");
 
-    private OrganisationServiceHandler organisationServiceHandler = new OrganisationServiceHandler(organizationApi, organizationServiceHandlerSubject);
+    private OrganizationServiceHandler organizationServiceHandler = new OrganizationServiceHandler(organizationApi, organizationServiceHandlerSubject);
     private UserServiceHandler userServiceHandler = new UserServiceHandler(userApi, userServiceHandlerSubject);
     private ProjectServiceHandler projectServiceHandler = new ProjectServiceHandler(projectApi, projectServiceHandlerSubject);
     private TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi, taskServiceHandlerSubject);

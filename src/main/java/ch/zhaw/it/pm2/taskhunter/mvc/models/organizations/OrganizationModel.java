@@ -15,9 +15,9 @@ import java.util.List;
 
 
 /**
- * OrganisationModel representing the organization.
+ * OrganizationModel representing the organization.
  *
- * @author: Tirabassi, Luca (tirabluc)
+ * @author Luca Tirabassi (tirabluc)
  */
 public class OrganizationModel {
     private final SimpleObjectProperty<BigDecimal> organizationId;
