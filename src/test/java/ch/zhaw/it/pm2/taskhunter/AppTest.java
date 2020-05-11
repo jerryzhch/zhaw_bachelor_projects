@@ -4,7 +4,6 @@
 package ch.zhaw.it.pm2.taskhunter;
 
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
     @Test void appHasAGreeting() {

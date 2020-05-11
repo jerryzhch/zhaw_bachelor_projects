@@ -139,8 +139,6 @@ public class GuiController {
         profilePage.setVisible(false);
     }
 
-    ;
-
     @FXML
     public void showLeader() {
         logger.info("User clicked on LEADERBOARD.");
@@ -151,8 +149,6 @@ public class GuiController {
         newProjectPage.setVisible(false);
         profilePage.setVisible(false);
     }
-
-    ;
 
     @FXML
     public void showNewTasks() {
@@ -166,8 +162,6 @@ public class GuiController {
         handler.populateProjectList();
     }
 
-    ;
-
     @FXML
     public void showNewUsers() {
         logger.info("User clicked on CREATE USER.");
@@ -178,8 +172,6 @@ public class GuiController {
         newProjectPage.setVisible(false);
         profilePage.setVisible(false);
     }
-
-    ;
 
     @FXML
     public void showProfile() {
@@ -192,8 +184,6 @@ public class GuiController {
         profilePage.setVisible(true);
     }
 
-    ;
-
     @FXML
     public void showNewProject() {
         logger.info("User clicked on CREATE PROJECT.");
@@ -205,8 +195,6 @@ public class GuiController {
         profilePage.setVisible(false);
         handler.populateProjectManagerList();
     }
-
-    ;
 
 
     @FXML

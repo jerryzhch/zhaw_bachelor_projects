@@ -19,7 +19,7 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class GuiView extends Application {
-    private FileIO fileIo = new FileIO();
+    private final FileIO fileIo = new FileIO();
 
     private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject = new OrganizationServiceHandlerSubject();
     private final UserServiceHandlerSubject userServiceHandlerSubject = new UserServiceHandlerSubject();
@@ -37,7 +37,7 @@ public class GuiView extends Application {
     private final ProjectServiceHandler projectServiceHandler = new ProjectServiceHandler(projectApi, projectServiceHandlerSubject);
     private final TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi, taskServiceHandlerSubject);
 
-    private GuiHandler guiHandler = new GuiHandler(organizationServiceHandlerSubject, userServiceHandlerSubject, projectServiceHandlerSubject, taskServiceHandlerSubject);
+    private final GuiHandler guiHandler = new GuiHandler(organizationServiceHandlerSubject, userServiceHandlerSubject, projectServiceHandlerSubject, taskServiceHandlerSubject);
 
     @Override
     public void start(Stage primaryStage) {

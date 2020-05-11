@@ -18,15 +18,13 @@ import java.util.Map;
  */
 public class OrganizationServiceHandler implements DataInterface<String, OrganizationModel>, Observer<String, OrganizationModel> {
     private final ApiInterface api;
-    private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
     private final Gson gson;
 
     public OrganizationServiceHandler(ApiInterface api, OrganizationServiceHandlerSubject organizationServiceHandlerSubject) {
         this.api = api;
-        this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
         this.gson = FxGson.create();
 
-        this.organizationServiceHandlerSubject.registerObserver(this);
+        organizationServiceHandlerSubject.registerObserver(this);
     }
 
     /**
@@ -88,9 +86,7 @@ public class OrganizationServiceHandler implements DataInterface<String, Organiz
     public Map<String, OrganizationModel> get() {
         Map<String, String> organizationsJson = api.getOrgKeys();
         Map<String, OrganizationModel> organizations = new HashMap<>();
-        organizationsJson.forEach((orgKey, organization) -> {
-            organizations.put(orgKey, gson.fromJson(organization, OrganizationModel.class));
-        });
+        organizationsJson.forEach((orgKey, organization) -> organizations.put(orgKey, gson.fromJson(organization, OrganizationModel.class)));
         return organizations;
     }
 

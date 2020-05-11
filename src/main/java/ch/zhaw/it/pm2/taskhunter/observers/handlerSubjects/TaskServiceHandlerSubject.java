@@ -13,7 +13,7 @@ import java.util.Map;
  * {@inheritDoc}
  */
 public class TaskServiceHandlerSubject implements Subject<BigDecimal, TaskModel> {
-    private List<Observer<BigDecimal, TaskModel>> listOfObservers = new ArrayList<>();
+    private final List<Observer<BigDecimal, TaskModel>> listOfObservers = new ArrayList<>();
 
     /**
      * {@inheritDoc}

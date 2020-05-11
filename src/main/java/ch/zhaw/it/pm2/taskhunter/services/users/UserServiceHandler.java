@@ -19,15 +19,13 @@ import java.util.Map;
  */
 public class UserServiceHandler implements DataInterface<BigDecimal, UserModel>, Observer<BigDecimal, UserModel> {
     private final ApiInterface api;
-    private final UserServiceHandlerSubject userServiceHandlerSubject;
     private final Gson gson;
 
     public UserServiceHandler(ApiInterface api, UserServiceHandlerSubject userServiceHandlerSubject) {
         this.api = api;
-        this.userServiceHandlerSubject = userServiceHandlerSubject;
         this.gson = FxGson.create();
 
-        this.userServiceHandlerSubject.registerObserver(this);
+        userServiceHandlerSubject.registerObserver(this);
     }
 
     /**
@@ -88,9 +86,7 @@ public class UserServiceHandler implements DataInterface<BigDecimal, UserModel>,
     public Map<BigDecimal, UserModel> get() {
         Map<BigDecimal, String> usersJson = api.get();
         Map<BigDecimal, UserModel> users = new HashMap<>();
-        usersJson.forEach((id, user) -> {
-            users.put(id, gson.fromJson(user, UserModel.class));
-        });
+        usersJson.forEach((id, user) -> users.put(id, gson.fromJson(user, UserModel.class)));
         return users;
     }
 
