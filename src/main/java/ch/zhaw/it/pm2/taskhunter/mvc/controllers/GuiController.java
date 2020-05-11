@@ -200,7 +200,7 @@ public class GuiController {
         newUsersPage.setVisible(false);
         newProjectPage.setVisible(true);
         profilePage.setVisible(false);
-        handler.pupulateProjectManagerList();
+        handler.populateProjectManagerList();
     }
 
     ;

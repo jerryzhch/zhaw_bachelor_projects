@@ -137,6 +137,16 @@ public class GuiHandler {
         controller.newTaskProject.setItems(FXCollections.observableArrayList(nameList));
     }
 
+    /**
+     * Shows all projects in the dropdown menue
+     */
+    public void populateProjectManagerList() {
+        controller.newProjectManager.getItems().removeAll(0, controller.newProjectManager.getItems().size());
+
+        List<String> nameList = listOfAllProjectManagersWithinOrg();
+
+        controller.newProjectManager.setItems(FXCollections.observableArrayList(nameList));
+    }
 
     /**
      * Takes input values from GUI and generates a task object to be stored on network
@@ -342,17 +352,6 @@ public class GuiHandler {
     }
 
     /**
-     * Shows all projects in the dropdown menue
-     */
-    public void pupulateProjectManagerList() {
-        controller.newProjectManager.getItems().removeAll(0, controller.newProjectManager.getItems().size());
-
-        List<String> nameList = listOfAllProjectManagersWithinOrg();
-
-        controller.newProjectManager.setItems(FXCollections.observableArrayList(nameList));
-    }
-
-    /**
      * Takes the inputs form the GUI and generates a user objects, shows response in case of error
      */
     public void makeProject() {
@@ -390,10 +389,55 @@ public class GuiHandler {
         controller.createProjectError.setText("Successfully Created Project");
     }
 
+    private boolean checkLogin(String orgKey, String username, String password) {
+        if (validateLoginEntries()) {
+            String passwordHash = PasswordEncryption.encryptPassword(password);
+
+            //TODO: duplicate code 471 - 474 and 503 - 506
+            if (mapOfAllOrgs.size() == 0) {
+                // create new org and user
+                createOrganizationAndStore(orgKey);
+                setCurrentUserModel(createUser(username, password, orgKey));
+                return true;
+            }
+            if (checkIfOrgExist(mapOfAllOrgs, orgKey)) {
+                this.currentOrganizationKey = orgKey;
+                if (checkIfUserExist(username)) {
+                    if (checkIfUserBelongsToOrg(orgKey, username)) {
+                        if (passwordHash.equals(getUserModelFromUsername(username).getPasswordHash())) {
+                            setCurrentUserModel(getUserModelFromUsername(username));
+                            this.currentUser = username;
+                            return true;
+                        }
+                        controller.loginError.setText("Wrong Password");
+                        return false;
+                    }
+                    controller.loginError.setText("This user doesn't belong to this organization");
+                    return false; // user doesn't belong in this org
+                }
+                // there is already an admin in this org, no login allowed
+                controller.loginError.setText("This user hasn't been created and  doesn't belong to this organization");
+                return false;
+            } else if (checkIfUserExistInGeneral(username)) {
+                UserModel user = getUserModelFromUsername(username);
+
+                //cannot be done according to clean code because it is not a System.out.* call
+                controller.loginError.setText("Your user is already assigned to the following organization: " + user.getOrganization());
+                return false;
+            } else {
+                // create user and org
+                createOrganizationAndStore(orgKey);
+                setCurrentUserModel(createUser(username, password, orgKey));
+                return true;
+            }
+        }
+        return false;
+    }
+
     /**
      * Adds a skill to the list of skills in the profile section
      */
-    public void showUserSkill() {
+    private void showUserSkill() {
         //clear profileSkills first
         List<Node> children = controller.profileSkills.getChildren();
         controller.profileSkills.getChildren().remove(1, children.size());
@@ -408,19 +452,10 @@ public class GuiHandler {
     }
 
     /**
-     * Sets the wallet balances in the profiel section
-     * Currently only poitns are supported
-     */
-    public void showUserWallet(int points) {
-        controller.profilePoints.setText("" + points);
-
-    }
-
-    /**
      * Creates the JavaFX elements of a new leaderbord entry and adds it to the leaderboard list
      *
      */
-    public void showUsersOnLeaderboard() {
+    private void showUsersOnLeaderboard() {
         //clear leaderboard first
         List<Node> children = controller.leaderboard.getChildren();
         controller.leaderboard.getChildren().remove(1, children.size());
@@ -467,51 +502,6 @@ public class GuiHandler {
 
     }
 
-    private boolean checkLogin(String orgKey, String username, String password) {
-        if (validateLoginEntries()) {
-            String passwordHash = PasswordEncryption.encryptPassword(password);
-
-            //TODO: duplicate code 471 - 474 and 503 - 506
-            if (mapOfAllOrgs.size() == 0) {
-                // create new org and user
-                createOrganizationAndStore(orgKey);
-                setCurrentUserModel(createUser(username, password, orgKey));
-                return true;
-            }
-            if (checkIfOrgExist(mapOfAllOrgs, orgKey)) {
-                this.currentOrganizationKey = orgKey;
-                if (checkIfUserExists(username)) {
-                    if (checkIfUserBelongsToOrg(orgKey, username)) {
-                        if (passwordHash.equals(getUserModelFromUsername(username).getPasswordHash())) {
-                            setCurrentUserModel(getUserModelFromUsername(username));
-                            this.currentUser = username;
-                            return true;
-                        }
-                        controller.loginError.setText("Wrong Password");
-                        return false;
-                    }
-                    controller.loginError.setText("This user doesn't belong to this organization");
-                    return false; // user doesn't belong in this org
-                }
-                // there is already an admin in this org, no login allowed
-                controller.loginError.setText("This user hasn't been created and  doesn't belong to this organization");
-                return false;
-            } else if (checkIfUserExistsInGeneral(username)) {
-                UserModel user = getUserModelFromUsername(username);
-
-                //cannot be done according to clean code because it is not a System.out.* call
-                controller.loginError.setText("Your user is already assigned to the following organization: " + user.getOrganization());
-                return false;
-            } else {
-                // create user and org
-                createOrganizationAndStore(orgKey);
-                setCurrentUserModel(createUser(username, password, orgKey));
-                return true;
-            }
-        }
-        return false;
-    }
-
     private boolean validateLoginEntries() {
         if (controller.username.getText().length() < 3) {
             controller.username.setText("");
@@ -555,7 +545,7 @@ public class GuiHandler {
         return true;
     }
 
-    private boolean checkIfUserExistsInGeneral(String username) {
+    private boolean checkIfUserExistInGeneral(String username) {
         Map<BigDecimal, UserModel> users = getAllUsers();
         if (users.values().size() != 0) {
             for (UserModel user : users.values()) {
@@ -579,7 +569,7 @@ public class GuiHandler {
         return false;
     }
 
-    private boolean checkIfUserExists(String username) {
+    private boolean checkIfUserExist(String username) {
         if (mapOfAllUsers.values().size() != 0) {
             for (UserModel user : mapOfAllUsers.values()) {
                 if (user.getUsername().equals(username)) {
@@ -612,16 +602,6 @@ public class GuiHandler {
             }
         }
         return userFound;
-    }
-
-    //TODO: orgKey never userd
-    private void setUserRole(String username) {
-        for (UserModel user : mapOfAllUsers.values()) {
-            if (user.getUsername().equals(username)) {
-                user.setRole(RoleTypes.ADMIN.getText());
-            }
-        }
-
     }
 
     private void updateAllMaps() {
