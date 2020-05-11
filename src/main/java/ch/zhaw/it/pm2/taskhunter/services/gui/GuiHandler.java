@@ -103,6 +103,8 @@ public class GuiHandler {
 
             showUsersOnLeaderboard();
 
+            showUserSkill();
+
             List<TaskModel> allTasksInOrg = new ArrayList<>(getAllTasksFromOneOrganization());
             for (TaskModel taskModel : allTasksInOrg) {
                 if (!taskModel.isTaskOccupied()) {
@@ -112,11 +114,6 @@ public class GuiHandler {
                 }
             }
             resetLoginFields();
-
-            List<String> skillList = currentUserModel.getSkills();
-            for (String skill : skillList) {
-                showUserSkill(skill);
-            }
 
             return true;
         }
@@ -395,11 +392,18 @@ public class GuiHandler {
     /**
      * Adds a skill to the list of skills in the profile section
      */
-    public void showUserSkill(String skillName) {
-        Text skill = new Text();
-        controller.profileSkills.getChildren().add(skill);
-        skill.getStyleClass().add("large-text-tasks");
-        skill.setText(skillName);
+    public void showUserSkill() {
+        //clear profileSkills first
+        List<Node> children = controller.profileSkills.getChildren();
+        controller.profileSkills.getChildren().remove(1, children.size());
+
+        List<String> skillList = currentUserModel.getSkills();
+        for (String skillName : skillList) {
+            Text skill = new Text();
+            controller.profileSkills.getChildren().add(skill);
+            skill.getStyleClass().add("large-text-tasks");
+            skill.setText(skillName);
+        }
     }
 
     /**
