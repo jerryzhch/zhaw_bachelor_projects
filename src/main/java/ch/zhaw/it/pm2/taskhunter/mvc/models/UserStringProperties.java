@@ -14,15 +14,19 @@ public class UserStringProperties {
     private final SimpleStringProperty phone;
     private final SimpleStringProperty email;
     private final SimpleStringProperty passwordHash;
+    private final SimpleStringProperty organization;
+    private final SimpleStringProperty role;
 
 
-    public UserStringProperties(SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleStringProperty passwordHash) {
+    public UserStringProperties(SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleStringProperty passwordHash, SimpleStringProperty organization, SimpleStringProperty role) {
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
         this.email = email;
         this.passwordHash = passwordHash;
+        this.organization = organization;
+        this.role = role;
     }
 
     public UserStringProperties(UserStringCriteria userStringCriteria) {
@@ -32,6 +36,8 @@ public class UserStringProperties {
         this.phone = new SimpleStringProperty(userStringCriteria.getPhone());
         this.email = new SimpleStringProperty(userStringCriteria.getEmail());
         this.passwordHash = new SimpleStringProperty(userStringCriteria.getPasswordHash());
+        this.organization = new SimpleStringProperty(userStringCriteria.getOrganization());
+        this.role = new SimpleStringProperty(userStringCriteria.getRole());
     }
 
     /*
@@ -62,6 +68,14 @@ public class UserStringProperties {
         return passwordHash.get();
     }
 
+    public String getOrganization() {
+        return organization.get();
+    }
+
+    public String getRole() {
+        return role.get();
+    }
+
     /*
      * The properties.
      * */
@@ -87,6 +101,14 @@ public class UserStringProperties {
 
     public SimpleStringProperty passwordHashProperty() {
         return passwordHash;
+    }
+
+    public SimpleStringProperty organizationProperty() {
+        return organization;
+    }
+
+    public SimpleStringProperty roleProperty() {
+        return role;
     }
 
 
@@ -115,5 +137,13 @@ public class UserStringProperties {
 
     public void setPasswordHash(String passwordHash) {
         this.passwordHash.set(passwordHash);
+    }
+
+    public void setOrganization(String organization) {
+        this.organization.set(organization);
+    }
+
+    public void setRole(String role) {
+        this.role.set(role);
     }
 }

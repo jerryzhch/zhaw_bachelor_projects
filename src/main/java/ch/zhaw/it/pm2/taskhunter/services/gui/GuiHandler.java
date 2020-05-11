@@ -87,11 +87,12 @@ public class GuiHandler {
         if (checkLogin(orgKey, username, password)) {
             controller.initializeModel(currentUserModel);
 
-            if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("MEMBER")) {
+//            if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("MEMBER")) {
+            if (currentUserModel.getRole().equals("MEMBER")) {
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(false);
                 controller.newProjectButton.setVisible(false);
-            } else if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("PROJECT_MANAGER")) {
+            } else if (currentUserModel.getRole().equals("PROJECT_MANAGER")) {
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(true);
                 controller.newProjectButton.setVisible(false);
@@ -448,7 +449,7 @@ public class GuiHandler {
             Pane rolePane = new Pane();
             rolePane.setPrefSize(360, 20.0);
             Text roleText = new Text();
-            roleText.setText(user.getRoles().get(0).roleNameProperty().getValue());
+            roleText.setText(user.getRole());
             rolePane.getChildren().add(roleText);
             userGuiReference.getChildren().add(rolePane);
             roleText.getStyleClass().add("large-text-tasks");
@@ -496,13 +497,11 @@ public class GuiHandler {
                 controller.loginError.setText("This user hasn't been created and  doesn't belong to this organization");
                 return false;
             } else if (checkIfUserExistsInGeneral(username)) {
-                // create org
-                createOrganizationAndStore(orgKey);
+                UserModel user = getUserModelFromUsername(username);
 
-                // set user as admin in new org
-                setUserRole(orgKey, username);
-                setCurrentUserModel(getUserModelFromUsername(username));
-                return true;
+                //cannot be done according to clean code because it is not a System.out.* call
+                controller.loginError.setText("Your user is already assigned to the following organization: " + user.getOrganization());
+                return false;
             } else {
                 // create user and org
                 createOrganizationAndStore(orgKey);
@@ -595,10 +594,8 @@ public class GuiHandler {
         if (mapOfAllUsers.values().size() != 0) {
             for (UserModel user : mapOfAllUsers.values()) {
                 if (user.getUsername().equals(username)) {
-                    for (String belongingOrg : user.getOrganizations()) {
-                        if (belongingOrg.equals(orgKey)) {
-                            return true;
-                        }
+                    if (user.getOrganization().equals(orgKey)) {
+                        return true;
                     }
                 }
             }
@@ -617,13 +614,11 @@ public class GuiHandler {
         return userFound;
     }
 
-    private void setUserRole(String orgKey, String username) {
+    //TODO: orgKey never userd
+    private void setUserRole(String username) {
         for (UserModel user : mapOfAllUsers.values()) {
             if (user.getUsername().equals(username)) {
-                List<RoleModel> currentUserRoles = user.getRoles();
-                currentUserRoles.add(new RoleModel(orgKey, RoleTypes.ADMIN.getText()));
-                user.setRolesList(currentUserRoles);
-                // TODO: UserModel update in JSON, when existing creates new Org
+                user.setRole(RoleTypes.ADMIN.getText());
             }
         }
 
@@ -642,10 +637,8 @@ public class GuiHandler {
     private List<UserModel> getAllUsersFromOneOrganization() {
         List<UserModel> usersInSameOrgList = new ArrayList<>();
         for (UserModel userModel : getAllUsers().values()) {
-            for (String org : userModel.getOrganizations()) {
-                if (org.equals(currentOrganizationKey)) {
-                    usersInSameOrgList.add(userModel);
-                }
+            if (userModel.getOrganization().equals(currentOrganizationKey)) {
+                usersInSameOrgList.add(userModel);
             }
         }
         return usersInSameOrgList;
@@ -675,12 +668,12 @@ public class GuiHandler {
 
         List<BalanceModel> newBalanceModel = List.of(new BalanceModel(newId, BalanceType.CASH, new BigDecimal(0)), new BalanceModel(newId, BalanceType.BITCOIN, new BigDecimal(0)));
 
-        List<RoleModel> newRoleList = new ArrayList<>();
+        String newUserRole;
         String userRole = (String) controller.newUserRole.getValue();
         if (!(userRole == null)) {
-            newRoleList.add(new RoleModel(orgKey, ((String) controller.newUserRole.getValue()).toUpperCase()));
+            newUserRole = ((String) controller.newUserRole.getValue()).toUpperCase();
         } else {
-            newRoleList.add(new RoleModel(orgKey, RoleTypes.ADMIN.getText()));
+            newUserRole = RoleTypes.ADMIN.getText();
         }
 
         List<String> newSkillsList;
@@ -691,12 +684,9 @@ public class GuiHandler {
             newSkillsList = new ArrayList<>();
         }
 
-        List<String> newOrganizationList = new ArrayList<>();
-        newOrganizationList.add(orgKey);
-
-        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newRoleList, new ArrayList<>(), newOrganizationList, newSkillsList));
+        UserListProperties userListProperties = new UserListProperties(new UserListCriteria(new ArrayList<>(), newSkillsList));
         UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel));
-        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username.toLowerCase(), "", "", "", "", password));
+        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username.toLowerCase(), "", "", "", "", password, orgKey, newUserRole));
 
         //TODO: This is not good. What if there is an error in the creation of the user model? Than the user won't get a message in the gui
         UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
@@ -866,15 +856,11 @@ public class GuiHandler {
 
     private List<String> listOfAllProjectManagersWithinOrg() {
         List<String> userNames = new ArrayList<>();
-        loop1:
         for (UserModel userModel : getAllUsers().values()) {
-            loop2:
-            for (RoleModel roleModelOfUser : userModel.getRoles()) {
-                if (currentOrganizationKey.equals(roleModelOfUser.getOrganizationKey()) &&
-                        roleModelOfUser.getRoleName().equals(RoleTypes.PROJECT_MANAGER.getText())) {
-                    userNames.add(userModel.getUsername());
-                    break loop2;
-                }
+            if (currentOrganizationKey.equals(userModel.getOrganization()) &&
+                    userModel.getRole().equals(RoleTypes.PROJECT_MANAGER.getText())) {
+                userNames.add(userModel.getUsername());
+                break;
             }
         }
         return userNames;

@@ -44,7 +44,6 @@ public class UserModel {
     /*
      * The String getter methods.
      * */
-
     public String getUsername() {
         return this.userStringProperties.getUsername();
     }
@@ -67,6 +66,14 @@ public class UserModel {
 
     public String getPasswordHash() {
         return this.userStringProperties.getPasswordHash();
+    }
+
+    public String getOrganization() {
+        return this.userStringProperties.getOrganization();
+    }
+
+    public String getRole() {
+        return this.userStringProperties.getRole();
     }
 
     /*
@@ -96,6 +103,14 @@ public class UserModel {
         return this.userStringProperties.passwordHashProperty();
     }
 
+    public SimpleStringProperty organizationProperty() {
+        return this.userStringProperties.organizationProperty();
+    }
+
+    public SimpleStringProperty roleProperty() {
+        return this.userStringProperties.roleProperty();
+    }
+
     /*
      * The String setter methods.
      * */
@@ -121,6 +136,14 @@ public class UserModel {
 
     public void setPasswordHash(String passwordHash) {
         this.userStringProperties.setPasswordHash(passwordHash);
+    }
+
+    public void setOrganization(String organization) {
+        this.userStringProperties.setOrganization(organization);
+    }
+
+    public void setRole(String role) {
+        this.userStringProperties.setRole(role);
     }
 
     /*
@@ -173,16 +196,8 @@ public class UserModel {
     /*
      * The list getter methods.
      * */
-    public ObservableList<RoleModel> getRoles() {
-        return this.userListProperties.getRoles();
-    }
-
     public ObservableList<BigDecimal> getCurrentTasks() {
         return this.userListProperties.getCurrentTasks();
-    }
-
-    public ObservableList<String> getOrganizations() {
-        return this.userListProperties.getOrganizations();
     }
 
     public ObservableList<String> getSkills() {
@@ -192,16 +207,8 @@ public class UserModel {
     /*
      * The list properties.
      * */
-    public SimpleListProperty<RoleModel> rolesProperty() {
-        return this.userListProperties.rolesProperty();
-    }
-
     public SimpleListProperty<BigDecimal> currentTasksProperty() {
         return this.userListProperties.currentTasksProperty();
-    }
-
-    public SimpleListProperty<String> organizationsProperty() {
-        return this.userListProperties.organizationsProperty();
     }
 
     public SimpleListProperty<String> skillsProperty() {
@@ -215,20 +222,8 @@ public class UserModel {
         this.userListProperties.setSkills(skills);
     }
 
-    public void setRolesList(List<RoleModel> rolesList) {
-        this.userListProperties.setRolesList(rolesList);
-    }
-
-    public void setPrivilegesList(List<RoleModel> privilegesList) {
-        this.userListProperties.setRolesList(privilegesList);
-    }
-
     public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {
         this.userListProperties.setCurrentTasks(currentTasks);
-    }
-
-    public void setOrganizations(ObservableList<String> organizations) {
-        this.userListProperties.setOrganizations(organizations);
     }
 
 }

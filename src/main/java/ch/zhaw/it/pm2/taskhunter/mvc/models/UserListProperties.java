@@ -14,31 +14,19 @@ import java.util.List;
  */
 public class UserListProperties {
 
-    private final SimpleListProperty<RoleModel> roles;
     private final SimpleListProperty<BigDecimal> currentTasks;
-    private final SimpleListProperty<String> organizations;
     private final SimpleListProperty<String> skills;
 
     public UserListProperties(UserListCriteria userListCriteria) {
-        this.roles = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getRoles()));
         this.currentTasks = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getCurrentTasks()));
-        this.organizations = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getOrganizations()));
         this.skills = new SimpleListProperty<>(FXCollections.observableArrayList(userListCriteria.getSkills()));
     }
 
     /*
      * The getter methods.
      * */
-    public ObservableList<RoleModel> getRoles() {
-        return roles.get();
-    }
-
     public ObservableList<BigDecimal> getCurrentTasks() {
         return currentTasks.get();
-    }
-
-    public ObservableList<String> getOrganizations() {
-        return organizations.get();
     }
 
     public ObservableList<String> getSkills() {
@@ -48,16 +36,8 @@ public class UserListProperties {
     /*
      * The properties.
      * */
-    public SimpleListProperty<RoleModel> rolesProperty() {
-        return roles;
-    }
-
     public SimpleListProperty<BigDecimal> currentTasksProperty() {
         return currentTasks;
-    }
-
-    public SimpleListProperty<String> organizationsProperty() {
-        return organizations;
     }
 
     public SimpleListProperty<String> skillsProperty() {
@@ -67,19 +47,11 @@ public class UserListProperties {
     /*
      * The setter methods.
      * */
-    public void setRolesList(List<RoleModel> roles) {
-        this.roles.set(FXCollections.observableArrayList(roles));
-    }
-
     public void setSkills(List<String> skills) {
         this.skills.set((FXCollections.observableArrayList(skills)));
     }
 
     public void setCurrentTasks(ObservableList<BigDecimal> currentTasks) {
         this.currentTasks.set(currentTasks);
-    }
-
-    public void setOrganizations(ObservableList<String> organizations) {
-        this.organizations.set(organizations);
     }
 }
