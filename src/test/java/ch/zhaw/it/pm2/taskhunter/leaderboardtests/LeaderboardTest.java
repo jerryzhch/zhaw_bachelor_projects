@@ -1,6 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.leaderboardtests;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models;
+package ch.zhaw.it.pm2.taskhunter.mvc.models.organizations;
 
 
 import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;

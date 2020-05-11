@@ -1,5 +1,12 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models;
+package ch.zhaw.it.pm2.taskhunter.mvc.models.users;
 
+import ch.zhaw.it.pm2.taskhunter.mvc.models.wallets.WalletModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias.UserListCriteria;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias.UserObjectCriteria;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias.UserStringCriteria;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.userproperties.UserListProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.userproperties.UserObjectProperties;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.userproperties.UserStringProperties;
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;

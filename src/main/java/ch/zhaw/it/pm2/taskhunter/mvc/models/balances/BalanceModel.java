@@ -1,4 +1,4 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models;
+package ch.zhaw.it.pm2.taskhunter.mvc.models.balances;
 
 import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
 import javafx.beans.property.SimpleObjectProperty;

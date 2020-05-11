@@ -103,7 +103,7 @@
                                 </Pane>
                                 <Pane prefHeight="333.0" prefWidth="149.0">
                                     <children>
-                                        <Button fx:id="backButton" contentDisplay="CENTER" layoutY="21.0" mnemonicParsing="false" onMouseClicked="#clickedBack" prefHeight="27.0" prefWidth="123.0" styleClass="button-side" stylesheets="@../../css/stylesheet.css" text="BACK" textAlignment="CENTER">
+                                        <Button fx:id="backButton" contentDisplay="CENTER" layoutY="21.0" mnemonicParsing="false" onMouseClicked="#clickedBack" prefHeight="27.0" prefWidth="123.0" styleClass="button-side" stylesheets="@../../css/stylesheet.css" text="LOGOUT" textAlignment="CENTER">
                                             <font>
                                                 <Font name="Segoe UI Historic" size="14.0" />
                                             </font>
