@@ -26,6 +26,9 @@ target/
 .gradle
 build/
 
+# json files
+*.json
+
 # ignore logfiles
 *.log*
 
@@ -49,7 +52,7 @@ Desktop.ini
 
 # packages
 *.7z
-#*.jar
+*.jar
 *.rar
 *.zip
 *.gz

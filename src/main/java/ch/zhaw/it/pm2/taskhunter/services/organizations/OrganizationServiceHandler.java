@@ -1,0 +1,118 @@
+package ch.zhaw.it.pm2.taskhunter.services.organizations;
+
+import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
+import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.organizations.OrganizationModel;
+import ch.zhaw.it.pm2.taskhunter.observers.Observer;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.OrganizationServiceHandlerSubject;
+import com.google.gson.Gson;
+import org.hildan.fxgson.FxGson;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * OrganizationServiceHandler class for handling API-Requests for the OrganizationModel.
+ *
+ * @author Tirabassi, Luca (tirabluc)
+ */
+public class OrganizationServiceHandler implements DataInterface<String, OrganizationModel>, Observer<String, OrganizationModel> {
+    private final ApiInterface api;
+    private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
+    private final Gson gson;
+
+    public OrganizationServiceHandler(ApiInterface api, OrganizationServiceHandlerSubject organizationServiceHandlerSubject) {
+        this.api = api;
+        this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
+        this.gson = FxGson.create();
+
+        this.organizationServiceHandlerSubject.registerObserver(this);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Map<String, OrganizationModel> updateServiceHandler() {
+        Map<String, OrganizationModel> organizations = null;
+        organizations = get();
+
+        return organizations;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public OrganizationModel updateServiceHandler(String orgKey) {
+        OrganizationModel organization = null;
+        if (orgKey != null) {
+            organization = get(orgKey);
+        }
+
+        return organization;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public boolean updateServiceHandler(String orgKey, OrganizationModel organizationModel) {
+        boolean result = false;
+        if (orgKey != null && organizationModel != null) {
+            result = put(organizationModel);
+        } else if (orgKey == null && organizationModel != null) {
+            result = post(organizationModel);
+        }
+
+        return result;
+    }
+
+    /**
+     * Gets one single object with the specified id.
+     *
+     * @param orgKey the orgKey to get.
+     * @return returns result.
+     */
+    @Override
+    public OrganizationModel get(String orgKey) {
+        return gson.fromJson(api.get(orgKey), OrganizationModel.class);
+    }
+
+    /**
+     * Gets all objects from the backend.
+     *
+     * @return returns a list of all objects from the backend.
+     */
+    @Override
+    public Map<String, OrganizationModel> get() {
+        Map<String, String> organizationsJson = api.getOrgKeys();
+        Map<String, OrganizationModel> organizations = new HashMap<>();
+        organizationsJson.forEach((orgKey, organization) -> {
+            organizations.put(orgKey, gson.fromJson(organization, OrganizationModel.class));
+        });
+        return organizations;
+    }
+
+    /**
+     * Inserts one new single object into the backend.
+     *
+     * @param newRec the record to be inserted.
+     * @return returns true if successful.
+     */
+    @Override
+    public boolean post(OrganizationModel newRec) {
+        return api.post(newRec.getOrganizationKey(), gson.toJson(newRec));
+    }
+
+    /**
+     * Update one single object.
+     *
+     * @param record the new updated object.
+     * @return returns true if successful.
+     */
+    @Override
+    public boolean put(OrganizationModel record) {
+        return api.put(record.getOrganizationKey(), gson.toJson(record));
+    }
+}

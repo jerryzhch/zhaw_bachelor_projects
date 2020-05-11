@@ -1,0 +1,58 @@
+package ch.zhaw.it.pm2.taskhunter.mvc.models.wallets;
+
+import ch.zhaw.it.pm2.taskhunter.mvc.models.balances.BalanceModel;
+import javafx.beans.property.SimpleListProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * WalletModel and wallet class Object representing the user's wallet.
+ *
+ * @author Tirabassi, Luca (tirabluc)
+ */
+public class WalletModel {
+    private final SimpleObjectProperty<BigDecimal> walletId;
+    private final SimpleListProperty<BalanceModel> balances;
+
+    public WalletModel(BigDecimal walletId, List<BalanceModel> balances) {
+        this.walletId = new SimpleObjectProperty<>(walletId);
+        this.balances = new SimpleListProperty<>(FXCollections.observableArrayList(balances));
+    }
+
+    /*
+     * The getter methods.
+     * */
+    public BigDecimal getWalletId() {
+        return walletId.get();
+    }
+
+    public ObservableList<BalanceModel> getBalances() {
+        return balances.get();
+    }
+
+    /*
+     * The properties.
+     * */
+    public SimpleObjectProperty<BigDecimal> walletIdProperty() {
+        return walletId;
+    }
+
+    public SimpleListProperty<BalanceModel> balancesProperty() {
+        return balances;
+    }
+
+    /*
+     * The setter methods.
+     * */
+    public void setWalletId(BigDecimal walletId) {
+        this.walletId.set(walletId);
+    }
+
+    public void setBalances(ObservableList<BalanceModel> balances) {
+        this.balances.set(balances);
+    }
+}
