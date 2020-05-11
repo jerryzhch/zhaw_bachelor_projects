@@ -374,7 +374,7 @@ public class GuiHandler {
             controller.createProjectError.setText("Minimum 8 characters is required for Description");
             return;
         }
-        if (manager == null || manager.length() < 8) {
+        if (manager == null) {
             controller.createProjectError.setText("Set a project manager");
             return;
         }
