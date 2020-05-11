@@ -48,9 +48,24 @@ Alle Commit Messages sind am Ende mit der Issue-Nummer zu versehen. Online wird 
 === Applikation Set-up
 Bei dem initialen starten der Applikation wird nach dem Klick auf den Login-Button ein neuer Administrator und eine neue Organisation erstellt, falls sich ein bisher unbekannter Benutzer mit einer unregistrierten Organisation anmeldet. Falls der Benutzer bereits existiert, wird geprüft ob der eingegebene Organisationsschlüssel, sowie das Passwort korrekt sind.
 
+image::documentation/images/login.png[pdfWidth=60%, width=600px]
+_Bild 1: Die Login-Seite_
+
 Um einen neuen Task zu erstellen, muss zuerst ein Projekt erstellt werden, welches wiederum einem bestehenden Projekt Manager zugewiesen werden muss, damit dieser das Projekt koordinieren kann. Der Administrator muss deshalb zuerst einen neuen Benutzer mit der Rolle "PROJECT_MANAGER" erstellen, damit er ihm anschliessend bei der Erstellung eines neuen Projekt, dieses gleich zuweisen kann.
 
+image::documentation/images/projectmanager.png[pdfWidth=60%, width=600px]
+_Bild 2: Die Seite um einen Benutzer (hier mit der Rolle als Projekt Manager) zu erstellen_
+
+image::documentation/images/project.png[pdfWidth=60%, width=600px]
+_Bild 3: Die Seite um ein Projekt zu erstellen_
+
+image::documentation/images/task.png[pdfWidth=60%, width=600px]
+_Bild 4: Die Seite um ein Task zu erstellen_
+
 Alle Benutzer können Tasks akzeptieren. Nachdem ein Task von einem Benutzer akzeptiert wurde, ist dieser Task bis zu seinem Abschluss nur noch für den Benutzer sichtbar, der ihn akzeptiert hat. Beim Abschluss eines Tasks werden die Punkte automatisch dem Benutzer überwiesen. Der Task kann danach nicht mehr geöffnet werden.
+
+image::documentation/images/board.png[pdfWidth=60%, width=600px]
+_Bild 5: Das Kanban Board mit allen Tasks_
 
 Ein Benutzer kann nur einer einzigen Organization angehören, falls eine Person in mehreren Organisationen arbeitet, muss in jeder dieser Organisationen ein dedizierter Benutzererstellt werden. Der Benutzername muss sich dabei unterscheiden, da dieser nicht innerhalb der Organisation, sondern global.
 
