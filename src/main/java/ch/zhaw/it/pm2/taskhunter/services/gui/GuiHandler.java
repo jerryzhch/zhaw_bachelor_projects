@@ -78,7 +78,7 @@ public class GuiHandler {
      */
     public boolean login() {
         String orgKey = controller.orgKey.getText();
-        String username = controller.username.getText();
+        String username = controller.username.getText().toLowerCase();
         String password = controller.password.getText();
 
         controller.newUserRole.setItems(FXCollections.observableArrayList("ADMIN", "PROJECT_MANAGER", "MEMBER"));
@@ -465,6 +465,8 @@ public class GuiHandler {
     private boolean checkLogin(String orgKey, String username, String password) {
         if (validateLoginEntries()) {
             String passwordHash = PasswordEncryption.encryptPassword(password);
+
+            //TODO: duplicate code 471 - 474 and 503 - 506
             if (mapOfAllOrgs.size() == 0) {
                 // create new org and user
                 createOrganizationAndStore(orgKey);
@@ -676,15 +678,23 @@ public class GuiHandler {
         } else {
             newRoleList.add(new RoleModel(orgKey, RoleTypes.ADMIN.getText()));
         }
+
+        List<String> newSkillsList;
+        String skills = controller.newUserSkills.getText();
+        if (!(skills == null)) {
+            newSkillsList = new ArrayList<>(Arrays.asList(skills.trim().split(";;")));
+        } else {
+            newSkillsList = new ArrayList<>();
+        }
+
         List<String> newOrganizationList = new ArrayList<>();
         newOrganizationList.add(orgKey);
-        List<String> newSkillsList = new ArrayList<>();
-        newSkillsList.add("Pick cotton");
+
 
         //TODO: User does not need an address (privacy)!
         UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newRoleList, new ArrayList<>(), newOrganizationList, newSkillsList));
         UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel), new AddressModel(newId, "", "", "", "", ""));
-        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username, "", "", "", "", password));
+        UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username.toLowerCase(), "", "", "", "", password));
 
 
         //TODO: This is not good. What if there is an error in the creation of the user model? Than the user won't get a message in the gui
@@ -716,17 +726,10 @@ public class GuiHandler {
         updateAllMaps();
     }
 
-    private String verifyInputsForTaskCreation(String title, String points, String description, String skills) {
+    private String verifyInputsForTaskCreation(String taskName, String points, String description, String skills) {
 
-        if (title == null || title.length() <= 0) {
+        if (taskName == null || taskName.length() <= 0) {
             return "Title can not be null or empty";
-        }
-
-        int strLen = title.length();
-        for (int i = 0; i < strLen; i++) {
-            if (Character.isWhitespace(title.charAt(i))) {
-                return "Title can not contain whitespaces";
-            }
         }
 
         try {
