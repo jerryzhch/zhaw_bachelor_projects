@@ -64,10 +64,16 @@ _Bild 4: Die Seite um ein Task zu erstellen_
 
 Alle Benutzer können Tasks akzeptieren. Nachdem ein Task von einem Benutzer akzeptiert wurde, ist dieser Task bis zu seinem Abschluss nur noch für den Benutzer sichtbar, der ihn akzeptiert hat. Beim Abschluss eines Tasks werden die Punkte automatisch dem Benutzer überwiesen. Der Task kann danach nicht mehr geöffnet werden.
 
-image::documentation/images/board.png[pdfWidth=60%, width=600px]
+image::documentation/images/kanbanboard.png[pdfWidth=60%, width=600px]
 _Bild 5: Das Kanban Board mit allen Tasks_
 
 Ein Benutzer kann nur einer einzigen Organization angehören, falls eine Person in mehreren Organisationen arbeitet, muss in jeder dieser Organisationen ein dedizierter Benutzererstellt werden. Der Benutzername muss sich dabei unterscheiden, da dieser nicht innerhalb der Organisation, sondern global.
+
+image::documentation/images/learderboard.png[pdfWidth=60%, width=600px]
+_Bild 6: Das Leader Board zeigt die Benutzer mit den meisten Punkten_
+
+image::documentation/images/wallet.png[pdfWidth=60%, width=600px]
+_Bild 7: Der Benutzer kann jederzeit sein Wallet aufrufen, um seine aktuellen Kontostände zu prüfen_
 
 === Architektur des Projektcodes (Klassendiagramm)
 
