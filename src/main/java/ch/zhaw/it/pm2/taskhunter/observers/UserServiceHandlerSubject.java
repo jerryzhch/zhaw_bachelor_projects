@@ -1,6 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.observers;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

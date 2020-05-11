@@ -3,23 +3,19 @@ package ch.zhaw.it.pm2.taskhunter.services.users;
 import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
 import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import java.io.File;
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 /**
  * UserServiceHandlerTest class to test the UserServiceHandler getter functionalities (model conversion).

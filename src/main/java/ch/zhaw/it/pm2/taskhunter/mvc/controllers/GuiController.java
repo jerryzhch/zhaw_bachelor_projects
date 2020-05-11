@@ -1,6 +1,6 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.controllers;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

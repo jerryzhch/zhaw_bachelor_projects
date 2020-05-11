@@ -1,4 +1,4 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models;
+package ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias;
 
 import java.math.BigDecimal;
 import java.util.List;
