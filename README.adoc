@@ -36,7 +36,7 @@ Durch diese Art der Aufgabenverteilung können Entwickler, die ihre Fähigkeiten
 * Gradle 6.3
 * {url-gsonGitHub}[Gson ab Version 2] (A Java serialization/deserialization library to convert Java Objects into JSON and back)
 * {url-guava}[Google Guava] (Google core libraries for Java)
-*{url-mockito}[Mockito] ab Version 2 -> {url-mockito-doc}[Javadoc]
+* {url-mockito}[Mockito] ab Version 2 -> {url-mockito-doc}[Javadoc]
 * JUnit 5
 
 === Branching-Modell
@@ -47,7 +47,7 @@ Alle Commit Messages sind am Ende mit der Issue-Nummer zu versehen. Online wird 
 
 === Applikation Set-up
 Bei dem Erstmaligen starten der Applikation wird ein neuere Admin user und eine neue Organisation erstellt in dem mann die neuen login Information angibt und auf "Log-in" clickt. Dies erstellt automatisch eine neue Organisation un einen Admin User.
-  
+
 Um einen neuen Task zu erstellte muss zuerst ein Projekt erstellt werden, dies benötigt wiederum ein Projekt Manager der das Projekt leiten kann. Der Admin muss deshalb zuerst einen neuen User Erstellen, mit der rolle "PROJECT_MANAGER", danach kann ein neues Projekt erstellt werden, was dem neuen Manager zugewiesen wird, jetzt können neue Tasks für dass Projekt erstellt werden. 
 
 Alle Users können tasks akzeptieren, nachdem ein Task von einem User akzeptiert wird ist er nur für den User sichtbar, bei dem schlissen eines Tasks werden die Punkte automatisch dem User überwiesen. Der Task kann danach nicht mehr geöffnet werden.
