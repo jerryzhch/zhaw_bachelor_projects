@@ -246,6 +246,7 @@ public class GuiController {
 
     @FXML
     public void createTask() {
+        logger.info("User clicked on Create Task Submit Button.");
         handler.makeTask();
     }
 
@@ -269,6 +270,7 @@ public class GuiController {
 
     @FXML
     public void createUser() {
+        logger.info("User clicked on Create User Submit Button.");
         handler.makeUser();
     }
 
@@ -301,6 +303,7 @@ public class GuiController {
 
     @FXML
     public void createProject() {
+        logger.info("User clicked on Create Project Submit Button.");
         handler.makeProject();
     }
 
