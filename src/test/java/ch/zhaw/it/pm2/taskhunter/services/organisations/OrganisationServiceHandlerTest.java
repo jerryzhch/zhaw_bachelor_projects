@@ -36,7 +36,7 @@ class OrganisationServiceHandlerTest {
 
     private void configureApi() {
         Map<BigDecimal, String> res = new HashMap<>();
-        String organization = "{\"organizationId\":1,\"organizationKey\":\"ZHAW\",\"organizationName\":\"\",\"organizationAddress\":{\"addressId\":1,\"street\":\"\",\"houseNo\":\"\",\"zipCode\":\"\",\"cityName\":\"\",\"country\":\"\"},\"organizationProjectList\":[{\"projectName\":\"Project1\",\"projectDescription\":\"Test project\",\"projectOrganisationKey\":\"ZHAW\",\"nameOfProjectManager\":null,\"projectId\":123456,\"projectTaskList\":[]}]}";
+        String organization = "{\"organizationId\":1,\"organizationKey\":\"ZHAW\",\"organizationName\":\"\",\"organizationProjectList\":[{\"projectName\":\"Project1\",\"projectDescription\":\"Test project\",\"projectOrganisationKey\":\"ZHAW\",\"nameOfProjectManager\":null,\"projectId\":123456,\"projectTaskList\":[]}]}";
         res.put(BigDecimal.ONE, organization);
         when(api.get()).thenReturn(res);
         when(api.get("ZHAW")).thenReturn(organization);

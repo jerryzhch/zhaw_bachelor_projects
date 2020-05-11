@@ -23,22 +23,19 @@ public class OrganizationModel {
     private final SimpleObjectProperty<BigDecimal> organizationId;
     private final StringProperty organizationKey;
     private final StringProperty organizationName;
-    private final SimpleObjectProperty<AddressModel> organizationAddress;
     private final SimpleListProperty<ProjectModel> organizationProjectList;
 
-    public OrganizationModel(BigDecimal organizationId, String organizationKey, String organizationName, AddressModel organizationAddress, List<ProjectModel> organizationProjectList) {
+    public OrganizationModel(BigDecimal organizationId, String organizationKey, String organizationName, List<ProjectModel> organizationProjectList) {
         this.organizationId = new SimpleObjectProperty<>(organizationId);
         this.organizationKey = new SimpleStringProperty(organizationKey);
         this.organizationName = new SimpleStringProperty(organizationName);
-        this.organizationAddress = new SimpleObjectProperty<>(organizationAddress);
         this.organizationProjectList = new SimpleListProperty<>(FXCollections.observableArrayList(organizationProjectList));
     }
 
-    public OrganizationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleObjectProperty<AddressModel> organizationAddress, SimpleListProperty<ProjectModel> organizationProjectList) {
+    public OrganizationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleListProperty<ProjectModel> organizationProjectList) {
         this.organizationId = organizationId;
         this.organizationKey = organizationKey;
         this.organizationName = organizationName;
-        this.organizationAddress = organizationAddress;
         this.organizationProjectList = organizationProjectList;
     }
 
@@ -47,10 +44,6 @@ public class OrganizationModel {
      * */
     public BigDecimal getOrganizationId() {
         return organizationId.get();
-    }
-
-    public AddressModel getOrganizationAddress() {
-        return organizationAddress.get();
     }
 
     public String getOrganizationKey() {
@@ -80,10 +73,6 @@ public class OrganizationModel {
         this.organizationName.set(organizationName);
     }
 
-    public void setOrganizationAddress(AddressModel organizationAddress) {
-        this.organizationAddress.set(organizationAddress);
-    }
-
     public void setOrganizationProjectList(ObservableList<ProjectModel> organizationProjectList) {
         this.organizationProjectList.set(organizationProjectList);
     }
@@ -101,10 +90,6 @@ public class OrganizationModel {
 
     public StringProperty organizationNameProperty() {
         return organizationName;
-    }
-
-    public SimpleObjectProperty<AddressModel> organizationAddressProperty() {
-        return organizationAddress;
     }
 
     public SimpleListProperty<ProjectModel> organizationProjectListProperty() {

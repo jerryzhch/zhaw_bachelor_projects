@@ -20,7 +20,7 @@ public class UserObjectProperties {
         this.wallet = wallet;
     }
 
-    public UserObjectProperties(BigDecimal userId, BigDecimal experiencePoints, WalletModel wallet, AddressModel address){
+    public UserObjectProperties(BigDecimal userId, BigDecimal experiencePoints, WalletModel wallet){
         this.userId = new SimpleObjectProperty<>(userId);
         this.experiencePoints = new SimpleObjectProperty<>(experiencePoints);
         this.wallet = new SimpleObjectProperty<>(wallet);

@@ -11,13 +11,11 @@ public class UserObjectCriteria {
     private final BigDecimal userId;
     private final BigDecimal experiencePoints;
     private final WalletModel wallet;
-    private final AddressModel address;
 
-    public UserObjectCriteria(BigDecimal userId, BigDecimal experiencePoints, WalletModel wallet, AddressModel address) {
+    public UserObjectCriteria(BigDecimal userId, BigDecimal experiencePoints, WalletModel wallet) {
         this.userId = userId;
         this.experiencePoints = experiencePoints;
         this.wallet = wallet;
-        this.address = address;
     }
 
     public BigDecimal getUserId() {
@@ -32,7 +30,4 @@ public class UserObjectCriteria {
         return wallet;
     }
 
-    public AddressModel getAddress() {
-        return address;
-    }
 }

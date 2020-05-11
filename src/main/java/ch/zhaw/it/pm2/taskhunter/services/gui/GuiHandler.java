@@ -694,12 +694,9 @@ public class GuiHandler {
         List<String> newOrganizationList = new ArrayList<>();
         newOrganizationList.add(orgKey);
 
-
-        //TODO: User does not need an address (privacy)!
         UserListProperties userListProperties = new UserListProperties(new UserListCriteria(newRoleList, new ArrayList<>(), newOrganizationList, newSkillsList));
-        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel), new AddressModel(newId, "", "", "", "", ""));
+        UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel));
         UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username.toLowerCase(), "", "", "", "", password));
-
 
         //TODO: This is not good. What if there is an error in the creation of the user model? Than the user won't get a message in the gui
         UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
@@ -716,9 +713,8 @@ public class GuiHandler {
 
     private void createOrganizationAndStore(String orgKey) {
         BigDecimal newId = new BigDecimal(mapOfAllOrgs.size() + 1);
-        AddressModel address = new AddressModel(newId, "", "", "", "", "");
 
-        OrganizationModel newOrganizationModel = new OrganizationModel(newId, orgKey, "", address, new ArrayList<>());
+        OrganizationModel newOrganizationModel = new OrganizationModel(newId, orgKey, "", new ArrayList<>());
         this.currentOrganizationKey = orgKey;
         this.currentOrganizationModel = newOrganizationModel;
 
