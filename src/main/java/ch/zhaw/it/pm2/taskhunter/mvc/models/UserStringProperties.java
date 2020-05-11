@@ -1,6 +1,5 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models.users.userproperties;
+package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias.UserStringCriteria;
 import javafx.beans.property.SimpleStringProperty;
 
 /**

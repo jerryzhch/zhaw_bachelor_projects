@@ -2,7 +2,7 @@ package ch.zhaw.it.pm2.taskhunter.services.organisations;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.organizations.OrganizationModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
 import ch.zhaw.it.pm2.taskhunter.observers.Observer;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
 import com.google.gson.Gson;

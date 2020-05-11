@@ -1,5 +1,8 @@
 package ch.zhaw.it.pm2.taskhunter.observers;
 
+import ch.zhaw.it.pm2.taskhunter.mvc.models.OrganizationModel;
+
+import java.math.BigDecimal;
 import java.util.Map;
 
 /**

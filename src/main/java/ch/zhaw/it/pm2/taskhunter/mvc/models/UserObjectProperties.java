@@ -1,7 +1,5 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models.users.userproperties;
+package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.wallets.WalletModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias.UserObjectCriteria;
 import javafx.beans.property.SimpleObjectProperty;
 
 import java.math.BigDecimal;

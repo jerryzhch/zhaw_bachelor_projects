@@ -1,6 +1,5 @@
-package ch.zhaw.it.pm2.taskhunter.mvc.models.wallets;
+package ch.zhaw.it.pm2.taskhunter.mvc.models;
 
-import ch.zhaw.it.pm2.taskhunter.mvc.models.balances.BalanceModel;
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;

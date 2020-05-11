@@ -2,7 +2,8 @@ package ch.zhaw.it.pm2.taskhunter.services.users;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.observers.Observer;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 import com.google.gson.Gson;
