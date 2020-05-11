@@ -27,14 +27,13 @@ public class PasswordEncryption {
     private static String sha256Encryption(String s) throws NoSuchAlgorithmException {
         final MessageDigest digest = MessageDigest.getInstance("SHA-256");
         final byte[] hashBytes = digest.digest(s.getBytes(StandardCharsets.UTF_8));
-        String sha_256hex = bytesToHex(hashBytes);
-        return sha_256hex;
+        return bytesToHex(hashBytes);
     }
 
     private static String bytesToHex(byte[] hash) {
-        StringBuffer hexString = new StringBuffer();
-        for (int i = 0; i < hash.length; i++) {
-            String hex = Integer.toHexString(0xff & hash[i]);
+        StringBuilder hexString = new StringBuilder();
+        for (byte b : hash) {
+            String hex = Integer.toHexString(0xff & b);
             if (hex.length() == 1) hexString.append('0');
             hexString.append(hex);
         }

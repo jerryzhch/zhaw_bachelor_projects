@@ -19,15 +19,13 @@ import java.util.Map;
  */
 public class TaskServiceHandler implements DataInterface<BigDecimal, TaskModel>, Observer<BigDecimal, TaskModel> {
     private final ApiInterface api;
-    private final TaskServiceHandlerSubject taskServiceHandlerSubject;
     private final Gson gson;
 
     public TaskServiceHandler(ApiInterface api, TaskServiceHandlerSubject taskServiceHandlerSubject) {
         this.api = api;
-        this.taskServiceHandlerSubject = taskServiceHandlerSubject;
         this.gson = FxGson.create();
 
-        this.taskServiceHandlerSubject.registerObserver(this);
+        taskServiceHandlerSubject.registerObserver(this);
     }
 
     /**
@@ -89,9 +87,7 @@ public class TaskServiceHandler implements DataInterface<BigDecimal, TaskModel>,
         Map<BigDecimal, String> taskList = api.get();
         Map<BigDecimal, TaskModel> returnList = new HashMap<>();
 
-        taskList.forEach((id, jsonElement) -> {
-            returnList.put(id, gson.fromJson(jsonElement, TaskModel.class));
-        });
+        taskList.forEach((id, jsonElement) -> returnList.put(id, gson.fromJson(jsonElement, TaskModel.class)));
 
         return returnList;
     }

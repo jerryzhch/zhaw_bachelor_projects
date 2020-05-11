@@ -19,23 +19,23 @@ public class LeaderboardTest {
     List<UserModel> users;
     @Mock
     UserModel user1;
-    String user1name = "Jerry";
+    final String user1name = "Jerry";
     @Mock
     UserModel user2;
-    String user2name = "Tom";
+    final String user2name = "Tom";
     @Mock
     UserModel user3;
-    String user3name = "und";
+    final String user3name = "und";
 
     @BeforeEach
-    void setUp() throws Exception {
+    void setUp() {
         MockitoAnnotations.initMocks(this);
         users = new ArrayList<>();
         when(user1.getExperiencePoints()).thenAnswer((invocation) -> new BigDecimal(10));
         when(user1.getFirstName()).thenAnswer((invocation) -> user1name);
         when(user2.getExperiencePoints()).thenAnswer((invocation) -> new BigDecimal(700));
         when(user2.getFirstName()).thenAnswer((invocation) -> user2name);
-        when(user3.getExperiencePoints()).thenAnswer((invocation) -> new BigDecimal(10.1));
+        when(user3.getExperiencePoints()).thenAnswer((invocation) -> new BigDecimal("10.1"));
         when(user3.getFirstName()).thenAnswer((invocation) -> user3name);
         users.add(user1);
         users.add(user2);

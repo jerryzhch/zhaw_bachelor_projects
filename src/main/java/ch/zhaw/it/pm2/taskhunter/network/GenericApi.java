@@ -20,12 +20,12 @@ public class GenericApi implements ApiInterface {
     private static final Logger LOGGER = Logger.getLogger(ApiInterface.class.getName());
     private final FileIO fileIo;
     private final String API_URL;
-    private final String rootPath = "res/";
 
     public GenericApi(FileIO fileIo, String apiUrl) {
         this.fileIo = fileIo;
         API_URL = apiUrl;
-        checkIfRootFolderExists(rootPath);
+        String rootPath = "res/";
+        checkIfRootFolderExists();
         checkIfSubFolderExists(API_URL);
     }
 
@@ -184,8 +184,8 @@ public class GenericApi implements ApiInterface {
         }
     }
 
-    private void checkIfRootFolderExists(String rootPath) {
-        File f = new File(rootPath);
+    private void checkIfRootFolderExists() {
+        File f = new File("res/");
         if (!f.exists()) {
             f.mkdir();
         }

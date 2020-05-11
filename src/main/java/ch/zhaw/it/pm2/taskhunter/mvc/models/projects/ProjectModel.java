@@ -23,11 +23,11 @@ public class ProjectModel {
     private final SimpleObjectProperty<BigDecimal> projectId;
     private final SimpleListProperty<TaskModel> projectTaskList;
 
-    public ProjectModel(String projectName, String projectDescription, String projectOrganizationKey, String nameOfprojectManager, BigDecimal projectId, List<TaskModel> projectTaskList) {
+    public ProjectModel(String projectName, String projectDescription, String projectOrganizationKey, String nameOfProjectManager, BigDecimal projectId, List<TaskModel> projectTaskList) {
         this.projectName = new SimpleStringProperty(projectName);
         this.projectDescription = new SimpleStringProperty(projectDescription);
         this.projectOrganizationKey = new SimpleStringProperty(projectOrganizationKey);
-        this.nameOfProjectManager = new SimpleStringProperty(nameOfprojectManager);
+        this.nameOfProjectManager = new SimpleStringProperty(nameOfProjectManager);
         this.projectId = new SimpleObjectProperty<>(projectId);
         this.projectTaskList = new SimpleListProperty<>(FXCollections.observableArrayList(projectTaskList));
     }

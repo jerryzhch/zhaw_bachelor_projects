@@ -13,7 +13,7 @@ import java.util.Map;
  * {@inheritDoc}
  */
 public class UserServiceHandlerSubject implements Subject<BigDecimal, UserModel> {
-    private List<Observer<BigDecimal, UserModel>> listOfObservers = new ArrayList<>();
+    private final List<Observer<BigDecimal, UserModel>> listOfObservers = new ArrayList<>();
 
     /**
      * {@inheritDoc}

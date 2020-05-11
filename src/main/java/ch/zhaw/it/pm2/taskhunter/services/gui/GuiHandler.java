@@ -52,9 +52,8 @@ public class GuiHandler {
 
     private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
     private final UserServiceHandlerSubject userServiceHandlerSubject;
-    private final ProjectServiceHandlerSubject projectServiceHandlerSubject;
     private final TaskServiceHandlerSubject taskServiceHandlerSubject;
-    private GuiValidateAndRetrieve guiValidateAndRetrieve;
+    private final GuiValidateAndRetrieve guiValidateAndRetrieve;
     private static GuiController controller;
     private Map<BigDecimal, UserModel> mapOfAllUsers;
     private Map<BigDecimal, TaskModel> mapOfAllTasks;
@@ -63,7 +62,6 @@ public class GuiHandler {
     public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, ProjectServiceHandlerSubject projectServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
         this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
         this.userServiceHandlerSubject = userServiceHandlerSubject;
-        this.projectServiceHandlerSubject = projectServiceHandlerSubject;
         this.taskServiceHandlerSubject = taskServiceHandlerSubject;
         this.mapOfAllUsers = userServiceHandlerSubject.notifyObservers();
         this.mapOfAllOrgs = organizationServiceHandlerSubject.notifyObservers();
@@ -141,7 +139,7 @@ public class GuiHandler {
 
         ObservableList<ProjectModel> projectList = guiValidateAndRetrieve.getCurrentOrganizationModel().getOrganizationProjectList();
 
-        ArrayList<String> nameList = new ArrayList<String>();
+        ArrayList<String> nameList = new ArrayList<>();
         for (ProjectModel mod : projectList) {
             nameList.add(mod.getProjectName());
         }
@@ -308,24 +306,18 @@ public class GuiHandler {
             controller.toDoBox.getChildren().add(newTask);
             controller.toDoBox.setMinHeight(controller.toDoBox.getChildren().size() * 130.0);
             accept.setOnMouseClicked(
-                    new EventHandler<MouseEvent>() {
-                        @Override
-                        public void handle(MouseEvent e) {
-                            logger.info("User accepted task.");
-                            moveToInProgress(newTask);
-                        }
+                    e -> {
+                        logger.info("User accepted task.");
+                        moveToInProgress(newTask);
                     }
             );
         } else if ((stage.equals(TaskTypes.IN_PROGRESS))) {
             controller.inProgressBox.getChildren().add(newTask);
             controller.inProgressBox.setMinHeight(controller.inProgressBox.getChildren().size() * 130.0);
             accept.setOnMouseClicked(
-                    new EventHandler<MouseEvent>() {
-                        @Override
-                        public void handle(MouseEvent e) {
-                            logger.info("User closed task.");
-                            moveToDone(newTask);
-                        }
+                    e -> {
+                        logger.info("User closed task.");
+                        moveToDone(newTask);
                     }
             );
             accept.setText("CLOSE");
@@ -382,7 +374,7 @@ public class GuiHandler {
             controller.createProjectError.setText("Minimum 8 characters is required for Description");
             return;
         }
-        if (manager == null || description.length() < 8) {
+        if (manager == null || manager.length() < 8) {
             controller.createProjectError.setText("Set a project manager");
             return;
         }
@@ -450,7 +442,7 @@ public class GuiHandler {
                 UserModel user = this.guiValidateAndRetrieve.getUserModelFromUsername(username);
 
                 //cannot be done according to clean code because it is not a System.out.* call
-                logger.info(String.format("%s %s %s %s", "User: ", username, "belongs already to organization", user.getOrganization(), "and can not create organization:"));
+                logger.info(String.format("%s %s %s %s %s", "User: ", username, "belongs already to organization", user.getOrganization(), "and can not create organization:"));
                 controller.loginError.setText("Your user is already assigned to the following organization: " + user.getOrganization());
                 return false;
             } else {
@@ -608,9 +600,9 @@ public class GuiHandler {
         if (currentUserModel != null) {
             currentUserModel.getCurrentTasks().add(taskId);
             if (userServiceHandlerSubject.notifyObservers(currentUserModel.getUserId(), currentUserModel)) {
-                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into PROGRESS and update into usermodel was successful"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", Objects.requireNonNull(task).getTaskName(), "into PROGRESS and update into usermodel was successful"));
             } else {
-                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into PROGRESS but update into usermodel was not successful"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", Objects.requireNonNull(task).getTaskName(), "into PROGRESS but update into usermodel was not successful"));
             }
         }
 
@@ -619,12 +611,7 @@ public class GuiHandler {
 
         Button button = (Button) taskGuiReference.lookup("#" + taskGuiReference.getId() + "_button");
         button.setOnMouseClicked(
-                new EventHandler<MouseEvent>() {
-                    @Override
-                    public void handle(MouseEvent e) {
-                        moveToDone(taskGuiReference);
-                    }
-                }
+                e -> moveToDone(taskGuiReference)
         );
         button.setText("CLOSE");
     }
@@ -654,7 +641,7 @@ public class GuiHandler {
                     break;
                 }
             }
-            currentUserModel.setExperiencePoints(currentUserModel.getExperiencePoints().add(task.getTaskPoints()));
+            currentUserModel.setExperiencePoints(currentUserModel.getExperiencePoints().add(Objects.requireNonNull(task).getTaskPoints()));
             if (userServiceHandlerSubject.notifyObservers(currentUserModel.getUserId(), currentUserModel)) {
                 logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into PROGRESS and update into usermodel was successful"));
             } else {

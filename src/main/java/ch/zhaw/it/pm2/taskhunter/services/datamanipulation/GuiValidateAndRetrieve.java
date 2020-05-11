@@ -17,7 +17,6 @@ import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.UserServiceHandlerSub
 public class GuiValidateAndRetrieve {
     private Map<BigDecimal, UserModel> mapOfAllUsers;
     private Map<BigDecimal, TaskModel> mapOfAllTasks;
-    private Map<String, OrganizationModel> mapOfAllOrgs;
     private String currentOrganizationKey;
     private OrganizationModel currentOrganizationModel;
     private final UserServiceHandlerSubject userServiceHandlerSubject;
@@ -101,7 +100,10 @@ public class GuiValidateAndRetrieve {
         }
 
         try {
-            Integer.parseInt(points);
+            int parsedInt = Integer.parseInt(points);
+            if(parsedInt<0){
+                return "Points cannot be negative.";
+            }
         } catch (NumberFormatException e) {
             return "Points needs to be a number";
         }
@@ -141,7 +143,7 @@ public class GuiValidateAndRetrieve {
     }
 
     /**
-     * Verifies if a organiastion with this key exists
+     * Verifies if a organization with this key exists
      *
      * @param orgMap
      * @param orgKey
@@ -304,7 +306,7 @@ public class GuiValidateAndRetrieve {
      */
     public void updateAllMaps() {
         this.mapOfAllUsers = getAllUsers();
-        this.mapOfAllOrgs = getAllOrgs();
+        Map<String, OrganizationModel> mapOfAllOrgs = getAllOrgs();
         this.mapOfAllTasks = getAllTask();
     }
 

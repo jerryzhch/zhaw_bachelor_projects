@@ -12,7 +12,7 @@ import java.util.Map;
  * {@inheritDoc}
  */
 public class OrganizationServiceHandlerSubject implements Subject<String, OrganizationModel> {
-    private List<Observer<String, OrganizationModel>> listOfObservers = new ArrayList<>();
+    private final List<Observer<String, OrganizationModel>> listOfObservers = new ArrayList<>();
 
     /**
      * {@inheritDoc}
