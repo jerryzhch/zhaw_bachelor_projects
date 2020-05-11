@@ -45,6 +45,15 @@ Die Entwickler erstellen erstellen für jeden Beitrag (Feature, Bugfix, etc.) ei
 
 Alle Commit Messages sind am Ende mit der Issue-Nummer zu versehen. Online wird zudem die Issue Karte auf dem Kan Ban Board nach "In Progress" befördert. Nachdem die Funktionaliät im errichteten "Feature-Branch" implementiert wurde, werden in ihn lokal nochmals die Updates aus dem develop-Branch übernommen, um allfällige Merge Konflikte zu lösen. Anschliessend wird gepusht und ein Pull Request eröffnet und bei Bedarf ein Entwicklerkollege als Reviewer einbezogen. Ist der Merge erfolgreich verlaufen, ist die Issue Karte auf "Done" zu verschieben, der Issue zu schliessen und der gemergte Feature-Branch im Remote und lokal zu löschen.
 
+=== Applikation Set-up
+Bei dem Erstmaligen starten der Applikation wird ein neuere Admin user und eine neue Organisation erstellt in dem mann die neuen login Information angibt und auf "Log-in" clickt. Dies erstellt automatisch eine neue Organisation un einen Admin User.
+  
+Um einen neuen Task zu erstellte muss zuerst ein Projekt erstellt werden, dies benötigt wiederum ein Projekt Manager der das Projekt leiten kann. Der Admin muss deshalb zuerst einen neuen User Erstellen, mit der rolle "PROJECT_MANAGER", danach kann ein neues Projekt erstellt werden, was dem neuen Manager zugewiesen wird, jetzt können neue Tasks für dass Projekt erstellt werden. 
+
+Alle Users können tasks akzeptieren, nachdem ein Task von einem User akzeptiert wird ist er nur für den User sichtbar, bei dem schlissen eines Tasks werden die Punkte automatisch dem User überwiesen. Der Task kann danach nicht mehr geöffnet werden.
+
+Ein User kann nur einer einzigen Organization angehören, falls eine Person in mehreren Organisationen ist muss sie ein account pro Organisation machen. 
+
 === Architektur des Projektcodes (Klassendiagramm)
 
 === Projekt ausführen
