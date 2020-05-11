@@ -395,6 +395,7 @@ public class GuiHandler {
         organizationServiceHandlerSubject.notifyObservers(guiValidateAndRetrieve.getCurrentOrganizationKey(), guiValidateAndRetrieve.getCurrentOrganizationModel());
 
         controller.createProjectError.setText("Successfully Created Project");
+        resetProjectCreationFields();
     }
 
     private boolean checkLogin(String orgKey, String username, String password) {
@@ -665,11 +666,18 @@ public class GuiHandler {
         controller.newUserRole.setValue(null);
     }
 
+    private void resetProjectCreationFields() {
+        controller.newProjectName.setText("");
+        controller.newProjectDescription.setText("");
+        controller.newProjectManager.setValue(null);
+    }
+
     private void resetTaskCreationFields() {
         controller.newTaskTitle.setText("");
         controller.newTaskPoints.setText("");
         controller.newTaskDescription.setText("");
         controller.newTaskSkills.setText("");
+         controller.newTaskProject.setValue(null);
     }
 
     public void updateAllMaps() {
