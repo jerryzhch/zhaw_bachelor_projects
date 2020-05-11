@@ -1,18 +1,18 @@
 package ch.zhaw.it.pm2.taskhunter.services.datamanipulation;
 
+import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.organizations.OrganizationModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
+import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
+import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-
-import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.organizations.OrganizationModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
-import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
-import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 
 public class GuiValidateAndRetrieve {
 
@@ -26,12 +26,12 @@ public class GuiValidateAndRetrieve {
     private final TaskServiceHandlerSubject taskServiceHandlerSubject;
 
     public GuiValidateAndRetrieve(
-        Map<BigDecimal, UserModel> mapOfAllUsers, 
-        Map<BigDecimal, TaskModel> mapOfAllTasks,
-        UserServiceHandlerSubject userServiceHandlerSubject,
-        OrganizationServiceHandlerSubject organizationServiceHandlerSubject,
-        TaskServiceHandlerSubject taskServiceHandlerSubject
-    ){
+            Map<BigDecimal, UserModel> mapOfAllUsers,
+            Map<BigDecimal, TaskModel> mapOfAllTasks,
+            UserServiceHandlerSubject userServiceHandlerSubject,
+            OrganizationServiceHandlerSubject organizationServiceHandlerSubject,
+            TaskServiceHandlerSubject taskServiceHandlerSubject
+    ) {
         this.mapOfAllUsers = mapOfAllUsers;
         this.mapOfAllTasks = mapOfAllTasks;
         this.userServiceHandlerSubject = userServiceHandlerSubject;
@@ -41,7 +41,8 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Validates the input provided in the GUI, during login
-     * @param username 
+     *
+     * @param username
      * @param password
      * @param orgKey
      * @return ok if it worked, error message otherwise
@@ -61,6 +62,7 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Validates the input provided in the GUI
+     *
      * @param newUserName
      * @param newUserPassword
      * @param newUserRole
@@ -86,6 +88,7 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Verifies the inputs from the GUI for creating tasks
+     *
      * @param taskName
      * @param points
      * @param description
@@ -122,6 +125,7 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Verifies if a user with this name exists
+     *
      * @param username
      * @return if user exists
      */
@@ -139,6 +143,7 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Verifies if a organiastion with this key exists
+     *
      * @param orgMap
      * @param orgKey
      * @return if organiastion exists
@@ -154,7 +159,8 @@ public class GuiValidateAndRetrieve {
     }
 
     /**
-     * Checks if user is part of an organization 
+     * Checks if user is part of an organization
+     *
      * @param orgKey
      * @param username
      * @return if user is part
@@ -174,6 +180,7 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Checks if a project name exists
+     *
      * @param projectName
      * @return if it exists
      */
@@ -189,6 +196,7 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Gets the user Model form the username
+     *
      * @param username
      * @return the user model
      */
@@ -204,6 +212,7 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Gets the user Model form the username
+     *
      * @return the user model
      */
     public List<UserModel> getAllUsersFromOneOrganization() {
@@ -218,6 +227,7 @@ public class GuiValidateAndRetrieve {
 
     /**
      * Gets all tasks in this organization
+     *
      * @return the list of tasks
      */
     public List<TaskModel> getAllTasksFromOneOrganization() {
@@ -231,15 +241,17 @@ public class GuiValidateAndRetrieve {
     }
 
     /**
-     * Gets all tasks 
+     * Gets all tasks
+     *
      * @return the map of task models
      */
     public Map<BigDecimal, TaskModel> getAllTask() {
         return taskServiceHandlerSubject.notifyObservers();
     }
 
-     /**
-     * Gets all organizations 
+    /**
+     * Gets all organizations
+     *
      * @return the map of organizations models
      */
     public Map<String, OrganizationModel> getAllOrgs() {
@@ -247,33 +259,35 @@ public class GuiValidateAndRetrieve {
     }
 
     /**
-     * Gets all users 
+     * Gets all users
+     *
      * @return the map of users models
      */
     public Map<BigDecimal, UserModel> getAllUsers() {
         return userServiceHandlerSubject.notifyObservers();
     }
 
-    
-    public void setCurrentOrganizationKey(String currentOrganizationKey){
+
+    public void setCurrentOrganizationKey(String currentOrganizationKey) {
         this.currentOrganizationKey = currentOrganizationKey;
     }
 
-    public String getCurrentOrganizationKey(){
+    public String getCurrentOrganizationKey() {
         return this.currentOrganizationKey;
     }
 
-    public void setCurrentOrganizationModel(OrganizationModel currentOrganizationModel){
+    public void setCurrentOrganizationModel(OrganizationModel currentOrganizationModel) {
         this.currentOrganizationModel = currentOrganizationModel;
     }
 
-    public OrganizationModel getCurrentOrganizationModel(){
+    public OrganizationModel getCurrentOrganizationModel() {
         return this.currentOrganizationModel;
     }
 
     /**
      * Gets list of all project managers in the organization
-     * @return list of all project manager names 
+     *
+     * @return list of all project manager names
      */
     public List<String> listOfAllProjectManagersWithinOrg() {
         List<String> userNames = new ArrayList<>();
