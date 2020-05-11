@@ -67,6 +67,7 @@ public class GuiView extends Application {
             stage.setMaxWidth(1200);
             stage.setMinHeight(720);
             stage.setMaxHeight(720);
+            stage.setTitle("TaskHunter v1.0");
             stage.show();
 
         } catch (Exception e) {

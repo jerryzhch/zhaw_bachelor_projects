@@ -6,6 +6,7 @@
 :url-gsonGitHub: https://github.com/google/gson
 :url-studie-belohnung: https://www.dasgehirn.info/denken/motivation/schaltkreise-der-motivation
 :url-guava: https://github.com/google/guava
+:url-docs: : https://github.zhaw.ch/pm2-it19tbzh-benf-muro-ruiz/IT19tb_ZH-PM2-Gruppe10-TaskHunter/tree/develop/documentation/diagrams
 
 = PM2 Projekt 2: TASK HUNTER
 
@@ -76,6 +77,7 @@ image::documentation/images/wallet.png[pdfWidth=60%, width=600px]
 _Bild 7: Der Benutzer kann jederzeit sein Wallet aufrufen, um seine aktuellen Kontostände zu prüfen_
 
 === Architektur des Projektcodes (Klassendiagramm)
+Klassendiagramme in der {url-docs}[documentation folder]
 
 === Projekt ausführen
 
