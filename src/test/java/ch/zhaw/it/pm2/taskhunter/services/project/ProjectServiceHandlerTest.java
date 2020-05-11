@@ -2,7 +2,7 @@ package ch.zhaw.it.pm2.taskhunter.services.project;
 
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
-import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.ProjectServiceHandlerSubject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;

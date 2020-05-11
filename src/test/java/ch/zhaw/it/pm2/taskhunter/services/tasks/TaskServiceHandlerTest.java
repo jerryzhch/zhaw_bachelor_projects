@@ -3,7 +3,7 @@ package ch.zhaw.it.pm2.taskhunter.services.tasks;
 import ch.zhaw.it.pm2.taskhunter.enums.TaskTypes;
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
-import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.TaskServiceHandlerSubject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;

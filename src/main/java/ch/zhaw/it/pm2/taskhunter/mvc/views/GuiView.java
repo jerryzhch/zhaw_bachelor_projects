@@ -2,10 +2,10 @@ package ch.zhaw.it.pm2.taskhunter.mvc.views;
 
 import ch.zhaw.it.pm2.taskhunter.mvc.controllers.GuiController;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
-import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.ProjectServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.gui.GuiHandler;
 import ch.zhaw.it.pm2.taskhunter.services.organizations.OrganizationServiceHandler;
 import ch.zhaw.it.pm2.taskhunter.services.project.ProjectServiceHandler;
@@ -19,30 +19,25 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class GuiView extends Application {
-
     private FileIO fileIo = new FileIO();
 
-    //TODO: Are this datafields all final?
-    private OrganizationServiceHandlerSubject organizationServiceHandlerSubject = new OrganizationServiceHandlerSubject();
-    private UserServiceHandlerSubject userServiceHandlerSubject = new UserServiceHandlerSubject();
-    private ProjectServiceHandlerSubject projectServiceHandlerSubject = new ProjectServiceHandlerSubject();
-    private TaskServiceHandlerSubject taskServiceHandlerSubject = new TaskServiceHandlerSubject();
+    private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject = new OrganizationServiceHandlerSubject();
+    private final UserServiceHandlerSubject userServiceHandlerSubject = new UserServiceHandlerSubject();
+    private final ProjectServiceHandlerSubject projectServiceHandlerSubject = new ProjectServiceHandlerSubject();
+    private final TaskServiceHandlerSubject taskServiceHandlerSubject = new TaskServiceHandlerSubject();
 
-    private GenericApi userApi = new GenericApi(fileIo, "res/users");
-    private GenericApi taskApi = new GenericApi(fileIo, "res/tasks");
-    private GenericApi projectApi = new GenericApi(fileIo, "res/projects");
-    private GenericApi organizationApi = new GenericApi(fileIo, "res/organizations");
+    private final GenericApi userApi = new GenericApi(fileIo, "res/users");
+    private final GenericApi taskApi = new GenericApi(fileIo, "res/tasks");
+    private final GenericApi projectApi = new GenericApi(fileIo, "res/projects");
+    private final GenericApi organizationApi = new GenericApi(fileIo, "res/organizations");
 
-    private OrganizationServiceHandler organizationServiceHandler = new OrganizationServiceHandler(organizationApi, organizationServiceHandlerSubject);
-    private UserServiceHandler userServiceHandler = new UserServiceHandler(userApi, userServiceHandlerSubject);
-    private ProjectServiceHandler projectServiceHandler = new ProjectServiceHandler(projectApi, projectServiceHandlerSubject);
-    private TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi, taskServiceHandlerSubject);
+    //datafields used because the service handler user an observer pattern
+    private final OrganizationServiceHandler organizationServiceHandler = new OrganizationServiceHandler(organizationApi, organizationServiceHandlerSubject);
+    private final UserServiceHandler userServiceHandler = new UserServiceHandler(userApi, userServiceHandlerSubject);
+    private final ProjectServiceHandler projectServiceHandler = new ProjectServiceHandler(projectApi, projectServiceHandlerSubject);
+    private final TaskServiceHandler taskServiceHandler = new TaskServiceHandler(taskApi, taskServiceHandlerSubject);
 
     private GuiHandler guiHandler = new GuiHandler(organizationServiceHandlerSubject, userServiceHandlerSubject, projectServiceHandlerSubject, taskServiceHandlerSubject);
-
-    public static void run(String[] args) {
-        launch(args);
-    }
 
     @Override
     public void start(Stage primaryStage) {

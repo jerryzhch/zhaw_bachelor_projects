@@ -4,7 +4,8 @@ import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 
 /**
  * String criteria object to bundle user information.
- * @author: Tirabassi, Luca (tirabluc)
+ *
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class UserStringCriteria {
     private final String username;
@@ -28,8 +29,8 @@ public class UserStringCriteria {
     }
 
     /*
-    * The getter methods.
-    * */
+     * The getter methods.
+     * */
     public String getUsername() {
         return username;
     }

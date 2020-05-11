@@ -20,7 +20,9 @@ public class TaskListProperties {
         this.taskSkillRequirements = new SimpleListProperty<>(FXCollections.observableArrayList(taskSkillRequirements));
     }
 
-    // the get methods
+    /*
+     * Getter methods
+     * */
     public ObservableList<String> getTaskRoleRequirements() {
         return taskRoleRequirements.get();
     }
@@ -29,16 +31,20 @@ public class TaskListProperties {
         return taskSkillRequirements.get();
     }
 
+    /*
+     * Properties
+     * */
     public SimpleListProperty<String> taskSkillRequirementsProperty() {
         return taskSkillRequirements;
     }
 
-    // the property methods
     public SimpleListProperty<String> taskRoleRequirementsProperty() {
         return taskRoleRequirements;
     }
 
-    // the set methods
+    /*
+     * The set methods.
+     * */
     public void setTaskRoleRequirements(ObservableList<String> taskRoleRequirements) {
         this.taskRoleRequirements.set(taskRoleRequirements);
     }
@@ -48,7 +54,6 @@ public class TaskListProperties {
     }
 
     // the methods to add one skill/role to dedicated list
-
     public void addTaskRoleRequirement(String taskRoleRequirement) {
         this.taskRoleRequirements.add(taskRoleRequirement);
     }

@@ -32,7 +32,9 @@ public class ProjectModel {
         this.projectTaskList = new SimpleListProperty<>(FXCollections.observableArrayList(projectTaskList));
     }
 
-    // the get methods
+    /*
+     * Getter methods
+     * */
     public String getProjectName() {
         return projectName.get();
     }
@@ -56,9 +58,10 @@ public class ProjectModel {
     public ObservableList<TaskModel> getProjectTaskList() {
         return projectTaskList.get();
     }
-    // end of the get methods
 
-    // the property methods
+    /*
+     * Properties
+     * */
     public SimpleStringProperty projectNameProperty() {
         return projectName;
     }
@@ -82,9 +85,10 @@ public class ProjectModel {
     public SimpleListProperty<TaskModel> projectTaskListProperty() {
         return projectTaskList;
     }
-    // end of the property methods
 
-    // the set methods
+    /*
+     * The set methods.
+     * */
     public void setProjectName(String projectName) {
         this.projectName.set(projectName);
     }
@@ -108,5 +112,4 @@ public class ProjectModel {
     public void setProjectTaskList(ObservableList<TaskModel> projectTaskList) {
         this.projectTaskList.set(projectTaskList);
     }
-    // end of the set methods
 }

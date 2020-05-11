@@ -16,37 +16,20 @@ import java.math.BigDecimal;
 import java.util.List;
 
 /**
- * @author: Tirabassi, Luca (tirabluc)
  * UserModel class represents the User from the backend.
+ *
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class UserModel {
-
     private final UserStringProperties userStringProperties;
     private final UserObjectProperties userObjectProperties;
     private final UserListProperties userListProperties;
-
 
     public UserModel(UserStringProperties userStringProperties, UserObjectProperties userObjectProperties, UserListProperties userListProperties) {
         this.userStringProperties = userStringProperties;
         this.userObjectProperties = userObjectProperties;
         this.userListProperties = userListProperties;
     }
-
-    public UserModel(UserStringCriteria userStringCriteria, UserObjectCriteria userObjectCriteria, UserListCriteria userListCriteria) {
-        this.userStringProperties = new UserStringProperties(userStringCriteria);
-        this.userObjectProperties = new UserObjectProperties(userObjectCriteria);
-        this.userListProperties = new UserListProperties(userListCriteria);
-    }
-
-    /**
-     * Adds experience points to the current experience balance.
-     *
-     * @param experience to be added
-     */
-    public void addExperience(BigDecimal experience) {
-        this.userObjectProperties.addExperience(experience);
-    }
-
 
     /*
      * The String getter methods.

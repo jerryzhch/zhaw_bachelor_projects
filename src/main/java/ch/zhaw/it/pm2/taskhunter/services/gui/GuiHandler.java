@@ -19,10 +19,10 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.users.userproperties.UserObjectPrope
 import ch.zhaw.it.pm2.taskhunter.mvc.models.users.userproperties.UserStringProperties;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.wallets.WalletModel;
 import ch.zhaw.it.pm2.taskhunter.network.GenericApi;
-import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.ProjectServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.UserServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.GuiValidateAndRetrieve;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
@@ -40,34 +40,33 @@ import javafx.scene.text.Text;
 import org.hildan.fxgson.FxGson;
 
 import java.math.BigDecimal;
+
 import java.util.*;
 import java.util.logging.Logger;
 
 public class GuiHandler {
-    //TODO: Incorrect naming (should be currentUserName) and can also be retrieved over currentUserModel!
-    private String currentUser;
+    private static final Logger logger = Logger.getLogger(GuiHandler.class.getName());
+
+    private String currentUsername;
     private UserModel currentUserModel;
 
     private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
     private final UserServiceHandlerSubject userServiceHandlerSubject;
     private final ProjectServiceHandlerSubject projectServiceHandlerSubject;
-    private GuiValidateAndRetrieve guiValidateAndRetrieve;
     private final TaskServiceHandlerSubject taskServiceHandlerSubject;
+    private GuiValidateAndRetrieve guiValidateAndRetrieve;
+    private static GuiController controller;
     private Map<BigDecimal, UserModel> mapOfAllUsers;
     private Map<BigDecimal, TaskModel> mapOfAllTasks;
     private Map<String, OrganizationModel> mapOfAllOrgs;
-
-
-    public static GuiController controller;
-    private static final Logger logger = Logger.getLogger(GuiHandler.class.getName());
 
     public GuiHandler(OrganizationServiceHandlerSubject organizationServiceHandlerSubject, UserServiceHandlerSubject userServiceHandlerSubject, ProjectServiceHandlerSubject projectServiceHandlerSubject, TaskServiceHandlerSubject taskServiceHandlerSubject) {
         this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
         this.userServiceHandlerSubject = userServiceHandlerSubject;
         this.projectServiceHandlerSubject = projectServiceHandlerSubject;
         this.taskServiceHandlerSubject = taskServiceHandlerSubject;
-        this.mapOfAllUsers = userServiceHandlerSubject.checkUser();
-        this.mapOfAllOrgs = organizationServiceHandlerSubject.checkOrganization();
+        this.mapOfAllUsers = userServiceHandlerSubject.notifyObservers();
+        this.mapOfAllOrgs = organizationServiceHandlerSubject.notifyObservers();
         this.mapOfAllTasks = taskServiceHandlerSubject.notifyObservers();
         this.guiValidateAndRetrieve = new GuiValidateAndRetrieve(
                 mapOfAllUsers,
@@ -123,7 +122,7 @@ public class GuiHandler {
             for (TaskModel taskModel : allTasksInOrg) {
                 if (!taskModel.isTaskOccupied()) {
                     showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), taskModel.getTaskSkillRequirements(), taskModel.getTaskCategory());
-                } else if (taskModel.getTaskOccupiedBy().equals(currentUser)) {
+                } else if (taskModel.getTaskOccupiedBy().equals(currentUsername)) {
                     showTask(taskModel.getTaskId() + "", taskModel.getTaskName(), taskModel.getTaskPoints().intValue(), taskModel.getTaskDescription(), taskModel.getTaskProjectBelongingId(), taskModel.getTaskSkillRequirements(), taskModel.getTaskCategory());
                 }
             }
@@ -402,6 +401,9 @@ public class GuiHandler {
 
         controller.createProjectError.setText("Successfully Created Project");
         resetProjectCreationFields();
+
+        // necessary since res folder changes dynamically
+        updateAllMaps();
     }
 
     private boolean checkLogin(String orgKey, String username, String password) {
@@ -426,7 +428,7 @@ public class GuiHandler {
                     if (validateBelong.equals("ok")) {
                         if (passwordHash.equals(this.guiValidateAndRetrieve.getUserModelFromUsername(username).getPasswordHash())) {
                             setCurrentUserModel(this.guiValidateAndRetrieve.getUserModelFromUsername(username));
-                            this.currentUser = username;
+                            this.currentUsername = username;
                             return true;
                         }
                         logger.info(String.format("%s %s %s", "User:", username, "typed in wrong password"));
@@ -531,7 +533,6 @@ public class GuiHandler {
 
     }
 
-
     private UserModel createUser(String username, String password, String orgKey) {
         logger.info("User clicked on create user.");
         BigDecimal newId = new BigDecimal(mapOfAllUsers.size() + 1);
@@ -560,15 +561,16 @@ public class GuiHandler {
 
         UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
 
-        if (userServiceHandlerSubject.createUser(newUserModel)) {
-            logger.info(String.format("%s %s %s %s %s", currentUser, " created new user:", username, "as", userRole));
+        if (userServiceHandlerSubject.notifyObservers(null, newUserModel)) {
+            logger.info(String.format("%s %s %s %s %s", currentUsername, " created new user:", username, "as", userRole));
             controller.createUserError.setText("User created successfully");
             resetUserCreationFields();
         } else {
-            logger.info(String.format("%s %s %s %s %s %s", currentUser, " wanted to create new user:", username, "as", userRole, "but failed"));
+            logger.info(String.format("%s %s %s %s %s %s", currentUsername, " wanted to create new user:", username, "as", userRole, "but failed"));
             controller.createUserError.setText("Could not create user");
         }
-        updateAllMaps(); // necessary since res folder changes dynamically
+        // necessary since res folder changes dynamically
+        updateAllMaps();
         return newUserModel;
     }
 
@@ -580,7 +582,7 @@ public class GuiHandler {
         this.guiValidateAndRetrieve.setCurrentOrganizationKey(orgKey);
         this.guiValidateAndRetrieve.setCurrentOrganizationModel(newOrganizationModel);
 
-        if (organizationServiceHandlerSubject.createOrganization(newOrganizationModel)) {
+        if (organizationServiceHandlerSubject.notifyObservers(null, newOrganizationModel)) {
             controller.createUserError.setText("Successfully Organization");
         } else {
             controller.createUserError.setText("Could not create Organization");
@@ -588,9 +590,7 @@ public class GuiHandler {
         updateAllMaps();
     }
 
-
     private void moveToInProgress(Pane taskGuiReference) {
-        // TODO:MARC
         BigDecimal taskId = new BigDecimal(taskGuiReference.getId());
         TaskModel task = taskServiceHandlerSubject.notifyObservers(taskId);
 
@@ -600,17 +600,17 @@ public class GuiHandler {
             task.setTaskCategory(TaskTypes.IN_PROGRESS);
             task.setTaskActionButtonText("CLOSE");
             if (taskServiceHandlerSubject.notifyObservers(taskId, task)) {
-                logger.info(String.format("%s %s %s %s", currentUser, "moved task", task.getTaskName(), "into PROGRESS"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into PROGRESS"));
             }
-            logger.info(String.format("%s %s %s %s", currentUser, "wanted to move task", task.getTaskName(), "into PROGRESS, but was not successful"));
+            logger.info(String.format("%s %s %s %s", currentUsername, "wanted to move task", task.getTaskName(), "into PROGRESS, but was not successful"));
         }
 
         if (currentUserModel != null) {
             currentUserModel.getCurrentTasks().add(taskId);
             if (userServiceHandlerSubject.notifyObservers(currentUserModel.getUserId(), currentUserModel)) {
-                logger.info(String.format("%s %s %s %s", currentUser, "moved task", task.getTaskName(), "into PROGRESS and update into usermodel was successful"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into PROGRESS and update into usermodel was successful"));
             } else {
-                logger.info(String.format("%s %s %s %s", currentUser, "moved task", task.getTaskName(), "into PROGRESS but update into usermodel was not successful"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into PROGRESS but update into usermodel was not successful"));
             }
         }
 
@@ -630,7 +630,6 @@ public class GuiHandler {
     }
 
     private void moveToDone(Pane taskGuiReference) {
-        // TODO:MARC
         BigDecimal taskId = new BigDecimal(taskGuiReference.getId());
         TaskModel task = taskServiceHandlerSubject.notifyObservers(taskId);
 
@@ -640,9 +639,9 @@ public class GuiHandler {
             task.setTaskCategory(TaskTypes.DONE);
             task.setTaskActionButtonText("DONE");
             if (taskServiceHandlerSubject.notifyObservers(taskId, task)) {
-                logger.info(String.format("%s %s %s %s", currentUser, "moved task", task.getTaskName(), "into DONE"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into DONE"));
             } else {
-                logger.info(String.format("%s %s %s %s", currentUser, "wanted to move task", task.getTaskName(), "into DONE, but was not successful"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "wanted to move task", task.getTaskName(), "into DONE, but was not successful"));
             }
         }
 
@@ -655,12 +654,11 @@ public class GuiHandler {
                     break;
                 }
             }
-            BigDecimal experiencePoints = currentUserModel.getExperiencePoints(); // TODO: Not used
             currentUserModel.setExperiencePoints(currentUserModel.getExperiencePoints().add(task.getTaskPoints()));
             if (userServiceHandlerSubject.notifyObservers(currentUserModel.getUserId(), currentUserModel)) {
-                logger.info(String.format("%s %s %s %s", currentUser, "moved task", task.getTaskName(), "into PROGRESS and update into usermodel was successful"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into PROGRESS and update into usermodel was successful"));
             } else {
-                logger.info(String.format("%s %s %s %s", currentUser, "moved task", task.getTaskName(), "into PROGRESS but update into usermodel was not successful"));
+                logger.info(String.format("%s %s %s %s", currentUsername, "moved task", task.getTaskName(), "into PROGRESS but update into usermodel was not successful"));
             }
         }
 

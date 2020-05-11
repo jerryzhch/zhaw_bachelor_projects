@@ -8,10 +8,12 @@ import java.util.logging.Logger;
 
 /**
  * PasswordEncryption Class provides String hashing functionality with algorithm sha_256;
+ *
  * @author Agboola, Jeremiah (agboojer)
  */
 public class PasswordEncryption {
     private static final Logger logger = Logger.getLogger(PasswordEncryption.class.getCanonicalName());
+
     public static String encryptPassword(String password) {
         String hashValue = null;
         try {
@@ -21,7 +23,7 @@ public class PasswordEncryption {
         }
         return hashValue;
     }
-    
+
     private static String sha256Encryption(String s) throws NoSuchAlgorithmException {
         final MessageDigest digest = MessageDigest.getInstance("SHA-256");
         final byte[] hashBytes = digest.digest(s.getBytes(StandardCharsets.UTF_8));

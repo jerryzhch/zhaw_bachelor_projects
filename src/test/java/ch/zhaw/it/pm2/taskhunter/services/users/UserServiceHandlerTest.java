@@ -4,7 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.enums.BalanceType;
 import ch.zhaw.it.pm2.taskhunter.enums.RoleTypes;
 import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
-import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.UserServiceHandlerSubject;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;

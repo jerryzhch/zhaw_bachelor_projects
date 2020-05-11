@@ -13,7 +13,11 @@ import javafx.scene.text.Text;
 
 import java.util.logging.Logger;
 
-
+/**
+ * Balance BalanceModel class representing the balance model.
+ *
+ * @author Buser, Alessandro (buserale)
+ */
 public class GuiController {
 
     private UserModel userModel;
@@ -75,7 +79,6 @@ public class GuiController {
     /**
      * Sets the bindings for the JavaFX UI fields
      */
-    //userModel.experiencePointsProperty().getName()
     private void setFxmlBindingsUser() {
         userDataName.textProperty().bind(userModel.usernameProperty());
         userDataRole.textProperty().bind(userModel.roleProperty());

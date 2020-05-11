@@ -6,7 +6,8 @@ import java.math.BigDecimal;
 
 /**
  * UserObjectCriteria object bundling all the Object types informations from the user.
- * @author: Tirabassi, Luca (tirabluc)
+ *
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class UserObjectCriteria {
 

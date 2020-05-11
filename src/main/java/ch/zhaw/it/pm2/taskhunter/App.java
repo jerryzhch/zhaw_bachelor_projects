@@ -16,7 +16,6 @@ public class App {
     private static final Logger logger = Logger.getLogger(App.class.getCanonicalName());
 
     public static void main(String[] args) {
-        // Initialize LogManager: must only be done once at application startup
         try {
             InputStream config = App.class.getClassLoader().getResourceAsStream("log.properties");
             LogManager.getLogManager().readConfiguration(config);

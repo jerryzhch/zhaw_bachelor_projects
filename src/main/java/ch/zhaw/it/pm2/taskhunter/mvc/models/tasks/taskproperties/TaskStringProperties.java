@@ -28,7 +28,9 @@ public class TaskStringProperties {
         this.taskOccupiedBy = new SimpleStringProperty(taskOccupiedBy);
     }
 
-    // the get methods
+    /*
+     * Getter methods
+     * */
     public String getTaskName() {
         return taskName.get();
     }
@@ -54,7 +56,9 @@ public class TaskStringProperties {
     }
 
 
-    // the get property methods
+    /*
+     * Properties
+     * */
     public SimpleStringProperty taskNameProperty() {
         return taskName;
     }
@@ -79,7 +83,9 @@ public class TaskStringProperties {
         return taskOccupiedBy;
     }
 
-    // the set methods
+    /*
+     * The set methods.
+     * */
     public void setTaskName(String taskName) {
         this.taskName.set(taskName);
     }

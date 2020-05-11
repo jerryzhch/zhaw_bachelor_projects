@@ -4,7 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.observers.Observer;
-import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.TaskServiceHandlerSubject;
 import com.google.gson.Gson;
 import org.hildan.fxgson.FxGson;
 
@@ -15,10 +15,9 @@ import java.util.Map;
 /**
  * TaskServiceHandler that handles API requests/responses for tasks.
  *
- * @author Luca Tirabassi (tirabluc)
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class TaskServiceHandler implements DataInterface<BigDecimal, TaskModel>, Observer<BigDecimal, TaskModel> {
-
     private final ApiInterface api;
     private final TaskServiceHandlerSubject taskServiceHandlerSubject;
     private final Gson gson;
@@ -106,17 +105,6 @@ public class TaskServiceHandler implements DataInterface<BigDecimal, TaskModel>,
     @Override
     public boolean post(TaskModel newRec) {
         return api.post(gson.toJson(newRec));
-    }
-
-    /**
-     * Delete one single object matching the id.
-     *
-     * @param id the id of the object to be deleted.
-     * @return returns true if successful.
-     */
-    @Override
-    public boolean delete(BigDecimal id) {
-        return api.delete(id);
     }
 
     /**

@@ -10,26 +10,22 @@ import java.math.BigDecimal;
 import java.util.List;
 
 /**
- * @author: Tirabassi, Luca (tirabluc)
  * WalletModel and wallet class Object representing the user's wallet.
+ *
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class WalletModel {
     private final SimpleObjectProperty<BigDecimal> walletId;
     private final SimpleListProperty<BalanceModel> balances;
 
-    public WalletModel(SimpleObjectProperty<BigDecimal> walletId, SimpleListProperty<BalanceModel> balances) {
-        this.walletId = walletId;
-        this.balances = balances;
-    }
-
-    public WalletModel(BigDecimal walletId, List<BalanceModel> balances){
+    public WalletModel(BigDecimal walletId, List<BalanceModel> balances) {
         this.walletId = new SimpleObjectProperty<>(walletId);
         this.balances = new SimpleListProperty<>(FXCollections.observableArrayList(balances));
     }
 
     /*
-    * The getter methods.
-    * */
+     * The getter methods.
+     * */
     public BigDecimal getWalletId() {
         return walletId.get();
     }
@@ -39,8 +35,8 @@ public class WalletModel {
     }
 
     /*
-    * The properties.
-    * */
+     * The properties.
+     * */
     public SimpleObjectProperty<BigDecimal> walletIdProperty() {
         return walletId;
     }
@@ -50,8 +46,8 @@ public class WalletModel {
     }
 
     /*
-    * The setter methods.
-    * */
+     * The setter methods.
+     * */
     public void setWalletId(BigDecimal walletId) {
         this.walletId.set(walletId);
     }

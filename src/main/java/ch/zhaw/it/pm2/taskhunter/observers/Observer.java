@@ -1,7 +1,5 @@
 package ch.zhaw.it.pm2.taskhunter.observers;
 
-import java.math.BigDecimal;
-import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -13,9 +11,9 @@ import java.util.Map;
 public interface Observer<T, O> {
     /**
      * Triggers creation or update of an given model object
-     *
      */
     Map<T, O> updateServiceHandler();
+
     /**
      * Triggers creation or update of an given model object
      *

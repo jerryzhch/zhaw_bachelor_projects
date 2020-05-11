@@ -116,11 +116,8 @@ class GenericApiTest {
         boolean res = api.delete(BigDecimal.ONE);
 
         assertTrue(res);
-        try {
-            verify(fileIO).getFile(apiUrl, fileName);
-            verify(file).delete();
-        } catch (FileNotFoundException e) {
-            e.printStackTrace();
-        }
+
+        verify(fileIO).getFile(apiUrl, fileName);
+        verify(file).delete();
     }
 }

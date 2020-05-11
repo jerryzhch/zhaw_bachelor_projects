@@ -1,6 +1,5 @@
 package ch.zhaw.it.pm2.taskhunter.interfaces;
 
-import java.math.BigDecimal;
 import java.util.Map;
 
 /**
@@ -11,7 +10,6 @@ import java.util.Map;
  */
 public interface DataInterface<T, O> {
 
-
     /**
      * Gets one single object with the specified id.
      *
@@ -20,14 +18,12 @@ public interface DataInterface<T, O> {
      */
     O get(T id);
 
-
     /**
      * Gets all objects from the backend.
      *
      * @return returns a list of all objects from the backend.
      */
     Map<T, O> get();
-
 
     /**
      * Inserts one new single object into the backend.
@@ -36,16 +32,6 @@ public interface DataInterface<T, O> {
      * @return returns true if successful.
      */
     boolean post(O newRec);
-
-
-    /**
-     * Delete one single object matching the id.
-     *
-     * @param id the id of the object to be deleted.
-     * @return returns true if successful.
-     */
-    boolean delete(BigDecimal id);
-
 
     /**
      * Update one single object.

@@ -6,28 +6,25 @@ import java.math.BigDecimal;
 /**
  * The FileIO class is a generic method to read and write the content of a file
  *
- * @author Marc Egolf (egolfmar)
+ * @author Egolf, Marc (egolfmar)
  */
 public class FileIO {
-
     /**
      * Gets all files which are stored in a specific folder
      *
      * @param path is the path of a specific folder
-     * @throws FileNotFoundException if the provided path does not exist
      */
-    public File[] getFilesInFolder(String path) throws FileNotFoundException {
+    public File[] getFilesInFolder(String path) {
         return new File(path).listFiles();
     }
 
     /**
      * Gets a specific file from a specific folder
      *
-     * @param path is the path of a specific folder
+     * @param path     is the path of a specific folder
      * @param fileName is the name of a file that is stored in the provided path
-     * @throws FileNotFoundException if the provided file does not exist
      */
-    public File getFile(String path, String fileName) throws FileNotFoundException {
+    public File getFile(String path, String fileName) {
         return new File(new File(path), fileName);
     }
 
@@ -38,7 +35,7 @@ public class FileIO {
      */
     public BigDecimal getNextAvailableId(File[] files) {
         BigDecimal lastId = BigDecimal.ZERO;
-        for (File file: files) {
+        for (File file : files) {
             if (!file.getName().equals(".gitkeep")) {
                 String fileNameWithExtension = file.getName();
                 String fileNameWithoutExtension = fileNameWithExtension.substring(0, fileNameWithExtension.lastIndexOf("."));
@@ -70,7 +67,7 @@ public class FileIO {
     /**
      * Writes into a file
      *
-     * @param file is a {@link File} instance
+     * @param file            is a {@link File} instance
      * @param jsonStringified is a stringified json object
      * @throws IOException if it is not possible to write into the file
      */
@@ -83,7 +80,7 @@ public class FileIO {
     /**
      * Overwrites the current content of a file
      *
-     * @param file is a {@link File} instance
+     * @param file            is a {@link File} instance
      * @param jsonStringified is a stringified json object
      * @throws IOException if it is not possible to overwrite the content of the file
      */

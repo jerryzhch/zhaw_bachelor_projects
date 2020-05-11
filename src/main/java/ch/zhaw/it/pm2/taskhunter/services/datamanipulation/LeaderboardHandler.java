@@ -5,10 +5,6 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
 import java.util.List;
 
 public class LeaderboardHandler {
-
-    private LeaderboardHandler() {
-    }
-
     public static List<UserModel> sortUserList(List<UserModel> allUsers) {
         int n = allUsers.size();
         for (int i = 1; i < n; i++) {

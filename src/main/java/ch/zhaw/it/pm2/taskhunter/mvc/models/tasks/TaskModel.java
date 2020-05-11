@@ -14,7 +14,7 @@ import java.math.BigDecimal;
  * initial data and data from the Controller, stores them into the fields and notifies the Controller
  * through the bind methods, if updates to the View are necessary.
  *
- * @author: Agboola, Jeremiah (agboojer)
+ * @author Agboola, Jeremiah (agboojer)
  */
 public class TaskModel {
     private final TaskStringProperties stringProperties;
@@ -29,7 +29,9 @@ public class TaskModel {
         this.taskOccupied = taskOccupied;
     }
 
-    // the get methods
+    /*
+     * Getter methods
+     * */
     public String getTaskName() {
         return stringProperties.getTaskName();
     }
@@ -77,9 +79,10 @@ public class TaskModel {
     public String getTaskOccupiedBy() {
         return stringProperties.getTaskOccupiedBy();
     }
-    // end of get methods
 
-    // the set methods
+    /*
+     * The set methods.
+     * */
     public void setTaskName(String taskName) {
         this.stringProperties.setTaskName(taskName);
     }
@@ -126,15 +129,5 @@ public class TaskModel {
 
     public void setTaskOccupiedBy(String taskOccupiedBy) {
         this.stringProperties.setTaskOccupiedBy(taskOccupiedBy);
-    }
-    // end of set methods
-
-    // the methods to add one skill/role to dedicated list
-    public void addTaskRoleRequirement(String taskRoleRequirement) {
-        this.listProperties.addTaskRoleRequirement(taskRoleRequirement);
-    }
-
-    public void addTaskSkillRequirement(String taskSkillRequirement) {
-        this.listProperties.addTaskSkillRequirement(taskSkillRequirement);
     }
 }

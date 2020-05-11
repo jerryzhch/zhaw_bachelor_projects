@@ -6,7 +6,7 @@ import javafx.beans.property.SimpleStringProperty;
 /**
  * UserStringProperties to bundle all the SimpleStringProperty parameters of the user.
  *
- * @author: Tirabassi, Luca (tirabluc)
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class UserStringProperties {
     private final SimpleStringProperty username;
@@ -17,18 +17,6 @@ public class UserStringProperties {
     private final SimpleStringProperty passwordHash;
     private final SimpleStringProperty organization;
     private final SimpleStringProperty role;
-
-
-    public UserStringProperties(SimpleStringProperty username, SimpleStringProperty firstName, SimpleStringProperty lastName, SimpleStringProperty phone, SimpleStringProperty email, SimpleStringProperty passwordHash, SimpleStringProperty organization, SimpleStringProperty role) {
-        this.username = username;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.phone = phone;
-        this.email = email;
-        this.passwordHash = passwordHash;
-        this.organization = organization;
-        this.role = role;
-    }
 
     public UserStringProperties(UserStringCriteria userStringCriteria) {
         this.username = new SimpleStringProperty(userStringCriteria.getUsername());
@@ -44,7 +32,6 @@ public class UserStringProperties {
     /*
      * The getter methods.
      * */
-
     public String getUsername() {
         return username.get();
     }

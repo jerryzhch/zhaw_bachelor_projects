@@ -1,7 +1,5 @@
 package ch.zhaw.it.pm2.taskhunter.interfaces;
 
-import com.google.gson.JsonElement;
-
 import java.math.BigDecimal;
 import java.util.Map;
 

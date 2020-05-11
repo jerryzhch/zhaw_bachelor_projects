@@ -4,18 +4,17 @@ import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.organizations.OrganizationModel;
 import ch.zhaw.it.pm2.taskhunter.observers.Observer;
-import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.OrganizationServiceHandlerSubject;
 import com.google.gson.Gson;
 import org.hildan.fxgson.FxGson;
 
-import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * OrganizationServiceHandler class for handling API-Requests for the OrganizationModel.
  *
- * @author Luca Tirabassi (tirabluc)
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class OrganizationServiceHandler implements DataInterface<String, OrganizationModel>, Observer<String, OrganizationModel> {
     private final ApiInterface api;
@@ -104,17 +103,6 @@ public class OrganizationServiceHandler implements DataInterface<String, Organiz
     @Override
     public boolean post(OrganizationModel newRec) {
         return api.post(newRec.getOrganizationKey(), gson.toJson(newRec));
-    }
-
-    /**
-     * Delete one single object matching the id.
-     *
-     * @param id the id of the object to be deleted.
-     * @return returns true if successful.
-     */
-    @Override
-    public boolean delete(BigDecimal id) {
-        return api.delete(id);
     }
 
     /**

@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * UserListProperties class to bundle all the SimpleListProperty types from the user.
  *
- * @author: Tirabassi, Luca (tirabluc)
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class UserListProperties {
 

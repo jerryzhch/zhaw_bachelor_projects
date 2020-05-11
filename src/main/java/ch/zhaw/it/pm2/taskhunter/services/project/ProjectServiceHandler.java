@@ -4,7 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
 import ch.zhaw.it.pm2.taskhunter.observers.Observer;
-import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.ProjectServiceHandlerSubject;
 import com.google.gson.Gson;
 import org.hildan.fxgson.FxGson;
 
@@ -15,10 +15,9 @@ import java.util.Map;
 /**
  * ProjectServiceHandler handling the API calls for ProjectModel
  *
- * @author Luca Tirabassi (tirabluc)
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectModel>, Observer<BigDecimal, ProjectModel> {
-
     private final ApiInterface api;
     private final ProjectServiceHandlerSubject projectServiceHandlerSubject;
     private final Gson gson;
@@ -105,17 +104,6 @@ public class ProjectServiceHandler implements DataInterface<BigDecimal, ProjectM
     @Override
     public boolean post(ProjectModel newRec) {
         return api.post(gson.toJson(newRec));
-    }
-
-    /**
-     * Delete one single object matching the id.
-     *
-     * @param id the id of the object to be deleted.
-     * @return returns true if successful.
-     */
-    @Override
-    public boolean delete(BigDecimal id) {
-        return api.delete(id);
     }
 
     /**

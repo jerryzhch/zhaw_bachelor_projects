@@ -12,12 +12,11 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * The UserApi class handles all request of the concerning the user
+ * The Generic class handles all request of the concerning the user
  *
- * @author Marc Egolf (egolfmar)
+ * @author Egolf, Marc (egolfmar)
  */
 public class GenericApi implements ApiInterface {
-
     private static final Logger LOGGER = Logger.getLogger(ApiInterface.class.getName());
     private final FileIO fileIo;
     private final String API_URL;
@@ -169,17 +168,12 @@ public class GenericApi implements ApiInterface {
      */
     @Override
     public boolean delete(BigDecimal id) {
-        try {
-            File file = fileIo.getFile(API_URL, id + ".json");
-            if (file.delete()) {
-                LOGGER.log(Level.INFO, "File deleted successfully");
-                return true;
-            } else {
-                LOGGER.log(Level.SEVERE, "Failed to delete file.");
-            }
-        } catch (IOException e) {
-            LOGGER.log(Level.SEVERE, e.getMessage());
+        File file = fileIo.getFile(API_URL, id + ".json");
+        if (file.delete()) {
+            LOGGER.log(Level.INFO, "File deleted successfully");
+            return true;
         }
+        LOGGER.log(Level.SEVERE, "Failed to delete file.");
         return false;
     }
 

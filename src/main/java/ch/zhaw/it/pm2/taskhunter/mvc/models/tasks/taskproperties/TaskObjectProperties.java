@@ -15,15 +15,15 @@ public class TaskObjectProperties {
     private final SimpleObjectProperty<BigDecimal> taskPoints;
     private final SimpleObjectProperty<TaskTypes> taskCategory;
 
-    public TaskObjectProperties(BigDecimal taskId,
-                                BigDecimal taskPoints,
-                                TaskTypes taskCategory) {
+    public TaskObjectProperties(BigDecimal taskId, BigDecimal taskPoints, TaskTypes taskCategory) {
         this.taskId = new SimpleObjectProperty(taskId);
         this.taskPoints = new SimpleObjectProperty(taskPoints);
         this.taskCategory = new SimpleObjectProperty(taskCategory);
     }
 
-    // the get methods
+    /*
+     * Getter methods
+     * */
     public BigDecimal getTaskId() {
         return taskId.get();
     }
@@ -36,7 +36,9 @@ public class TaskObjectProperties {
         return taskCategory.get();
     }
 
-    // the property methods
+    /*
+     * Properties
+     * */
     public SimpleObjectProperty<BigDecimal> taskIdProperty() {
         return taskId;
     }
@@ -49,7 +51,9 @@ public class TaskObjectProperties {
         return taskCategory;
     }
 
-    // the set methods
+    /*
+     * The set methods.
+     * */
     public void setTaskId(BigDecimal taskId) {
         this.taskId.set(taskId);
     }

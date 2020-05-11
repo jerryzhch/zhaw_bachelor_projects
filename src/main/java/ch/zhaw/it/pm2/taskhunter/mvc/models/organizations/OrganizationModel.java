@@ -1,6 +1,5 @@
 package ch.zhaw.it.pm2.taskhunter.mvc.models.organizations;
 
-
 import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -10,14 +9,13 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 
 /**
  * OrganizationModel representing the organization.
  *
- * @author Luca Tirabassi (tirabluc)
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class OrganizationModel {
     private final SimpleObjectProperty<BigDecimal> organizationId;
@@ -30,13 +28,6 @@ public class OrganizationModel {
         this.organizationKey = new SimpleStringProperty(organizationKey);
         this.organizationName = new SimpleStringProperty(organizationName);
         this.organizationProjectList = new SimpleListProperty<>(FXCollections.observableArrayList(organizationProjectList));
-    }
-
-    public OrganizationModel(SimpleObjectProperty<BigDecimal> organizationId, StringProperty organizationKey, StringProperty organizationName, SimpleListProperty<ProjectModel> organizationProjectList) {
-        this.organizationId = organizationId;
-        this.organizationKey = organizationKey;
-        this.organizationName = organizationName;
-        this.organizationProjectList = organizationProjectList;
     }
 
     /*

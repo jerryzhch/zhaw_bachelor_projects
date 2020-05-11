@@ -3,11 +3,10 @@ package ch.zhaw.it.pm2.taskhunter.mvc.models.users.usercriterias;
 import java.math.BigDecimal;
 import java.util.List;
 
-
 /**
  * UserListCriteria object to bundle all the List type user informations.
  *
- * @author: Tirabassi, Luca (tirabluc)
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class UserListCriteria {
 
@@ -23,5 +22,7 @@ public class UserListCriteria {
         return currentTasks;
     }
 
-    public List<String> getSkills() { return skills; }
+    public List<String> getSkills() {
+        return skills;
+    }
 }

@@ -4,7 +4,7 @@ import ch.zhaw.it.pm2.taskhunter.interfaces.ApiInterface;
 import ch.zhaw.it.pm2.taskhunter.interfaces.DataInterface;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.users.UserModel;
 import ch.zhaw.it.pm2.taskhunter.observers.Observer;
-import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.observers.handlerSubjects.UserServiceHandlerSubject;
 import com.google.gson.Gson;
 import org.hildan.fxgson.FxGson;
 
@@ -15,10 +15,9 @@ import java.util.Map;
 /**
  * UserServiceHandler class for handling API-Requests for the UserModel.
  *
- * @author Luca Tirabassi (tirabluc)
+ * @author Tirabassi, Luca (tirabluc)
  */
 public class UserServiceHandler implements DataInterface<BigDecimal, UserModel>, Observer<BigDecimal, UserModel> {
-
     private final ApiInterface api;
     private final UserServiceHandlerSubject userServiceHandlerSubject;
     private final Gson gson;
@@ -104,17 +103,6 @@ public class UserServiceHandler implements DataInterface<BigDecimal, UserModel>,
     @Override
     public boolean post(UserModel newRec) {
         return api.post(gson.toJson(newRec));
-    }
-
-    /**
-     * Delete one single object matching the id.
-     *
-     * @param id the id of the object to be deleted.
-     * @return returns true if successful.
-     */
-    @Override
-    public boolean delete(BigDecimal id) {
-        return api.delete(id);
     }
 
     /**
