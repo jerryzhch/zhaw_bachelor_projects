@@ -15,6 +15,7 @@ import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
+import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.GuiValidateAndRetrieve;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.LeaderboardHandler;
 import ch.zhaw.it.pm2.taskhunter.services.datamanipulation.PasswordEncryption;
 import ch.zhaw.it.pm2.taskhunter.utility.FileIO;
@@ -42,6 +43,7 @@ public class GuiHandler {
     private UserModel currentUserModel;
     private OrganizationModel currentOrganizationModel;
 
+    private final GuiValidateAndRetrieve guiValidateAndRetrieve;
     private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
     private final UserServiceHandlerSubject userServiceHandlerSubject;
     private final ProjectServiceHandlerSubject projectServiceHandlerSubject;
@@ -61,6 +63,7 @@ public class GuiHandler {
         this.mapOfAllUsers = userServiceHandlerSubject.checkUser();
         this.mapOfAllOrgs = organizationServiceHandlerSubject.checkOrganization();
         this.mapOfAllTasks = taskServiceHandlerSubject.notifyObservers();
+        guiValidateAndRetrieve = new GuiValidateAndRetrieve();
     }
 
     public static void setController(GuiController contr) {
