@@ -37,8 +37,6 @@ import java.util.*; // TODO: CLEAN CODE!!
 import java.util.logging.Logger;
 
 public class GuiHandler {
-
-    private String currentOrganizationKey = "";
     //TODO: Incorrect naming (should be currentUserName) and can also be retrieved over currentUserModel!
     private String currentUser;
     private UserModel currentUserModel;
@@ -188,7 +186,7 @@ public class GuiHandler {
             List<String> skillsList = new ArrayList<>(Arrays.asList(skills.trim().split(";;")));
 
             // Create required TaskModel Properties;
-            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", currentOrganizationKey, projectname, "");
+            TaskStringProperties taskStringProperties = new TaskStringProperties(title, description, "Accept", guiValidateAndRetrieve.getCurrentOrganizationKey(), projectname, "");
             TaskObjectProperties taskObjectProperties = new TaskObjectProperties(new BigDecimal(this.guiValidateAndRetrieve.getAllTask().size() + 1), new BigDecimal(Integer.parseInt(pointsString)), TaskTypes.TODO);
             TaskListProperties taskListProperties = new TaskListProperties(new ArrayList<>(), skillsList);
             SimpleBooleanProperty isOccupied = new SimpleBooleanProperty(false);
@@ -352,9 +350,9 @@ public class GuiHandler {
         String username = controller.newUserName.getText();
         String password = controller.newUserPassword.getText();
 
-        String validation = this.guiValidateAndRetrieve.validateUserCreationEntries(username,password,currentOrganizationKey);
+        String validation = this.guiValidateAndRetrieve.validateUserCreationEntries(username,password,guiValidateAndRetrieve.getCurrentOrganizationKey());
         if (validation.equals("ok")) {
-            createUser(username, password, currentOrganizationKey);
+            createUser(username, password, guiValidateAndRetrieve.getCurrentOrganizationKey());
             showUsersOnLeaderboard();
         }else{
             controller.newUserName.setText("");
@@ -385,7 +383,7 @@ public class GuiHandler {
             return;
         }
 
-        ProjectModel newProjectModel = new ProjectModel(name, description, currentOrganizationKey, manager, new BigDecimal(123456), new ArrayList<>());
+        ProjectModel newProjectModel = new ProjectModel(name, description, guiValidateAndRetrieve.getCurrentOrganizationKey(), manager, new BigDecimal(123456), new ArrayList<>());
 
         //TODO: replace with ServiceHandler
         new GenericApi(new FileIO(), "res/projects").post(FxGson.create().toJson(newProjectModel));
@@ -396,7 +394,7 @@ public class GuiHandler {
         currentOrganizationModel.setOrganizationProjectList(FXCollections.observableList(updatedProjectlist));
 
         // Store Update of OrganizationModel
-        organizationServiceHandlerSubject.notifyObservers(currentOrganizationKey, currentOrganizationModel);
+        organizationServiceHandlerSubject.notifyObservers(guiValidateAndRetrieve.getCurrentOrganizationKey(), currentOrganizationModel);
 
         controller.createProjectError.setText("Successfully Created Project");
     }
@@ -415,8 +413,10 @@ public class GuiHandler {
             }
             String validationOrg  = this.guiValidateAndRetrieve.checkIfOrgExist(mapOfAllOrgs, orgKey);
             if (validationOrg.equals("ok")) {
-                this.currentOrganizationKey = orgKey;
-                if (this.guiValidateAndRetrieve.checkIfUserExist(username)) {
+                
+                this.guiValidateAndRetrieve.setCurrentOrganizationKey(orgKey); 
+
+                if (this.guiValidateAndRetrieve.checkIfUserExistInGeneral(username)) {
                     String validateBelong = this.guiValidateAndRetrieve.checkIfUserBelongsToOrg(orgKey, username);
                     if (validateBelong.equals("ok")) {
                         if (passwordHash.equals(this.guiValidateAndRetrieve.getUserModelFromUsername(username).getPasswordHash())) {
@@ -565,7 +565,6 @@ public class GuiHandler {
         BigDecimal newId = new BigDecimal(mapOfAllOrgs.size() + 1);
 
         OrganizationModel newOrganizationModel = new OrganizationModel(newId, orgKey, "", new ArrayList<>());
-        this.currentOrganizationKey = orgKey;
         this.currentOrganizationModel = newOrganizationModel;
 
         this.guiValidateAndRetrieve.setCurrentOrganizationKey(orgKey); 

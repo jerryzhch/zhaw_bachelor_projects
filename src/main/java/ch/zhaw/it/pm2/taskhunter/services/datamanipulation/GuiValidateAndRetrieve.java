@@ -44,12 +44,22 @@ public class GuiValidateAndRetrieve {
         this.currentOrganizationKey = currentOrganizationKey;
     }
 
+    public String getCurrentOrganizationKey(){
+        return this.currentOrganizationKey;
+    }
+
     public void setCurrentOrganizationModel(OrganizationModel currentOrganizationModel){
         this.currentOrganizationModel = currentOrganizationModel;
     }
 
 
-    
+    /**
+     * Validates the input provided in the GUI, during login
+     * @param username 
+     * @param password
+     * @param orgKey
+     * @return ok if it worked, error message otherwise
+     */
     public String validateLoginEntries(String username, String password, String orgKey) {
         if (username.length() < 3) {
             return "Username too small";
@@ -63,6 +73,13 @@ public class GuiValidateAndRetrieve {
         return "ok";
     }
 
+    /**
+     * Validates the input provided in the GUI
+     * @param newUserName
+     * @param newUserPassword
+     * @param newUserRole
+     * @return ok if it worked, error message otherwise
+     */
     public String validateUserCreationEntries(String newUserName, String newUserPassword, String newUserRole) {
         if (newUserName.length() < 3) {
             return "Username too small";
@@ -81,6 +98,11 @@ public class GuiValidateAndRetrieve {
         return "ok";
     }
 
+    /**
+     * Verifies if a user with this name exists
+     * @param username
+     * @return if user exists
+     */
     public boolean checkIfUserExistInGeneral(String username) {
         Map<BigDecimal, UserModel> users = getAllUsers();
         if (users.values().size() != 0) {
@@ -93,6 +115,12 @@ public class GuiValidateAndRetrieve {
         return false;
     }
 
+    /**
+     * Verifies if a organiastion with this key exists
+     * @param orgMap
+     * @param orgKey
+     * @return if organiastion exists
+     */
     public String checkIfOrgExist(Map<String, OrganizationModel> orgMap, String orgKey) {
         for (OrganizationModel org : orgMap.values()) {
             if (orgKey.equals(org.getOrganizationKey())) {
@@ -103,17 +131,12 @@ public class GuiValidateAndRetrieve {
         return "Organization key doesn't exist. Creating Organization and making the provided user credentials as admin";
     }
 
-    public boolean checkIfUserExist(String username) {
-        if (mapOfAllUsers.values().size() != 0) {
-            for (UserModel user : mapOfAllUsers.values()) {
-                if (user.getUsername().equals(username)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
+    /**
+     * Checks if user is part of an organization 
+     * @param orgKey
+     * @param username
+     * @return if user is part
+     */
     public String checkIfUserBelongsToOrg(String orgKey, String username) {
         if (mapOfAllUsers.values().size() != 0) {
             for (UserModel user : mapOfAllUsers.values()) {
@@ -127,6 +150,11 @@ public class GuiValidateAndRetrieve {
         return "User doesn't belong to organisation " + orgKey;
     }
 
+    /**
+     * Gets the user Model form the username
+     * @param username
+     * @return the user model
+     */
     public UserModel getUserModelFromUsername(String username) {
         UserModel userFound = null;
         for (UserModel currentUserModel : mapOfAllUsers.values()) {
@@ -137,6 +165,10 @@ public class GuiValidateAndRetrieve {
         return userFound;
     }
 
+    /**
+     * Gets the user Model form the username
+     * @return the user model
+     */
     public List<UserModel> getAllUsersFromOneOrganization() {
         List<UserModel> usersInSameOrgList = new ArrayList<>();
         for (UserModel userModel : getAllUsers().values()) {
