@@ -95,11 +95,9 @@ public class GuiHandler {
 
         controller.newUserRole.setItems(FXCollections.observableArrayList("ADMIN", "PROJECT_MANAGER", "MEMBER"));
 
-        //TODO: Make login
         if (checkLogin(orgKey, username, password)) {
             controller.initializeModel(currentUserModel);
 
-//            if (currentUserModel.getRoles().get(0).roleNameProperty().getValue().equals("MEMBER")) {
             if (currentUserModel.getRole().equals("MEMBER")) {
                 controller.newUsersButton.setVisible(false);
                 controller.newTasksButton.setVisible(false);
@@ -177,7 +175,6 @@ public class GuiHandler {
             return;
         }
 
-        //TODO: Do this naming lake the rest of the validation methods
         String verify = this.guiValidateAndRetrieve.verifyInputsForTaskCreation(title, pointsString, description, skills);
 
         if (verify.equals("ok")) {
@@ -204,8 +201,6 @@ public class GuiHandler {
                 showTask(Integer.toString(this.guiValidateAndRetrieve.getAllTask().size()), title, points, description, projectname, taskModel.getTaskSkillRequirements(), TaskTypes.TODO);
                 controller.createTaskError.setText("Successfully Created Task");
             }
-            // TODO: Update ProjectList and Store
-            // Update ProjectList
 
             resetTaskCreationFields();
         } else {
@@ -438,7 +433,7 @@ public class GuiHandler {
                     return false; // user doesn't belong in this org
                 }
                 // there is already an admin in this org, no login allowed
-                controller.loginError.setText("This user hasn't been created and  doesn't belong to this organization");
+                controller.loginError.setText("This user hasn't been created and doesn't belong to this organization");
                 return false;
             } else if (this.guiValidateAndRetrieve.checkIfUserExistInGeneral(username)) {
                 UserModel user = this.guiValidateAndRetrieve.getUserModelFromUsername(username);
@@ -690,6 +685,7 @@ public class GuiHandler {
         this.mapOfAllUsers = this.guiValidateAndRetrieve.getAllUsers();
         this.mapOfAllOrgs = this.guiValidateAndRetrieve.getAllOrgs();
         this.mapOfAllTasks = this.guiValidateAndRetrieve.getAllTask();
+        this.guiValidateAndRetrieve.updateAllMaps();
     }
 
 }

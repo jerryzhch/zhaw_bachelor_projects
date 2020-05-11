@@ -218,4 +218,10 @@ public class GuiValidateAndRetrieve {
         }
         return userNames;
     }
+
+    public void updateAllMaps() {
+        this.mapOfAllUsers = getAllUsers();
+        this.mapOfAllOrgs = getAllOrgs();
+        this.mapOfAllTasks = getAllTask();
+    }
 }
