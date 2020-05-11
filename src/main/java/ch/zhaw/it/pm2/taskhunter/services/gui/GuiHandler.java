@@ -40,7 +40,6 @@ public class GuiHandler {
     //TODO: Incorrect naming (should be currentUserName) and can also be retrieved over currentUserModel!
     private String currentUser;
     private UserModel currentUserModel;
-    private OrganizationModel currentOrganizationModel;
 
     private final OrganizationServiceHandlerSubject organizationServiceHandlerSubject;
     private final UserServiceHandlerSubject userServiceHandlerSubject;
@@ -135,7 +134,7 @@ public class GuiHandler {
     public void populateProjectList() {
         controller.newTaskProject.getItems().removeAll(0, controller.newTaskProject.getItems().size());
 
-        ObservableList<ProjectModel> projectList = currentOrganizationModel.getOrganizationProjectList();
+        ObservableList<ProjectModel> projectList = guiValidateAndRetrieve.getCurrentOrganizationModel().getOrganizationProjectList();
 
         ArrayList<String> nameList = new ArrayList<String>();
         for (ProjectModel mod : projectList) {
@@ -151,7 +150,7 @@ public class GuiHandler {
     public void populateProjectManagerList() {
         controller.newProjectManager.getItems().removeAll(0, controller.newProjectManager.getItems().size());
 
-        List<String> nameList = this.guiValidateAndRetrieve.listOfAllProjectManagersWithinOrg();
+        List<String> nameList = guiValidateAndRetrieve.listOfAllProjectManagersWithinOrg();
 
         controller.newProjectManager.setItems(FXCollections.observableArrayList(nameList));
     }
@@ -389,12 +388,12 @@ public class GuiHandler {
         new GenericApi(new FileIO(), "res/projects").post(FxGson.create().toJson(newProjectModel));
 
         // update Projectlist to organization
-        List<ProjectModel> updatedProjectlist = currentOrganizationModel.getOrganizationProjectList();
+        List<ProjectModel> updatedProjectlist = guiValidateAndRetrieve.getCurrentOrganizationModel().getOrganizationProjectList();
         updatedProjectlist.add(newProjectModel);
-        currentOrganizationModel.setOrganizationProjectList(FXCollections.observableList(updatedProjectlist));
+        guiValidateAndRetrieve.getCurrentOrganizationModel().setOrganizationProjectList(FXCollections.observableList(updatedProjectlist));
 
         // Store Update of OrganizationModel
-        organizationServiceHandlerSubject.notifyObservers(guiValidateAndRetrieve.getCurrentOrganizationKey(), currentOrganizationModel);
+        organizationServiceHandlerSubject.notifyObservers(guiValidateAndRetrieve.getCurrentOrganizationKey(), guiValidateAndRetrieve.getCurrentOrganizationModel());
 
         controller.createProjectError.setText("Successfully Created Project");
     }
@@ -565,7 +564,6 @@ public class GuiHandler {
         BigDecimal newId = new BigDecimal(mapOfAllOrgs.size() + 1);
 
         OrganizationModel newOrganizationModel = new OrganizationModel(newId, orgKey, "", new ArrayList<>());
-        this.currentOrganizationModel = newOrganizationModel;
 
         this.guiValidateAndRetrieve.setCurrentOrganizationKey(orgKey); 
         this.guiValidateAndRetrieve.setCurrentOrganizationModel(newOrganizationModel); 

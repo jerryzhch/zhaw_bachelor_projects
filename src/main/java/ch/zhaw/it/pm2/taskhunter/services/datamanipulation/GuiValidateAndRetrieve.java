@@ -11,7 +11,6 @@ import ch.zhaw.it.pm2.taskhunter.mvc.models.UserModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.projects.ProjectModel;
 import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
 import ch.zhaw.it.pm2.taskhunter.observers.OrganizationServiceHandlerSubject;
-import ch.zhaw.it.pm2.taskhunter.observers.ProjectServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.TaskServiceHandlerSubject;
 import ch.zhaw.it.pm2.taskhunter.observers.UserServiceHandlerSubject;
 
@@ -39,19 +38,6 @@ public class GuiValidateAndRetrieve {
         this.organizationServiceHandlerSubject = organizationServiceHandlerSubject;
         this.taskServiceHandlerSubject = taskServiceHandlerSubject;
     }
-
-    public void setCurrentOrganizationKey(String currentOrganizationKey){
-        this.currentOrganizationKey = currentOrganizationKey;
-    }
-
-    public String getCurrentOrganizationKey(){
-        return this.currentOrganizationKey;
-    }
-
-    public void setCurrentOrganizationModel(OrganizationModel currentOrganizationModel){
-        this.currentOrganizationModel = currentOrganizationModel;
-    }
-
 
     /**
      * Validates the input provided in the GUI, during login
@@ -95,6 +81,42 @@ public class GuiValidateAndRetrieve {
         if (newUserRole == null) {
             return "Please set role";
         }
+        return "ok";
+    }
+
+    /**
+     * Verifies the inputs from the GUI for creating tasks
+     * @param taskName
+     * @param points
+     * @param description
+     * @param skills
+     * @return ok if it works, error message if not
+     */
+    public String verifyInputsForTaskCreation(String taskName, String points, String description, String skills) {
+
+        if (taskName == null || taskName.length() <= 0) {
+            return "Title can not be null or empty";
+        }
+
+        try {
+            Integer.parseInt(points);
+        } catch (NumberFormatException e) {
+            return "Points needs to be a number";
+        }
+
+        if (description == null || description.length() <= 0) {
+            return "Description can not be null or empty";
+        }
+
+        if (description.length() > 100) {
+            return "Description must be below 100 Characters";
+
+        }
+
+        if (skills == null) {
+            return "Skills shouldn't be empty";
+        }
+
         return "ok";
     }
 
@@ -151,6 +173,21 @@ public class GuiValidateAndRetrieve {
     }
 
     /**
+     * Checks if a project name exists
+     * @param projectName
+     * @return if it exists
+     */
+    public boolean checkIfProjectNameExists(String projectName) {
+        List<ProjectModel> currentProjectList = organizationServiceHandlerSubject.notifyObservers(currentOrganizationKey).getOrganizationProjectList();
+        for (ProjectModel currentProject : currentProjectList) {
+            if (currentProject.getProjectName().equals(projectName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Gets the user Model form the username
      * @param username
      * @return the user model
@@ -179,6 +216,10 @@ public class GuiValidateAndRetrieve {
         return usersInSameOrgList;
     }
 
+    /**
+     * Gets all tasks in this organization
+     * @return the list of tasks
+     */
     public List<TaskModel> getAllTasksFromOneOrganization() {
         List<TaskModel> allTasksinSameOrgList = new ArrayList<>();
         for (TaskModel taskModel : getAllTask().values()) {
@@ -189,71 +230,69 @@ public class GuiValidateAndRetrieve {
         return allTasksinSameOrgList;
     }
 
+    /**
+     * Gets all tasks 
+     * @return the map of task models
+     */
     public Map<BigDecimal, TaskModel> getAllTask() {
         return taskServiceHandlerSubject.notifyObservers();
     }
 
+     /**
+     * Gets all organizations 
+     * @return the map of organizations models
+     */
     public Map<String, OrganizationModel> getAllOrgs() {
         return organizationServiceHandlerSubject.checkOrganization();
     }
 
+    /**
+     * Gets all users 
+     * @return the map of users models
+     */
     public Map<BigDecimal, UserModel> getAllUsers() {
         return userServiceHandlerSubject.notifyObservers();
     }
 
-    public String verifyInputsForTaskCreation(String taskName, String points, String description, String skills) {
-
-        if (taskName == null || taskName.length() <= 0) {
-            return "Title can not be null or empty";
-        }
-
-        try {
-            Integer.parseInt(points);
-        } catch (NumberFormatException e) {
-            return "Points needs to be a number";
-        }
-
-        if (description == null || description.length() <= 0) {
-            return "Description can not be null or empty";
-        }
-
-        if (description.length() > 100) {
-            return "Description must be below 100 Characters";
-
-        }
-
-        if (skills == null) {
-            return "Skills shouldn't be empty";
-        }
-
-        return "ok";
+    
+    public void setCurrentOrganizationKey(String currentOrganizationKey){
+        this.currentOrganizationKey = currentOrganizationKey;
     }
 
-    public boolean checkIfProjectNameExists(String projectName) {
-        List<ProjectModel> currentProjectList = organizationServiceHandlerSubject.notifyObservers(currentOrganizationKey).getOrganizationProjectList();
-        for (ProjectModel currentProject : currentProjectList) {
-            if (currentProject.getProjectName().equals(projectName)) {
-                return true;
-            }
-        }
-        return false;
+    public String getCurrentOrganizationKey(){
+        return this.currentOrganizationKey;
     }
 
+    public void setCurrentOrganizationModel(OrganizationModel currentOrganizationModel){
+        this.currentOrganizationModel = currentOrganizationModel;
+    }
+
+    public OrganizationModel getCurrentOrganizationModel(){
+        return this.currentOrganizationModel;
+    }
+
+    /**
+     * Gets list of all project managers in the organization
+     * @return list of all project manager names 
+     */
     public List<String> listOfAllProjectManagersWithinOrg() {
         List<String> userNames = new ArrayList<>();
         for (UserModel userModel : getAllUsers().values()) {
             if (currentOrganizationKey.equals(userModel.getOrganization()) &&
                     userModel.getRole().equals(RoleTypes.PROJECT_MANAGER.getText())) {
                 userNames.add(userModel.getUsername());
-                break;
             }
         }
         return userNames;
     }
 
+    /**
+     * internally updates the mapps
+     */
     public void updateAllMaps() {
         this.mapOfAllUsers = getAllUsers();
         this.mapOfAllOrgs = getAllOrgs();
         this.mapOfAllTasks = getAllTask();
     }
+
 }
