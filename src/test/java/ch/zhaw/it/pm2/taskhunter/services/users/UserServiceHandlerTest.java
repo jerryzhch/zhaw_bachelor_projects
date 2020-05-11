@@ -72,12 +72,12 @@ class UserServiceHandlerTest {
         assertEquals("luca", userModel.getUsername());
         assertEquals(2, userModel.getCurrentTasks().size());
         assertEquals(BigDecimal.ZERO, userModel.getExperiencePoints());
-        assertEquals("ZHAW", userModel.getOrganizations().get(0));
+        assertEquals("ZHAW", userModel.getOrganization());
         assertEquals(2, userModel.getWallet().getBalances().size());
         assertEquals(BigDecimal.ONE, userModel.getWallet().getBalances().get(0).getBalanceId());
         assertEquals(BalanceType.CASH, userModel.getWallet().getBalances().get(0).getBalanceType());
         assertEquals(BigDecimal.ZERO, userModel.getWallet().getBalances().get(0).getBalance());
-        assertEquals(RoleTypes.ADMIN.getText(), userModel.getRoles().get(0).getRoleName());
+        assertEquals(RoleTypes.ADMIN.getText(), userModel.getRole());
         assertEquals(1, userModel.getSkills().size());
         assertEquals("Pick cotton", userModel.getSkills().get(0));
     }
@@ -92,12 +92,12 @@ class UserServiceHandlerTest {
         assertEquals("User", userModel.getUsername());
         assertEquals(2, userModel.getCurrentTasks().size());
         assertEquals(BigDecimal.ZERO, userModel.getExperiencePoints());
-        assertEquals("ZHAW", userModel.getOrganizations().get(0));
+        assertEquals("ZHAW", userModel.getOrganization());
         assertEquals(2, userModel.getWallet().getBalances().size());
         assertEquals(userId, userModel.getWallet().getBalances().get(0).getBalanceId());
         assertEquals(BalanceType.CASH, userModel.getWallet().getBalances().get(0).getBalanceType());
         assertEquals(BigDecimal.ZERO, userModel.getWallet().getBalances().get(0).getBalance());
-        assertEquals(RoleTypes.MEMBER.getText(), userModel.getRoles().get(0).getRoleName());
+        assertEquals(RoleTypes.MEMBER.getText(), userModel.getRole());
         assertEquals(1, userModel.getSkills().size());
         assertEquals("Pick cotton", userModel.getSkills().get(0));
     }
@@ -112,12 +112,12 @@ class UserServiceHandlerTest {
         assertEquals("Test", userModel.getUsername());
         assertEquals(3, userModel.getCurrentTasks().size());
         assertEquals(BigDecimal.ZERO, userModel.getExperiencePoints());
-        assertEquals("ZHAW", userModel.getOrganizations().get(0));
+        assertEquals("ZHAW", userModel.getOrganization());
         assertEquals(2, userModel.getWallet().getBalances().size());
         assertEquals(userId, userModel.getWallet().getBalances().get(0).getBalanceId());
         assertEquals(BalanceType.CASH, userModel.getWallet().getBalances().get(0).getBalanceType());
         assertEquals(BigDecimal.ZERO, userModel.getWallet().getBalances().get(0).getBalance());
-        assertEquals(RoleTypes.MEMBER.getText(), userModel.getRoles().get(0).getRoleName());
+        assertEquals(RoleTypes.MEMBER.getText(), userModel.getRole());
         assertEquals(1, userModel.getSkills().size());
         assertEquals("Pick cotton", userModel.getSkills().get(0));
     }
