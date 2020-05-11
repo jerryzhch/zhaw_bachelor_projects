@@ -384,7 +384,6 @@ public class GuiHandler {
 
         ProjectModel newProjectModel = new ProjectModel(name, description, guiValidateAndRetrieve.getCurrentOrganizationKey(), manager, new BigDecimal(123456), new ArrayList<>());
 
-        //TODO: replace with ServiceHandler
         new GenericApi(new FileIO(), "res/projects").post(FxGson.create().toJson(newProjectModel));
 
         // update Projectlist to organization
@@ -403,7 +402,7 @@ public class GuiHandler {
         if (validation.equals("ok")) {
             String passwordHash = PasswordEncryption.encryptPassword(password);
 
-            //TODO: duplicate code 471 - 474 and 503 - 506
+
             if (mapOfAllOrgs.size() == 0) {
                 // create new org and user
                 createOrganizationAndStore(orgKey);
@@ -547,8 +546,7 @@ public class GuiHandler {
         UserObjectProperties userObjectProperties = new UserObjectProperties(newId, new BigDecimal(0), new WalletModel(newId, newBalanceModel));
         UserStringProperties userStringProperties = new UserStringProperties(new UserStringCriteria(username.toLowerCase(), "", "", "", "", password, orgKey, newUserRole));
 
-        //TODO: This is not good. What if there is an error in the creation of the user model? Than the user won't get a message in the gui
-        UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
+       UserModel newUserModel = new UserModel(userStringProperties, userObjectProperties, userListProperties);
 
         if (userServiceHandlerSubject.createUser(newUserModel)) {
             controller.createUserError.setText("User created successfully");
@@ -578,19 +576,17 @@ public class GuiHandler {
 
     
 
-    //TODO: Duplicate in moveToInProgress and moveToDone
+
     private void moveToInProgress(Pane taskGuiReference) {
         BigDecimal taskId = new BigDecimal(taskGuiReference.getId());
         TaskModel task = taskServiceHandlerSubject.notifyObservers(taskId);
 
-        //TODO: If task or currentUserModel are null we need an error handling here
         if (task != null) {
             task.setTaskOccupied(true);
             task.setTaskOccupiedBy(currentUserModel.getUsername());
             task.setTaskCategory(TaskTypes.IN_PROGRESS);
             task.setTaskActionButtonText("CLOSE");
             if (taskServiceHandlerSubject.notifyObservers(taskId, task)) {
-                //TODO: Logger here that update of task was successful
             }
         }
 
@@ -613,7 +609,6 @@ public class GuiHandler {
                     }
                 }
         );
-        //TODO: Maybe use setTaskActionButtonText of taskModel here?
         button.setText("CLOSE");
     }
 
@@ -675,7 +670,6 @@ public class GuiHandler {
         controller.newTaskPoints.setText("");
         controller.newTaskDescription.setText("");
         controller.newTaskSkills.setText("");
-        // controller.newTaskProject.setText(null);
     }
 
     public void updateAllMaps() {
