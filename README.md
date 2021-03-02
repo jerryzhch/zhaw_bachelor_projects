@@ -12,7 +12,18 @@ Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und L
 
 ### Soul Mates
 
-### Handprint Dominique Henri
+### Horus - Handprint Dominique Henri
+Endpoint für Bewegungsdaten von Flughafen.
+
+[GitHub](https://github.zhaw.ch/Handprint)
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Dorigatti Daniel | dorigdan | dorigdan@students.zhaw.ch |
+| Eyholzer Adrian Martin | eyholadr | eyholadr@students.zhaw.ch |
+| Meier Nicolas | meiern10 | meiern10@students.zhaw.ch |
+| Mihajlovic David | mihajdav | mihajdav@students.zhaw.ch |
+| Rhomberg Tim | rhombtim | rhombtim@students.zhaw.ch |
 
 ### Klasse it19a_win 
 Dozent Patrick Baumgartner (bamc) / Teaching Assistent Andreas Ahlenstorf (ahle)
