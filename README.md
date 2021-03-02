@@ -15,8 +15,8 @@ spezielles Feature auch mit Multiplayer!
 #### GitHub Links
 
 - [Organisation](https://github.zhaw.ch/raycasters)
-- [Game Client](https://github.zhaw.ch/raycasters/server)
-- [Dedicated Server](https://github.zhaw.ch/raycasters/game)
+- [Repo: Client](https://github.zhaw.ch/raycasters/game)
+- [Repo: Server](https://github.zhaw.ch/raycasters/server)
 
 #### Teammitglieder
 
