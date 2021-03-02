@@ -15,7 +15,7 @@ Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und L
 ### Horus - Handprint Dominique Henri
 Endpoint für Bewegungsdaten von Flughafen.
 
-[GitHub](https://github.zhaw.ch/Handprint)
+[GitHub](https://github.zhaw.ch/Handprint/Horus/)
 
 | Name | Kürzel | E-Mail |
 | - | - | - |
