@@ -46,6 +46,15 @@ An interactive application for Zurich's Guilds and Societies with an integrated 
 
 ### Soul Mates
 
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Kündetsang Kunsang | kuendkun | kuendkun@students.zhaw.ch |
+| Kadrii Besmir | kadribes | kadribes@students.zhaw.ch |
+| Berli Benjamin | berliben | berliben@students.zhaw.ch |
+| Nguyen Sydney | nguyesyd | nguyesyd@students.zhaw.ch |
+| Jari Rentsch | rentsjar | rentsjar@students.zhaw.ch |
+
+
 ### Horus - Handprint Dominique Henri
 Endpoint für Bewegungsdaten von Flughafen.
 
