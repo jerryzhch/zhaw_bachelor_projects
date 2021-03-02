@@ -6,6 +6,13 @@
 Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
 
 Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und Link zu Github eintragen.
+### Raycaster FPS
+
+### Cross-Platform Application
+
+### Soul Mates
+
+### Handprint Dominique Henri
 
 ### Klasse it19a_win 
 Dozent Patrick Baumgartner (bamc) / Teaching Assistent Andreas Ahlenstorf (ahle)
