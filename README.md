@@ -8,7 +8,17 @@ Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
 Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und Link zu Github eintragen.
 ### Raycaster FPS
 
-### Cross-Platform Application
+### Cross-Platform Application for Zurich's Guilds and Societies
+An interactive application for Zurich's Guilds and Societies with an integrated calender and membership directory.
+
+[GitHub](https://github.zhaw.ch/ritsctob/zunft-app)
+
+- Joël Plambeck, plambjoe@students.zhaw.ch
+- Tobias Ritscher, ritsctob@students.zhaw.ch
+- Omar Shakir, shakioma@students.zhaw.ch
+- Samuel Stalder, staldsam@students.zhaw.ch
+- Erman Zankov, zankoerm@students.zhaw.ch
+- Lukas Zoss, zossluk1@students.zhaw.ch
 
 ### Soul Mates
 
