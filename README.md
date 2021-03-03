@@ -45,6 +45,9 @@ An interactive application for Zurich's Guilds and Societies with an integrated 
 - Lukas Zoss, zossluk1@students.zhaw.ch
 
 ### Soul Mates
+Smartes Social Media App das einem dabei hilft neue Freunde und Dates zu finden.
+
+[GitHub](https://github.zhaw.ch/kadribes/soul-mates)
 
 | Name | Kürzel | E-Mail |
 | - | - | - |
