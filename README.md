@@ -80,3 +80,27 @@ Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und L
 Dozent Daniel Liebhart (lieh) / Teaching Assistent Roland Mosimann (mosn)
 
 Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und Link zu Github eintragen.
+
+### LogAnalyser
+
+Ein webbasiertes Tool um Logdateien zu filtern/durchsuchen. Verschiedene Logtypen können via Pluginsystem definiert werden.
+
+#### GitHub Links
+
+- [Organisation](https://github.zhaw.ch/PM4-Loganalyzer)
+- [Repo: Frontend](https://github.zhaw.ch/PM4-Loganalyzer/frontend)
+- [Repo: Backend](https://github.zhaw.ch/PM4-Loganalyzer/backend)
+- [Repo: Documentation](https://github.zhaw.ch/PM4-Loganalyzer/docs)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Albrecht Austin | [albreaus](https://github.zhaw.ch/albreaus) | albreaus@students.zhaw.ch |
+| Lubojanski Carl | [lubojcar](https://github.zhaw.ch/lubojcar) | lubojcar@students.zhaw.ch |
+| Olgiati Carlos | [olgiacar](https://github.zhaw.ch/olgiacar) | olgiacar@students.zhaw.ch |
+| Holzer Stefan | [holzest3](https://github.zhaw.ch/holzest3) | holzest3@students.zhaw.ch |
+| Schwarz Alexander | [schwaal3](https://github.zhaw.ch/schwaal3) | schwaal3@students.zhaw.ch |
+| Meleti Leandro | [meletlea](https://github.zhaw.ch/meletlea) | meletlea@students.zhaw.ch |
+| Pedergnana Nino | [pedernin](https://github.zhaw.ch/pedernin) | pedernin@students.zhaw.ch |
+
