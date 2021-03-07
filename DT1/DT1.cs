@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace DT1 {
+namespace DT1
+{
     public delegate double GradeCalc(List<int> s);
     public enum GradeLevel { FirstYear = 1, SecondYear, ThirdYear, FourthYear };
 
-    public class Student {
+    public class Student
+    {
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public int ID { get; set; }
@@ -16,10 +18,11 @@ namespace DT1 {
         public double Grade { get; set; }
     }
 
-    public class StudentClass {
-        public Func<Student, string, bool> studentSelector = /* TO BE DONE */ 
-        public GradeCalc gradeCalculator = /* TO BE DONE */
-        public Func<Student, bool> passedSelector = /* TO BE DONE */ 
+    public class StudentClass
+    {
+        public Func<Student, string, bool> studentSelector = (s, lastName) => s.LastName == lastName;
+        public GradeCalc gradeCalculator = scores => Math.Round(((double)scores.Sum() / scores.Count() * 5 / 100 + 1) * 2, MidpointRounding.AwayFromZero) / 2;
+        public Func<Student, bool> passedSelector = s => s.Year == GradeLevel.FourthYear && s.Grade >= 4;
 
         #region data
         public List<Student> students = new List<Student> {
@@ -62,46 +65,70 @@ namespace DT1 {
     };
         #endregion
 
-        public List<Student> AddGrades(GradeCalc calc) {
-            foreach (Student s in students) {
+        public List<Student> AddGrades(GradeCalc calc)
+        {
+            foreach (Student s in students)
+            {
                 s.Grade = calc(s.ExamScores);
             }
             return students;
         }
 
-        public List<Student> SearchStudent(Func<Student, string, bool> select, String lastName) {
+        public List<Student> SearchStudent(Func<Student, string, bool> select, String lastName)
+        {
             List<Student> result = new List<Student>();
-            foreach (Student s in students) {
+            foreach (Student s in students)
+            {
                 if (select(s, lastName)) result.Add(s);
             }
             return result;
         }
 
-        public IEnumerable<Student> QueryPassed(Func<Student,bool> passed) {
-            return /* TO BE DONE */ 
+        public IEnumerable<Student> QueryPassed(Func<Student, bool> passed)
+        {
+            //return students.Where(s => passed(s));
+            return students.What(s => passed(s));
         }
 
-        static void show(String titel, List<Student> students) {
+        static void show(String titel, List<Student> students)
+        {
             Console.WriteLine(titel);
-            foreach (var item in students) {
+            foreach (var item in students)
+            {
                 Console.WriteLine(String.Format("{0} {1} {2}", item.FirstName, item.LastName, item.Grade));
             }
         }
-        
-        public static void Main(string[] args) {
+
+        public static void Main(string[] args)
+        {
             StudentClass sc = new StudentClass();
             show("Grades", sc.AddGrades(sc.gradeCalculator));
-            show("\nStudent Carcia",sc.SearchStudent(sc.studentSelector, "Garcia"));
+            show("\nStudent Carcia", sc.SearchStudent(sc.studentSelector, "Garcia"));
             show("\nPassed 4th", sc.QueryPassed(sc.passedSelector).ToList<Student>());
             // Keep the console window open in debug mode.
             Console.WriteLine("Press any key to exit");
             Console.ReadKey();
         }
-        
-        
+
+
     }
-    public static class ListUtils {
-        public static IEnumerable<T> ... /* TO BE DONE */
+    public static class ListUtils
+    {
+        public static IEnumerable<T> What<T>(this List<T> list, Func<T, bool> selector)
+        {
+            var filteredList = new List<T>();
+            foreach (var item in list)
+            {
+                if (selector(item))
+                {
+                    filteredList.Add(item);
+                }
+            }
+            return filteredList;
+
+            // or just
+            // return list.Where(selector);
+        }
     }
 
 }
