@@ -114,7 +114,7 @@ namespace DT1
     }
     public static class ListUtils
     {
-        public static IEnumerable<T> What<T>(this List<T> list, Func<T, bool> selector)
+        public static IEnumerable<T> What<T>(this IList<T> list, Func<T, bool> selector)
         {
             var filteredList = new List<T>();
             foreach (var item in list)
