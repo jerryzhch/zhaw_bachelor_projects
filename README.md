@@ -58,10 +58,10 @@ Smartes Social Media App das einem dabei hilft neue Freunde und Dates zu finden.
 | Jari Rentsch | rentsjar | rentsjar@students.zhaw.ch |
 
 
-### Horus - Handprint Dominique Henri
+### SmartAir - Handprint Dominique Henri
 Endpoint für Bewegungsdaten von Flughafen.
 
-[GitHub](https://github.zhaw.ch/Handprint/Horus/)
+[GitHub](https://github.zhaw.ch/Handprint/smartAir)
 
 | Name | Kürzel | E-Mail |
 | - | - | - |
