@@ -104,3 +104,23 @@ Ein webbasiertes Tool um Logdateien zu filtern/durchsuchen. Verschiedene Logtype
 | Meleti Leandro | [meletlea](https://github.zhaw.ch/meletlea) | meletlea@students.zhaw.ch |
 | Pedergnana Nino | [pedernin](https://github.zhaw.ch/pedernin) | pedernin@students.zhaw.ch |
 
+
+### Risiko-Game
+
+Eine PC-Spiel Implementation des beliebten Brettspielklassikers 'Risiko' mit lokalem Mehrspielermodus.
+
+#### GitHub Links
+
+- [GitHub Repository](https://github.zhaw.ch/PM4-Risiko/PM4-Risiko-Game)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Roland Wirth | [wirthro1](https://github.zhaw.ch/wirthro1) | wirthro1@students.zhaw.ch |
+| Samuel Stucki | [stucksam](https://github.zhaw.ch/stucksam) | stucksam@students.zhaw.ch |
+| Lukas Schmid | [schmilu6](https://github.zhaw.ch/schmilu6) | schmilu6@students.zhaw.ch |
+| Frank Strub | [strubfra](https://github.zhaw.ch/strubfra) | strubfra@students.zhaw.ch |
+| Patrik Randjelovic | [randjpat](https://github.zhaw.ch/randjpat) | randjpat@students.zhaw.ch |
+| Simon Stuck | [stucksi2](https://github.zhaw.ch/stucksi2) | stucksi2@students.zhaw.ch |
+
