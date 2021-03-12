@@ -37,12 +37,14 @@ An interactive application for Zurich's Guilds and Societies with an integrated 
 
 [GitHub](https://github.zhaw.ch/ritsctob/zunft-app)
 
-- Joël Plambeck, plambjoe@students.zhaw.ch
-- Tobias Ritscher, ritsctob@students.zhaw.ch
-- Omar Shakir, shakioma@students.zhaw.ch
-- Samuel Stalder, staldsam@students.zhaw.ch
-- Erman Zankov, zankoerm@students.zhaw.ch
-- Lukas Zoss, zossluk1@students.zhaw.ch
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Joël Plambeck | plambjoe | plambjoe@students.zhaw.ch |
+| Tobias Ritscher | ritsctob | ritsctob@students.zhaw.ch |
+| Omar Shakir | shakioma | shakioma@students.zhaw.ch |
+| Samuel Stalder | staldsam | staldsam@students.zhaw.ch |
+| Erman Zankov | zankoerm | zankoerm@students.zhaw.ch |
+| Lukas Zoss | zossluk1 | zossluk1@students.zhaw.ch |
 
 ### Soul Mates
 Smartes Social Media App das einem dabei hilft neue Freunde und Dates zu finden.
