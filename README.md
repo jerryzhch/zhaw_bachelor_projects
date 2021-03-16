@@ -76,6 +76,23 @@ Endpoint für Bewegungsdaten von Flughafen.
 ### Klasse it19a_win 
 Dozent Patrick Baumgartner (bamc) / Teaching Assistent Andreas Ahlenstorf (ahle)
 
+### Adoptium Website
+Neuaufbau der [Opensource-Website von AdoptOpenJDK](https://adoptopenjdk.net)
+
+#### GitHub Links
+- [GitHub Repository](https://github.com/AdoptOpenJDK/website-adoptium)
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Berger Julius |bergejul | bergejul@students.zhaw.ch |
+| Blattmann Peter | blattpet | blattpet@students.zhaw.ch |
+| Büchi Thomas | buechth1 | buechth1@students.zhaw.ch |
+| Caruso Fabio | carusfab | carusfab@students.zhaw.ch |
+| Halter Tim | haltetim | haltetim@students.zhaw.ch |
+| Hirschi Evan | hirsceva | hirsceva@students.zhaw.ch |
+| Sileno Ennio | silenenn | silenenn@students.zhaw.ch |
+| Solmaz Fatih | solmafat | solmafat@students.zhaw.ch |
+
 Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und Link zu Github eintragen.
 
 ### Klasse it19b_win 
