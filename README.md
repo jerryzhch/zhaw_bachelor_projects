@@ -95,6 +95,27 @@ Neuaufbau der [Opensource-Website von AdoptOpenJDK](https://adoptopenjdk.net)
 
 Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und Link zu Github eintragen.
 
+### TFT-Helper
+
+Hilfs-Applikation für den *"League of Legends (LoL)"*-Ableger *"Teamfight Tactics (TFT)"*: Bietet dem Spieler Daten-Management und KI-Unterstützung.
+
+#### GitHub Links
+
+- [GitHub Repository](https://github.zhaw.ch/islermic/tft-helper)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Brun Simon | [brunsi01](https://github.zhaw.ch/brunsi01) | brunsi01@students.zhaw.ch |
+| Du Francis | [dufra](https://github.zhaw.ch/dufra) | dufra@students.zhaw.ch |
+| Frey Marc | [freymar1](https://github.zhaw.ch/freymar1) | freymar1@students.zhaw.ch |
+| Isler Michael | [islermic](https://github.zhaw.ch/islermic) | islermic@students.zhaw.ch |
+| Kunnumpurathu Manu | [kunnuman](https://github.zhaw.ch/kunnuman) | kunnuman@students.zhaw.ch |
+| Manai Alexandre | [manaiale](https://github.zhaw.ch/manaiale) | manaiale@students.zhaw.ch |
+| Nachbur Rico | [nachbric](https://github.zhaw.ch/nachbric) | nachbric@students.zhaw.ch |
+| Zala Marco | [zalamar1](https://github.zhaw.ch/zalamar1) | zalamar1@students.zhaw.ch |
+
 ### Klasse it19b_win 
 Dozent Daniel Liebhart (lieh) / Teaching Assistent Roland Mosimann (mosn)
 
