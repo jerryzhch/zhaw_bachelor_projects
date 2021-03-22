@@ -16,14 +16,14 @@ public class ChessBoardUiComponent extends GridPane {
 
     public ChessBoardUiComponent() {
         board = new ChessBoard();
-
-        this.initialize();
+        ViewLoader.load(this);
+        //this.initialize();
     }
 
     public ChessBoardUiComponent(ChessBoard board) {
         this.board = board;
         this.setBackground(new Background(new BackgroundFill(new Color(200,200,200, 1), CornerRadii.EMPTY, Insets.EMPTY)));
-        //ViewLoader.load(this);
+        ViewLoader.load(this);
     }
 
     @FXML
