@@ -28,12 +28,11 @@ public class ChessBoardUiComponent extends GridPane {
 
     @FXML
     private void initialize() {
-        for (int j = 1; j < board.getBoard()[0].length; j++) {
-            //TODO HOW TO ALPHABET
-            this.add(new Label(Character.toString ((char) 96 + j)), j, 0);
+        for (int j = 0; j < board.getBoard()[0].length; j++) {
+            this.add(new Label(Character.toString ((char) 97 + j)), j+1, 0);
         }
-        for (int j = 1; j < board.getBoard()[0].length; j++) {
-            this.add(new Label(String.valueOf(j)), 0, j);
+        for (int j = 0; j < board.getBoard()[0].length; j++) {
+            this.add(new Label(String.valueOf(j+1)), 0, j+1);
         }
         for (int i = 0; i < board.getBoard().length; i++) {
             for (int j = 0; j < board.getBoard()[0].length; j++) {
