@@ -1,11 +1,13 @@
+import controller.ChessGameController;
 import javafx.application.Application;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import ui.DynamicModeController;
+import views.DynamicModeController;
+
+import java.io.IOException;
 
 
 public class Main extends Application {
@@ -26,20 +28,28 @@ public class Main extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("DynamicMode.fxml"));
             Pane rootPane = loader.load();
             //Creating a Scene by passing the group object, height and width
-            Scene scene = new Scene(rootPane,700,500);
+            Scene scene = new Scene(rootPane,800,800);
             //Setting the title to Stage.
             primaryStage.setTitle("Chess Ultimate");
 
             //Adding the scene to Stage
             primaryStage.setScene(scene);
-            primaryStage.setMinWidth(700);
-            primaryStage.setMinHeight(500);
+            primaryStage.setMinWidth(800);
+            primaryStage.setMinHeight(800);
+
+            scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+
+            ChessGameController chess = new ChessGameController();
+            try {
+                chess.showBoard(new GridPane());
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
 
             DynamicModeController controller = loader.getController();
             controller.InitializeDefault(scene);
             //Displaying the contents of the stage
             primaryStage.show();
-
         } catch (Exception e) {
             e.printStackTrace();
         }

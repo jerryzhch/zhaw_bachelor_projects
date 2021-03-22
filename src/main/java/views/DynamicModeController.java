@@ -1,4 +1,4 @@
-package ui;
+package views;
 
 import javafx.beans.InvalidationListener;
 import javafx.beans.property.DoubleProperty;
