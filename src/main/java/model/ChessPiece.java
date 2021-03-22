@@ -1,11 +1,38 @@
 package model;
 
-public class ChessPiece {
-    private PieceType type;
-    private PlayerColor player;
+import static model.PieceType.Type;
 
-    public ChessPiece(PieceType type, PlayerColor playerColor) {
+public class ChessPiece {
+    //Player cant change
+    private final PlayerColor player;
+    //Pawns may transform
+    private String image;
+    private Type type;
+
+    public ChessPiece(Type type, PlayerColor playerColor) {
         this.type = type;
         this.player = playerColor;
+        setImage();
+    }
+
+    public Type getType() {
+        return type;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+        setImage();
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public PlayerColor getPlayer() {
+        return player;
+    }
+
+    public void setImage() {
+        this.image = type.image + "_" + PlayerColor.BLACK + ".png";
     }
 }

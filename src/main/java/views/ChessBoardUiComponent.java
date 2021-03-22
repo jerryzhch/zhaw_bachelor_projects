@@ -1,44 +1,54 @@
 package views;
 
-import Utils.ViewLoader;
+import controller.ChessGameController;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
 import javafx.scene.control.Label;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
-import javafx.scene.paint.Color;
+import javafx.scene.text.TextAlignment;
 import model.ChessBoard;
 
 public class ChessBoardUiComponent extends GridPane {
+    //TODO get via Controller
     private ChessBoard board;
+    private double height = 450;
+    private double width = 450;
 
-    public ChessBoardUiComponent() {
+    public ChessBoardUiComponent(ChessGameController controller) {
         board = new ChessBoard();
-        ViewLoader.load(this);
-        //this.initialize();
+        this.initialize();
     }
 
-    public ChessBoardUiComponent(ChessBoard board) {
+    public ChessBoardUiComponent(ChessGameController controller, ChessBoard board) {
         this.board = board;
-        this.setBackground(new Background(new BackgroundFill(new Color(200,200,200, 1), CornerRadii.EMPTY, Insets.EMPTY)));
-        ViewLoader.load(this);
+        this.initialize();
     }
 
     @FXML
     private void initialize() {
+        this.getStyleClass().add("chess-board");
+        this.setMinSize(width, height);
+
         for (int j = 0; j < board.getBoard()[0].length; j++) {
-            this.add(new Label(Character.toString ((char) 97 + j)), j+1, 0);
+            Label letter = new Label(Character.toString((char) 97 + j));
+            letter.getStyleClass().add("side-label letter");
+            letter.setMinSize(width / 9, height / 9);
+            this.add(letter, j + 1, 0);
         }
+
         for (int j = 0; j < board.getBoard()[0].length; j++) {
-            this.add(new Label(String.valueOf(j+1)), 0, j+1);
+            Label number = new Label(String.valueOf(j + 1));
+            number.getStyleClass().add("side-label number");
+            number.setMinSize(width / 9, height / 9);
+            this.add(number, 0, j + 1);
         }
+
         for (int i = 0; i < board.getBoard().length; i++) {
             for (int j = 0; j < board.getBoard()[0].length; j++) {
-                this.add(new ChessFieldComponent(this.board.getBoard()[i][j]), i + 1, j + 1);
+                ChessFieldComponent chessField = new ChessFieldComponent(this.board.getBoard()[i][j]);
+                chessField.setMinSize(width / 9, height / 9);
+                chessField.getStyleClass().add("chess-field");
+                this.add(chessField, i + 1, j + 1);
             }
         }
     }
-
 }

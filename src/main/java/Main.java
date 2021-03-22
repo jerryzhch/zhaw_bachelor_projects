@@ -1,8 +1,7 @@
+import controller.ChessGameController;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import views.ChessBoardUiComponent;
 
@@ -14,17 +13,18 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+        primaryStage.setTitle("Chess Ultimate");
+
         GridPane pane = new GridPane();
         pane.setPrefWidth(800);
         pane.setPrefHeight(800);
 
-        ChessBoardUiComponent boardUiComponent = new ChessBoardUiComponent();
-        boardUiComponent.prefWidthProperty().bind(pane.widthProperty());
-        boardUiComponent.prefHeightProperty().bind(pane.heightProperty());
-        pane.add(boardUiComponent,0,0);
-
         Scene scene = new Scene(pane);
-        primaryStage.setTitle("Chess Ultimate");
+        scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
+
+        ChessGameController chess = new ChessGameController();
+        chess.showBoard(pane);
+
         primaryStage.setScene(scene);
         primaryStage.show();
     }
