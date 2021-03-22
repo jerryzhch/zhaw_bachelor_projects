@@ -1,10 +1,10 @@
 package views;
 
+import Utils.ViewLoader;
 import controller.ChessGameController;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import javafx.scene.text.TextAlignment;
 import model.ChessBoard;
 
 public class ChessBoardUiComponent extends GridPane {
@@ -25,6 +25,7 @@ public class ChessBoardUiComponent extends GridPane {
 
     @FXML
     private void initialize() {
+        ViewLoader.load(this);
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);
 
