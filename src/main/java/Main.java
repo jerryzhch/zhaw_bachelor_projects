@@ -1,11 +1,12 @@
 import javafx.application.Application;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import ui.DynamicModeController;
 
-import java.net.URL;
 
 public class Main extends Application {
 
@@ -25,16 +26,17 @@ public class Main extends Application {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("DynamicMode.fxml"));
             Pane rootPane = loader.load();
             //Creating a Scene by passing the group object, height and width
-            Scene scene = new Scene(rootPane);
-
+            Scene scene = new Scene(rootPane,700,500);
             //Setting the title to Stage.
             primaryStage.setTitle("Chess Ultimate");
 
             //Adding the scene to Stage
             primaryStage.setScene(scene);
+            primaryStage.setMinWidth(700);
+            primaryStage.setMinHeight(500);
 
-            primaryStage.setMinWidth(250);
-            primaryStage.setMinHeight(400);
+            DynamicModeController controller = loader.getController();
+            controller.InitializeDefault(scene);
             //Displaying the contents of the stage
             primaryStage.show();
 
