@@ -35,4 +35,14 @@ javafx {
 application {
     // Define the main class for the application.
     mainClassName = 'Main'
+    sourceSets {
+        main {
+            java {
+                srcDirs= ["src/main/java"]
+            }
+            resources {
+                srcDir 'src/main/resources'
+            }
+        }
+    }
 }
