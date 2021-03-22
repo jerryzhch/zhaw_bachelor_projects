@@ -1,5 +1,6 @@
 package views;
 
+import Utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.image.Image;
@@ -10,26 +11,26 @@ import model.ChessPiece;
 
 import java.util.Optional;
 
-public class ChessFieldComponent extends Pane {
+public class ChessFieldComponent extends AnchorPane {
     private ChessField field;
     private Pane piece;
 
     public ChessFieldComponent(Color color, int row, int column) {
         this.field = new ChessField(color, row, column);
         setBackgroundColor(color);
-        this.initialize();
+        ViewLoader.load(this);
     }
 
     public ChessFieldComponent(Color color, ChessPiece piece, int row, int column) {
         this.field = new ChessField(color, piece, row, column);
         setBackgroundColor(color);
-        this.initialize();
+        ViewLoader.load(this);
     }
 
     public ChessFieldComponent(ChessField chessField) {
         this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
         setBackgroundColor(chessField.getColor());
-        this.initialize();
+        ViewLoader.load(this);
     }
 
     public void setBackgroundColor(Color color) {

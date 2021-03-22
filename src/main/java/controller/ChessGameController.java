@@ -3,11 +3,13 @@ package controller;
 import javafx.scene.layout.GridPane;
 import views.ChessBoardUiComponent;
 
+import java.io.IOException;
+
 public class ChessGameController {
     public ChessGameController() {
     }
 
-    public void showBoard(GridPane pane) {
+    public void showBoard(GridPane pane) throws IOException {
         //TODO: figure style sheet out
         ChessBoardUiComponent boardUiComponent = new ChessBoardUiComponent(this);
         boardUiComponent.prefWidthProperty().bind(pane.widthProperty());
