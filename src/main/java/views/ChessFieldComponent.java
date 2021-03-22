@@ -13,13 +13,13 @@ public class ChessFieldComponent extends Pane {
     private ChessField field;
 
     public ChessFieldComponent(Color color, int row, int column) {
-        //ViewLoader.load(this);
+        ViewLoader.load(this);
         this.field = new ChessField(color, row, column);
         setBackgroundColor(color);
     }
 
     public ChessFieldComponent(Color color, ChessPiece piece, int row, int column) {
-        //ViewLoader.load(this);
+        ViewLoader.load(this);
         this.field = new ChessField(color, piece, row, column);
         setBackgroundColor(color);
     }
