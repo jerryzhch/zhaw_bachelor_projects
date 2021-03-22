@@ -3,9 +3,12 @@ package views;
 import Utils.ViewLoader;
 import controller.ChessGameController;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import model.ChessBoard;
+
+import java.io.IOException;
 
 public class ChessBoardUiComponent extends GridPane {
     //TODO get via Controller
@@ -13,19 +16,21 @@ public class ChessBoardUiComponent extends GridPane {
     private double height = 450;
     private double width = 450;
 
-    public ChessBoardUiComponent(ChessGameController controller) {
+    public ChessBoardUiComponent(ChessGameController controller) throws IOException {
         board = new ChessBoard();
-        this.initialize();
+        ViewLoader.load(this);
     }
 
-    public ChessBoardUiComponent(ChessGameController controller, ChessBoard board) {
+    public ChessBoardUiComponent(ChessGameController controller, ChessBoard board) throws IOException {
         this.board = board;
-        this.initialize();
+        //ViewLoader.load(this);
     }
 
     @FXML
+    GridPane boardView;
+
+    @FXML
     private void initialize() {
-        ViewLoader.load(this);
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);
 
