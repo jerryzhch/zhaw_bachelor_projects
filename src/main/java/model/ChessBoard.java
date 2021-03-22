@@ -5,7 +5,6 @@ import javafx.scene.paint.Color;
 public class ChessBoard {
     private ChessField[][] board = new ChessField[8][8];
 
-
     /**
      * Creates a standard (8x8, Black & White) ChessBoard
      */

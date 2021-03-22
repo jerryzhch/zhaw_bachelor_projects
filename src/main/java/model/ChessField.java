@@ -3,9 +3,11 @@ package model;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 
+import java.util.Optional;
+
 public class ChessField extends AnchorPane {
 
-    private ChessPiece piece;
+    private Optional<ChessPiece> piece;
     private int row;
     private int column;
     private Color color;
@@ -14,20 +16,33 @@ public class ChessField extends AnchorPane {
         this.row = row;
         this.column = column;
         this.color = color;
+        this.piece = Optional.empty();
     }
 
-    public ChessField(Color color, ChessPiece piece, int row, int column) {
+    public ChessField(Color color, Optional<ChessPiece> piece, int row, int column) {
         this.row = row;
         this.column = column;
         this.piece = piece;
         this.color = color;
     }
 
-    public ChessPiece getPiece() {
+    public ChessField(Color color, ChessPiece piece, int row, int column) {
+        this.row = row;
+        this.column = column;
+        this.piece = Optional.of(piece);
+        this.color = color;
+    }
+
+    public Optional<ChessPiece> getPiece() {
         return piece;
     }
 
     public void setPiece(ChessPiece piece) {
+        this.piece = Optional.of(piece);
+    }
+
+
+    public void setPiece(Optional<ChessPiece> piece) {
         this.piece = piece;
     }
 

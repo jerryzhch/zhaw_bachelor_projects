@@ -1,6 +1,12 @@
 package model;
 
 public enum PlayerColor {
-    BLACK,
-    WHITE
+    BLACK("BLACK"),
+    WHITE("WHITE");
+
+    public final String label;
+
+    private PlayerColor(String label) {
+        this.label = label;
+    }
 }
