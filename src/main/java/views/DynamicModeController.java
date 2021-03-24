@@ -15,7 +15,7 @@ import javafx.scene.layout.*;
 
 import java.io.IOException;
 
-public class DynamicMode extends VBox {
+public class DynamicModeController extends VBox {
 
     @FXML
     private VBox VBoxWrapper;
@@ -47,7 +47,7 @@ public class DynamicMode extends VBox {
     @FXML
     private GridPane GridPaneRight;
 
-    public DynamicMode() throws IOException {
+    public DynamicModeController() throws IOException {
         ViewLoader.load(this);
     }
 }

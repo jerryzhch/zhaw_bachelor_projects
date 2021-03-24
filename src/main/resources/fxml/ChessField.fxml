@@ -3,6 +3,6 @@
 
 <fx:root type="AnchorPane" xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
-            fx:controller="views.ChessFieldComponent"
+            fx:controller="views.ChessFieldController"
             fx:id="fieldView">
 </fx:root>

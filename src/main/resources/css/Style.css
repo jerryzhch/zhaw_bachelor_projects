@@ -951,7 +951,7 @@ VBox > .split-menu-button.last > .arrow-button {
 }
 
 #GrdPlayMode{
-	-fx-background-image: url("../Img/ChessPiecesAlignedTransparent.png");
+	-fx-background-image: url("../img/ChessPiecesAlignedTransparent.png");
 	-fx-background-repeat:no-repeat;
 	-fx-background-size: 300 300;
 	-fx-background-position: center center;

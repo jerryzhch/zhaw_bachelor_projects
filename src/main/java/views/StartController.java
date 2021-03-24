@@ -10,9 +10,9 @@ import javafx.scene.layout.AnchorPane;
 import java.io.IOException;
 
 
-public class Start extends AnchorPane {
+public class StartController extends AnchorPane {
 
-    private GameModeSelection gameModeSelection = null;
+    private GameModeSelectionController gameModeSelectionController = null;
     @FXML
     private AnchorPane body;
 
@@ -22,17 +22,17 @@ public class Start extends AnchorPane {
      * the constructor for the starting view
      * @throws IOException
      */
-    public Start() throws IOException {
+    public StartController() throws IOException {
         ViewLoader.load(this);
-        gameModeSelection = new GameModeSelection(this);
-        body.getChildren().setAll(gameModeSelection);
+        gameModeSelectionController = new GameModeSelectionController(this);
+        body.getChildren().setAll(gameModeSelectionController);
         btnBack.setVisible(false);
     }
 
     @FXML
     private void btnBackClick(){
         btnBack.setVisible(false);
-        body.getChildren().setAll(gameModeSelection);
+        body.getChildren().setAll(gameModeSelectionController);
     }
 
     /**

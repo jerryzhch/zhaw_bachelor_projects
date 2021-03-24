@@ -1,43 +1,37 @@
 package views;
 
 import Utils.ViewLoader;
-import controller.ChessGameController;
+import game.ChessGame;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import model.ChessBoard;
 
 import java.io.IOException;
 
-public class ChessBoardUiComponent extends GridPane {
+public class ChessBoardController extends GridPane {
     //TODO get via Controller
     private ChessBoard board;
     private double height = 450;
     private double width = 450;
-    @FXML
-    private TextField text;
 
-    public ChessBoardUiComponent(){
+    public ChessBoardController(){
 
     }
-    public ChessBoardUiComponent(ChessGameController controller) throws  IOException{
+    public ChessBoardController(ChessGame controller) throws  IOException{
         board = new ChessBoard();
         ViewLoader.load(this);
     }
 
-    public ChessBoardUiComponent(ChessGameController controller, ChessBoard board) {
+    public ChessBoardController(ChessGame controller, ChessBoard board) {
         this.board = board;
-        //ViewLoader.load(this);
     }
 
     @FXML
-    GridPane boardView;
+    private GridPane boardView;
 
     @FXML
     private void initialize()  throws IOException {
-        text.setText("test");
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);
 
@@ -57,7 +51,7 @@ public class ChessBoardUiComponent extends GridPane {
 
         for (int i = 0; i < board.getBoard().length; i++) {
             for (int j = 0; j < board.getBoard()[0].length; j++) {
-                ChessFieldComponent chessField = new ChessFieldComponent(this.board.getBoard()[i][j]);
+                ChessFieldController chessField = new ChessFieldController(this.board.getBoard()[i][j]);
                 chessField.setMinSize(width / 9, height / 9);
                 chessField.getStyleClass().add("chess-field");
                 this.add(chessField, i + 1, j + 1);
