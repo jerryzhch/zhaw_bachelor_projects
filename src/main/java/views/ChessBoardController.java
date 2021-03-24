@@ -12,8 +12,8 @@ import java.io.IOException;
 public class ChessBoardController extends GridPane {
     //TODO get via Controller
     private ChessBoard board;
-    private double height = 450;
-    private double width = 450;
+    private double height = 600;
+    private double width = 600;
 
     public ChessBoardController(){
 

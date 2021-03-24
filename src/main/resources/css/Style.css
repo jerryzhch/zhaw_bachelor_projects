@@ -958,7 +958,7 @@ VBox > .split-menu-button.last > .arrow-button {
 	-fx-background-color: white;
 }
 
-#body, #marginPane, #contentRight{
+#body, #marginPane, #contentRight, #VBoxDynamicMode{
 	-fx-background-color: #F0F0F0;
 }
 

@@ -8,14 +8,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.Button?>
 
-<fx:root prefHeight="-Infinity" prefWidth="-Infinity" style="-fx-background-color: white;"
+<fx:root prefHeight="700.0" prefWidth="1125.0"
          fx:controller="views.StartController"
          type="AnchorPane"
          xmlns="http://javafx.com/javafx/11.0.1"
          xmlns:fx="http://javafx.com/fxml/1">
-    <VBox prefHeight="-Infinity" prefWidth="-Infinity">
+    <VBox>
         <children>
-            <MenuBar>
+            <MenuBar prefWidth="1125.0">
                 <Menu mnemonicParsing="false" text="File">
                     <MenuItem mnemonicParsing="false" text="Close" />
                 </Menu>
@@ -26,10 +26,10 @@
                     <MenuItem mnemonicParsing="false" text="About" />
                 </Menu>
             </MenuBar>
-            <Pane id="marginPane" minHeight="50" prefWidth="-Infinity" >
+            <Pane id="marginPane" minHeight="50">
                 <Button text="🠔 back" id="btnBack" fx:id="btnBack" onMouseClicked="#btnBackClick"></Button>
             </Pane>
-            <AnchorPane id="body" fx:id="body" prefHeight="638.0" prefWidth="996.0" VBox.vgrow="ALWAYS">
+            <AnchorPane id="body" fx:id="body"  VBox.vgrow="ALWAYS">
             </AnchorPane>
         </children>
     </VBox>
