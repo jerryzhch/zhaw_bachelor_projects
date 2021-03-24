@@ -12,6 +12,7 @@ public class ViewLoader {
         loader.setRoot(component);
         loader.setControllerFactory(theClass -> component);
         String fileName = component.getClass().getSimpleName() + ".fxml";
+        fileName = fileName.replace("Controller","");
         loader.load(component.getClass().getResourceAsStream("/fxml/" + fileName));
     }
 

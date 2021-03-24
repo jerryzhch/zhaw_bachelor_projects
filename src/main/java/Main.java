@@ -1,11 +1,7 @@
-import controller.ChessGameController;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
-import views.Start;
-
-import java.io.IOException;
+import views.StartController;
 
 
 public class Main extends Application {
@@ -32,9 +28,9 @@ public class Main extends Application {
 
     private void mainWindow() {
         try {
-            Start start = new Start();
+            StartController startController = new StartController();
             //Creating a Scene by passing the group object, height and width
-            Scene scene = new Scene(start,1125,790);
+            Scene scene = new Scene(startController,1125,790);
             //Setting the title to Stage.
             primaryStage.setTitle("Chess Ultimate");
             //Adding the scene to Stage

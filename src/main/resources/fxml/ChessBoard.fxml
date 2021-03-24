@@ -4,7 +4,7 @@
 
 <fx:root type="GridPane" xmlns="http://javafx.com/javafx"
          xmlns:fx="http://javafx.com/fxml"
-         fx:controller="views.ChessBoardUiComponent"
+         fx:controller="views.ChessBoardController"
          prefHeight="400.0" prefWidth="600.0"
          fx:id="boardView">
 </fx:root>

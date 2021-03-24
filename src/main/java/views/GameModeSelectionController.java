@@ -1,7 +1,7 @@
 package views;
 
 import Utils.ViewLoader;
-import controller.ChessGameController;
+import game.ChessGame;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -11,8 +11,8 @@ import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 
-public class GameModeSelection extends VBox {
-    private Start start = null;
+public class GameModeSelectionController extends VBox {
+    private StartController startController = null;
 
     @FXML
     private Button btnPlayComputer;
@@ -30,14 +30,14 @@ public class GameModeSelection extends VBox {
      * the GameModController for the Control loaded on application start
      * @throws IOException
      */
-    public GameModeSelection(Start start) throws IOException {
+    public GameModeSelectionController(StartController startController) throws IOException {
         ViewLoader.load(this);
-        this.start = start;
+        this.startController = startController;
     }
 
     @FXML
     private void btnDynamicModeClick(MouseEvent event) throws IOException {
-        setNewBody(new DynamicMode());
+        setNewBody(new DynamicModeController());
     }
 
     @FXML
@@ -47,17 +47,17 @@ public class GameModeSelection extends VBox {
 
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
-        setNewBody(new ChessBoardUiComponent(new ChessGameController()));
+        setNewBody(new ChessBoardController(new ChessGame()));
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
-        setNewBody(new ChessBoardUiComponent(new ChessGameController()));
+        setNewBody(new ChessBoardController(new ChessGame()));
     }
 
     private void setNewBody(Node node){
         AnchorPane anchorPane = (AnchorPane) this.getParent();
-        start.getButtonBack().setVisible(true);
+        startController.getButtonBack().setVisible(true);
         anchorPane.getChildren().setAll(node);
     }
 }

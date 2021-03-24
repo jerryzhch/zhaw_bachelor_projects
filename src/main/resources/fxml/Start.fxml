@@ -9,7 +9,7 @@
 <?import javafx.scene.control.Button?>
 
 <fx:root prefHeight="-Infinity" prefWidth="-Infinity" style="-fx-background-color: white;"
-         fx:controller="views.Start"
+         fx:controller="views.StartController"
          type="AnchorPane"
          xmlns="http://javafx.com/javafx/11.0.1"
          xmlns:fx="http://javafx.com/fxml/1">
