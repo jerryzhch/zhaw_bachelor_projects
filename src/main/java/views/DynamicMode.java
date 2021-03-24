@@ -15,7 +15,7 @@ import javafx.scene.layout.*;
 
 import java.io.IOException;
 
-public class DynamicMode extends AnchorPane {
+public class DynamicMode extends VBox {
 
     @FXML
     private VBox VBoxWrapper;
@@ -49,10 +49,5 @@ public class DynamicMode extends AnchorPane {
 
     public DynamicMode() throws IOException {
         ViewLoader.load(this);
-    }
-    public void InitializeDefault(Scene scene){
-        VBoxWrapper.prefWidthProperty().bind(scene.widthProperty());
-        VBoxWrapper.prefHeightProperty().bind(scene.heightProperty());
-        GridPaneRight.prefWidthProperty().bind(new SimpleDoubleProperty(5000.0));
     }
 }

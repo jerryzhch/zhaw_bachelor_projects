@@ -413,8 +413,8 @@ VBox > .split-menu-button.last > .arrow-button {
 }
 
 .text-field:focused, .text-area:focused {
-	-fx-border-color: #66afe9;
-	-fx-effect: dropshadow(gaussian, #66afe9, 10, 0, 0, 0);
+	-fx-border-color: #ffa500;
+	-fx-effect: dropshadow(gaussian, #ffa500, 10, 0, 0, 0);
 }
 
 .text-area .scroll-pane, .text-area .scroll-pane .content {
@@ -951,13 +951,23 @@ VBox > .split-menu-button.last > .arrow-button {
 }
 
 #GrdPlayMode{
-	-fx-background-image: url("img/ChessPiecesAlignedTransparent.png");
+	-fx-background-image: url("../Img/ChessPiecesAlignedTransparent.png");
 	-fx-background-repeat:no-repeat;
 	-fx-background-size: 300 300;
 	-fx-background-position: center center;
 	-fx-background-color: white;
 }
 
-#body, #marginPane{
+#body, #marginPane, #contentRight{
 	-fx-background-color: #F0F0F0;
+}
+
+#btnBack{
+	-fx-font-size: 25px;
+	-fx-background-color: transparent;
+	-fx-border-color: transparent;
+}
+
+#btnBack:hover{
+	-fx-text-fill: #ffa500;
 }

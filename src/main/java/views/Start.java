@@ -1,22 +1,44 @@
 package views;
 
+
+
 import Utils.ViewLoader;
-import javafx.beans.property.SimpleDoubleProperty;
 import javafx.fxml.FXML;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Menu;
-import javafx.scene.control.MenuBar;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TableView;
-import javafx.scene.layout.*;
+import javafx.scene.control.Button;
+import javafx.scene.layout.AnchorPane;
 
 import java.io.IOException;
 
+
 public class Start extends AnchorPane {
 
-    public Start(){
+    private GameModeSelection gameModeSelection = null;
+    @FXML
+    private AnchorPane body;
+
+    @FXML
+    private Button btnBack;
+    /**
+     * the constructor for the starting view
+     * @throws IOException
+     */
+    public Start() throws IOException {
         ViewLoader.load(this);
+        gameModeSelection = new GameModeSelection(this);
+        body.getChildren().setAll(gameModeSelection);
+        btnBack.setVisible(false);
     }
 
+    @FXML
+    private void btnBackClick(){
+        btnBack.setVisible(false);
+        body.getChildren().setAll(gameModeSelection);
+    }
+
+    /**
+     * Gets the Button Back for the reference
+     */
+    public Button getButtonBack() {
+        return btnBack;
+    }
 }

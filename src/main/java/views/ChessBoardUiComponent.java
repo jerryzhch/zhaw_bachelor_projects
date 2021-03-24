@@ -19,12 +19,15 @@ public class ChessBoardUiComponent extends GridPane {
     @FXML
     private TextField text;
 
-    public ChessBoardUiComponent(ChessGameController controller) throws IOException {
+    public ChessBoardUiComponent(){
+
+    }
+    public ChessBoardUiComponent(ChessGameController controller) throws  IOException{
         board = new ChessBoard();
         ViewLoader.load(this);
     }
 
-    public ChessBoardUiComponent(ChessGameController controller, ChessBoard board) throws IOException {
+    public ChessBoardUiComponent(ChessGameController controller, ChessBoard board) {
         this.board = board;
         //ViewLoader.load(this);
     }
@@ -33,7 +36,7 @@ public class ChessBoardUiComponent extends GridPane {
     GridPane boardView;
 
     @FXML
-    private void initialize() {
+    private void initialize()  throws IOException {
         text.setText("test");
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);
