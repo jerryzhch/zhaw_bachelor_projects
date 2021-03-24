@@ -10,7 +10,7 @@ public class ViewLoader {
     public static <T extends Parent> void load(T component) {
         FXMLLoader loader = new FXMLLoader();
         loader.setRoot(component);
-        loader.setControllerFactory(theClass -> component);
+        loader.setControllerFactory(something -> component);
 
         String fileName = component.getClass().getSimpleName() + ".fxml";
         try {

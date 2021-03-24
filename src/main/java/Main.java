@@ -1,8 +1,12 @@
 import controller.ChessGameController;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import views.Bs;
 import views.ChessBoardUiComponent;
 
 import java.io.IOException;
@@ -14,7 +18,7 @@ public class Main extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(Stage primaryStage) throws IOException {
         primaryStage.setTitle("Chess Ultimate");
 
         GridPane pane = new GridPane();
@@ -24,12 +28,9 @@ public class Main extends Application {
         Scene scene = new Scene(pane);
         scene.getStylesheets().add(getClass().getResource("style.css").toExternalForm());
 
-        ChessGameController chess = new ChessGameController();
-        try {
-            chess.showBoard(pane);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("Bs.fxml"));
+        AnchorPane bs = loader.load();
+        pane.add(bs,0,0);
 
         primaryStage.setScene(scene);
         primaryStage.show();
