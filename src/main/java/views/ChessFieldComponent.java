@@ -9,25 +9,26 @@ import javafx.scene.paint.Color;
 import model.ChessField;
 import model.ChessPiece;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class ChessFieldComponent extends AnchorPane {
     private ChessField field;
     private Pane piece;
 
-    public ChessFieldComponent(Color color, int row, int column) {
+    public ChessFieldComponent(Color color, int row, int column) throws IOException {
         this.field = new ChessField(color, row, column);
         setBackgroundColor(color);
         ViewLoader.load(this);
     }
 
-    public ChessFieldComponent(Color color, ChessPiece piece, int row, int column) {
+    public ChessFieldComponent(Color color, ChessPiece piece, int row, int column)  throws IOException  {
         this.field = new ChessField(color, piece, row, column);
         setBackgroundColor(color);
         ViewLoader.load(this);
     }
 
-    public ChessFieldComponent(ChessField chessField) {
+    public ChessFieldComponent(ChessField chessField)  throws IOException {
         this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
         setBackgroundColor(chessField.getColor());
         ViewLoader.load(this);
