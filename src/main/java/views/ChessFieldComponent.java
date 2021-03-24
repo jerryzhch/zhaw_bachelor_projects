@@ -1,6 +1,6 @@
 package views;
 
-import Utils.ViewLoader;
+import utils.ViewLoader;
 import controller.ChessGameController;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -20,18 +20,14 @@ public class ChessFieldComponent extends AnchorPane {
     @FXML
     AnchorPane fieldView;
 
-
     @FXML
     AnchorPane pieceView;
 
-
     private ChessField field;
-    private ChessGameController game;
 
     public ChessFieldComponent(Color color, int row, int column) {
         this.field = new ChessField(color, row, column);
         setBackgroundColor(color);
-        game = new ChessGameController();
         ViewLoader.load(this);
     }
 
@@ -44,7 +40,6 @@ public class ChessFieldComponent extends AnchorPane {
     public ChessFieldComponent(ChessField chessField) {
         this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
         setBackgroundColor(chessField.getColor());
-        this.game = new ChessGameController();
         ViewLoader.load(this);
     }
 

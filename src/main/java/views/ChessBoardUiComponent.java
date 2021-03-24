@@ -1,14 +1,11 @@
 package views;
 
-import Utils.ViewLoader;
+import utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import model.ChessBoard;
-import model.ChessPiece;
-import model.PieceType;
-import model.PlayerColor;
 
 public class ChessBoardUiComponent extends GridPane {
     @FXML
