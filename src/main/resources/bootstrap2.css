@@ -348,7 +348,7 @@ VBox > .split-menu-button.last > .arrow-button {
 }
 
 .menu-item:focused {
-	-fx-background-color: linear-gradient(to bottom, #ffa500, #0077b3);
+	-fx-background-color: linear-gradient(to bottom, #ffa500, #ff8c00);
 }
 
 .menu-item:focused > * {
@@ -938,7 +938,6 @@ VBox > .split-menu-button.last > .arrow-button {
 	-fx-overflow: hidden;
 	-fx-outline:none;
 	-fx-font-size: 20px;
-	-fx-font-style: bold;
 }
 
 .button:selected {
@@ -954,8 +953,9 @@ VBox > .split-menu-button.last > .arrow-button {
 #GrdPlayMode{
 	-fx-background-image: url("img/ChessPiecesAlignedTransparent.png");
 	-fx-background-repeat:no-repeat;
-	-fx-background-size: cover;
+	-fx-background-size: 300 300;
 	-fx-background-position: center center;
+	-fx-background-color: white;
 }
 
 #body, #marginPane{
