@@ -5,6 +5,7 @@ import controller.ChessGameController;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import model.ChessBoard;
 
@@ -15,6 +16,8 @@ public class ChessBoardUiComponent extends GridPane {
     private ChessBoard board;
     private double height = 450;
     private double width = 450;
+    @FXML
+    private TextField text;
 
     public ChessBoardUiComponent(ChessGameController controller) throws IOException {
         board = new ChessBoard();
@@ -31,6 +34,7 @@ public class ChessBoardUiComponent extends GridPane {
 
     @FXML
     private void initialize() {
+        text.setText("test");
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);
 
