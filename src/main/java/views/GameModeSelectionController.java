@@ -58,6 +58,10 @@ public class GameModeSelectionController extends VBox {
     private void setNewBody(Node node){
         AnchorPane anchorPane = (AnchorPane) this.getParent();
         startController.getButtonBack().setVisible(true);
+        AnchorPane.setTopAnchor(node,0.0);
+        AnchorPane.setRightAnchor(node,0.0);
+        AnchorPane.setBottomAnchor(node,0.0);
+        AnchorPane.setLeftAnchor(node,0.0);
         anchorPane.getChildren().setAll(node);
     }
 }
