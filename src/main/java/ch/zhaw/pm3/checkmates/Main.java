@@ -2,6 +2,7 @@ package ch.zhaw.pm3.checkmates;
 
 import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.game.ChessGameService;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessBoard;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import ch.zhaw.pm3.checkmates.mvc.controllers.DynamicModeController;
 import ch.zhaw.pm3.checkmates.mvc.controllers.GameModeSelectionController;
@@ -41,7 +42,6 @@ public class Main extends Application {
     private void mainWindow() {
         try {
             ViewLoader<GameModeSelectionController> gameModeViewLoader = new ViewLoader(ViewType.GameModeSelection.getPath());
-
             //Creating a Scene by passing the group object, height and width
             Scene scene = new Scene(gameModeViewLoader.getRoot(),1125,790);
             //Setting the title to Stage.

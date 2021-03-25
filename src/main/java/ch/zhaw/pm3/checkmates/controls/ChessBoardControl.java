@@ -1,109 +1,86 @@
 package ch.zhaw.pm3.checkmates.controls;
 
-import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessBoard;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
-import javafx.geometry.Insets;
-import javafx.scene.input.MouseEvent;
+import javafx.geometry.Pos;
+import javafx.scene.control.Label;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import org.jetbrains.annotations.NotNull;
-
 
 import java.io.IOException;
-import java.util.Optional;
+
 
 public class ChessBoardControl extends GridPane {
     @FXML
-    AnchorPane fieldView;
+    private GridPane boardView;
+    //TODO get via Controller
+    private ChessBoard board;
+    private double height = 450;
+    private double width = 450;
 
-    @FXML
-    AnchorPane pieceView;
-
-    private ChessField field;
-
-    public ChessBoardControl(Color color, int row, int column) throws IOException {
-        this.field = new ChessField(color, row, column);
-        setBackgroundColor(color);
-        ViewLoader.load(this, "ChessField");
+    public ChessBoardControl() throws IOException {
+        board = new ChessBoard();
+        ViewLoader.load(this);
     }
 
-    public ChessBoardControl(Color color, ChessPiece piece, int row, int column) throws IOException {
-        this.field = new ChessField(color, piece, row, column);
-        setBackgroundColor(color);
-        ViewLoader.load(this, "ChessField");
-    }
-
-    public ChessBoardControl(ChessField chessField) {
-        this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
-        setBackgroundColor(chessField.getColor());
-        ViewLoader.load(this, "ChessField");
-    }
-
-    public void setBackgroundColor(Color color) {
-        this.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
+    /**
+     * init a ChessBoardUiComponent manually
+     * when done call displayComponent on your component
+     *
+     * @param board The initial Chessboard
+     */
+    public ChessBoardControl(ChessBoard board) throws IOException {
+        this.board = board;
+        ViewLoader.load(this);
     }
 
     @FXML
-    private void initialize() {
-        this.setMinHeight(40);
-        this.setMinWidth(40);
+    private void initialize() throws IOException {
+        this.getStyleClass().add("chess-board");
+        this.setMinSize(width, height);
+        for (int j = 0; j < board.getBoard()[0].length; j++) {
+            Label letterTop = createSideLetter(97 + j, j, 0);
+            Label letterBot = createSideLetter(97 + j, j, 9);
+        }
 
-        if (field.getPiece().isPresent()) {
-                /*BackgroundImage img = new BackgroundImage(new Image("/" + field.getPiece().get().getImage()),
-                        BackgroundRepeat.NO_REPEAT,
-                        BackgroundRepeat.NO_REPEAT,
-                        BackgroundPosition.CENTER,
-                        new BackgroundSize(20, 20, false, false, true, false));
-                pieceView.setBackground(new Background(img));
-                */
-            pieceView.getStyleClass().add(field.getPiece().get().getType().image);
-            pieceView.getStyleClass().add(field.getPiece().get().getPlayer().label);
+        for (int j = 0; j < board.getBoard()[0].length; j++) {
+            Label numberLeft = createSideNumber(j + 1, j, 0);
+            Label numberRight = createSideNumber(j + 1, j, 9);
+        }
+
+        for (int i = 0; i < board.getBoard().length; i++) {
+            for (int j = 0; j < board.getBoard()[0].length; j++) {
+                ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j]);
+                chessField.setMinSize(width / 9, height / 9);
+                chessField.getStyleClass().add("chess-field");
+                //TODO: remove later
+                //chessField.setPiece(new ChessPiece(PieceType.Type.PAWN, j % 2 == 1 ? PlayerColor.WHITE : PlayerColor.BLACK));
+
+                this.add(chessField, i + 1, j + 1);
+            }
         }
     }
 
-    public Optional<ChessPiece> getPiece() {
-        return field.getPiece();
+    private Label createSideLetter(int c, int i, int row) {
+        Label l = new Label();
+        l.getStyleClass().add("side-label");
+        l.getStyleClass().add("letter");
+        l.setMinWidth(width / 9);
+        l.setText(Character.toString((char) c));
+        l.setAlignment(Pos.CENTER);
+        this.add(l, i + 1, row);
+        return l;
     }
 
-    public void setPiece(@NotNull ChessPiece piece) {
-        this.field.setPiece(piece);
-        pieceView.getStyleClass().add(field.getPiece().get().getType().image);
-        pieceView.getStyleClass().add(field.getPiece().get().getPlayer().label);
-    }
 
-
-    public void capturePiece(@NotNull ChessPiece piece) {
-        if (this.field.getPiece().isPresent()) {
-            pieceView.getStyleClass().remove(this.field.getPiece().get().getType().image);
-            pieceView.getStyleClass().remove(this.field.getPiece().get().getPlayer().label);
-
-            this.field.setPiece(piece);
-            pieceView.getStyleClass().add(field.getPiece().get().getType().image);
-            pieceView.getStyleClass().add(field.getPiece().get().getPlayer().label);
-
-        }
-    }
-
-    public int getRow() {
-        return this.field.getRow();
-    }
-
-    public void setRow(int row) {
-        this.field.setRow(row);
-    }
-
-    public int getColumn() {
-        return this.field.getColumn();
-    }
-
-    public void setColumn(int column) {
-        this.field.setColumn(column);
-    }
-
-    @FXML
-    private void handleOnMouseClicked(MouseEvent event) {
-        System.out.println("You clicked");
+    private Label createSideNumber(int c, int i, int col) {
+        Label l = new Label();
+        l.getStyleClass().add("side-label");
+        l.getStyleClass().add("number");
+        l.setMinWidth(width / 9);
+        l.setText(Integer.toString(c));
+        l.setAlignment(Pos.CENTER);
+        this.add(l, col, i + 1);
+        return l;
     }
 }

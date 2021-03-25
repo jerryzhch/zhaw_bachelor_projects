@@ -26,19 +26,19 @@ public class ChessFieldControl extends AnchorPane {
     public ChessFieldControl(Color color, int row, int column) throws IOException {
         this.field = new ChessField(color, row, column);
         setBackgroundColor(color);
-        ViewLoader.load(this, "ChessField");
+        ViewLoader.load(this);
     }
 
     public ChessFieldControl(Color color, ChessPiece piece, int row, int column) throws IOException {
         this.field = new ChessField(color, piece, row, column);
         setBackgroundColor(color);
-        ViewLoader.load(this, "ChessField");
+        ViewLoader.load(this);
     }
 
-    public ChessFieldControl(ChessField chessField) {
+    public ChessFieldControl(ChessField chessField) throws IOException {
         this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
         setBackgroundColor(chessField.getColor());
-        ViewLoader.load(this, "ChessField");
+        ViewLoader.load(this);
     }
 
     public void setBackgroundColor(Color color) {
@@ -101,10 +101,4 @@ public class ChessFieldControl extends AnchorPane {
     public void setColumn(int column) {
         this.field.setColumn(column);
     }
-
-    @FXML
-    private void handleOnMouseClicked(MouseEvent event) {
-        System.out.println("You clicked");
-    }
-
 }

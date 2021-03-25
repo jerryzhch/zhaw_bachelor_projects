@@ -3,6 +3,7 @@ package ch.zhaw.pm3.checkmates.mvc.controllers;
 import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.game.ChessGameService;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessBoard;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -70,12 +71,16 @@ public class GameModeSelectionController implements Initializable {
 
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
-        /*setNewBody(new ChessBoardControl());*/
+        btnBack.setVisible(true);
+        ChessBoardControl chessBoardControl = new ChessBoardControl();
+        setNewBody(chessBoardControl);
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
-        /*etNewBody(new ChessBoardControl());*/
+        btnBack.setVisible(true);
+        ChessBoardControl chessBoardControl = new ChessBoardControl();
+        setNewBody(chessBoardControl);
     }
 
     private void setNewBody(Node node) {

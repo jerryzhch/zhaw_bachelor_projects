@@ -37,16 +37,4 @@ public class ViewLoader<T> {
         loader.setRoot(component);
         loader.load();
     }
-
-    public static <T extends Parent> void load(T component, String name) {
-        String fileName = name + ".fxml";
-        fileName = fileName.replace("Control","");
-        try {
-            FXMLLoader loader = new FXMLLoader(Main.class.getClassLoader().getResource("fxml/" + fileName));
-            loader.setRoot(component);
-            loader.load();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 }
