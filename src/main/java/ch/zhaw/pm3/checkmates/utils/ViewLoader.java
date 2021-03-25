@@ -1,6 +1,6 @@
 package ch.zhaw.pm3.checkmates.utils;
 
-import ch.zhaw.pm3.checkmates.Main;
+import ch.zhaw.pm3.checkmates.App;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 
@@ -17,7 +17,7 @@ public class ViewLoader<T> {
      * @throws IOException
      */
     public ViewLoader(String path) throws IOException {
-        FXMLLoader loader = new FXMLLoader(Main.class.getClassLoader().getResource(path));
+        FXMLLoader loader = new FXMLLoader(App.class.getClassLoader().getResource(path));
         parent = loader.load();
         controller = loader.getController();
     }
@@ -33,7 +33,7 @@ public class ViewLoader<T> {
     public static <T extends Parent> void load(T component) throws IOException {
         String fileName = component.getClass().getSimpleName() + ".fxml";
         fileName = fileName.replace("Control","");
-        FXMLLoader loader = new FXMLLoader(Main.class.getClassLoader().getResource("fxml/" + fileName));
+        FXMLLoader loader = new FXMLLoader(App.class.getClassLoader().getResource("fxml/" + fileName));
         loader.setRoot(component);
         loader.load();
     }
