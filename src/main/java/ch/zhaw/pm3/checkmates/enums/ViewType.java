@@ -1,0 +1,18 @@
+package ch.zhaw.pm3.checkmates.enums;
+
+public enum ViewType {
+    ChessBoard("ChessBoard.fxml"),
+    ChessField("ChessField.fxml"),
+    DynamicMode("DynamicMode.fxml"),
+    GameModeSelection("GameModeSelection.fxml"),
+    ;
+    private final String path;
+
+    ViewType(String path) {
+        this.path = "fxml/" + path;
+    }
+
+    public String getPath() {
+        return path;
+    }
+}
