@@ -4,9 +4,13 @@ public enum PlayerColor {
     BLACK("BLACK"),
     WHITE("WHITE");
 
-    public final String label;
+    private final String color;
 
-    private PlayerColor(String label) {
-        this.label = label;
+    public String getColor() {
+        return color;
+    }
+
+    private PlayerColor(String color) {
+        this.color = color;
     }
 }

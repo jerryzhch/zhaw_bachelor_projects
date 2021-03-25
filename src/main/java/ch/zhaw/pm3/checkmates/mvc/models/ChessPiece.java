@@ -1,27 +1,27 @@
 package ch.zhaw.pm3.checkmates.mvc.models;
 
+import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 
-import static ch.zhaw.pm3.checkmates.enums.PieceType.Type;
 
 public class ChessPiece {
     //Player cant change
     private final PlayerColor player;
     //Pawns may transform
     private String image;
-    private Type type;
+    PieceType type;
 
-    public ChessPiece(Type type, PlayerColor playerColor) {
+    public ChessPiece(PieceType type, PlayerColor playerColor) {
         this.type = type;
         this.player = playerColor;
         setImage();
     }
 
-    public Type getType() {
+    public PieceType getType() {
         return type;
     }
 
-    public void setType(Type type) {
+    public void setType(PieceType type) {
         this.type = type;
         setImage();
     }
@@ -35,6 +35,6 @@ public class ChessPiece {
     }
 
     public void setImage() {
-        this.image = type.image + "_" + PlayerColor.BLACK + ".png";
+        this.image = type.getImage() + "_" + PlayerColor.BLACK + ".png";
     }
 }

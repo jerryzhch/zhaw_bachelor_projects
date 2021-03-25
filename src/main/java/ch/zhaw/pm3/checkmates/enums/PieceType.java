@@ -1,19 +1,20 @@
 package ch.zhaw.pm3.checkmates.enums;
 
-public class PieceType {
+public enum PieceType {
+    PAWN("Pawn"), //Bauer
+    ROOK("Rook"), // turm
+    KNIGHT("Knight"), // pferd/springer
+    BISHOP("Bishop"), // läufer/ das ding was diagonal läuft
+    QUEEN("Queen"), // dame
+    KING("King"); // könig
 
-    public enum Type {
-        PAWN("Pawn"), //Bauer
-        ROOK("Rook"), // turm
-        KNIGHT("Knight"), // pferd/springer
-        BISHOP("Bishop"), // läufer/ das ding was diagonal läuft
-        QUEEN("Queen"), // dame
-        KING("King"); // könig
+    private final String image;
 
-        public final String image;
+    public String getImage() {
+        return image;
+    }
 
-        private Type(String label) {
-            this.image = label;
-        }
+    PieceType(String label) {
+        this.image = label;
     }
 }
