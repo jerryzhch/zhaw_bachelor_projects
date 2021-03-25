@@ -15,7 +15,7 @@
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuItem?>
 <AnchorPane prefHeight="700.0" prefWidth="1125.0"
-            fx:controller="ch.zhaw.pm3.checkmates.views.GameModeSelectionController"
+            fx:controller="ch.zhaw.pm3.checkmates.mvc.controllers.GameModeSelectionController"
             xmlns="http://javafx.com/javafx/11.0.1"
             xmlns:fx="http://javafx.com/fxml/1">
     <VBox>

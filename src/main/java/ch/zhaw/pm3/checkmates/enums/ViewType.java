@@ -1,6 +1,6 @@
-package ch.zhaw.pm3.checkmates.views;
+package ch.zhaw.pm3.checkmates.enums;
 
-public enum Views {
+public enum ViewType {
     ChessBoard("ChessBoard.fxml"),
     ChessField("ChessField.fxml"),
     DynamicMode("DynamicMode.fxml"),
@@ -8,7 +8,7 @@ public enum Views {
     ;
     private final String path;
 
-    Views(String path) {
+    ViewType(String path) {
         this.path = "fxml/"+path;
     }
 

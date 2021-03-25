@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.model;
+package ch.zhaw.pm3.checkmates.mvc.models;
 
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
