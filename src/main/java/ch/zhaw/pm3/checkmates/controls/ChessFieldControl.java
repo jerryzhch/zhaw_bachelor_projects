@@ -1,12 +1,15 @@
 package ch.zhaw.pm3.checkmates.controls;
 
+import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.scene.layout.*;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
@@ -58,8 +61,8 @@ public class ChessFieldControl extends AnchorPane {
                         new BackgroundSize(20, 20, false, false, true, false));
                 pieceView.setBackground(new Background(img));
                 */
-            pieceView.getStyleClass().add(field.getPiece().get().getType().image);
-            pieceView.getStyleClass().add(field.getPiece().get().getPlayer().label);
+            pieceView.getStyleClass().add(field.getPiece().get().getImage());
+            pieceView.getStyleClass().add(field.getPiece().get().getPlayer().getColor());
         }
     }
 
@@ -69,19 +72,19 @@ public class ChessFieldControl extends AnchorPane {
 
     public void setPiece(@NotNull ChessPiece piece) {
         this.field.setPiece(piece);
-        pieceView.getStyleClass().add(field.getPiece().get().getType().image);
-        pieceView.getStyleClass().add(field.getPiece().get().getPlayer().label);
+        pieceView.getStyleClass().add(field.getPiece().get().getImage());
+        pieceView.getStyleClass().add(field.getPiece().get().getPlayer().getColor());
     }
 
 
     public void capturePiece(@NotNull ChessPiece piece) {
         if (this.field.getPiece().isPresent()) {
-            pieceView.getStyleClass().remove(this.field.getPiece().get().getType().image);
-            pieceView.getStyleClass().remove(this.field.getPiece().get().getPlayer().label);
+            pieceView.getStyleClass().remove(field.getPiece().get().getImage());
+            pieceView.getStyleClass().remove(field.getPiece().get().getPlayer().getColor());
 
             this.field.setPiece(piece);
-            pieceView.getStyleClass().add(field.getPiece().get().getType().image);
-            pieceView.getStyleClass().add(field.getPiece().get().getPlayer().label);
+            pieceView.getStyleClass().add(field.getPiece().get().getImage());
+            pieceView.getStyleClass().add(field.getPiece().get().getPlayer().getColor());
 
         }
     }
