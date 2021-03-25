@@ -51,7 +51,7 @@ public class Main extends Application {
             primaryStage.setResizable(false);
 
             scene.getStylesheets().add(getClass().getClassLoader().getResource("css/Style.css").toExternalForm());
-
+            scene.getStylesheets().add(getClass().getClassLoader().getResource("css/ChessBoard.css").toExternalForm());
             //Displaying the contents of the stage
             primaryStage.show();
         } catch (Exception e) {

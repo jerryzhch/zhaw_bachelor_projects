@@ -18,8 +18,8 @@ public class ViewLoader<T> {
      */
     public ViewLoader(String path) throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getClassLoader().getResource(path));
-        parent = (Parent)loader.load();
-        controller = (T)loader.getController();
+        parent = loader.load();
+        controller = loader.getController();
     }
 
     public Parent getRoot(){

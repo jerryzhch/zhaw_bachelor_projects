@@ -21,6 +21,7 @@ public class ChessBoardControl extends GridPane {
     public ChessBoardControl() throws IOException {
         board = new ChessBoard();
         ViewLoader.load(this);
+        initialize();
     }
 
     /**
@@ -32,6 +33,7 @@ public class ChessBoardControl extends GridPane {
     public ChessBoardControl(ChessBoard board) throws IOException {
         this.board = board;
         ViewLoader.load(this);
+        initialize();
     }
 
     @FXML
