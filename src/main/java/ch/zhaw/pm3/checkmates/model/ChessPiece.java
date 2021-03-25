@@ -1,6 +1,6 @@
-package model;
+package ch.zhaw.pm3.checkmates.model;
 
-import static model.PieceType.Type;
+import static ch.zhaw.pm3.checkmates.model.PieceType.Type;
 
 public class ChessPiece {
     //Player cant change

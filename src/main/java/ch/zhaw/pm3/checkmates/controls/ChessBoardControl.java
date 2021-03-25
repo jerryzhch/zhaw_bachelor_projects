@@ -1,30 +1,25 @@
-package views;
+package ch.zhaw.pm3.checkmates.controls;
 
-import Utils.ViewLoader;
-import game.ChessGame;
+import ch.zhaw.pm3.checkmates.game.ChessGame;
+import ch.zhaw.pm3.checkmates.model.ChessBoard;
+import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import model.ChessBoard;
+
 
 import java.io.IOException;
 
-public class ChessBoardController extends GridPane {
+public class ChessBoardControl extends GridPane {
     //TODO get via Controller
     private ChessBoard board;
-    private double height = 600;
-    private double width = 600;
 
-    public ChessBoardController(){
+    public ChessBoardControl(){
 
     }
-    public ChessBoardController(ChessGame controller) throws  IOException{
+    public ChessBoardControl(ChessGame controller) throws  IOException{
         board = new ChessBoard();
         ViewLoader.load(this);
-    }
-
-    public ChessBoardController(ChessGame controller, ChessBoard board) {
-        this.board = board;
     }
 
     @FXML
@@ -33,6 +28,8 @@ public class ChessBoardController extends GridPane {
     @FXML
     private void initialize()  throws IOException {
         this.getStyleClass().add("chess-board");
+        double height = 600;
+        double width = 600;
         this.setMinSize(width, height);
 
         for (int j = 0; j < board.getBoard()[0].length; j++) {
@@ -51,7 +48,7 @@ public class ChessBoardController extends GridPane {
 
         for (int i = 0; i < board.getBoard().length; i++) {
             for (int j = 0; j < board.getBoard()[0].length; j++) {
-                ChessFieldController chessField = new ChessFieldController(this.board.getBoard()[i][j]);
+                ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j]);
                 chessField.setMinSize(width / 9, height / 9);
                 chessField.getStyleClass().add("chess-field");
                 this.add(chessField, i + 1, j + 1);

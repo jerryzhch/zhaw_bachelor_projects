@@ -1,21 +1,13 @@
-package views;
+package ch.zhaw.pm3.checkmates.views;
 
-import Utils.ViewLoader;
-import javafx.beans.InvalidationListener;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.SimpleDoubleProperty;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.*;
 
-import java.io.IOException;
 
-public class DynamicModeController extends VBox {
+public class DynamicModeController {
 
     @FXML
     private VBox VBoxWrapper;
@@ -46,8 +38,4 @@ public class DynamicModeController extends VBox {
 
     @FXML
     private GridPane GridPaneRight;
-
-    public DynamicModeController() throws IOException {
-        ViewLoader.load(this);
-    }
 }

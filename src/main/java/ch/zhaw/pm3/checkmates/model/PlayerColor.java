@@ -1,4 +1,4 @@
-package model;
+package ch.zhaw.pm3.checkmates.model;
 
 public enum PlayerColor {
     BLACK("BLACK"),

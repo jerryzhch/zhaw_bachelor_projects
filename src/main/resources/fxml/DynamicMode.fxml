@@ -13,11 +13,10 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<fx:root fx:id="VBoxDynamicMode"
-         type="VBox"
-         xmlns="http://javafx.com/javafx/11.0.1"
+<VBox    xmlns="http://javafx.com/javafx/11.0.1"
          xmlns:fx="http://javafx.com/fxml/1"
-         fx:controller="views.ChessBoardController">
+         fx:controller="ch.zhaw.pm3.checkmates.views.DynamicModeController"
+         fx:id="VBoxDynamicMode">
     <children>
         <HBox fx:id="HBoxBodyWrapper">
             <children>
@@ -67,4 +66,4 @@
             </children>
         </HBox>
     </children>
-</fx:root>
+</VBox>
