@@ -36,7 +36,6 @@ public class ChessBoardControl extends GridPane {
         initialize();
     }
 
-    @FXML
     private void initialize() throws IOException {
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);

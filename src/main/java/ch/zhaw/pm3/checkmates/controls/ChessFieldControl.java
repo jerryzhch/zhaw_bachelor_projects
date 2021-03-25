@@ -48,7 +48,6 @@ public class ChessFieldControl extends AnchorPane {
         this.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
     }
 
-    @FXML
     private void initialize() {
         this.setMinHeight(40);
         this.setMinWidth(40);
