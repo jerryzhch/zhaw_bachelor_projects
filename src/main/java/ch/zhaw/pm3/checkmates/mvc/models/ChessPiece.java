@@ -1,6 +1,8 @@
-package ch.zhaw.pm3.checkmates.model;
+package ch.zhaw.pm3.checkmates.mvc.models;
 
-import static ch.zhaw.pm3.checkmates.model.PieceType.Type;
+import ch.zhaw.pm3.checkmates.enums.PlayerColor;
+
+import static ch.zhaw.pm3.checkmates.enums.PieceType.Type;
 
 public class ChessPiece {
     //Player cant change

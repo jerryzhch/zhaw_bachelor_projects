@@ -1,10 +1,13 @@
-package ch.zhaw.pm3.checkmates.views;
+package ch.zhaw.pm3.checkmates.mvc.controllers;
 
 import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
-import ch.zhaw.pm3.checkmates.game.ChessGame;
+import ch.zhaw.pm3.checkmates.enums.ViewType;
+import ch.zhaw.pm3.checkmates.game.ChessGameService;
+import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -16,6 +19,8 @@ import java.util.ResourceBundle;
 
 public class GameModeSelectionController implements Initializable {
 
+    private DynamicModeController dynamicModeController;
+    private Parent dynamicMode;
     @FXML
     private AnchorPane body;
     @FXML
@@ -35,6 +40,11 @@ public class GameModeSelectionController implements Initializable {
     @FXML
     private Button btnBack;
 
+    public GameModeSelectionController() throws IOException {
+        ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader(ViewType.DynamicMode.getPath());
+        dynamicModeController = dynamicModeViewLoader.getController();
+        dynamicMode = dynamicModeViewLoader.getRoot();
+    }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -42,14 +52,15 @@ public class GameModeSelectionController implements Initializable {
     }
 
     @FXML
-    private void btnBackClick() throws IOException {
+    private void btnBackClick(){
         setNewBody(vBoxWrapper);
         btnBack.setVisible(false);
     }
 
     @FXML
-    private void btnDynamicModeClick(MouseEvent event) throws IOException {
+    private void btnDynamicModeClick(MouseEvent event) {
         btnBack.setVisible(true);
+        setNewBody(dynamicMode);
     }
 
     @FXML
@@ -59,20 +70,20 @@ public class GameModeSelectionController implements Initializable {
 
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
-        setNewBody(new ChessBoardControl(new ChessGame()));
+        setNewBody(new ChessBoardControl(new ChessGameService()));
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
-        setNewBody(new ChessBoardControl(new ChessGame()));
+        setNewBody(new ChessBoardControl(new ChessGameService()));
     }
 
-    private void setNewBody(Node node){
+    private void setNewBody(Node node) {
         btnBack.setVisible(true);
-        body.setTopAnchor(node,0.0);
-        body.setRightAnchor(node,0.0);
-        body.setBottomAnchor(node,0.0);
-        body.setLeftAnchor(node,0.0);
+        body.setTopAnchor(node, 0.0);
+        body.setRightAnchor(node, 0.0);
+        body.setBottomAnchor(node, 0.0);
+        body.setLeftAnchor(node, 0.0);
         body.getChildren().setAll(node);
     }
 

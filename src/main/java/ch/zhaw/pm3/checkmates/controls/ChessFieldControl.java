@@ -6,8 +6,8 @@ import javafx.geometry.Insets;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import ch.zhaw.pm3.checkmates.model.ChessField;
-import ch.zhaw.pm3.checkmates.model.ChessPiece;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
 
 import java.io.IOException;
 import java.util.Optional;

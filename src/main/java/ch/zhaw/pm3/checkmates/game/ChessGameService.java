@@ -5,8 +5,8 @@ import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
 
 import java.io.IOException;
 
-public class ChessGame {
-    public ChessGame() {
+public class ChessGameService {
+    public ChessGameService() {
     }
 
     public void showBoard(GridPane pane) throws IOException {

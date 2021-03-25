@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.views;
+package ch.zhaw.pm3.checkmates.mvc.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
@@ -38,4 +38,5 @@ public class DynamicModeController {
 
     @FXML
     private GridPane GridPaneRight;
+
 }
