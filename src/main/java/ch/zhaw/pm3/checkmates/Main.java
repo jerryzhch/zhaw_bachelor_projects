@@ -1,9 +1,19 @@
+package ch.zhaw.pm3.checkmates;
+
+import ch.zhaw.pm3.checkmates.utils.ViewLoader;
+import ch.zhaw.pm3.checkmates.views.DynamicModeController;
+import ch.zhaw.pm3.checkmates.views.GameModeSelectionController;
+import ch.zhaw.pm3.checkmates.views.Views;
 import javafx.application.Application;
+
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import views.StartController;
 
 
+
+/**
+ * the main class of the application
+ */
 public class Main extends Application {
 
     private Stage primaryStage;
@@ -28,16 +38,18 @@ public class Main extends Application {
 
     private void mainWindow() {
         try {
-            StartController startController = new StartController();
+            ViewLoader<GameModeSelectionController> gameModeViewLoader = new ViewLoader(Views.GameModeSelection.getPath());
+            ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader(Views.DynamicMode.getPath());
+
             //Creating a Scene by passing the group object, height and width
-            Scene scene = new Scene(startController,1125,790);
+            Scene scene = new Scene(gameModeViewLoader.getRoot(),1125,790);
             //Setting the title to Stage.
             primaryStage.setTitle("Chess Ultimate");
             //Adding the scene to Stage
             primaryStage.setScene(scene);
             primaryStage.setResizable(false);
 
-            scene.getStylesheets().add(getClass().getResource("css/Style.css").toExternalForm());
+            scene.getStylesheets().add(getClass().getClassLoader().getResource("css/Style.css").toExternalForm());
 
             //Displaying the contents of the stage
             primaryStage.show();

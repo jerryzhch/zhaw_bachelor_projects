@@ -4,7 +4,7 @@ plugins {
     id 'org.openjfx.javafxplugin' version '0.0.8'
 }
 
-group 'org.example'
+group 'ch.zhaw.pm3.checkmates'
 version '1.0-SNAPSHOT'
 
 repositories {
@@ -22,17 +22,6 @@ dependencies {
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.6.0'
 }
 
-sourceSets {
-    main {
-        java {
-            srcDirs= ["src/main/java"]
-        }
-        resources {
-            srcDir 'src/main/resources'
-        }
-    }
-}
-
 test {
     // Use junit platform for unit tests
     useJUnitPlatform()
@@ -46,15 +35,5 @@ javafx {
 
 application {
     // Define the main class for the application.
-    mainClassName = 'Main'
-    sourceSets {
-        main {
-            java {
-                srcDirs= ["src/main/java"]
-            }
-            resources {
-                srcDir 'src/main/resources'
-            }
-        }
-    }
+    mainClassName = 'ch.zhaw.pm3.checkmates.Main'
 }
