@@ -4,7 +4,7 @@ plugins {
     id 'org.openjfx.javafxplugin' version '0.0.8'
 }
 
-group 'org.example'
+group 'ch.zhaw.pm3.checkmates'
 version '1.0-SNAPSHOT'
 
 repositories {
@@ -12,6 +12,7 @@ repositories {
 }
 
 dependencies {
+    implementation 'org.jetbrains:annotations:20.1.0'
 
     // Use JUnit Jupiter API for testing.
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.6.0'
@@ -34,5 +35,5 @@ javafx {
 
 application {
     // Define the main class for the application.
-    mainClassName = 'Main'
+    mainClassName = 'ch.zhaw.pm3.checkmates.App'
 }
