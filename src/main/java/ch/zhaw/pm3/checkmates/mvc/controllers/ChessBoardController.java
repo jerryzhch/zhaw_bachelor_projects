@@ -1,13 +1,14 @@
-package views;
+package ch.zhaw.pm3.checkmates.mvc.controllers;
 
-import utils.ViewLoader;
+import ch.zhaw.pm3.checkmates.mvc.controllers.ChessFieldController;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessBoard;
+import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import model.ChessBoard;
 
-public class ChessBoardUiComponent extends GridPane {
+public class ChessBoardController extends GridPane {
     @FXML
     GridPane boardView;
     //TODO get via Controller
@@ -15,7 +16,7 @@ public class ChessBoardUiComponent extends GridPane {
     private double height = 450;
     private double width = 450;
 
-    public ChessBoardUiComponent() {
+    public ChessBoardController() {
         board = new ChessBoard();
         displayComponent();
     }
@@ -26,7 +27,7 @@ public class ChessBoardUiComponent extends GridPane {
      *
      * @param board The initial Chessboard
      */
-    public ChessBoardUiComponent(ChessBoard board) {
+    public ChessBoardController(ChessBoard board) {
         this.board = board;
     }
 
@@ -48,7 +49,7 @@ public class ChessBoardUiComponent extends GridPane {
 
         for (int i = 0; i < board.getBoard().length; i++) {
             for (int j = 0; j < board.getBoard()[0].length; j++) {
-                ChessFieldComponent chessField = new ChessFieldComponent(this.board.getBoard()[i][j]);
+                ChessFieldController chessField = new ChessFieldController(this.board.getBoard()[i][j]);
                 chessField.setMinSize(width / 9, height / 9);
                 chessField.getStyleClass().add("chess-field");
                 //TODO: remove later
@@ -83,6 +84,6 @@ public class ChessBoardUiComponent extends GridPane {
     }
 
     public void displayComponent() {
-        ViewLoader.load(this);
+        ViewLoader.load(this, "ChessBoard");
     }
 }

@@ -1,5 +1,7 @@
-package ch.zhaw.pm3.checkmates.controls;
+package ch.zhaw.pm3.checkmates.mvc.controllers;
 
+import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -9,16 +11,12 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
-import model.ChessField;
-import model.ChessPiece;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.IOException;
 import java.util.Optional;
 
-public class ChessFieldControl extends AnchorPane {
+public class ChessFieldController extends AnchorPane {
     @FXML
     AnchorPane fieldView;
 
@@ -27,22 +25,22 @@ public class ChessFieldControl extends AnchorPane {
 
     private ChessField field;
 
-    public ChessFieldControl(Color color, int row, int column) throws IOException {
+    public ChessFieldController(Color color, int row, int column) throws IOException {
         this.field = new ChessField(color, row, column);
         setBackgroundColor(color);
-        ViewLoader.load(this);
+        ViewLoader.load(this, "ChessField");
     }
 
-    public ChessFieldControl(Color color, ChessPiece piece, int row, int column) throws IOException {
+    public ChessFieldController(Color color, ChessPiece piece, int row, int column) throws IOException {
         this.field = new ChessField(color, piece, row, column);
         setBackgroundColor(color);
-        ViewLoader.load(this);
+        ViewLoader.load(this, "ChessField");
     }
 
-    public ChessFieldControl(ChessField chessField) {
+    public ChessFieldController(ChessField chessField) {
         this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
         setBackgroundColor(chessField.getColor());
-        ViewLoader.load(this);
+        ViewLoader.load(this, "ChessField");
     }
 
     public void setBackgroundColor(Color color) {

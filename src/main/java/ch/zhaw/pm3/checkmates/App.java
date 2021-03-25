@@ -1,9 +1,6 @@
 package ch.zhaw.pm3.checkmates;
 
-import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
-import ch.zhaw.pm3.checkmates.gameservices.ChessGameService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
-import ch.zhaw.pm3.checkmates.mvc.controllers.DynamicModeController;
 import ch.zhaw.pm3.checkmates.mvc.controllers.GameModeSelectionController;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import javafx.application.Application;
