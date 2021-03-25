@@ -3,8 +3,6 @@ package ch.zhaw.pm3.checkmates.controls;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
-import javafx.scene.image.Image;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
