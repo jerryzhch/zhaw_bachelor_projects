@@ -70,12 +70,12 @@ public class GameModeSelectionController implements Initializable {
 
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
-        setNewBody(new ChessBoardControl(new ChessGameService()));
+        /*setNewBody(new ChessBoardControl());*/
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
-        setNewBody(new ChessBoardControl(new ChessGameService()));
+        /*etNewBody(new ChessBoardControl());*/
     }
 
     private void setNewBody(Node node) {

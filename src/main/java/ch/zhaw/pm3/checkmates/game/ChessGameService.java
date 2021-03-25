@@ -11,9 +11,9 @@ public class ChessGameService {
 
     public void showBoard(GridPane pane) throws IOException {
         //TODO: figure style sheet out
-        ChessBoardControl boardUiComponent = new ChessBoardControl(this);
+        /*ChessBoardControl boardUiComponent = new ChessBoardControl(this);
         boardUiComponent.prefWidthProperty().bind(pane.widthProperty());
         boardUiComponent.prefHeightProperty().bind(pane.heightProperty());
-        pane.add(boardUiComponent, 0, 0);
+        pane.add(boardUiComponent, 0, 0);*/
     }
 }
