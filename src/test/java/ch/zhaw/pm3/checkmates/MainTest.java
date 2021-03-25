@@ -1,3 +1,5 @@
+package ch.zhaw.pm3.checkmates;
+
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;

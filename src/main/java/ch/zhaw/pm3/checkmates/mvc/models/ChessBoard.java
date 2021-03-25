@@ -1,4 +1,4 @@
-package model;
+package ch.zhaw.pm3.checkmates.mvc.models;
 
 import javafx.scene.paint.Color;
 

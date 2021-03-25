@@ -1,7 +1,6 @@
-package views;
+package ch.zhaw.pm3.checkmates.controls;
 
-import utils.ViewLoader;
-import controller.ChessGameController;
+import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.input.MouseEvent;
@@ -10,13 +9,16 @@ import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.paint.Color;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
 import model.ChessField;
 import model.ChessPiece;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.IOException;
 import java.util.Optional;
 
-public class ChessFieldComponent extends AnchorPane {
+public class ChessFieldControl extends AnchorPane {
     @FXML
     AnchorPane fieldView;
 
@@ -25,19 +27,19 @@ public class ChessFieldComponent extends AnchorPane {
 
     private ChessField field;
 
-    public ChessFieldComponent(Color color, int row, int column) {
+    public ChessFieldControl(Color color, int row, int column) throws IOException {
         this.field = new ChessField(color, row, column);
         setBackgroundColor(color);
         ViewLoader.load(this);
     }
 
-    public ChessFieldComponent(Color color, ChessPiece piece, int row, int column) {
+    public ChessFieldControl(Color color, ChessPiece piece, int row, int column) throws IOException {
         this.field = new ChessField(color, piece, row, column);
         setBackgroundColor(color);
         ViewLoader.load(this);
     }
 
-    public ChessFieldComponent(ChessField chessField) {
+    public ChessFieldControl(ChessField chessField) {
         this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
         setBackgroundColor(chessField.getColor());
         ViewLoader.load(this);

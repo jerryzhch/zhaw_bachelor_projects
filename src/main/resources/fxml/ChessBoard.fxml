@@ -3,6 +3,6 @@
 <?import javafx.scene.layout.GridPane?>
 <fx:root type="GridPane" xmlns="http://javafx.com/javafx"
          xmlns:fx="http://javafx.com/fxml"
-         fx:controller="views.ChessBoardUiComponent"
+         fx:controller="ch.zhaw.pm3.checkmates.controls.ChessBoardControl"
          fx:id="boardView">
 </fx:root>
