@@ -2,7 +2,7 @@ package ch.zhaw.pm3.checkmates.mvc.controllers;
 
 import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.game.ChessGameService;
+import ch.zhaw.pm3.checkmates.gameservices.ChessGameService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;

@@ -21,12 +21,12 @@ public class ChessFieldControl extends AnchorPane {
         setBackgroundColor(color);
     }
 
-    public ChessFieldControl(Color color, ChessPiece piece, int row, int column)  throws IOException  {
+    public ChessFieldControl(Color color, ChessPiece piece, int row, int column) throws IOException {
         this.field = new ChessField(color, piece, row, column);
         setBackgroundColor(color);
     }
 
-    public ChessFieldControl(ChessField chessField)  throws IOException {
+    public ChessFieldControl(ChessField chessField) throws IOException {
         ViewLoader.load(this);
         this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
         setBackgroundColor(chessField.getColor());

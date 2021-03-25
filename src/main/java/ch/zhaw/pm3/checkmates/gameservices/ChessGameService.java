@@ -1,7 +1,7 @@
-package ch.zhaw.pm3.checkmates.game;
+package ch.zhaw.pm3.checkmates.gameservices;
 
-import javafx.scene.layout.GridPane;
 import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
+import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
 

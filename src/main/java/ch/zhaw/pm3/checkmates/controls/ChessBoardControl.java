@@ -1,11 +1,9 @@
 package ch.zhaw.pm3.checkmates.controls;
 
-import ch.zhaw.pm3.checkmates.game.ChessGameService;
+import ch.zhaw.pm3.checkmates.gameservices.ChessGameService;
 import ch.zhaw.pm3.checkmates.mvc.models.ChessBoard;
-import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.scene.layout.GridPane;
-
 
 import java.io.IOException;
 
@@ -15,7 +13,8 @@ public class ChessBoardControl extends GridPane {
 
     public ChessBoardControl() throws IOException {
     }
-    public ChessBoardControl(ChessGameService controller) throws  IOException{
+
+    public ChessBoardControl(ChessGameService controller) throws IOException {
         board = new ChessBoard();
     }
 
@@ -23,7 +22,7 @@ public class ChessBoardControl extends GridPane {
     private GridPane boardView;
 
     @FXML
-    private void initialize()  throws IOException {
+    private void initialize() throws IOException {
 
     }
 }

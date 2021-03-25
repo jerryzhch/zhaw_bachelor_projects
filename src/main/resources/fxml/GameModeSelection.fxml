@@ -88,7 +88,7 @@
                                             </Label>
                                         </children>
                                     </FlowPane>
-                                    <Label prefHeight="72.0" prefWidth="283.0" text="The ch.zhaw.pm3.checkmates.game of strategies and tactics is back. Be ready to compete online" />
+                                    <Label prefHeight="72.0" prefWidth="283.0" text="The ch.zhaw.pm3.checkmates.gameservices of strategies and tactics is back. Be ready to compete online" />
                                 </children>
                             </VBox>
                         </children>

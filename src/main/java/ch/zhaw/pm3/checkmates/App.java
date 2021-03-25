@@ -1,7 +1,7 @@
 package ch.zhaw.pm3.checkmates;
 
 import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
-import ch.zhaw.pm3.checkmates.game.ChessGameService;
+import ch.zhaw.pm3.checkmates.gameservices.ChessGameService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import ch.zhaw.pm3.checkmates.mvc.controllers.DynamicModeController;
 import ch.zhaw.pm3.checkmates.mvc.controllers.GameModeSelectionController;
@@ -12,11 +12,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 
-
+//TODO: refactor this so that everything dealing with View/GUI is a separate class and
+// this App class only has a on-liner start method.
 /**
  * the main class of the application
  */
-public class Main extends Application {
+public class App extends Application {
 
     private Stage primaryStage;
 

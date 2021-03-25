@@ -35,5 +35,5 @@ javafx {
 
 application {
     // Define the main class for the application.
-    mainClassName = 'ch.zhaw.pm3.checkmates.Main'
+    mainClassName = 'ch.zhaw.pm3.checkmates.App'
 }

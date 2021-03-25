@@ -9,10 +9,10 @@ public enum ViewType {
     private final String path;
 
     ViewType(String path) {
-        this.path = "fxml/"+path;
+        this.path = "fxml/" + path;
     }
 
-    public String getPath(){
+    public String getPath() {
         return path;
     }
 }
