@@ -6,11 +6,11 @@ public enum PlayerColor {
 
     private final String color;
 
-    public String getColor() {
-        return color;
+    PlayerColor(String color) {
+        this.color = color;
     }
 
-    private PlayerColor(String color) {
-        this.color = color;
+    public String getColor() {
+        return color;
     }
 }
