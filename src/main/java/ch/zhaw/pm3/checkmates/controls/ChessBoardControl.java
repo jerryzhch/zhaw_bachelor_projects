@@ -1,6 +1,10 @@
 package ch.zhaw.pm3.checkmates.controls;
 
+import ch.zhaw.pm3.checkmates.enums.PieceType;
+import ch.zhaw.pm3.checkmates.enums.PlayerColor;
+import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.mvc.models.ChessBoard;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -20,7 +24,7 @@ public class ChessBoardControl extends GridPane {
 
     public ChessBoardControl() throws IOException {
         board = new ChessBoard();
-        ViewLoader.load(this);
+        ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
     }
 
@@ -32,7 +36,7 @@ public class ChessBoardControl extends GridPane {
      */
     public ChessBoardControl(ChessBoard board) throws IOException {
         this.board = board;
-        ViewLoader.load(this);
+        ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
     }
 
@@ -54,8 +58,9 @@ public class ChessBoardControl extends GridPane {
                 ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j]);
                 chessField.setMinSize(width / 9, height / 9);
                 chessField.getStyleClass().add("chess-field");
+
                 //TODO: remove later
-                //chessField.setPiece(new ChessPiece(PieceType.Type.PAWN, j % 2 == 1 ? PlayerColor.WHITE : PlayerColor.BLACK));
+                chessField.setPiece(new ChessPiece(PieceType.PAWN, j % 2 == 1 ? PlayerColor.WHITE : PlayerColor.BLACK));
 
                 this.add(chessField, i + 1, j + 1);
             }
@@ -72,7 +77,6 @@ public class ChessBoardControl extends GridPane {
         this.add(l, i + 1, row);
         return l;
     }
-
 
     private Label createSideNumber(int c, int i, int col) {
         Label l = new Label();

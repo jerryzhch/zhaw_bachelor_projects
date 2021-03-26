@@ -2,8 +2,6 @@ package ch.zhaw.pm3.checkmates.mvc.controllers;
 
 import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.game.ChessGameService;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessBoard;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -42,7 +40,7 @@ public class GameModeSelectionController implements Initializable {
     private Button btnBack;
 
     public GameModeSelectionController() throws IOException {
-        ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader(ViewType.DynamicMode.getPath());
+        ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader<>(ViewType.DynamicMode.getPath());
         dynamicModeController = dynamicModeViewLoader.getController();
         dynamicMode = dynamicModeViewLoader.getRoot();
     }
@@ -53,7 +51,7 @@ public class GameModeSelectionController implements Initializable {
     }
 
     @FXML
-    private void btnBackClick(){
+    private void btnBackClick() {
         setNewBody(vBoxWrapper);
         btnBack.setVisible(false);
     }

@@ -1,10 +1,12 @@
 package ch.zhaw.pm3.checkmates.controls;
 
+import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
 import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -21,28 +23,32 @@ public class ChessFieldControl extends AnchorPane {
 
     @FXML
     AnchorPane pieceView;
-
     private ChessField field;
 
     public ChessFieldControl(Color color, int row, int column) throws IOException {
         this.field = new ChessField(color, row, column);
         setBackgroundColor(color);
-        ViewLoader.load(this);
+        ViewLoader.load(this, ViewType.ChessField);
         initialize();
     }
 
     public ChessFieldControl(Color color, ChessPiece piece, int row, int column) throws IOException {
         this.field = new ChessField(color, piece, row, column);
         setBackgroundColor(color);
-        ViewLoader.load(this);
+        ViewLoader.load(this, ViewType.ChessField);
         initialize();
     }
 
     public ChessFieldControl(ChessField chessField) throws IOException {
         this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
         setBackgroundColor(chessField.getColor());
-        ViewLoader.load(this);
+        ViewLoader.load(this, ViewType.ChessField);
         initialize();
+    }
+
+    @FXML
+    private void handleOnMouseClicked(MouseEvent event) {
+        System.out.println("You clicked");
     }
 
     public void setBackgroundColor(Color color) {
@@ -72,8 +78,8 @@ public class ChessFieldControl extends AnchorPane {
 
     public void setPiece(@NotNull ChessPiece piece) {
         this.field.setPiece(piece);
-        pieceView.getStyleClass().add(field.getPiece().get().getImage());
-        pieceView.getStyleClass().add(field.getPiece().get().getPlayer().getColor());
+        pieceView.getStyleClass().add(piece.getImage());
+        pieceView.getStyleClass().add(piece.getPlayer().getColor());
     }
 
 

@@ -10,11 +10,11 @@ public enum PieceType {
 
     private final String image;
 
-    public String getImage() {
-        return image;
-    }
-
     PieceType(String label) {
         this.image = label;
+    }
+
+    public String getImage() {
+        return image;
     }
 }
