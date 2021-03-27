@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.game;
+package ch.zhaw.pm3.checkmates.services;
 
 import javafx.scene.layout.GridPane;
 

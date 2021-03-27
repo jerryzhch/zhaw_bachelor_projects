@@ -1,8 +1,8 @@
-package ch.zhaw.pm3.checkmates.controls;
+package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessField;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessFieldModel;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessPieceModel;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
@@ -23,25 +23,25 @@ public class ChessFieldControl extends AnchorPane {
 
     @FXML
     AnchorPane pieceView;
-    private ChessField field;
+    private ChessFieldModel field;
 
     public ChessFieldControl(Color color, int row, int column) throws IOException {
-        this.field = new ChessField(color, row, column);
+        this.field = new ChessFieldModel(color, row, column);
         setBackgroundColor(color);
         ViewLoader.load(this, ViewType.ChessField);
         initialize();
     }
 
-    public ChessFieldControl(Color color, ChessPiece piece, int row, int column) throws IOException {
-        this.field = new ChessField(color, piece, row, column);
+    public ChessFieldControl(Color color, ChessPieceModel piece, int row, int column) throws IOException {
+        this.field = new ChessFieldModel(color, piece, row, column);
         setBackgroundColor(color);
         ViewLoader.load(this, ViewType.ChessField);
         initialize();
     }
 
-    public ChessFieldControl(ChessField chessField) throws IOException {
-        this.field = new ChessField(chessField.getColor(), chessField.getPiece(), chessField.getRow(), chessField.getColumn());
-        setBackgroundColor(chessField.getColor());
+    public ChessFieldControl(ChessFieldModel chessFieldModel) throws IOException {
+        this.field = new ChessFieldModel(chessFieldModel.getColor(), chessFieldModel.getPiece(), chessFieldModel.getRow(), chessFieldModel.getColumn());
+        setBackgroundColor(chessFieldModel.getColor());
         ViewLoader.load(this, ViewType.ChessField);
         initialize();
     }
@@ -72,18 +72,18 @@ public class ChessFieldControl extends AnchorPane {
         }
     }
 
-    public Optional<ChessPiece> getPiece() {
+    public Optional<ChessPieceModel> getPiece() {
         return field.getPiece();
     }
 
-    public void setPiece(@NotNull ChessPiece piece) {
+    public void setPiece(@NotNull ChessPieceModel piece) {
         this.field.setPiece(piece);
         pieceView.getStyleClass().add(piece.getImage());
         pieceView.getStyleClass().add(piece.getPlayer().getColor());
     }
 
 
-    public void capturePiece(@NotNull ChessPiece piece) {
+    public void capturePiece(@NotNull ChessPieceModel piece) {
         if (this.field.getPiece().isPresent()) {
             pieceView.getStyleClass().remove(field.getPiece().get().getImage());
             pieceView.getStyleClass().remove(field.getPiece().get().getPlayer().getColor());

@@ -2,21 +2,21 @@ package ch.zhaw.pm3.checkmates.mvc.models;
 
 import javafx.scene.paint.Color;
 
-public class ChessBoard {
-    private ChessField[][] board = new ChessField[8][8];
+public class ChessBoardModel {
+    private ChessFieldModel[][] board = new ChessFieldModel[8][8];
 
     /**
      * Creates a standard (8x8, Black & White) ChessBoard
      */
-    public ChessBoard() {
+    public ChessBoardModel() {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
-                board[i][j] = new ChessField((i + j) % 2 == 0 ? Color.WHITE : Color.BLACK, i, j);
+                board[i][j] = new ChessFieldModel((i + j) % 2 == 0 ? Color.WHITE : Color.BLACK, i, j);
             }
         }
     }
 
-    public ChessBoard(ChessField[][] board) {
+    public ChessBoardModel(ChessFieldModel[][] board) {
         this.board = board;
     }
 
@@ -25,15 +25,15 @@ public class ChessBoard {
      *
      * @param colors colors of the fields
      */
-    public ChessBoard(Color[] colors) {
+    public ChessBoardModel(Color[] colors) {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
-                board[i][j] = new ChessField(colors[(i + j) % 2], i, j);
+                board[i][j] = new ChessFieldModel(colors[(i + j) % 2], i, j);
             }
         }
     }
 
-    public ChessField[][] getBoard() {
+    public ChessFieldModel[][] getBoard() {
         return board;
     }
 }

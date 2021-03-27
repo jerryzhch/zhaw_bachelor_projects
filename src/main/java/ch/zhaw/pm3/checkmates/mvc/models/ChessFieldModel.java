@@ -5,44 +5,44 @@ import javafx.scene.paint.Color;
 
 import java.util.Optional;
 
-public class ChessField extends AnchorPane {
+public class ChessFieldModel extends AnchorPane {
 
-    private Optional<ChessPiece> piece;
+    private Optional<ChessPieceModel> piece;
     private int row;
     private int column;
     private Color color;
 
-    public ChessField(Color color, int row, int column) {
+    public ChessFieldModel(Color color, int row, int column) {
         this.row = row;
         this.column = column;
         this.color = color;
         this.piece = Optional.empty();
     }
 
-    public ChessField(Color color, Optional<ChessPiece> piece, int row, int column) {
+    public ChessFieldModel(Color color, Optional<ChessPieceModel> piece, int row, int column) {
         this.row = row;
         this.column = column;
         this.piece = piece;
         this.color = color;
     }
 
-    public ChessField(Color color, ChessPiece piece, int row, int column) {
+    public ChessFieldModel(Color color, ChessPieceModel piece, int row, int column) {
         this.row = row;
         this.column = column;
         this.piece = Optional.of(piece);
         this.color = color;
     }
 
-    public Optional<ChessPiece> getPiece() {
+    public Optional<ChessPieceModel> getPiece() {
         return piece;
     }
 
-    public void setPiece(ChessPiece piece) {
+    public void setPiece(ChessPieceModel piece) {
         this.piece = Optional.of(piece);
     }
 
 
-    public void setPiece(Optional<ChessPiece> piece) {
+    public void setPiece(Optional<ChessPieceModel> piece) {
         this.piece = piece;
     }
 
