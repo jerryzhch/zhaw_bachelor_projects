@@ -14,6 +14,7 @@ public class ViewLoader<T> {
 
     /**
      * Loads the corresponding controller classes
+     *
      * @param path path to resource
      * @throws IOException file not found
      */
@@ -23,11 +24,11 @@ public class ViewLoader<T> {
         controller = loader.getController();
     }
 
-    public Parent getRoot(){
+    public Parent getRoot() {
         return parent;
     }
 
-    public T getController(){
+    public T getController() {
         return controller;
     }
 

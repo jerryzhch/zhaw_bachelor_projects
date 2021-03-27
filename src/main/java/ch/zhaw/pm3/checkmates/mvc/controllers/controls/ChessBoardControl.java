@@ -1,10 +1,10 @@
-package ch.zhaw.pm3.checkmates.controls;
+package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessBoard;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessPiece;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessBoardModel;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessPieceModel;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -18,12 +18,12 @@ public class ChessBoardControl extends GridPane {
     @FXML
     private GridPane boardView;
     //TODO get via Controller
-    private ChessBoard board;
+    private ChessBoardModel board;
     private double height = 450;
     private double width = 450;
 
     public ChessBoardControl() throws IOException {
-        board = new ChessBoard();
+        board = new ChessBoardModel();
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
     }
@@ -34,7 +34,7 @@ public class ChessBoardControl extends GridPane {
      *
      * @param board The initial Chessboard
      */
-    public ChessBoardControl(ChessBoard board) throws IOException {
+    public ChessBoardControl(ChessBoardModel board) throws IOException {
         this.board = board;
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
@@ -60,7 +60,7 @@ public class ChessBoardControl extends GridPane {
                 chessField.getStyleClass().add("chess-field");
 
                 //TODO: remove later
-                chessField.setPiece(new ChessPiece(PieceType.PAWN, j % 2 == 1 ? PlayerColor.WHITE : PlayerColor.BLACK));
+                chessField.setPiece(new ChessPieceModel(PieceType.PAWN, j % 2 == 1 ? PlayerColor.WHITE : PlayerColor.BLACK));
 
                 this.add(chessField, i + 1, j + 1);
             }
