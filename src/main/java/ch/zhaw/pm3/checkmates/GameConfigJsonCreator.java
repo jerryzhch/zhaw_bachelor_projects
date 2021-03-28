@@ -75,7 +75,7 @@ public class GameConfigJsonCreator {
             }};
 
 
-            GameConfigModel gameConfigModel = new GameConfigModel("example", PasswordEncryption.encryptPassword("Sparrow"), player);
+            GameConfigModel gameConfigModel = new GameConfigModel("example", player);
 
             JsonReadWriteApi jsonReadWriteApi = new JsonReadWriteApi();
             jsonReadWriteApi.postGameConfig(gameConfigModel);

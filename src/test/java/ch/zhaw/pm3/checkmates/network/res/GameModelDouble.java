@@ -5,7 +5,6 @@ import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.*;
 import ch.zhaw.pm3.checkmates.mvc.models.player.PlayerModel;
-import ch.zhaw.pm3.checkmates.services.PasswordEncryption;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -66,7 +65,7 @@ public class GameModelDouble {
             add(p1);
             add(p2);
         }};
-        gameConfigModel = new GameConfigModel("gameMockConfig", PasswordEncryption.encryptPassword("Sparrow"), player);
+        gameConfigModel = new GameConfigModel("gameMockConfig", player);
     }
 
     public GameConfigModel getGameModelDouble() {
