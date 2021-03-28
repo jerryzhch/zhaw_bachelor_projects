@@ -1,8 +1,8 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessFieldModel;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessPieceModel;
+import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessFieldModel;
+import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
