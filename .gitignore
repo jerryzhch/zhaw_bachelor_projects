@@ -30,4 +30,5 @@ out/
 *.ipr
 *.ids
 *.iws
+*.json
 gradlew
