@@ -11,13 +11,11 @@ import java.util.List;
  * @author Agboola, Jeremiah (agboojer)
  */
 public class GameConfigModel {
-    private final String playerNameCreatingConfig;
-    // private String passwordHash;
+    private final String configName;
     private final List<PlayerModel> players;
 
-    public GameConfigModel(String playerNameCreatingConfig, List<PlayerModel> players) {
-        this.playerNameCreatingConfig = playerNameCreatingConfig;
-        // this.passwordHash = passwordHash;
+    public GameConfigModel(String configName, List<PlayerModel> players) {
+        this.configName = configName;
         this.players = players;
     }
 
@@ -25,11 +23,7 @@ public class GameConfigModel {
         return players;
     }
 
-//    public String getPasswordHash() {
-//        return passwordHash;
-//    }
-
-    public String getPlayerNameCreatingConfig() {
-        return playerNameCreatingConfig;
+    public String getConfigName() {
+        return configName;
     }
 }

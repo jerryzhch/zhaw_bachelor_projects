@@ -5,8 +5,7 @@ import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.*;
 import ch.zhaw.pm3.checkmates.mvc.models.player.PlayerModel;
-import ch.zhaw.pm3.checkmates.network.JsonReadWriteApi;
-import ch.zhaw.pm3.checkmates.services.PasswordEncryption;
+import ch.zhaw.pm3.checkmates.services.ConfigFileService;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleListProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -14,6 +13,7 @@ import javafx.collections.FXCollections;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 /**
  * GameConfigJsonCreator Class provides a main method to create json files outside the main application. For dev use only;
@@ -77,10 +77,10 @@ public class GameConfigJsonCreator {
 
             GameConfigModel gameConfigModel = new GameConfigModel("example", player);
 
-            JsonReadWriteApi jsonReadWriteApi = new JsonReadWriteApi();
-            jsonReadWriteApi.postGameConfig(gameConfigModel);
+            ConfigFileService configFileService = new ConfigFileService();
+            configFileService.saveGameConfig(gameConfigModel.getConfigName(), gameConfigModel);
 
-            List<GameConfigModel> g = jsonReadWriteApi.getGameConfigs();
+            Map<String, GameConfigModel> g = configFileService.getGameConfigs();
         } catch (Exception ex) {
             ex.printStackTrace();
         }
