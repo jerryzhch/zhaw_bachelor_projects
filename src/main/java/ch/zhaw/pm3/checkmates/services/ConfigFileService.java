@@ -58,18 +58,20 @@ public class ConfigFileService {
 
     public boolean saveGameConfig(String gameConfigName, GameConfigModel gameConfig) {
         saveToFileAsJson(gameConfigName, gameConfig);
+        LOGGER.log(Level.INFO, "Config File saved to Configs folder successfully");
         gameConfigs.put(gameConfigName, gameConfig);
+        LOGGER.log(Level.INFO, "Config saved to gameConfig map successfully");
         return true;
     }
 
     public boolean deleteGameConfig(String gameConfigName) {
         if (fileIO.deleteFileFromString(CONFIG_PATH, gameConfigName + APPENDIX)) {
-            LOGGER.log(Level.INFO, "File deleted from Configs folder successfully");
+            LOGGER.log(Level.INFO, "Config File deleted from Configs folder successfully");
             gameConfigs.remove(gameConfigName);
-            LOGGER.log(Level.INFO, "File deleted from gameConfig map successfully");
+            LOGGER.log(Level.INFO, "Config deleted from gameConfig map successfully");
             return true;
         }
-        LOGGER.log(Level.INFO, "Something went wrong during game config deletion!");
+        LOGGER.log(Level.SEVERE, "Something went wrong during game config deletion!");
         return false;
     }
 
@@ -85,7 +87,7 @@ public class ConfigFileService {
                 LOGGER.log(Level.WARNING, "Overwrite of " + gameConfigName + APPENDIX + " successful");
             }
         } catch (IOException e) {
-            LOGGER.log(Level.SEVERE, "Failed to write file " + gameConfigName + APPENDIX);
+            LOGGER.log(Level.SEVERE, "Failed to write file " + gameConfigName + APPENDIX + "\n" + e.getMessage());
         }
 
     }
@@ -103,8 +105,7 @@ public class ConfigFileService {
                 GameConfigModel g = gson.fromJson(fileIO.readFile(file), GameConfigModel.class);
                 gc.put(g.getConfigName(), g);
             } catch (IOException e) {
-                LOGGER.log(Level.SEVERE, "Files to Gameconfig Conversion failed!");
-                e.printStackTrace();
+                LOGGER.log(Level.SEVERE, "Files to Gameconfig Conversion failed!\n" + e.getMessage());
             }
         }
         return gc;
