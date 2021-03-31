@@ -77,10 +77,11 @@ public class GameConfigJsonCreator {
 
             GameConfigModel gameConfigModel = new GameConfigModel("example", player);
 
-            ConfigFileService configFileService = new ConfigFileService();
-            configFileService.saveGameConfig(gameConfigModel.getConfigName(), gameConfigModel);
+            ConfigFileService.defaultInitialize();
 
-            Map<String, GameConfigModel> g = configFileService.getGameConfigs();
+            ConfigFileService.saveGameConfig(gameConfigModel.getConfigName(), gameConfigModel);
+
+            Map<String, GameConfigModel> g = ConfigFileService.getGameConfigs();
         } catch (Exception ex) {
             ex.printStackTrace();
         }

@@ -11,12 +11,12 @@ import java.util.List;
  */
 public class FileIO {
 
-    public List<File> getFilesInFolder(String path) {
-        return Arrays.asList(new File(path).listFiles());
+    public List<File> getFilesInFolder(File rootDir) {
+        return Arrays.asList(rootDir.listFiles());
     }
 
-    public File getFile(String path, String fileName) {
-        return new File(new File(path), fileName);
+    public File getFile(File rootDir, String fileName) {
+        return new File(rootDir, fileName);
     }
 
     public void postStringIntoFile(File file, String s, boolean overwriteFile) throws IOException {
@@ -25,8 +25,8 @@ public class FileIO {
         bufferedWriter.close();
     }
 
-    public boolean deleteFileFromString(String path, String filename) {
-        return new File(new File(path), filename).delete();
+    public boolean deleteFileFromString(File rootDir, String filename) {
+        return new File(rootDir, filename).delete();
     }
 
     /**
