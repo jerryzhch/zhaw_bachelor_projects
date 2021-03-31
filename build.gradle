@@ -15,7 +15,7 @@ dependencies {
     implementation 'org.jetbrains:annotations:20.1.0'
     compile 'org.hildan.fxgson:fx-gson:3.1.2'
 
-    // Use JUnit Jupiter API for testing.
+    // Use JUnit Jupiter API and Mockito for testing.
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.6.0'
     testImplementation 'org.mockito:mockito-inline:3.7.7'
 

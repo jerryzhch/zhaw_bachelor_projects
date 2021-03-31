@@ -2,25 +2,139 @@ package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitialized;
 import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
-import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.Test;
+import ch.zhaw.pm3.checkmates.services.res.GameModelDouble;
+import org.junit.jupiter.api.*;
+import org.mockito.MockedStatic;
+import org.mockito.MockitoAnnotations;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
+import java.io.File;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class ConfigFileServiceTest {
+    private final Logger LOGGER = Logger.getLogger(ConfigFileServiceTest.class.getCanonicalName());
+    private final String gameMockName = "gameMockConfig";
+    private final String testDBPath = "JsonDBTesting/";
+    private final File testDBDirectory = new File(testDBPath);
+    private GameConfigModel spyGameConfigModel;
 
+    @BeforeAll
+    void setUp() {
+        MockitoAnnotations.openMocks(this);
+        GameConfigModel gameConfigModel = new GameModelDouble().getGameModelDouble();
+        try (MockedStatic<ConfigFileService> configFileServiceMock = mockStatic(ConfigFileService.class)) {
+            configFileServiceMock.when(() -> ConfigFileService.customInitialize(any(File.class))).thenCallRealMethod();
+            configFileServiceMock.when(ConfigFileService::getGameConfigs).thenCallRealMethod();
+            configFileServiceMock.when(() -> ConfigFileService.saveGameConfig(anyString(), any(GameConfigModel.class))).thenCallRealMethod();
+            configFileServiceMock.when(() -> ConfigFileService.deleteGameConfig(anyString())).thenCallRealMethod();
+
+        }
+        spyGameConfigModel = spy(gameConfigModel);
+        LOGGER.log(Level.INFO, "JsonReadWriteApiTest setup successful\n");
+    }
 
     @Test
     @Order(1)
     void testNotInitialized() {
-        assertThrows(ServiceNotInitialized.class, () -> {
-            ConfigFileService.deleteGameConfig(anyString());
-            ConfigFileService.getGameConfig(anyString());
-            ConfigFileService.getGameConfigs();
-            ConfigFileService.saveGameConfig(anyString(), any(GameConfigModel.class));
-        });
+        assertThrows(ServiceNotInitialized.class, () -> ConfigFileService.deleteGameConfig(gameMockName));
+        assertThrows(ServiceNotInitialized.class, () -> ConfigFileService.getGameConfig(gameMockName));
+        assertThrows(ServiceNotInitialized.class, ConfigFileService::getGameConfigs);
+        assertThrows(ServiceNotInitialized.class, () -> ConfigFileService.saveGameConfig(gameMockName, spyGameConfigModel));
+        // Correctly initialize ConfigFileService
+        ConfigFileService.customInitialize(testDBDirectory);
+        LOGGER.log(Level.INFO, "testNotInitialized successful\n");
     }
-    // TODO: more tests
+
+    @Test
+    @Order(2)
+    void testGetGameConfigsIsEmpty() {
+        try {
+            assertTrue(ConfigFileService.getGameConfigs().isEmpty());
+        } catch (ServiceNotInitialized serviceNotInitialized) {
+            LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
+        }
+        LOGGER.log(Level.INFO, "testGetGameConfigsIsEmpty successful\n");
+    }
+
+    @Test
+    @Order(3)
+    void testSaveGameConfig() {
+        boolean result = false;
+        try {
+            result = ConfigFileService.saveGameConfig(spyGameConfigModel.getConfigName(), spyGameConfigModel);
+        } catch (ServiceNotInitialized serviceNotInitialized) {
+            LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
+        }
+        assertTrue(result);
+        verify(spyGameConfigModel, times(1)).getConfigName();
+        LOGGER.log(Level.INFO, "testPostGameConfig successful\n");
+    }
+
+    @Test
+    @Order(4)
+    void testSaveForExistingFile() {
+        boolean result = false;
+        try {
+            result = ConfigFileService.saveGameConfig(spyGameConfigModel.getConfigName(), spyGameConfigModel);
+        } catch (ServiceNotInitialized serviceNotInitialized) {
+            LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
+        }
+        assertTrue(result);
+        verify(spyGameConfigModel, times(2)).getConfigName();
+        LOGGER.log(Level.INFO, "testPostForExistingFile successful\n");
+    }
+
+    @Test
+    @Order(5)
+    void testGetGameConfigs() {
+        Map<String, GameConfigModel> filesFound = null;
+        try {
+            filesFound = ConfigFileService.getGameConfigs();
+        } catch (ServiceNotInitialized serviceNotInitialized) {
+            LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
+        }
+        assertEquals(filesFound.size(), 1);
+        LOGGER.log(Level.INFO, "testGetGameConfigs successful\n");
+    }
+
+    @Test
+    @Order(6)
+    void testGetGameConfig() {
+        GameConfigModel gameConfig = null;
+        try {
+            gameConfig = ConfigFileService.getGameConfig(gameMockName);
+        } catch (ServiceNotInitialized serviceNotInitialized) {
+            LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
+        }
+        assertEquals(spyGameConfigModel, gameConfig);
+        LOGGER.log(Level.INFO, "testGetGameConfigs successful\n");
+    }
+
+    @Test
+    @Order(7)
+    void testDelete() {
+        try {
+            int mapSizeBefore = ConfigFileService.getGameConfigs().size();
+            boolean result = ConfigFileService.deleteGameConfig(gameMockName);
+            assertTrue(result);
+            int mapSizeAfter = ConfigFileService.getGameConfigs().size();
+            assertEquals(1, mapSizeBefore - mapSizeAfter);
+            LOGGER.log(Level.INFO, "testDelete successful\n");
+        } catch (ServiceNotInitialized serviceNotInitialized) {
+            LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
+        }
+    }
+
+    @AfterAll
+    void tearDown() {
+        assertTrue(testDBDirectory.delete());
+        LOGGER.log(Level.INFO, "JsonReadWriteApiTest tearDown successful\n");
+    }
+
 }
