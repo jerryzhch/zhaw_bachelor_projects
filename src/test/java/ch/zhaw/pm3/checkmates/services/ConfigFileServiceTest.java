@@ -1,5 +1,6 @@
 package ch.zhaw.pm3.checkmates.services;
 
+import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFound;
 import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitialized;
 import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
 import ch.zhaw.pm3.checkmates.services.res.GameModelDouble;
@@ -56,6 +57,7 @@ class ConfigFileServiceTest {
     void testGetGameConfigsIsEmpty() {
         try {
             assertTrue(ConfigFileService.getGameConfigs().isEmpty());
+            assertThrows(GameConfigNotFound.class, () -> ConfigFileService.getGameConfig(gameMockName));
         } catch (ServiceNotInitialized serviceNotInitialized) {
             LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
         }
@@ -109,7 +111,7 @@ class ConfigFileServiceTest {
         GameConfigModel gameConfig = null;
         try {
             gameConfig = ConfigFileService.getGameConfig(gameMockName);
-        } catch (ServiceNotInitialized serviceNotInitialized) {
+        } catch (ServiceNotInitialized | GameConfigNotFound serviceNotInitialized) {
             LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
         }
         assertEquals(spyGameConfigModel, gameConfig);
