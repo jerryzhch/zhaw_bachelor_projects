@@ -9,6 +9,7 @@ import org.mockito.MockedStatic;
 import org.mockito.MockitoAnnotations;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -48,7 +49,11 @@ class ConfigFileServiceTest {
         assertThrows(ServiceNotInitialized.class, ConfigFileService::getGameConfigs);
         assertThrows(ServiceNotInitialized.class, () -> ConfigFileService.saveGameConfig(gameMockName, spyGameConfigModel));
         // Correctly initialize ConfigFileService
-        ConfigFileService.customInitialize(testDBDirectory);
+        try {
+            ConfigFileService.customInitialize(testDBDirectory);
+        } catch (ServiceNotInitialized serviceNotInitialized) {
+            LOGGER.log(Level.SEVERE, "Error during GameConfig files reading! Aborting initializing process\n" + serviceNotInitialized.getMessage() + "\n");
+        }
         LOGGER.log(Level.INFO, "testNotInitialized successful\n");
     }
 
@@ -70,7 +75,7 @@ class ConfigFileServiceTest {
         boolean result = false;
         try {
             result = ConfigFileService.saveGameConfig(spyGameConfigModel.getConfigName(), spyGameConfigModel);
-        } catch (ServiceNotInitialized serviceNotInitialized) {
+        } catch (ServiceNotInitialized | IOException serviceNotInitialized) {
             LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
         }
         assertTrue(result);
@@ -84,7 +89,7 @@ class ConfigFileServiceTest {
         boolean result = false;
         try {
             result = ConfigFileService.saveGameConfig(spyGameConfigModel.getConfigName(), spyGameConfigModel);
-        } catch (ServiceNotInitialized serviceNotInitialized) {
+        } catch (ServiceNotInitialized | IOException serviceNotInitialized) {
             LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
         }
         assertTrue(result);
@@ -101,6 +106,7 @@ class ConfigFileServiceTest {
         } catch (ServiceNotInitialized serviceNotInitialized) {
             LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
         }
+        assert filesFound != null;
         assertEquals(filesFound.size(), 1);
         LOGGER.log(Level.INFO, "testGetGameConfigs successful\n");
     }
