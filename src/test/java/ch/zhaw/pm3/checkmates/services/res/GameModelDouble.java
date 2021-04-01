@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.network.res;
+package ch.zhaw.pm3.checkmates.services.res;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
