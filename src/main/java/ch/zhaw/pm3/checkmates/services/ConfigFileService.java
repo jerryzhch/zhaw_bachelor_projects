@@ -41,26 +41,22 @@ public class ConfigFileService {
      * Parameterless defaultInitialize method defines the default folder for storing json files called "config_files"
      * located in the root directory
      */
-    public static void defaultInitialize() {
+    public static void defaultInitialize() throws ServiceNotInitialized {
         customInitialize(new File("config_files/"));
     }
 
     /**
      * @param rootDir: Directory where all files are to be stored/located
      */
-    public static void customInitialize(File rootDir) {
+    public static void customInitialize(File rootDir) throws ServiceNotInitialized {
         fileIO = new FileIO();
         CONFIG_DIRECTORY = rootDir;
 
         if (!checkIfRootFolderExists()) CONFIG_DIRECTORY.mkdir();
         LOGGER.log(Level.INFO, "CONFIG_FOLDER created\n");
 
-        try {
-            gameConfigs = getGameConfigsFromFiles();
-        } catch (ServiceNotInitialized serviceNotInitialized) {
-            LOGGER.log(Level.SEVERE, "Error during GameConfig files reading! Aborting initializing process\n");
-            return;
-        }
+        gameConfigs = getGameConfigsFromFiles();
+
         LOGGER.log(Level.INFO, "GamconfigsMap initialized\n");
 
         LOGGER.log(Level.INFO, "ConfigFileService ready!\n");
@@ -97,14 +93,9 @@ public class ConfigFileService {
      * @return true, if the operation succeeded
      * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
      */
-    public static boolean saveGameConfig(String gameConfigName, GameConfigModel gameConfig) throws ServiceNotInitialized {
+    public static boolean saveGameConfig(String gameConfigName, GameConfigModel gameConfig) throws ServiceNotInitialized, IOException {
         checkIfInitialized();
-        try {
-            saveToFileAsJson(gameConfigName, gameConfig);
-        } catch (IOException e) {
-            LOGGER.log(Level.SEVERE, "Failed to write file " + gameConfigName + APPENDIX + "\n" + e.getMessage() + "\n");
-            return false;
-        }
+        saveToFileAsJson(gameConfigName, gameConfig);
         LOGGER.log(Level.INFO, "Config File saved to Configs folder successfully\n");
         gameConfigs.put(gameConfigName, gameConfig);
         LOGGER.log(Level.INFO, "Config saved to gameConfig map successfully\n");
