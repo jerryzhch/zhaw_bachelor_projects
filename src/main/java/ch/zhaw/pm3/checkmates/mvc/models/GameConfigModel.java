@@ -2,6 +2,7 @@ package ch.zhaw.pm3.checkmates.mvc.models;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
+import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModelBuilder;
 import ch.zhaw.pm3.checkmates.mvc.models.player.PlayerModel;
 
 import java.util.ArrayList;
@@ -26,19 +27,19 @@ public class GameConfigModel {
         List<PlayerModel> players = new ArrayList<>();
         List<PieceConfigModel> whiteConfig = new ArrayList<>();
         List<PieceConfigModel> blackConfig = new ArrayList<>();
-        whiteConfig.add(new PieceConfigModel(PieceType.PAWN));
-        whiteConfig.add(new PieceConfigModel(PieceType.ROOK));
-        whiteConfig.add(new PieceConfigModel(PieceType.QUEEN));
-        whiteConfig.add(new PieceConfigModel(PieceType.KING));
-        whiteConfig.add(new PieceConfigModel(PieceType.KNIGHT));
-        whiteConfig.add(new PieceConfigModel(PieceType.BISHOP));
+        whiteConfig.add(new PieceConfigModelBuilder(PieceType.PAWN).get());
+        whiteConfig.add(new PieceConfigModelBuilder(PieceType.ROOK).get());
+        whiteConfig.add(new PieceConfigModelBuilder(PieceType.QUEEN).get());
+        whiteConfig.add(new PieceConfigModelBuilder(PieceType.KING).get());
+        whiteConfig.add(new PieceConfigModelBuilder(PieceType.KNIGHT).get());
+        whiteConfig.add(new PieceConfigModelBuilder(PieceType.BISHOP).get());
 
-        blackConfig.add(new PieceConfigModel(PieceType.PAWN));
-        blackConfig.add(new PieceConfigModel(PieceType.ROOK));
-        blackConfig.add(new PieceConfigModel(PieceType.QUEEN));
-        blackConfig.add(new PieceConfigModel(PieceType.KING));
-        blackConfig.add(new PieceConfigModel(PieceType.KNIGHT));
-        blackConfig.add(new PieceConfigModel(PieceType.BISHOP));
+        blackConfig.add(new PieceConfigModelBuilder(PieceType.PAWN).get());
+        blackConfig.add(new PieceConfigModelBuilder(PieceType.ROOK).get());
+        blackConfig.add(new PieceConfigModelBuilder(PieceType.QUEEN).get());
+        blackConfig.add(new PieceConfigModelBuilder(PieceType.KING).get());
+        blackConfig.add(new PieceConfigModelBuilder(PieceType.KNIGHT).get());
+        blackConfig.add(new PieceConfigModelBuilder(PieceType.BISHOP).get());
 
         PlayerModel white = new PlayerModel("White", whiteConfig);
         PlayerModel black = new PlayerModel("Black", blackConfig);
