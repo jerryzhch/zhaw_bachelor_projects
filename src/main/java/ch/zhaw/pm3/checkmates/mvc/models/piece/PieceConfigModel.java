@@ -21,7 +21,7 @@ public class PieceConfigModel {
     private final SimpleObjectProperty<SkillProperties> skills;
     private final MovementProperties movementProperties;
     private final AttackProperties attackProperties;
-    private final MovementProperties alternativeFirstMove;
+    private final MovementProperties alternativeFirstMoves;
 
     /**
      * default Piece Config by PieceType
@@ -126,16 +126,16 @@ public class PieceConfigModel {
         this.skills = new SimpleObjectProperty<>(skills);
         this.movementProperties = movementProperties;
         this.attackProperties = attackProperties;
-        this.alternativeFirstMove = alternativeFirstMoveProperty;
+        this.alternativeFirstMoves = alternativeFirstMoveProperty;
     }
 
     public PieceConfigModel(SimpleObjectProperty<PieceType> pieceType, SimpleObjectProperty<SkillProperties> skills,
-                            MovementProperties movementProperties, AttackProperties attackProperties, MovementProperties alternativeFirstMove) {
+                            MovementProperties movementProperties, AttackProperties attackProperties, MovementProperties alternativeFirstMoves) {
         this.pieceType = pieceType;
         this.skills = skills;
         this.movementProperties = movementProperties;
         this.attackProperties = attackProperties;
-        this.alternativeFirstMove = alternativeFirstMove;
+        this.alternativeFirstMoves = alternativeFirstMoves;
     }
 
     private void setProperties(SkillProperties skills, MovementProperties movementProperties, AttackProperties attackProperties, MovementProperties alternativeFirstMove) {
@@ -183,8 +183,8 @@ public class PieceConfigModel {
         return skills;
     }
 
-    public MovementProperties getAlternativeFirstMove() {
-        return alternativeFirstMove;
+    public MovementProperties getAlternativeFirstMoves() {
+        return alternativeFirstMoves;
     }
 }
 
