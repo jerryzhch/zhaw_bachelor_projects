@@ -1,5 +1,6 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
+import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessFieldModel;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
@@ -48,7 +49,12 @@ public class ChessFieldControl extends AnchorPane {
 
     @FXML
     private void handleOnMouseClicked(MouseEvent event) {
-        System.out.println("You clicked");
+        System.out.println("Field is " + field.getColor().toString());
+        if (field.getPiece().isPresent()) {
+            System.out.println("Piece is " + field.getPiece().get().getPlayer().getColor() + " " + field.getPiece().get().getType().toString());
+        } else {
+            System.out.println("Field has no Piece");
+        }
     }
 
     public void setBackgroundColor(Color color) {
@@ -60,13 +66,6 @@ public class ChessFieldControl extends AnchorPane {
         this.setMinWidth(40);
 
         if (field.getPiece().isPresent()) {
-                /*BackgroundImage img = new BackgroundImage(new Image("/" + field.getPiece().get().getImage()),
-                        BackgroundRepeat.NO_REPEAT,
-                        BackgroundRepeat.NO_REPEAT,
-                        BackgroundPosition.CENTER,
-                        new BackgroundSize(20, 20, false, false, true, false));
-                pieceView.setBackground(new Background(img));
-                */
             pieceView.getStyleClass().add(field.getPiece().get().getImage());
             pieceView.getStyleClass().add(field.getPiece().get().getPlayer().getColor());
         }
@@ -93,6 +92,12 @@ public class ChessFieldControl extends AnchorPane {
             pieceView.getStyleClass().add(field.getPiece().get().getPlayer().getColor());
 
         }
+    }
+
+
+    public void promotePiece(@NotNull ChessPieceModel piece) {
+        //TODO add view for user to select promotion
+        setPiece(new ChessPieceModel(PieceType.QUEEN, piece.getPlayer()));
     }
 
     public int getRow() {

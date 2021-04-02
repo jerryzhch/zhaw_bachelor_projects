@@ -1,6 +1,5 @@
 package ch.zhaw.pm3.checkmates.mvc.models.chessboard;
 
-import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 

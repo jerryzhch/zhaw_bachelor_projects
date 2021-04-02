@@ -20,6 +20,14 @@ public class SkillProperties {
         this.canPromote = canPromote;
     }
 
+    public SkillProperties(Boolean ignoreCollision, Boolean castling, Boolean enPassant, Boolean canPromote) {
+        this.ignoreCollision = new SimpleBooleanProperty(ignoreCollision);
+        this.castling = new SimpleBooleanProperty(castling);
+        this.enPassant = new SimpleBooleanProperty(enPassant);
+        this.canPromote = new SimpleBooleanProperty(canPromote);
+    }
+
+
     /*
      * Getter methods
      * */
