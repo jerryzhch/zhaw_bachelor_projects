@@ -42,13 +42,13 @@ public class GameModelDouble {
         PieceConfigModel pieceConfigModel1 = new PieceConfigModel(new SimpleObjectProperty<>() {{
             set(PieceType.KING);
         }}, new SimpleObjectProperty<>() {{
-            set(new SkillProperties(new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false)));
+            set(new SkillProperties(new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false)));
         }}, new MovementProperties(directionAndRange), new AttackProperties(directionAndRange), null
         );
         PieceConfigModel pieceConfigModel2 = new PieceConfigModel(new SimpleObjectProperty<>() {{
             set(PieceType.PAWN);
         }}, new SimpleObjectProperty<>() {{
-            set(new SkillProperties(new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false)));
+            set(new SkillProperties(new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(true)));
         }}, new MovementProperties(directionAndRange), new AttackProperties(directionAndRange), new AlternativeFirstMoveProperty(dPawnFirstMove)
         );
         PlayerModel p1 = new PlayerModel("Jack", new ArrayList<>() {{
