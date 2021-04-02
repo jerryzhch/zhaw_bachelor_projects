@@ -1,11 +1,10 @@
 package ch.zhaw.pm3.checkmates.mvc.models.piece;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.*;
+import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.AttackProperties;
+import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.MovementProperties;
+import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.SkillProperties;
 import javafx.beans.property.SimpleObjectProperty;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * PieceConfigModel implements the Model property for each piece created in the application within the MVC-Pattern. It receives

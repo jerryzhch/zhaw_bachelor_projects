@@ -113,7 +113,6 @@ public class PieceConfigModelBuilder {
         this.movementProperties = movementProperties;
         this.attackProperties = attackProperties;
         this.alternativeFirstMoves = alternativeFirstMoveProperty;
-
     }
 
     public PieceConfigModel get() {
