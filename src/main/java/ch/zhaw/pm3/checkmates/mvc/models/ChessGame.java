@@ -1,42 +1,32 @@
 package ch.zhaw.pm3.checkmates.mvc.models;
 
-import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessBoardModel;
+import ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.PiecePlacementModel;
 
+import java.io.IOException;
+
 public class ChessGame {
-    private ChessBoardModel board;
+    private final int playerCount;
+    private ChessBoardControl boardController;
     private GameConfigModel config;
+    private int turnCount = 0;
 
-    public ChessGame() {
-        this.board = new ChessBoardModel();
+    public ChessGame() throws IOException {
+        this.config = new GameConfigModel();
+        playerCount = this.config.getPlayers().size();
+
+        this.boardController = new ChessBoardControl();
     }
 
-    public ChessGame(ChessBoardModel board, GameConfigModel config) {
-        this.board = board;
-        this.config = config;
-    }
-
-    public ChessBoardModel getBoard() {
-        return board;
-    }
-
-    public void setBoard(ChessBoardModel board) {
-        this.board = board;
+    public ChessBoardControl getBoard() {
+        return boardController;
     }
 
     public GameConfigModel getConfig() {
         return config;
     }
 
-    public void setConfig(GameConfigModel config) {
-        this.config = config;
-    }
-
     public PiecePlacementModel getPlacement() {
-        return board.getPlacement();
-    }
-
-    public void setPlacement(PiecePlacementModel placement) {
-        this.board.setPlacement(placement);
+        return boardController.getBoard().getPlacement();
     }
 }

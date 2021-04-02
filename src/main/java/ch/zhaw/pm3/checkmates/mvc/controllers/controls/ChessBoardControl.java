@@ -22,8 +22,6 @@ public class ChessBoardControl extends GridPane {
     /**
      * init a ChessBoardUiComponent manually
      * when done call displayComponent on your component
-     *
-     * @param board The initial Chessboard
      */
     public ChessBoardControl() throws IOException {
         this.board = new ChessBoardModel();
@@ -49,7 +47,6 @@ public class ChessBoardControl extends GridPane {
                 ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j]);
                 chessField.setMinSize(width / 9, height / 9);
                 chessField.getStyleClass().add("chess-field");
-
                 this.add(chessField, i + 1, j + 1);
             }
         }
@@ -75,5 +72,9 @@ public class ChessBoardControl extends GridPane {
         l.setAlignment(Pos.CENTER);
         this.add(l, col, i + 1);
         return l;
+    }
+
+    public ChessBoardModel getBoard() {
+        return board;
     }
 }
