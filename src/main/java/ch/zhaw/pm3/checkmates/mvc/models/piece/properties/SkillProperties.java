@@ -11,11 +11,13 @@ public class SkillProperties {
     private final SimpleBooleanProperty ignoreCollision;
     private final SimpleBooleanProperty castling;
     private final SimpleBooleanProperty enPassant;
+    private final SimpleBooleanProperty canPromote;
 
-    public SkillProperties(SimpleBooleanProperty ignoreCollision, SimpleBooleanProperty castling, SimpleBooleanProperty enPassant) {
+    public SkillProperties(SimpleBooleanProperty ignoreCollision, SimpleBooleanProperty castling, SimpleBooleanProperty enPassant, SimpleBooleanProperty canPromote) {
         this.ignoreCollision = ignoreCollision;
         this.castling = castling;
         this.enPassant = enPassant;
+        this.canPromote = canPromote;
     }
 
     /*
@@ -48,5 +50,13 @@ public class SkillProperties {
 
     public SimpleBooleanProperty enPassantProperty() {
         return enPassant;
+    }
+
+    public boolean isCanPromote() {
+        return canPromote.get();
+    }
+
+    public SimpleBooleanProperty canPromoteProperty() {
+        return canPromote;
     }
 }
