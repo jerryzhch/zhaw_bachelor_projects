@@ -24,6 +24,7 @@ public class ChessFieldControl extends AnchorPane {
 
     @FXML
     AnchorPane pieceView;
+
     private ChessFieldModel field;
 
     public ChessFieldControl(Color color, int row, int column) throws IOException {
@@ -34,6 +35,7 @@ public class ChessFieldControl extends AnchorPane {
     }
 
     public ChessFieldControl(Color color, ChessPieceModel piece, int row, int column) throws IOException {
+
         this.field = new ChessFieldModel(color, piece, row, column);
         setBackgroundColor(color);
         ViewLoader.load(this, ViewType.ChessField);
@@ -48,12 +50,9 @@ public class ChessFieldControl extends AnchorPane {
     }
 
     @FXML
-    private void handleOnMouseClicked(MouseEvent event) {
-        System.out.println("Field is " + field.getColor().toString());
+    private void handleOnMouseClicked(MouseEvent event) throws NoSuchMethodException {
         if (field.getPiece().isPresent()) {
-            System.out.println("Piece is " + field.getPiece().get().getPlayer().getColor() + " " + field.getPiece().get().getType().toString());
-        } else {
-            System.out.println("Field has no Piece");
+            //selectPiece.handle(new FieldSelectedEvent(EventType.ROOT, field));
         }
     }
 
