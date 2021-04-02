@@ -26,16 +26,16 @@ public class AttackProperties {
     }
 
     /*
-     * Property
-     * */
-    public SimpleListProperty<DirectionAndRangeProperty> directionsAndRangesProperty() {
-        return directionsAndRanges;
-    }
-
-    /*
      * Setter method
      * */
     public void setDirectionsAndRanges(ObservableList<DirectionAndRangeProperty> directionsAndRanges) {
         this.directionsAndRanges.set(directionsAndRanges);
+    }
+
+    /*
+     * Property
+     * */
+    public SimpleListProperty<DirectionAndRangeProperty> directionsAndRangesProperty() {
+        return directionsAndRanges;
     }
 }
