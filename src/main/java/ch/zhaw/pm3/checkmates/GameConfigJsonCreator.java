@@ -12,6 +12,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -61,21 +62,21 @@ public class GameConfigJsonCreator {
                 }
             })
             );
-            PlayerModel p1 = new PlayerModel("Jack", new ArrayList<>() {{
-                add(pieceConfigModel1);
-                add(pieceConfigModel2);
+            PlayerModel p1 = new PlayerModel("Jack", new HashMap<PieceType, PieceConfigModel>() {{
+                put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
+                put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
             }});
 
 
-            PlayerModel p2 = new PlayerModel("Mike", new ArrayList<>() {{
-                add(pieceConfigModel1);
-                add(pieceConfigModel2);
+            PlayerModel p2 = new PlayerModel("Mike", new HashMap<>() {{
+                put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
+                put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
             }});
 
 
-            List<PlayerModel> player = new ArrayList<>() {{
-                add(p1);
-                add(p2);
+            Map<String, PlayerModel> player = new HashMap<>() {{
+                put(p1.getName(), p1);
+                put(p2.getName(), p2);
             }};
 
 

@@ -1,8 +1,9 @@
 package ch.zhaw.pm3.checkmates.mvc.models.player;
 
+import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
 
-import java.util.List;
+import java.util.Map;
 
 /**
  * PlayerModel implements the Model property for each player created in the application within the MVC-Pattern. It receives
@@ -12,9 +13,9 @@ import java.util.List;
  */
 public class PlayerModel {
     private final String name;
-    private final List<PieceConfigModel> pieceConfigs;
+    private final Map<PieceType, PieceConfigModel> pieceConfigs;
 
-    public PlayerModel(String name, List<PieceConfigModel> playerToPieceConfigs) {
+    public PlayerModel(String name, Map<PieceType, PieceConfigModel> playerToPieceConfigs) {
         this.name = name;
         this.pieceConfigs = playerToPieceConfigs;
     }
@@ -23,7 +24,11 @@ public class PlayerModel {
         return name;
     }
 
-    public List<PieceConfigModel> getPieceConfigs() {
+    public Map<PieceType, PieceConfigModel> getPieceConfigs() {
         return pieceConfigs;
+    }
+
+    public PieceConfigModel getPieceConfig(PieceType type) {
+        return pieceConfigs.get(type);
     }
 }
