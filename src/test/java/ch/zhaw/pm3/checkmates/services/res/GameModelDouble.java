@@ -49,11 +49,7 @@ public class GameModelDouble {
             set(PieceType.PAWN);
         }}, new SimpleObjectProperty<>() {{
             set(new SkillProperties(new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(true)));
-        }}, new MovementProperties(directionAndRange), new AttackProperties(directionAndRange), new MovementProperties(new ArrayList<>() {
-            {
-                add(dPawnFirstMove);
-            }
-        })
+        }}, new MovementProperties(directionAndRange), new AttackProperties(directionAndRange), new AlternativeFirstMoveProperty(dPawnFirstMove)
         );
         PlayerModel p1 = new PlayerModel("Jack", new ArrayList<>() {{
             add(pieceConfigModel1);
