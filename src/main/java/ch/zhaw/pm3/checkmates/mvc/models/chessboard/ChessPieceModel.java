@@ -7,7 +7,7 @@ import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 public class ChessPieceModel {
     //Player cant change
     private final PlayerColor player;
-    PieceType type;
+    private PieceType type;
     //Pawns may transform
     private String image;
 

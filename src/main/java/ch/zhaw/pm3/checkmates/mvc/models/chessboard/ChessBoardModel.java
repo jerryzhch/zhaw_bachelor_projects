@@ -11,7 +11,7 @@ public class ChessBoardModel {
     public ChessBoardModel() {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
-                board[i][j] = new ChessFieldModel((i + j) % 2 == 0 ? Color.WHITE : Color.BLACK, i, j);
+                board[i][j] = new ChessFieldModel((i + j) % 2 == 0 ? Color.BROWN : Color.BEIGE, i, j);
             }
         }
     }

@@ -19,8 +19,8 @@ public class ChessBoardControl extends GridPane {
     private GridPane boardView;
     //TODO get via Controller
     private ChessBoardModel board;
-    private double height = 450;
-    private double width = 450;
+    private double height = 700;
+    private double width = 700;
 
     public ChessBoardControl() throws IOException {
         board = new ChessBoardModel();
@@ -43,17 +43,10 @@ public class ChessBoardControl extends GridPane {
     private void initialize() throws IOException {
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);
-        for (int j = 0; j < board.getBoard()[0].length; j++) {
-            Label letterTop = createSideLetter(97 + j, j, 0);
-            Label letterBot = createSideLetter(97 + j, j, 9);
-        }
-
-        for (int j = 0; j < board.getBoard()[0].length; j++) {
-            Label numberLeft = createSideNumber(j + 1, j, 0);
-            Label numberRight = createSideNumber(j + 1, j, 9);
-        }
 
         for (int i = 0; i < board.getBoard().length; i++) {
+            Label letterBot = createSideLetter(97 + i, i, 9);
+            Label numberLeft = createSideNumber(i + 1, 9, i);
             for (int j = 0; j < board.getBoard()[0].length; j++) {
                 ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j]);
                 chessField.setMinSize(width / 9, height / 9);
@@ -67,25 +60,26 @@ public class ChessBoardControl extends GridPane {
         }
     }
 
-    private Label createSideLetter(int c, int i, int row) {
+    private Label createSideLetter(int character, int col, int row) {
         Label l = new Label();
         l.getStyleClass().add("side-label");
         l.getStyleClass().add("letter");
         l.setMinWidth(width / 9);
-        l.setText(Character.toString((char) c));
+        l.setText(Character.toString((char) character));
         l.setAlignment(Pos.CENTER);
-        this.add(l, i + 1, row);
+        this.add(l, col + 1, row);
         return l;
     }
 
-    private Label createSideNumber(int c, int i, int col) {
+    private Label createSideNumber(int character,  int col, int row) {
+        row = 8 - row;
         Label l = new Label();
         l.getStyleClass().add("side-label");
         l.getStyleClass().add("number");
         l.setMinWidth(width / 9);
-        l.setText(Integer.toString(c));
+        l.setText(Integer.toString(character));
         l.setAlignment(Pos.CENTER);
-        this.add(l, col, i + 1);
+        this.add(l, col, row);
         return l;
     }
 }
