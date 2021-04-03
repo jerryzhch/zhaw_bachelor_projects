@@ -2,9 +2,12 @@ package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
+import ch.zhaw.pm3.checkmates.mvc.controllers.controls.events.FieldSelectedEvent;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessFieldModel;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
+import javafx.event.EventHandler;
+import javafx.event.EventType;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.input.MouseEvent;
@@ -26,15 +29,18 @@ public class ChessFieldControl extends AnchorPane {
     AnchorPane pieceView;
 
     private ChessFieldModel field;
+    private EventHandler selectField;
 
-    public ChessFieldControl(Color color, int row, int column) throws IOException {
+    public ChessFieldControl(Color color, int row, int column, EventHandler selectField) throws IOException {
+        this.selectField = selectField;
         this.field = new ChessFieldModel(color, row, column);
         setBackgroundColor(color);
         ViewLoader.load(this, ViewType.ChessField);
         initialize();
     }
 
-    public ChessFieldControl(Color color, ChessPieceModel piece, int row, int column) throws IOException {
+    public ChessFieldControl(Color color, ChessPieceModel piece, int row, int column, EventHandler selectField) throws IOException {
+        this.selectField = selectField;
 
         this.field = new ChessFieldModel(color, piece, row, column);
         setBackgroundColor(color);
@@ -42,8 +48,9 @@ public class ChessFieldControl extends AnchorPane {
         initialize();
     }
 
-    public ChessFieldControl(ChessFieldModel chessFieldModel) throws IOException {
+    public ChessFieldControl(ChessFieldModel chessFieldModel, EventHandler selectField) throws IOException {
         this.field = new ChessFieldModel(chessFieldModel.getColor(), chessFieldModel.getPiece(), chessFieldModel.getRow(), chessFieldModel.getColumn());
+        this.selectField = selectField;
         setBackgroundColor(chessFieldModel.getColor());
         ViewLoader.load(this, ViewType.ChessField);
         initialize();
@@ -51,9 +58,7 @@ public class ChessFieldControl extends AnchorPane {
 
     @FXML
     private void handleOnMouseClicked(MouseEvent event) throws NoSuchMethodException {
-        if (field.getPiece().isPresent()) {
-            //selectPiece.handle(new FieldSelectedEvent(EventType.ROOT, field));
-        }
+        selectField.handle(new FieldSelectedEvent(EventType.ROOT, this));
     }
 
     public void setBackgroundColor(Color color) {
@@ -74,25 +79,24 @@ public class ChessFieldControl extends AnchorPane {
         return field.getPiece();
     }
 
-    public void setPiece(@NotNull ChessPieceModel piece) {
+    public void setPiece(ChessPieceModel piece) {
+        if (this.field.getPiece().isPresent()) {
+            pieceView.getStyleClass().remove(field.getPiece().get().getImage());
+            pieceView.getStyleClass().remove(field.getPiece().get().getPlayer().getColor());
+        }
+
         this.field.setPiece(piece);
         pieceView.getStyleClass().add(piece.getImage());
         pieceView.getStyleClass().add(piece.getPlayer().getColor());
     }
 
-
-    public void capturePiece(@NotNull ChessPieceModel piece) {
-        if (this.field.getPiece().isPresent()) {
-            pieceView.getStyleClass().remove(field.getPiece().get().getImage());
-            pieceView.getStyleClass().remove(field.getPiece().get().getPlayer().getColor());
-
-            this.field.setPiece(piece);
-            pieceView.getStyleClass().add(field.getPiece().get().getImage());
-            pieceView.getStyleClass().add(field.getPiece().get().getPlayer().getColor());
-
+    public void removePiece() {
+        if (getPiece().isPresent()) {
+            pieceView.getStyleClass().remove(getPiece().get().getImage());
+            pieceView.getStyleClass().remove(getPiece().get().getPlayer().getColor());
+            this.field.setPiece(Optional.empty());
         }
     }
-
 
     public void promotePiece(@NotNull ChessPieceModel piece) {
         //TODO add view for user to select promotion
