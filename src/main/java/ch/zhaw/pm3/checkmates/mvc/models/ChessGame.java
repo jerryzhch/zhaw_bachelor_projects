@@ -27,7 +27,6 @@ public class ChessGame {
 
     private int turnCount = 0;
 
-
     EventHandler<FieldSelectedEvent> selectField = new EventHandler<>() {
         @Override
         public void handle(FieldSelectedEvent event) {
@@ -94,7 +93,7 @@ public class ChessGame {
             setMovableFields(event, pieceConfig, flipCoordinates, movement);
             setAttackableField(event, attacks, flipCoordinates);
 
-            if (selectedField.getPiece().isPresent() && selectedField.getPiece().get().getHasMoved()) {
+            if (selectedField.getPiece().isPresent() && !selectedField.getPiece().get().getHasMoved()) {
                 ObservableList<DirectionAndRangeProperty> alternateFirstMove = pieceConfig.getAlternativeFirstMoves().getDirectionsAndRanges();
                 setMovableFields(event, pieceConfig, flipCoordinates, alternateFirstMove);
             }
@@ -107,8 +106,8 @@ public class ChessGame {
         moves.forEach(entry -> {
             for (int i = entry.getRange().getMin(); i <= entry.getRange().getMax(); i++) {
                 Optional<Node> f = boardController.getChessField(
-                        event.getField().getRow() + entry.getDirection().getX() * flipCoordinates,
-                        event.getField().getColumn() + entry.getDirection().getY() * flipCoordinates);
+                        event.getField().getRow() + (entry.getDirection().getX() * i) * flipCoordinates,
+                        event.getField().getColumn() + (entry.getDirection().getY() * i) * flipCoordinates);
 
                 if (f.isPresent() && !pieceConfig.getSkills().isIgnoreCollision() && ((ChessFieldControl) f.get()).getPiece().isPresent()) {
                     i = entry.getRange().getMax() + 1;
