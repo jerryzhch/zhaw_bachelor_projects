@@ -51,6 +51,7 @@ public class ChessGame {
                     selectedField.removePiece();
                     selectedField = null;
                     event.getField().setPiece(piece);
+                    piece.hasMoved();
                     boardController.removeMovable();
                     turnCount++;
                 }
