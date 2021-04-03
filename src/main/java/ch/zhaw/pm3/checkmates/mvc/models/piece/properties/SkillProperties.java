@@ -21,15 +21,15 @@ public class SkillProperties {
     /*
      * Getter methods
      * */
-    public boolean doesIgnoreCollision() {
+    public boolean canIgnoreCollision() {
         return ignoreCollision.get();
     }
 
-    public boolean doesCastling() {
+    public boolean canDoCastling() {
         return castling.get();
     }
 
-    public boolean doesEnPassant() {
+    public boolean canDoEnPassant() {
         return enPassant.get();
     }
 
