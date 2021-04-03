@@ -9,10 +9,12 @@ public class ChessPieceModel {
     PieceType type;
     //Pawns may transform
     private String image;
+    private boolean hasMoved;
 
     public ChessPieceModel(PieceType type, PlayerColor playerColor) {
         this.type = type;
         this.player = playerColor;
+        this.hasMoved = false;
     }
 
     public PieceType getType() {
@@ -31,4 +33,11 @@ public class ChessPieceModel {
         return player;
     }
 
+    public boolean getHasMoved() {
+        return hasMoved;
+    }
+
+    public void hasMoved() {
+        hasMoved = true;
+    }
 }

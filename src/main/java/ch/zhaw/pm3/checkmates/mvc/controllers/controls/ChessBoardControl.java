@@ -3,12 +3,16 @@ package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessBoardModel;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
+import javafx.collections.ObservableList;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
+import java.util.Optional;
 
 
 public class ChessBoardControl extends GridPane {
@@ -18,12 +22,16 @@ public class ChessBoardControl extends GridPane {
     private ChessBoardModel board;
     private double height = 450;
     private double width = 450;
+    private EventHandler selectField;
 
     /**
      * init a ChessBoardUiComponent manually
      * when done call displayComponent on your component
+     *
+     * @param selectField
      */
-    public ChessBoardControl() throws IOException {
+    public ChessBoardControl(EventHandler selectField) throws IOException {
+        this.selectField = selectField;
         this.board = new ChessBoardModel();
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
@@ -44,7 +52,7 @@ public class ChessBoardControl extends GridPane {
 
         for (int i = 0; i < board.getBoard().length; i++) {
             for (int j = 0; j < board.getBoard()[0].length; j++) {
-                ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j]);
+                ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j], selectField);
                 chessField.setMinSize(width / 9, height / 9);
                 chessField.getStyleClass().add("chess-field");
                 this.add(chessField, i + 1, j + 1);
@@ -76,5 +84,30 @@ public class ChessBoardControl extends GridPane {
 
     public ChessBoardModel getBoard() {
         return board;
+    }
+
+    public void removeMovable() {
+        this.getChildren().forEach(child -> {
+            child.getStyleClass().remove("movable");
+        });
+    }
+
+    public Optional<Node> getChessField(int col, int row) {
+        // +1 to both since numbers and letters are also children of this pane
+        return getNodeByRowColumnIndex(row + 1, col + 1);
+    }
+
+    private Optional<Node> getNodeByRowColumnIndex(final int row, final int column) {
+        Optional<Node> result = Optional.empty();
+        ObservableList<Node> children = this.getChildren();
+        for (Node node : children) {
+            if (getRowIndex(node) == row && getColumnIndex(node) == column) {
+                if (node instanceof ChessFieldControl) {
+                    result = Optional.of(node);
+                }
+                break;
+            }
+        }
+        return result;
     }
 }
