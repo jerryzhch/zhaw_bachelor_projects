@@ -53,17 +53,26 @@ public class PiecePlacementModel {
         placement[7][6] = "PW";
     }
 
-    public PiecePlacementModel(String[][] placement) {
 
+    /**
+     * Setup Placement
+     *
+     * @param placement of all Pieces
+     */
+    public PiecePlacementModel(String[][] placement) {
+        this.placement = placement;
     }
 
     /**
      * Setup Placement with two 8 by 8 array and creates a single Placement
      *
-     * @param playerTop player whos placments get flipped (Black)
+     * @param playerTop player who's placements get flipped (Black)
      * @param playerBot player on Bot (White)
      */
-    public PiecePlacementModel(String[][] playerTop, String[][] playerBot) {
+    public PiecePlacementModel(String[][] playerTop, String[][] playerBot) throws UnequalBoardsException {
+        if (playerBot.length < 1 && (playerBot.length != playerTop.length || playerBot[0].length != playerTop[0].length)) {
+            throw new UnequalBoardsException();
+        }
         String[][] placement = new String[8][8];
 
         for (int i = 0; i < placement.length; i++) {
@@ -76,10 +85,6 @@ public class PiecePlacementModel {
             }
         }
         this.placement = placement;
-    }
-
-    public String[][] getPlacement() {
-        return placement;
     }
 
     /**

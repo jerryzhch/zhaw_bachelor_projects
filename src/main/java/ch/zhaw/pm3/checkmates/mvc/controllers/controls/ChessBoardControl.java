@@ -5,7 +5,6 @@ import ch.zhaw.pm3.checkmates.mvc.models.ChessGameLogicHandler;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessBoardModel;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.collections.ObservableList;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -23,7 +22,7 @@ public class ChessBoardControl extends GridPane {
     private ChessBoardModel board;
     private double height = 450;
     private double width = 450;
-    private EventHandler selectField;
+    private ChessGameLogicHandler selectField;
 
     /**
      * init a ChessBoardUiComponent manually
@@ -49,21 +48,17 @@ public class ChessBoardControl extends GridPane {
         initialize();
     }
 
-    public void setSelectField(ChessGameLogicHandler selectField) {
-        this.selectField = selectField;
-    }
-
     private void initialize() throws IOException {
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);
         for (int j = 0; j < board.getBoard()[0].length; j++) {
-            Label letterTop = createSideLetter(97 + j, j, 0);
-            Label letterBot = createSideLetter(97 + j, j, 9);
+            createSideLetter(97 + j, j, 0);
+            createSideLetter(97 + j, j, 9);
         }
 
         for (int j = 0; j < board.getBoard()[0].length; j++) {
-            Label numberLeft = createSideNumber(j + 1, j, 0);
-            Label numberRight = createSideNumber(j + 1, j, 9);
+            createSideNumber(j + 1, j, 0);
+            createSideNumber(j + 1, j, 9);
         }
 
         for (int i = 0; i < board.getBoard().length; i++) {
@@ -74,6 +69,21 @@ public class ChessBoardControl extends GridPane {
                 this.add(chessField, i + 1, j + 1);
             }
         }
+    }
+
+    public void removeMovable() {
+        this.getChildren().forEach(child -> {
+            child.getStyleClass().removeAll("movable");
+        });
+    }
+
+    public ChessBoardModel getBoard() {
+        return board;
+    }
+
+    public Optional<Node> getChessField(int col, int row) {
+        // +1 to both since numbers and letters are also children of this pane
+        return getNodeByRowColumnIndex(row + 1, col + 1);
     }
 
     private Label createSideLetter(int c, int i, int row) {
@@ -96,21 +106,6 @@ public class ChessBoardControl extends GridPane {
         l.setAlignment(Pos.CENTER);
         this.add(l, col, i + 1);
         return l;
-    }
-
-    public ChessBoardModel getBoard() {
-        return board;
-    }
-
-    public void removeMovable() {
-        this.getChildren().forEach(child -> {
-            child.getStyleClass().removeAll("movable");
-        });
-    }
-
-    public Optional<Node> getChessField(int col, int row) {
-        // +1 to both since numbers and letters are also children of this pane
-        return getNodeByRowColumnIndex(row + 1, col + 1);
     }
 
     private Optional<Node> getNodeByRowColumnIndex(final int row, final int column) {

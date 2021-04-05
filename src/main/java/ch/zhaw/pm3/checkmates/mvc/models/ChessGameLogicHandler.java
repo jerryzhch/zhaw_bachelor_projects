@@ -23,6 +23,11 @@ public class ChessGameLogicHandler implements EventHandler<FieldSelectedEvent> {
         }
     }
 
+    /**
+     * finalizes initalization of EventHandler
+     *
+     * @param board the boards which needs the logic
+     */
     public void setBoard(ChessBoardControl board) {
         initialized = true;
         this.gameLogic.setBoard(board);

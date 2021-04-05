@@ -6,8 +6,8 @@ import ch.zhaw.pm3.checkmates.mvc.models.chessboard.PiecePlacementModel;
 import java.io.IOException;
 
 public class ChessGame {
-    private ChessBoardControl boardController;
-    private GameConfigModel config;
+    private final ChessBoardControl boardController;
+    private final GameConfigModel config;
 
     public ChessGame() throws IOException {
         this.config = new GameConfigModel();

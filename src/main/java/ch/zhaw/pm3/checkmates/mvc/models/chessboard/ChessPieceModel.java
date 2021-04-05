@@ -7,8 +7,6 @@ import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 public class ChessPieceModel {
     private final PlayerColor player;
     PieceType type;
-    //Pawns may transform
-    private String image;
     private boolean hasMoved;
 
     public ChessPieceModel(PieceType type, PlayerColor playerColor) {

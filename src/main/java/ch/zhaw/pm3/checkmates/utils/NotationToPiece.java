@@ -9,6 +9,9 @@ import java.util.Locale;
 public class NotationToPiece {
 
     /**
+     * Turns Notation into a piece (ex PW = Pawn White or QB = Queen Black)
+     * Beware Knight uses H as in Horse
+     *
      * @param notation String visualisation of Piece
      * @return Chesspiece of Type and Color given by notation
      */

@@ -11,16 +11,15 @@ public class ChessBoardModel {
      * Creates a standard (8x8, Black & White) ChessBoard
      */
     public ChessBoardModel() {
-        Color[] colors = new Color[2];
-        colors[0] = Color.WHITE;
-        colors[1] = Color.BLACK;
-        createDefaultBoard(colors);
+        createDefaultBoard(new Color[]{Color.WHITE, Color.BLACK});
     }
 
-    public ChessBoardModel(ChessFieldModel[][] board) {
-        this.board = board;
-    }
-
+    /**
+     * creates a board by board on placment
+     *
+     * @param board     the Model with Fields
+     * @param placement the placement of pieces
+     */
     public ChessBoardModel(ChessFieldModel[][] board, PiecePlacementModel placement) {
         this.board = board;
         this.placement = placement;

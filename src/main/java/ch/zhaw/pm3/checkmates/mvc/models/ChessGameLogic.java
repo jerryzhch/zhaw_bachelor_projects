@@ -21,6 +21,7 @@ public class ChessGameLogic {
     private GameConfigModel config;
     private String[] players;
 
+    //TODO Let Board handle setting classes on fields
     public ChessGameLogic(int turnCount, GameConfigModel config) {
         super();
         this.turnCount = turnCount;
