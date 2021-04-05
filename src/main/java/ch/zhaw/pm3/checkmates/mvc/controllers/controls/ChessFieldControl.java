@@ -34,7 +34,10 @@ public class ChessFieldControl extends AnchorPane {
     AnchorPane pieceView;
 
     public ChessFieldControl(ChessFieldModel chessFieldModel, ChessGameHandler selectField) throws IOException {
-        this.field = new ChessFieldModel(chessFieldModel.getColor(), chessFieldModel.getPiece().get(), chessFieldModel.getRow(), chessFieldModel.getColumn());
+        this.field = new ChessFieldModel(chessFieldModel.getColor(),
+                chessFieldModel.getPiece().isPresent() ? chessFieldModel.getPiece().get() : null,
+                chessFieldModel.getRow(),
+                chessFieldModel.getColumn());
         this.selectField = selectField;
         setBackgroundColor(chessFieldModel.getColor());
         ViewLoader.load(this, ViewType.ChessField);

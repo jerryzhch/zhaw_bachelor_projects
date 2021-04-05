@@ -33,7 +33,10 @@ public class ChessFieldModel extends AnchorPane {
     }
 
     public Optional<ChessPieceModel> getPiece() {
-        return Optional.of(piece);
+        if (piece != null) {
+            return Optional.of(piece);
+        }
+        return Optional.empty();
     }
 
 
