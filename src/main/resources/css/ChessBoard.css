@@ -40,3 +40,7 @@
 .chess-board .chess-field.movable {
     -fx-background-color: green !important;
 }
+
+.chess-board .chess-field.attackable {
+    -fx-background-color: red !important;
+}

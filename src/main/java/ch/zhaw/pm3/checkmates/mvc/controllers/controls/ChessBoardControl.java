@@ -1,6 +1,7 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
+import ch.zhaw.pm3.checkmates.mvc.models.ChessGameLogicHandler;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessBoardModel;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.collections.ObservableList;
@@ -30,11 +31,26 @@ public class ChessBoardControl extends GridPane {
      *
      * @param selectField
      */
-    public ChessBoardControl(EventHandler selectField) throws IOException {
+    public ChessBoardControl(ChessGameLogicHandler selectField) throws IOException {
         this.selectField = selectField;
+        this.board = new ChessBoardModel();
+        selectField.setBoard(this);
+        ViewLoader.load(this, ViewType.ChessBoard);
+        initialize();
+    }
+
+    /**
+     * init a ChessBoardUiComponent manually
+     * when done call displayComponent on your component
+     */
+    public ChessBoardControl() throws IOException {
         this.board = new ChessBoardModel();
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
+    }
+
+    public void setSelectField(ChessGameLogicHandler selectField) {
+        this.selectField = selectField;
     }
 
     private void initialize() throws IOException {

@@ -3,6 +3,7 @@ package ch.zhaw.pm3.checkmates.mvc.models;
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModelBuilder;
+import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceTypeNotSetException;
 import ch.zhaw.pm3.checkmates.mvc.models.player.PlayerModel;
 
 import java.util.HashMap;
@@ -28,20 +29,23 @@ public class GameConfigModel {
         Map<PieceType, PieceConfigModel> whiteConfig = new HashMap<>();
         Map<PieceType, PieceConfigModel> blackConfig = new HashMap<>();
 
-        whiteConfig.put(PieceType.PAWN, new PieceConfigModelBuilder(PieceType.PAWN).get());
-        whiteConfig.put(PieceType.ROOK, new PieceConfigModelBuilder(PieceType.ROOK).get());
-        whiteConfig.put(PieceType.QUEEN, new PieceConfigModelBuilder(PieceType.QUEEN).get());
-        whiteConfig.put(PieceType.KING, new PieceConfigModelBuilder(PieceType.KING).get());
-        whiteConfig.put(PieceType.KNIGHT, new PieceConfigModelBuilder(PieceType.KNIGHT).get());
-        whiteConfig.put(PieceType.BISHOP, new PieceConfigModelBuilder(PieceType.BISHOP).get());
+        try {
+            whiteConfig.put(PieceType.PAWN, new PieceConfigModelBuilder(PieceType.PAWN).get());
+            whiteConfig.put(PieceType.ROOK, new PieceConfigModelBuilder(PieceType.ROOK).get());
+            whiteConfig.put(PieceType.QUEEN, new PieceConfigModelBuilder(PieceType.QUEEN).get());
+            whiteConfig.put(PieceType.KING, new PieceConfigModelBuilder(PieceType.KING).get());
+            whiteConfig.put(PieceType.KNIGHT, new PieceConfigModelBuilder(PieceType.KNIGHT).get());
+            whiteConfig.put(PieceType.BISHOP, new PieceConfigModelBuilder(PieceType.BISHOP).get());
 
-        blackConfig.put(PieceType.PAWN, new PieceConfigModelBuilder(PieceType.PAWN).get());
-        blackConfig.put(PieceType.ROOK, new PieceConfigModelBuilder(PieceType.ROOK).get());
-        blackConfig.put(PieceType.QUEEN, new PieceConfigModelBuilder(PieceType.QUEEN).get());
-        blackConfig.put(PieceType.KING, new PieceConfigModelBuilder(PieceType.KING).get());
-        blackConfig.put(PieceType.KNIGHT, new PieceConfigModelBuilder(PieceType.KNIGHT).get());
-        blackConfig.put(PieceType.BISHOP, new PieceConfigModelBuilder(PieceType.BISHOP).get());
-
+            blackConfig.put(PieceType.PAWN, new PieceConfigModelBuilder(PieceType.PAWN).get());
+            blackConfig.put(PieceType.ROOK, new PieceConfigModelBuilder(PieceType.ROOK).get());
+            blackConfig.put(PieceType.QUEEN, new PieceConfigModelBuilder(PieceType.QUEEN).get());
+            blackConfig.put(PieceType.KING, new PieceConfigModelBuilder(PieceType.KING).get());
+            blackConfig.put(PieceType.KNIGHT, new PieceConfigModelBuilder(PieceType.KNIGHT).get());
+            blackConfig.put(PieceType.BISHOP, new PieceConfigModelBuilder(PieceType.BISHOP).get());
+        } catch (PieceTypeNotSetException ex) {
+            System.out.println("Something is very Wrong");
+        }
 
         PlayerModel white = new PlayerModel("White", whiteConfig);
         PlayerModel black = new PlayerModel("Black", blackConfig);
