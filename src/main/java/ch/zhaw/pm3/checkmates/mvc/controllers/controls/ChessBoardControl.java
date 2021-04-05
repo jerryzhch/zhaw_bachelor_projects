@@ -88,7 +88,7 @@ public class ChessBoardControl extends GridPane {
 
     public void removeMovable() {
         this.getChildren().forEach(child -> {
-            child.getStyleClass().remove("movable");
+            child.getStyleClass().removeAll("movable");
         });
     }
 
