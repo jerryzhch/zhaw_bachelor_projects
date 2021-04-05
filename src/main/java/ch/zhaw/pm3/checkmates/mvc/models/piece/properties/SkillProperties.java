@@ -7,7 +7,7 @@ import javafx.beans.property.SimpleBooleanProperty;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class SkillProperties {
+public class SkillProperties extends BaseProperty {
     private final SimpleBooleanProperty ignoreCollision;
     private final SimpleBooleanProperty castling;
     private final SimpleBooleanProperty enPassant;

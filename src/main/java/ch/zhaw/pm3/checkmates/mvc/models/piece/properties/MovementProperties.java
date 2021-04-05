@@ -11,7 +11,7 @@ import java.util.List;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class MovementProperties {
+public class MovementProperties extends BaseProperty  {
     SimpleListProperty<DirectionAndRangeProperty> directionsAndRanges;
 
     public MovementProperties(List<DirectionAndRangeProperty> directionsAndRanges) {

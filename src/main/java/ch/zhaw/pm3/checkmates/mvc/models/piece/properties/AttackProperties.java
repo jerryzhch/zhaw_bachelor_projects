@@ -11,7 +11,7 @@ import java.util.List;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class AttackProperties {
+public class AttackProperties extends BaseProperty {
     private final SimpleListProperty<DirectionAndRangeProperty> directionsAndRanges;
 
     public AttackProperties(List<DirectionAndRangeProperty> directionAndRange) {

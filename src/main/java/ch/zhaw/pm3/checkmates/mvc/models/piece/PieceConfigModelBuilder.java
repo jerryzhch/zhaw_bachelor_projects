@@ -8,18 +8,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PieceConfigModelBuilder {
-    private final SkillProperties skills;
-    private final MovementProperties movementProperties;
-    private final AttackProperties attackProperties;
-    private final MovementProperties alternativeFirstMoves;
-    PieceType pieceType;
+    private PieceType pieceType;
+    private SkillProperties skills = new SkillProperties(false, false, false, false);
+    private MovementProperties movementProperties = new MovementProperties(new ArrayList<>());
+    private AttackProperties attackProperties = new AttackProperties(new ArrayList<>());
+    private AlternateFirstMovementProperties alternativeFirstMoves = new AlternateFirstMovementProperties(new ArrayList<>());
 
+    /**
+     * Builder for PieceConfig
+     */
+    public PieceConfigModelBuilder() {
+
+    }
+
+    /**
+     * Builder for default PieceConfig
+     *
+     * @param type The PieceType you need the default of
+     */
     public PieceConfigModelBuilder(PieceType type) {
         this.pieceType = type;
         SkillProperties skills = new SkillProperties(false, false, false, false);
-        MovementProperties movementProperties = null;
-        AttackProperties attackProperties = null;
-        MovementProperties alternativeFirstMoveProperty = null;
+        MovementProperties movementProperties = new MovementProperties(new ArrayList<>());
+        AttackProperties attackProperties = new AttackProperties(new ArrayList<>());
+        AlternateFirstMovementProperties alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
 
         switch (type) {
             case PAWN:
@@ -35,7 +47,7 @@ public class PieceConfigModelBuilder {
 
                 List<DirectionAndRangeProperty> amp = new ArrayList<>();
                 amp.add(new DirectionAndRangeProperty(new DirectionProperty(0, 1), new RangeProperty(1, 2)));
-                alternativeFirstMoveProperty = new MovementProperties(amp);
+                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(amp);
                 break;
             case KING:
                 skills = new SkillProperties(false, true, false, false);
@@ -52,7 +64,7 @@ public class PieceConfigModelBuilder {
                 movementProperties = new MovementProperties(mk);
                 attackProperties = new AttackProperties(mk);
 
-                alternativeFirstMoveProperty = new MovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
                 break;
             case QUEEN:
                 List<DirectionAndRangeProperty> mq = new ArrayList<>();
@@ -67,7 +79,7 @@ public class PieceConfigModelBuilder {
                 movementProperties = new MovementProperties(mq);
                 attackProperties = new AttackProperties(mq);
 
-                alternativeFirstMoveProperty = new MovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
                 break;
             case ROOK:
                 skills = new SkillProperties(false, true, false, false);
@@ -80,7 +92,7 @@ public class PieceConfigModelBuilder {
                 movementProperties = new MovementProperties(mr);
                 attackProperties = new AttackProperties(mr);
 
-                alternativeFirstMoveProperty = new MovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
                 break;
             case BISHOP:
                 List<DirectionAndRangeProperty> mb = new ArrayList<>();
@@ -91,7 +103,7 @@ public class PieceConfigModelBuilder {
                 movementProperties = new MovementProperties(mb);
                 attackProperties = new AttackProperties(mb);
 
-                alternativeFirstMoveProperty = new MovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
                 break;
             case KNIGHT:
                 List<DirectionAndRangeProperty> mh = new ArrayList<>();
@@ -105,7 +117,7 @@ public class PieceConfigModelBuilder {
                 mh.add(new DirectionAndRangeProperty(new DirectionProperty(-2, -1), new RangeProperty(1, 1)));
                 movementProperties = new MovementProperties(mh);
                 attackProperties = new AttackProperties(mh);
-                alternativeFirstMoveProperty = new MovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
                 break;
         }
 
@@ -115,7 +127,54 @@ public class PieceConfigModelBuilder {
         this.alternativeFirstMoves = alternativeFirstMoveProperty;
     }
 
-    public PieceConfigModel get() {
+    /**
+     * creates empty config builder
+     *
+     * @return self for chaining
+     */
+    public PieceConfigModelBuilder createPiece() {
+        this.pieceType = pieceType;
+        return this;
+    }
+
+    /**
+     * Adds a Property to a defined Piece
+     *
+     * @param property
+     * @return self for chaining
+     * @throws PieceTypeNotSetException  if create Piece has not been called
+     * @throws PropertyNotFoundException if Property not Instance of Attack, Movement, AlternateFirstMove or Skill
+     */
+    public PieceConfigModelBuilder add(BaseProperty property) throws PieceTypeNotSetException, PropertyNotFoundException {
+        if (this.pieceType == null) {
+            throw new PieceTypeNotSetException();
+        }
+        if (property instanceof AttackProperties) {
+            this.attackProperties = (AttackProperties) property;
+            return this;
+        }
+        if (property instanceof AlternateFirstMovementProperties) {
+            this.alternativeFirstMoves = (AlternateFirstMovementProperties) property;
+            return this;
+        }
+        if (property instanceof SkillProperties) {
+            this.skills = (SkillProperties) property;
+            return this;
+        }
+        if (property instanceof MovementProperties) {
+            this.movementProperties = (MovementProperties) property;
+            return this;
+        }
+        throw new PropertyNotFoundException(property);
+    }
+
+    /**
+     * @return the PieceConfig that was built
+     */
+    public PieceConfigModel get() throws PieceTypeNotSetException {
+        if (this.pieceType == null) {
+            throw new PieceTypeNotSetException();
+        }
         return new PieceConfigModel(new SimpleObjectProperty<>(pieceType), new SimpleObjectProperty<>(skills), movementProperties, attackProperties, alternativeFirstMoves);
     }
 }
