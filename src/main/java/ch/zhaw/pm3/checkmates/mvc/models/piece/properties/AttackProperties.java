@@ -11,7 +11,7 @@ import java.util.List;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class AttackProperties {
+public class AttackProperties extends BaseProperty {
     private final SimpleListProperty<DirectionAndRangeProperty> directionsAndRanges;
 
     public AttackProperties(List<DirectionAndRangeProperty> directionAndRange) {
@@ -26,16 +26,16 @@ public class AttackProperties {
     }
 
     /*
-     * Property
-     * */
-    public SimpleListProperty<DirectionAndRangeProperty> directionsAndRangesProperty() {
-        return directionsAndRanges;
-    }
-
-    /*
      * Setter method
      * */
     public void setDirectionsAndRanges(ObservableList<DirectionAndRangeProperty> directionsAndRanges) {
         this.directionsAndRanges.set(directionsAndRanges);
+    }
+
+    /*
+     * Property
+     * */
+    public SimpleListProperty<DirectionAndRangeProperty> directionsAndRangesProperty() {
+        return directionsAndRanges;
     }
 }

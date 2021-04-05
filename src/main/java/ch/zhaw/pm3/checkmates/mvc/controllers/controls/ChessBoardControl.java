@@ -1,29 +1,44 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
-import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessBoardModel;
-import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
+import ch.zhaw.pm3.checkmates.services.ChessGameHandler;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
+import java.util.Optional;
 
 
+/**
+ * Controller for ChessBoard View
+ *
+ * @author nitscman
+ */
 public class ChessBoardControl extends GridPane {
     @FXML
     private GridPane boardView;
-    //TODO get via Controller
+
     private ChessBoardModel board;
     private double height = 450;
     private double width = 450;
+    private ChessGameHandler selectField;
 
-    public ChessBoardControl() throws IOException {
-        board = new ChessBoardModel();
+    /**
+     * init a ChessBoardUiComponent manually
+     * when done call displayComponent on your component
+     *
+     * @param selectField
+     */
+    public ChessBoardControl(ChessGameHandler selectField) throws IOException {
+        this.selectField = selectField;
+        this.board = new ChessBoardModel();
+        selectField.setBoard(this);
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
     }
@@ -31,11 +46,9 @@ public class ChessBoardControl extends GridPane {
     /**
      * init a ChessBoardUiComponent manually
      * when done call displayComponent on your component
-     *
-     * @param board The initial Chessboard
      */
-    public ChessBoardControl(ChessBoardModel board) throws IOException {
-        this.board = board;
+    public ChessBoardControl() throws IOException {
+        this.board = new ChessBoardModel();
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
     }
@@ -44,27 +57,38 @@ public class ChessBoardControl extends GridPane {
         this.getStyleClass().add("chess-board");
         this.setMinSize(width, height);
         for (int j = 0; j < board.getBoard()[0].length; j++) {
-            Label letterTop = createSideLetter(97 + j, j, 0);
-            Label letterBot = createSideLetter(97 + j, j, 9);
+            createSideLetter(97 + j, j, 0);
+            createSideLetter(97 + j, j, 9);
         }
 
         for (int j = 0; j < board.getBoard()[0].length; j++) {
-            Label numberLeft = createSideNumber(j + 1, j, 0);
-            Label numberRight = createSideNumber(j + 1, j, 9);
+            createSideNumber(j + 1, j, 0);
+            createSideNumber(j + 1, j, 9);
         }
 
         for (int i = 0; i < board.getBoard().length; i++) {
             for (int j = 0; j < board.getBoard()[0].length; j++) {
-                ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j]);
+                ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j], selectField);
                 chessField.setMinSize(width / 9, height / 9);
                 chessField.getStyleClass().add("chess-field");
-
-                //TODO: remove later
-                chessField.setPiece(new ChessPieceModel(PieceType.PAWN, j % 2 == 1 ? PlayerColor.WHITE : PlayerColor.BLACK));
-
                 this.add(chessField, i + 1, j + 1);
             }
         }
+    }
+
+    public void removeMovable() {
+        this.getChildren().forEach(child -> {
+            child.getStyleClass().removeAll("movable");
+        });
+    }
+
+    public ChessBoardModel getBoard() {
+        return board;
+    }
+
+    public Optional<Node> getChessField(int col, int row) {
+        // +1 to both since numbers and letters are also children of this pane
+        return getNodeByRowColumnIndex(row + 1, col + 1);
     }
 
     private Label createSideLetter(int c, int i, int row) {
@@ -87,5 +111,19 @@ public class ChessBoardControl extends GridPane {
         l.setAlignment(Pos.CENTER);
         this.add(l, col, i + 1);
         return l;
+    }
+
+    private Optional<Node> getNodeByRowColumnIndex(final int row, final int column) {
+        Optional<Node> result = Optional.empty();
+        ObservableList<Node> children = this.getChildren();
+        for (Node node : children) {
+            if (getRowIndex(node) == row && getColumnIndex(node) == column) {
+                if (node instanceof ChessFieldControl) {
+                    result = Optional.of(node);
+                }
+                break;
+            }
+        }
+        return result;
     }
 }

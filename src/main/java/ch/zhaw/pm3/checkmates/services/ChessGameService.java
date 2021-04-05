@@ -1,18 +1,37 @@
 package ch.zhaw.pm3.checkmates.services;
 
-import javafx.scene.layout.GridPane;
+import ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessBoardControl;
+import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
+import ch.zhaw.pm3.checkmates.mvc.models.chessboard.PiecePlacementModel;
 
 import java.io.IOException;
 
+
+/**
+ * Represents a single Game between players
+ *
+ * @author nitscman
+ */
 public class ChessGameService {
-    public ChessGameService() {
+    private final ChessBoardControl boardController;
+    private final GameConfigModel config;
+
+    public ChessGameService() throws IOException {
+        this.config = new GameConfigModel();
+        ChessGameLogic gameLogic = new ChessGameLogic(0, config);
+        ChessGameHandler handler = new ChessGameHandler(gameLogic);
+        this.boardController = new ChessBoardControl(handler);
     }
 
-    public void showBoard(GridPane pane) throws IOException {
-        //TODO: figure style sheet out
-        /*ChessBoardControl boardUiComponent = new ChessBoardControl(this);
-        boardUiComponent.prefWidthProperty().bind(pane.widthProperty());
-        boardUiComponent.prefHeightProperty().bind(pane.heightProperty());
-        pane.add(boardUiComponent, 0, 0);*/
+    public ChessBoardControl getBoard() {
+        return boardController;
+    }
+
+    public GameConfigModel getConfig() {
+        return config;
+    }
+
+    public PiecePlacementModel getPlacement() {
+        return boardController.getBoard().getPlacement();
     }
 }

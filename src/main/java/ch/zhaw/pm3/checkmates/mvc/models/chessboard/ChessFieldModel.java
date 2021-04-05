@@ -1,49 +1,46 @@
 package ch.zhaw.pm3.checkmates.mvc.models.chessboard;
 
-import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 
 import java.util.Optional;
 
+
+/**
+ * Model of ChessField
+ *
+ * @author nitscman
+ */
 public class ChessFieldModel extends AnchorPane {
 
-    private Optional<ChessPieceModel> piece;
+    private final Color color;
+    private ChessPieceModel piece;
     private int row;
     private int column;
-    private Color color;
 
     public ChessFieldModel(Color color, int row, int column) {
         this.row = row;
         this.column = column;
         this.color = color;
-        this.piece = Optional.empty();
+        this.piece = null;
     }
 
-    public ChessFieldModel(Color color, Optional<ChessPieceModel> piece, int row, int column) {
+    public ChessFieldModel(Color color, ChessPieceModel piece, int row, int column) {
         this.row = row;
         this.column = column;
         this.piece = piece;
         this.color = color;
     }
 
-    public ChessFieldModel(Color color, ChessPieceModel piece, int row, int column) {
-        this.row = row;
-        this.column = column;
-        this.piece = Optional.of(piece);
-        this.color = color;
+    public Optional<ChessPieceModel> getPiece() {
+        if (piece != null) {
+            return Optional.of(piece);
+        }
+        return Optional.empty();
     }
 
-    public Optional<ChessPieceModel> getPiece() {
-        return piece;
-    }
 
     public void setPiece(ChessPieceModel piece) {
-        this.piece = Optional.of(piece);
-    }
-
-
-    public void setPiece(Optional<ChessPieceModel> piece) {
         this.piece = piece;
     }
 
@@ -63,11 +60,11 @@ public class ChessFieldModel extends AnchorPane {
         this.column = column;
     }
 
+    /**
+     * @return Color of Field
+     */
     public Color getColor() {
         return color;
     }
 
-    public void setColor(Color color) {
-        this.color = color;
-    }
 }

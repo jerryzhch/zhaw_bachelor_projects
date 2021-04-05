@@ -44,7 +44,6 @@ public class App extends Application {
     private void mainWindow() {
         try {
             ViewLoader<GameModeSelectionController> gameModeViewLoader = new ViewLoader<>(ViewType.GameModeSelection.getPath());
-
             //Creating a Scene by passing the group object, height and width
             Scene scene = new Scene(gameModeViewLoader.getRoot(), 1125, 790);
             //Setting the title to Stage.

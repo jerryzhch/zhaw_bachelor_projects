@@ -4,16 +4,20 @@ import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 
 
+/**
+ * Model of ChessPiece
+ *
+ * @author nitscman
+ */
 public class ChessPieceModel {
-    //Player cant change
     private final PlayerColor player;
     PieceType type;
-    //Pawns may transform
-    private String image;
+    private boolean hasMoved;
 
     public ChessPieceModel(PieceType type, PlayerColor playerColor) {
         this.type = type;
         this.player = playerColor;
+        this.hasMoved = false;
     }
 
     public PieceType getType() {
@@ -32,4 +36,11 @@ public class ChessPieceModel {
         return player;
     }
 
+    public boolean getHasMoved() {
+        return hasMoved;
+    }
+
+    public void hasMoved() {
+        hasMoved = true;
+    }
 }
