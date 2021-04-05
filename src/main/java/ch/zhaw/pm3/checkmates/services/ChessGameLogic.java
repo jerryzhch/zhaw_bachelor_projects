@@ -1,9 +1,10 @@
-package ch.zhaw.pm3.checkmates.mvc.models;
+package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
+import ch.zhaw.pm3.checkmates.events.FieldSelectedEvent;
 import ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessFieldControl;
-import ch.zhaw.pm3.checkmates.mvc.controllers.controls.events.FieldSelectedEvent;
+import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.DirectionAndRangeProperty;
@@ -13,6 +14,12 @@ import javafx.scene.Node;
 
 import java.util.Optional;
 
+
+/**
+ * Handles GameLogic of a ChessGame
+ *
+ * @author nitscman
+ */
 public class ChessGameLogic {
     private ChessFieldControl selectedField;
     private ChessBoardControl boardController;

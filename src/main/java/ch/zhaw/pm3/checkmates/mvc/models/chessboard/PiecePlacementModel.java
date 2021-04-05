@@ -1,5 +1,13 @@
 package ch.zhaw.pm3.checkmates.mvc.models.chessboard;
 
+import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
+
+
+/**
+ * Model of PiecePlacement
+ *
+ * @author nitscman
+ */
 public class PiecePlacementModel {
 
     public String[][] placement = new String[8][8];

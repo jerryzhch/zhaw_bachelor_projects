@@ -1,10 +1,10 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.mvc.controllers.controls.events.FieldSelectedEvent;
-import ch.zhaw.pm3.checkmates.mvc.models.ChessGameLogicHandler;
+import ch.zhaw.pm3.checkmates.events.FieldSelectedEvent;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessFieldModel;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
+import ch.zhaw.pm3.checkmates.services.ChessGameHandler;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.event.EventType;
 import javafx.fxml.FXML;
@@ -19,15 +19,21 @@ import javafx.scene.paint.Color;
 import java.io.IOException;
 import java.util.Optional;
 
+
+/**
+ * Controller for ChessField
+ *
+ * @author nitscman
+ */
 public class ChessFieldControl extends AnchorPane {
     private final ChessFieldModel field;
-    private final ChessGameLogicHandler selectField;
+    private final ChessGameHandler selectField;
     @FXML
     AnchorPane fieldView;
     @FXML
     AnchorPane pieceView;
 
-    public ChessFieldControl(ChessFieldModel chessFieldModel, ChessGameLogicHandler selectField) throws IOException {
+    public ChessFieldControl(ChessFieldModel chessFieldModel, ChessGameHandler selectField) throws IOException {
         this.field = new ChessFieldModel(chessFieldModel.getColor(), chessFieldModel.getPiece().get(), chessFieldModel.getRow(), chessFieldModel.getColumn());
         this.selectField = selectField;
         setBackgroundColor(chessFieldModel.getColor());

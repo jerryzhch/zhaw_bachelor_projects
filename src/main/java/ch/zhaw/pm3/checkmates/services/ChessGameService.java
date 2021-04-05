@@ -1,18 +1,25 @@
-package ch.zhaw.pm3.checkmates.mvc.models;
+package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessBoardControl;
+import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.chessboard.PiecePlacementModel;
 
 import java.io.IOException;
 
-public class ChessGame {
+
+/**
+ * Represents a single Game between players
+ *
+ * @author nitscman
+ */
+public class ChessGameService {
     private final ChessBoardControl boardController;
     private final GameConfigModel config;
 
-    public ChessGame() throws IOException {
+    public ChessGameService() throws IOException {
         this.config = new GameConfigModel();
         ChessGameLogic gameLogic = new ChessGameLogic(0, config);
-        ChessGameLogicHandler handler = new ChessGameLogicHandler(gameLogic);
+        ChessGameHandler handler = new ChessGameHandler(gameLogic);
         this.boardController = new ChessBoardControl(handler);
     }
 

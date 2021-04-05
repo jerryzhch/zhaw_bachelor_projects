@@ -1,12 +1,20 @@
 package ch.zhaw.pm3.checkmates.mvc.models.piece;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
+import ch.zhaw.pm3.checkmates.exceptions.PieceTypeNotSetException;
+import ch.zhaw.pm3.checkmates.exceptions.PropertyNotFoundException;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.*;
 import javafx.beans.property.SimpleObjectProperty;
 
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Builder for PieceConfigs
+ *
+ * @author nitscman
+ */
 public class PieceConfigModelBuilder {
     private PieceType pieceType;
     private SkillProperties skills = new SkillProperties(false, false, false, false);

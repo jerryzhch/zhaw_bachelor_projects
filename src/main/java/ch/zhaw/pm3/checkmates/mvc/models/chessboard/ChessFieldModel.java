@@ -5,12 +5,18 @@ import javafx.scene.paint.Color;
 
 import java.util.Optional;
 
+
+/**
+ * Model of ChessField
+ *
+ * @author nitscman
+ */
 public class ChessFieldModel extends AnchorPane {
 
+    private final Color color;
     private ChessPieceModel piece;
     private int row;
     private int column;
-    private final Color color;
 
     public ChessFieldModel(Color color, int row, int column) {
         this.row = row;

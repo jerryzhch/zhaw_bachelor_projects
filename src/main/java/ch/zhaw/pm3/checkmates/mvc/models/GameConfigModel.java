@@ -1,9 +1,9 @@
 package ch.zhaw.pm3.checkmates.mvc.models;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
+import ch.zhaw.pm3.checkmates.exceptions.PieceTypeNotSetException;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModelBuilder;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceTypeNotSetException;
 import ch.zhaw.pm3.checkmates.mvc.models.player.PlayerModel;
 
 import java.util.HashMap;

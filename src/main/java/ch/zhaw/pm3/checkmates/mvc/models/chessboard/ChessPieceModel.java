@@ -4,6 +4,11 @@ import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 
 
+/**
+ * Model of ChessPiece
+ *
+ * @author nitscman
+ */
 public class ChessPieceModel {
     private final PlayerColor player;
     PieceType type;

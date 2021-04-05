@@ -3,6 +3,12 @@ package ch.zhaw.pm3.checkmates.mvc.models.chessboard;
 import ch.zhaw.pm3.checkmates.utils.NotationToPiece;
 import javafx.scene.paint.Color;
 
+
+/**
+ * Model of ChessBoard
+ *
+ * @author nitscman
+ */
 public class ChessBoardModel {
     private ChessFieldModel[][] board = new ChessFieldModel[8][8];
     private PiecePlacementModel placement = new PiecePlacementModel();
