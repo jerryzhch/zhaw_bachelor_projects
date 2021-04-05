@@ -30,7 +30,9 @@ public class ChessGame {
     EventHandler<FieldSelectedEvent> selectField = new EventHandler<>() {
         @Override
         public void handle(FieldSelectedEvent event) {
-            if (selectedField != null) {
+            if (selectedField == null && PlayerColor.values()[turnCount % playerCount] == event.getField().getPiece().get().getPlayer()) {
+                setSelectedField(event);
+            } else if (selectedField != null) {
                 if (selectedField == event.getField()) {
                     // clicked same field
                     selectedField = null;
@@ -55,7 +57,7 @@ public class ChessGame {
                     turnCount++;
                 }
             } else {
-                setSelectedField(event);
+                System.out.println("Wrong Color");
             }
         }
     };
@@ -68,7 +70,6 @@ public class ChessGame {
                 .stream()
                 .map(PlayerModel::getName).toArray(String[]::new);
         playerCount = players.length;
-
         this.boardController = new ChessBoardControl(selectField);
         selectedField = null;
     }
@@ -91,7 +92,7 @@ public class ChessGame {
             }
 
             setMovableFields(event, pieceConfig, flipCoordinates, movement);
-            setAttackableField(event, attacks, flipCoordinates);
+            setAttackableField(event, attacks, flipCoordinates, pieceConfig);
 
             if (selectedField.getPiece().isPresent() && !selectedField.getPiece().get().getHasMoved()) {
                 ObservableList<DirectionAndRangeProperty> alternateFirstMove = pieceConfig.getAlternativeFirstMoves().getDirectionsAndRanges();
@@ -109,25 +110,35 @@ public class ChessGame {
                         event.getField().getRow() + (entry.getDirection().getX() * i) * flipCoordinates,
                         event.getField().getColumn() + (entry.getDirection().getY() * i) * flipCoordinates);
 
-                if (f.isPresent() && !pieceConfig.getSkills().isIgnoreCollision() && ((ChessFieldControl) f.get()).getPiece().isPresent()) {
+                if (f.isPresent() && !pieceConfig.getSkills().canIgnoreCollision() && ((ChessFieldControl) f.get()).getPiece().isPresent()) {
                     i = entry.getRange().getMax() + 1;
                 } else f.ifPresent(node -> node.getStyleClass().add("movable"));
             }
         });
     }
 
-    private void setAttackableField(FieldSelectedEvent event, ObservableList<DirectionAndRangeProperty> attacks, int flipCoordinates) {
+    private void setAttackableField(FieldSelectedEvent event, ObservableList<DirectionAndRangeProperty> attacks, int flipCoordinates, PieceConfigModel pieceConfig) {
         attacks.forEach(entry -> {
             for (int i = entry.getRange().getMin(); i <= entry.getRange().getMax(); i++) {
                 Optional<Node> f = boardController.getChessField(
-                        event.getField().getRow() + entry.getDirection().getX() * flipCoordinates,
-                        event.getField().getColumn() + entry.getDirection().getY() * flipCoordinates);
-                //only set if another piece is preset of a different color
+                        event.getField().getRow() + (entry.getDirection().getX() * i) * flipCoordinates,
+                        event.getField().getColumn() + (entry.getDirection().getY() * i) * flipCoordinates);
+
                 if (f.isPresent()) {
-                    Optional<ChessPieceModel> piece = ((ChessFieldControl) f.get()).getPiece();
-                    if (piece.isPresent() && selectedField.getPiece().isPresent() && piece.get().getPlayer() != selectedField.getPiece().get().getPlayer()) {
-                        f.get().getStyleClass().add("movable");
+                    ChessPieceModel piece = ((ChessFieldControl) f.get()).getPiece().isPresent() ? ((ChessFieldControl) f.get()).getPiece().get() : null;
+                    if (piece != null) {
+                        if (piece.getPlayer() != selectedField.getPiece().get().getPlayer()) {
+                            f.get().getStyleClass().add("movable");
+                            if (!pieceConfig.getSkills().canIgnoreCollision()) {
+                                i = entry.getRange().getMax() + 1;
+                            }
+                        } else {
+                            i = entry.getRange().getMax() + 1;
+                        }
                     }
+                } else {
+                    //out of bounds
+                    i = entry.getRange().getMax() + 1;
                 }
             }
         });
