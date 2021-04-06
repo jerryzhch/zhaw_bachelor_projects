@@ -1,10 +1,9 @@
-package ch.zhaw.pm3.checkmates.mvc.models.piece;
+package ch.zhaw.pm3.checkmates.models.piece;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.exceptions.PieceTypeNotSetException;
 import ch.zhaw.pm3.checkmates.exceptions.PropertyNotFoundException;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.*;
-import javafx.beans.property.SimpleObjectProperty;
+import ch.zhaw.pm3.checkmates.models.piece.properties.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -153,7 +152,7 @@ public class PieceConfigModelBuilder {
      * @throws PieceTypeNotSetException  if create Piece has not been called
      * @throws PropertyNotFoundException if Property not Instance of Attack, Movement, AlternateFirstMove or Skill
      */
-    public PieceConfigModelBuilder add(BaseProperty property) throws PieceTypeNotSetException, PropertyNotFoundException {
+    public PieceConfigModelBuilder add(Object property) throws PieceTypeNotSetException, PropertyNotFoundException {
         if (this.pieceType == null) {
             throw new PieceTypeNotSetException();
         }
@@ -183,6 +182,6 @@ public class PieceConfigModelBuilder {
         if (this.pieceType == null) {
             throw new PieceTypeNotSetException();
         }
-        return new PieceConfigModel(new SimpleObjectProperty<>(pieceType), new SimpleObjectProperty<>(skills), movementProperties, attackProperties, alternativeFirstMoves);
+        return new PieceConfigModel(pieceType, skills, movementProperties, attackProperties, alternativeFirstMoves);
     }
 }

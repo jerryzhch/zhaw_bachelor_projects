@@ -1,10 +1,9 @@
-package ch.zhaw.pm3.checkmates.mvc.models.piece;
+package ch.zhaw.pm3.checkmates.models.piece;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.AttackProperties;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.MovementProperties;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.SkillProperties;
-import javafx.beans.property.SimpleObjectProperty;
+import ch.zhaw.pm3.checkmates.models.piece.properties.AttackProperties;
+import ch.zhaw.pm3.checkmates.models.piece.properties.MovementProperties;
+import ch.zhaw.pm3.checkmates.models.piece.properties.SkillProperties;
 
 /**
  * PieceConfigModel implements the Model property for each piece created in the application within the MVC-Pattern. It receives
@@ -16,13 +15,13 @@ import javafx.beans.property.SimpleObjectProperty;
  * @author Agboola, Jeremiah (agboojer)
  */
 public class PieceConfigModel {
-    private final SimpleObjectProperty<PieceType> pieceType;
-    private final SimpleObjectProperty<SkillProperties> skills;
+    private PieceType pieceType;
+    private SkillProperties skills;
     private final MovementProperties movementProperties;
     private final AttackProperties attackProperties;
     private final MovementProperties alternativeFirstMoves;
 
-    public PieceConfigModel(SimpleObjectProperty<PieceType> pieceType, SimpleObjectProperty<SkillProperties> skills,
+    public PieceConfigModel(PieceType pieceType, SkillProperties skills,
                             MovementProperties movementProperties, AttackProperties attackProperties, MovementProperties alternativeFirstMoves) {
         this.pieceType = pieceType;
         this.skills = skills;
@@ -39,22 +38,22 @@ public class PieceConfigModel {
      * Getter methods
      * */
     public PieceType getPieceType() {
-        return pieceType.get();
+        return pieceType;
     }
 
     /*
      * Setter methods
      * */
     public void setPieceType(PieceType pieceType) {
-        this.pieceType.set(pieceType);
+        this.pieceType = pieceType;
     }
 
     public SkillProperties getSkills() {
-        return skills.get();
+        return skills;
     }
 
     public void setSkills(SkillProperties skills) {
-        this.skills.set(skills);
+        this.skills = skills;
     }
 
     public MovementProperties getMovementProperties() {
@@ -68,16 +67,20 @@ public class PieceConfigModel {
     /*
      * Properties
      * */
-    public SimpleObjectProperty<PieceType> pieceTypeProperty() {
+    public PieceType pieceTypeProperty() {
         return pieceType;
     }
 
-    public SimpleObjectProperty<SkillProperties> skillsProperty() {
+    public SkillProperties skillsProperty() {
         return skills;
     }
 
     public MovementProperties getAlternativeFirstMoves() {
         return alternativeFirstMoves;
+    }
+
+    public boolean IgnoresCollision() {
+        return skills.canIgnoreCollision();
     }
 }
 
