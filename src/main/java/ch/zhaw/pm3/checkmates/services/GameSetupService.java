@@ -1,7 +1,7 @@
 package ch.zhaw.pm3.checkmates.services;
 
-import ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessBoardControl;
-import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessBoardModel;
+import ch.zhaw.pm3.checkmates.models.GameConfigModel;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoardModel;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -13,18 +13,13 @@ import java.util.HashMap;
  * @author nitscman
  */
 public class GameSetupService {
-    private static final HashMap<Integer, ChessGameService> games = new HashMap<>();
+    private static final HashMap<Integer, ChessGameLogic> games = new HashMap<>();
 
     public static int createNewGame() throws IOException {
-        int id = games.size();
-        games.put(id, new ChessGameService());
-        return id;
-    }
-
-    public static int createNewGame(ChessBoardModel b) throws IOException {
-        int id = games.size();
+        //ToDo get the chessBoardModel
+        int id = games.size() + 1;
         //TODO setup of running game
-        games.put(id, new ChessGameService());
+        games.put(id, new ChessGameLogic(new GameConfigModel(),new ChessBoardModel()));
         return id;
     }
 
@@ -32,7 +27,7 @@ public class GameSetupService {
         return new HashMap<Integer, String>();
     }
 
-    public static ChessBoardControl getGame(int i) {
-        return games.get(i).getBoard();
+    public static ChessGameLogic getGame(int i) {
+        return games.get(i);
     }
 }
