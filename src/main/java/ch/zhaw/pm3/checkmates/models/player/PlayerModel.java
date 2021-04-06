@@ -1,7 +1,7 @@
-package ch.zhaw.pm3.checkmates.mvc.models.player;
+package ch.zhaw.pm3.checkmates.models.player;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
+import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 
 import java.util.Map;
 
