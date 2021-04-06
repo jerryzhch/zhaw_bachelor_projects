@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.mvc.models.piece.properties;
+package ch.zhaw.pm3.checkmates.models.piece.properties;
 
 import java.util.List;
 
