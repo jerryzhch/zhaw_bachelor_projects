@@ -71,16 +71,14 @@ public class GameModeSelectionController implements Initializable {
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
         btnBack.setVisible(true);
-        int newGameid = GameSetupService.createNewGame();
-        ChessBoardControl chessBoardControl = GameSetupService.getGame(newGameid);
+        ChessBoardControl chessBoardControl = new ChessBoardControl();
         setNewBody(chessBoardControl);
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
         btnBack.setVisible(true);
-        int newGameid = GameSetupService.createNewGame();
-        ChessBoardControl chessBoardControl = GameSetupService.getGame(newGameid);
+        ChessBoardControl chessBoardControl = new ChessBoardControl();
         setNewBody(chessBoardControl);
     }
 
