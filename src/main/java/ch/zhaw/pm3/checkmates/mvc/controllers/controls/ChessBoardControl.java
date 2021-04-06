@@ -1,10 +1,9 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessBoardModel;
-import ch.zhaw.pm3.checkmates.services.ChessGameHandler;
+import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
+import ch.zhaw.pm3.checkmates.services.GameSetupService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -12,7 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
-import java.util.Optional;
+import java.util.List;
 
 
 /**
@@ -22,108 +21,81 @@ import java.util.Optional;
  */
 public class ChessBoardControl extends GridPane {
     @FXML
-    private GridPane boardView;
 
-    private ChessBoardModel board;
-    private double height = 450;
-    private double width = 450;
-    private ChessGameHandler selectField;
-
+    private final ChessGameLogic chessGameLogic;
+    private final Double size = 700.0;
     /**
      * init a ChessBoardUiComponent manually
      * when done call displayComponent on your component
      *
-     * @param selectField
      */
-    public ChessBoardControl(ChessGameHandler selectField) throws IOException {
-        this.selectField = selectField;
-        this.board = new ChessBoardModel();
-        selectField.setBoard(this);
+    public ChessBoardControl() throws IOException {
+        int gameId = GameSetupService.createNewGame();
+        chessGameLogic = GameSetupService.getGame(gameId);
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
     }
 
-    /**
-     * init a ChessBoardUiComponent manually
-     * when done call displayComponent on your component
-     */
-    public ChessBoardControl() throws IOException {
-        this.board = new ChessBoardModel();
-        ViewLoader.load(this, ViewType.ChessBoard);
-        initialize();
-    }
 
     private void initialize() throws IOException {
         this.getStyleClass().add("chess-board");
-        this.setMinSize(width, height);
-        for (int j = 0; j < board.getBoard()[0].length; j++) {
-            createSideLetter(97 + j, j, 0);
-            createSideLetter(97 + j, j, 9);
-        }
-
-        for (int j = 0; j < board.getBoard()[0].length; j++) {
-            createSideNumber(j + 1, j, 0);
-            createSideNumber(j + 1, j, 9);
-        }
-
-        for (int i = 0; i < board.getBoard().length; i++) {
-            for (int j = 0; j < board.getBoard()[0].length; j++) {
-                ChessFieldControl chessField = new ChessFieldControl(this.board.getBoard()[i][j], selectField);
-                chessField.setMinSize(width / 9, height / 9);
-                chessField.getStyleClass().add("chess-field");
-                this.add(chessField, i + 1, j + 1);
+        this.setMinSize(size, size);
+        for (int i = 0; i < chessGameLogic.getChessBoardSize(); i++) {
+            createSideLetter(97 + i, i, 7);
+            createSideNumber( 0, i);
+            for (int j = 0; j < chessGameLogic.getChessBoardSize(); j++) {
+                ChessFieldControl chessFieldControl = new ChessFieldControl(chessGameLogic.getChessField(i,j),this);
+                chessFieldControl.setMinSize(size / 9, size / 9);
+                chessFieldControl.getStyleClass().add("chess-field");
+                this.add(chessFieldControl, i , j);
             }
         }
+    }
+
+    public ChessGameLogic getChessGameLogic(){
+        return chessGameLogic;
     }
 
     public void removeMovable() {
         this.getChildren().forEach(child -> {
             child.getStyleClass().removeAll("movable");
+            child.getStyleClass().removeAll("attackable");
         });
     }
 
-    public ChessBoardModel getBoard() {
-        return board;
-    }
 
-    public Optional<Node> getChessField(int col, int row) {
+    public Node getChessFieldNode(int col, int row) {
         // +1 to both since numbers and letters are also children of this pane
-        return getNodeByRowColumnIndex(row + 1, col + 1);
+        return getNodeByRowColumnIndex(row, col);
     }
 
-    private Label createSideLetter(int c, int i, int row) {
+    private void createSideLetter(int character,int col, int row) {
         Label l = new Label();
         l.getStyleClass().add("side-label");
         l.getStyleClass().add("letter");
-        l.setMinWidth(width / 9);
-        l.setText(Character.toString((char) c));
-        l.setAlignment(Pos.CENTER);
-        this.add(l, i + 1, row);
-        return l;
+        l.setText(Character.toString((char)character));
+        l.setAlignment(Pos.BOTTOM_LEFT);
+        this.add(l, col, row);
     }
 
-    private Label createSideNumber(int c, int i, int col) {
+    private void createSideNumber(int col, int row) {
         Label l = new Label();
         l.getStyleClass().add("side-label");
         l.getStyleClass().add("number");
-        l.setMinWidth(width / 9);
-        l.setText(Integer.toString(c));
-        l.setAlignment(Pos.CENTER);
-        this.add(l, col, i + 1);
-        return l;
+        l.setText(Integer.toString(8 - row));
+        l.setAlignment(Pos.BOTTOM_RIGHT);
+        this.add(l, col, row);
     }
 
-    private Optional<Node> getNodeByRowColumnIndex(final int row, final int column) {
-        Optional<Node> result = Optional.empty();
-        ObservableList<Node> children = this.getChildren();
+    private Node getNodeByRowColumnIndex(final int row, final int column) {
+        List<Node> children = this.getChildren();
         for (Node node : children) {
             if (getRowIndex(node) == row && getColumnIndex(node) == column) {
                 if (node instanceof ChessFieldControl) {
-                    result = Optional.of(node);
+                    return node;
                 }
-                break;
             }
         }
-        return result;
+        return null;
     }
 }
