@@ -49,7 +49,8 @@ An interactive application for Zurich's Guilds and Societies with an integrated 
 ### Soul Mates
 Smartes Social Media App das einem dabei hilft neue Freunde und Dates zu finden.
 
-[GitHub](https://github.zhaw.ch/kadribes/soul-mates)
+[Frontend](https://github.com/malloc37/soulmates-ui), 
+[Backend](https://github.com/malloc37/soulmates-api)
 
 | Name | Kürzel | E-Mail |
 | - | - | - |
