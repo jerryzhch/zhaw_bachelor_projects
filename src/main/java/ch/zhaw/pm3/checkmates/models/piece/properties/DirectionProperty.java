@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.mvc.models.piece.properties;
+package ch.zhaw.pm3.checkmates.models.piece.properties;
 
 /**
  * This class holds a property of the direction of a chess piece
