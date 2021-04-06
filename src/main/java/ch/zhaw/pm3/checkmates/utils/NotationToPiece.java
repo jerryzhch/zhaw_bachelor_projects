@@ -2,7 +2,8 @@ package ch.zhaw.pm3.checkmates.utils;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.mvc.models.chessboard.ChessPieceModel;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessPieceModel;
+import ch.zhaw.pm3.checkmates.models.piece.properties.SkillProperties;
 
 import java.util.Locale;
 
@@ -13,32 +14,32 @@ public class NotationToPiece {
      * Beware Knight uses H as in Horse
      *
      * @param notation String visualisation of Piece
-     * @return Chesspiece of Type and Color given by notation
+     * @return ChessPieceModel by notation
      */
-    public static ChessPieceModel createPieceFromNotation(String notation) throws IllegalStateException {
-        PlayerColor c;
-        PieceType t;
+    public static ChessPieceModel createPieceFromNotation(String notation, SkillProperties skillProperties) throws IllegalStateException {
+        PlayerColor playerColor;
+        PieceType pieceType;
         notation = notation.toLowerCase(Locale.ROOT);
         if (notation.length() != 2) throw new IllegalStateException("Notation has wrong length");
 
         switch (notation.charAt(0)) {
             case 'p':
-                t = PieceType.PAWN;
+                pieceType = PieceType.PAWN;
                 break;
             case 'k':
-                t = PieceType.KING;
+                pieceType = PieceType.KING;
                 break;
             case 'q':
-                t = PieceType.QUEEN;
+                pieceType = PieceType.QUEEN;
                 break;
             case 'r':
-                t = PieceType.ROOK;
+                pieceType = PieceType.ROOK;
                 break;
             case 'b':
-                t = PieceType.BISHOP;
+                pieceType = PieceType.BISHOP;
                 break;
             case 'h':
-                t = PieceType.KNIGHT;
+                pieceType = PieceType.KNIGHT;
                 break;
             default:
                 throw new IllegalStateException("Unexpected value for PieceType: " + notation.charAt(0));
@@ -47,15 +48,15 @@ public class NotationToPiece {
 
         switch (notation.charAt(1)) {
             case 'w':
-                c = PlayerColor.WHITE;
+                playerColor = PlayerColor.WHITE;
                 break;
             case 'b':
-                c = PlayerColor.BLACK;
+                playerColor = PlayerColor.BLACK;
                 break;
             default:
                 throw new IllegalStateException("Unexpected value for Color: " + notation.charAt(1));
 
         }
-        return new ChessPieceModel(t, c);
+        return new ChessPieceModel(pieceType, playerColor, skillProperties);
     }
 }
