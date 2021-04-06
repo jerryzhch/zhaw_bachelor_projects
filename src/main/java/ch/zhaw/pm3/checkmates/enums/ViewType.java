@@ -1,5 +1,9 @@
 package ch.zhaw.pm3.checkmates.enums;
 
+/**
+ * ViewType for the different fxml files paths
+ * @author acharsaf
+ */
 public enum ViewType {
     ChessBoard("ChessBoard.fxml"),
     ChessField("ChessField.fxml"),
