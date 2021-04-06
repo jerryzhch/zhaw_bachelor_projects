@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.mvc.models.chessboard;
+package ch.zhaw.pm3.checkmates.models.chessboard;
 
 import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
 
