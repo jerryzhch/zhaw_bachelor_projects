@@ -2,7 +2,7 @@ package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFound;
 import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitialized;
-import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
+import ch.zhaw.pm3.checkmates.models.GameConfigModel;
 import ch.zhaw.pm3.checkmates.utils.FileIO;
 import com.google.common.io.Files;
 import com.google.gson.Gson;

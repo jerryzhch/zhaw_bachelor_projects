@@ -2,7 +2,7 @@ package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFound;
 import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitialized;
-import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
+import ch.zhaw.pm3.checkmates.models.GameConfigModel;
 import ch.zhaw.pm3.checkmates.services.res.GameModelDouble;
 import org.junit.jupiter.api.*;
 import org.mockito.MockedStatic;
