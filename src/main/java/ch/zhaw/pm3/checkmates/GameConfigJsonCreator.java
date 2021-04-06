@@ -1,15 +1,11 @@
 package ch.zhaw.pm3.checkmates;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.PieceConfigModel;
-import ch.zhaw.pm3.checkmates.mvc.models.piece.properties.*;
-import ch.zhaw.pm3.checkmates.mvc.models.player.PlayerModel;
+import ch.zhaw.pm3.checkmates.models.GameConfigModel;
+import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
+import ch.zhaw.pm3.checkmates.models.piece.properties.*;
+import ch.zhaw.pm3.checkmates.models.player.PlayerModel;
 import ch.zhaw.pm3.checkmates.services.ConfigFileService;
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.property.SimpleListProperty;
-import javafx.beans.property.SimpleObjectProperty;
-import javafx.collections.FXCollections;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,23 +40,21 @@ public class GameConfigJsonCreator {
                 add(d7);
                 add(d8);
             }};
-            SimpleListProperty s = new SimpleListProperty<>();
-            s.set(FXCollections.observableArrayList(directionAndRange));
-            PieceConfigModel pieceConfigModel1 = new PieceConfigModel(new SimpleObjectProperty<>() {{
-                set(PieceType.KING);
-            }}, new SimpleObjectProperty<>() {{
-                set(new SkillProperties(new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false)));
-            }}, new MovementProperties(directionAndRange), new AttackProperties(directionAndRange), null
+            PieceConfigModel pieceConfigModel1 = new PieceConfigModel(
+                    PieceType.KING,
+                    new SkillProperties(false, true, false, false),
+                    new MovementProperties(directionAndRange), new AttackProperties(directionAndRange),
+                    null
             );
-            PieceConfigModel pieceConfigModel2 = new PieceConfigModel(new SimpleObjectProperty<>() {{
-                set(PieceType.PAWN);
-            }}, new SimpleObjectProperty<>() {{
-                set(new SkillProperties(new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(false), new SimpleBooleanProperty(true)));
-            }}, new MovementProperties(directionAndRange), new AttackProperties(directionAndRange), new MovementProperties(new ArrayList<>() {
-                {
-                    add(dPawnFirstMove);
-                }
-            })
+            PieceConfigModel pieceConfigModel2 = new PieceConfigModel(PieceType.PAWN,
+                    new SkillProperties(false, false, true, true),
+                    new MovementProperties(directionAndRange),
+                    new AttackProperties(directionAndRange),
+                    new MovementProperties(new ArrayList<>() {
+                        {
+                            add(dPawnFirstMove);
+                        }
+                    })
             );
             PlayerModel p1 = new PlayerModel("Jack", new HashMap<PieceType, PieceConfigModel>() {{
                 put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
