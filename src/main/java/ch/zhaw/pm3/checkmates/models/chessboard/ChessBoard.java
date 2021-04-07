@@ -1,7 +1,7 @@
 package ch.zhaw.pm3.checkmates.models.chessboard;
 
 import ch.zhaw.pm3.checkmates.enums.FieldColor;
-import ch.zhaw.pm3.checkmates.models.piece.properties.SkillProperties;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 import ch.zhaw.pm3.checkmates.utils.NotationToPiece;
 
 
@@ -10,15 +10,15 @@ import ch.zhaw.pm3.checkmates.utils.NotationToPiece;
  *
  * @author nitscman
  */
-public class ChessBoardModel {
+public class ChessBoard {
     private final int chessBoardSize = 8;
-    private final ChessFieldModel[][] fields = new ChessFieldModel[chessBoardSize][chessBoardSize];
-    private PiecePlacementModel placement = new PiecePlacementModel();
+    private final ChessField[][] fields = new ChessField[chessBoardSize][chessBoardSize];
+    private PiecePlacement placement = new PiecePlacement();
 
     /**
      * Creates a standard (8x8, Black & White) ChessBoard
      */
-    public ChessBoardModel() {
+    public ChessBoard() {
         createDefaultBoard();
     }
 
@@ -26,25 +26,25 @@ public class ChessBoardModel {
         for (int i = 0; i < chessBoardSize; i++) {
             for (int j = 0; j < chessBoardSize; j++) {
                 FieldColor fieldColor = (i + j) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
-                ChessFieldModel field = new ChessFieldModel(fieldColor, i, j);
+                ChessField field = new ChessField(fieldColor, i, j);
                 String pieceString = placement.getPiece(i, j);
                 if (pieceString != null) {
-                    field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, new SkillProperties(false, false, false, false)));
+                    field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, new Skill(false, false, false, false)));
                 }
                 fields[i][j] = field;
             }
         }
     }
 
-    public ChessFieldModel[][] getFields() {
+    public ChessField[][] getFields() {
         return fields;
     }
 
-    public PiecePlacementModel getPlacement() {
+    public PiecePlacement getPlacement() {
         return placement;
     }
 
-    public void setPlacement(PiecePlacementModel placement) {
+    public void setPlacement(PiecePlacement placement) {
         this.placement = placement;
     }
 
