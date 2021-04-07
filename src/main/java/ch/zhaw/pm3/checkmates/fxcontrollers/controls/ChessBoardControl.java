@@ -21,8 +21,6 @@ import java.util.List;
  * @author nitscman
  */
 public class ChessBoardControl extends GridPane {
-    @FXML
-
     private final ChessGameLogic chessGameLogic;
     private final Double size = 700.0;
     /**
