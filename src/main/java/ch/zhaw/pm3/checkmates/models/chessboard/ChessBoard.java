@@ -40,13 +40,6 @@ public class ChessBoard {
         return fields;
     }
 
-    public PiecePlacement getPlacement() {
-        return placement;
-    }
-
-    public void setPlacement(PiecePlacement placement) {
-        this.placement = placement;
-    }
 
     public int getSize(){
         return chessBoardSize;
