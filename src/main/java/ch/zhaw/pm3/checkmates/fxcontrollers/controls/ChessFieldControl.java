@@ -9,7 +9,6 @@ import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -29,8 +28,6 @@ public class ChessFieldControl extends AnchorPane {
     private final ChessField field;
     private final ChessBoardControl chessBoardControl;
     @FXML
-    private AnchorPane fieldView;
-    @FXML
     private AnchorPane pieceView;
 
     public ChessFieldControl(ChessField chessField, ChessBoardControl chessBoardControl) throws IOException {
@@ -42,7 +39,7 @@ public class ChessFieldControl extends AnchorPane {
     }
 
     @FXML
-    private void handleOnMouseClicked(MouseEvent event){
+    private void handleOnMouseClicked(){
         if (this.getStyleClass().contains("movable") || this.getStyleClass().contains("attackable")) {
             movePiece();
         } else {
