@@ -4,56 +4,45 @@
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/11.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.DynamicModeController"
-      fx:id="VBoxDynamicMode">
-    <children>
-        <HBox fx:id="HBoxBodyWrapper">
-            <children>
-                <VBox fx:id="VBoxLeft" prefHeight="700.0" prefWidth="300.0">
-                    <children>
-                        <TableView fx:id="TableViewPieces" prefHeight="665.0" prefWidth="248.0">
-                            <columns>
-                                <TableColumn prefWidth="240.0" text="Pieces"/>
-                            </columns>
-                        </TableView>
-                        <HBox>
-                            <children>
-                                <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="125.0" text="Add Piece"/>
-                                <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="118.0"
-                                        text="Remvoe piece"/>
-                            </children>
-                        </HBox>
-                    </children>
-                </VBox>
-                <Pane fx:id="PaneMid" minWidth="25.0"/>
-                <GridPane fx:id="GridPaneRight">
-                    <columnConstraints>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="200.0" minWidth="10.0" prefWidth="132.0"/>
-                        <ColumnConstraints hgrow="SOMETIMES" maxWidth="264.0" minWidth="10.0" prefWidth="258.0"/>
-                    </columnConstraints>
-                    <rowConstraints>
-                        <RowConstraints maxHeight="119.0" minHeight="0.0" prefHeight="31.0" vgrow="SOMETIMES"/>
-                        <RowConstraints maxHeight="298.0" minHeight="8.0" prefHeight="31.0" vgrow="SOMETIMES"/>
-                        <RowConstraints maxHeight="331.0" minHeight="9.0" prefHeight="30.0" vgrow="SOMETIMES"/>
-                        <RowConstraints maxHeight="331.0" minHeight="0.0" prefHeight="33.0" vgrow="SOMETIMES"/>
-                        <RowConstraints maxHeight="331.0" minHeight="0.0" prefHeight="34.0" vgrow="SOMETIMES"/>
-                        <RowConstraints maxHeight="331.0" minHeight="1.0" prefHeight="38.0" vgrow="SOMETIMES"/>
-                        <RowConstraints maxHeight="331.0" minHeight="10.0" prefHeight="181.0" vgrow="SOMETIMES"/>
-                    </rowConstraints>
-                    <children>
-                        <Label text="Name:" GridPane.rowIndex="1"/>
-                        <Label text="Movement:" GridPane.rowIndex="2"/>
-                        <Label text="Can spring over pieces" GridPane.rowIndex="3"/>
-                        <Label text="Is King" GridPane.rowIndex="4"/>
-                        <TextField prefHeight="25.0" prefWidth="208.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-                        <TextField GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-                        <Label text="Can move backwards" GridPane.rowIndex="5"/>
-                        <CheckBox mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-                        <CheckBox mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
-                        <CheckBox mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
-                    </children>
-                </GridPane>
-            </children>
-        </HBox>
-    </children>
+      fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.DynamicModeController">
+    <HBox fx:id="HBoxBodyWrapper">
+        <VBox fx:id="VBoxLeft" prefHeight="700.0" prefWidth="300.0">
+            <TableView fx:id="TableViewPieces" prefHeight="665.0" prefWidth="248.0">
+                <columns>
+                    <TableColumn prefWidth="240.0" text="Pieces"/>
+                </columns>
+            </TableView>
+            <HBox>
+                <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="125.0" text="Add Piece"/>
+                <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="118.0"
+                        text="Remvoe piece"/>
+            </HBox>
+        </VBox>
+        <Pane fx:id="PaneMid" minWidth="25.0"/>
+        <GridPane fx:id="GridPaneRight">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="200.0" minWidth="10.0" prefWidth="132.0"/>
+                <ColumnConstraints hgrow="SOMETIMES" maxWidth="264.0" minWidth="10.0" prefWidth="258.0"/>
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints maxHeight="119.0" minHeight="0.0" prefHeight="31.0" vgrow="SOMETIMES"/>
+                <RowConstraints maxHeight="298.0" minHeight="8.0" prefHeight="31.0" vgrow="SOMETIMES"/>
+                <RowConstraints maxHeight="331.0" minHeight="9.0" prefHeight="30.0" vgrow="SOMETIMES"/>
+                <RowConstraints maxHeight="331.0" minHeight="0.0" prefHeight="33.0" vgrow="SOMETIMES"/>
+                <RowConstraints maxHeight="331.0" minHeight="0.0" prefHeight="34.0" vgrow="SOMETIMES"/>
+                <RowConstraints maxHeight="331.0" minHeight="1.0" prefHeight="38.0" vgrow="SOMETIMES"/>
+                <RowConstraints maxHeight="331.0" minHeight="10.0" prefHeight="181.0" vgrow="SOMETIMES"/>
+            </rowConstraints>
+            <Label text="Name:" GridPane.rowIndex="1"/>
+            <Label text="Movement:" GridPane.rowIndex="2"/>
+            <Label text="Can spring over pieces" GridPane.rowIndex="3"/>
+            <Label text="Is King" GridPane.rowIndex="4"/>
+            <TextField prefHeight="25.0" prefWidth="208.0" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <TextField GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Can move backwards" GridPane.rowIndex="5"/>
+            <CheckBox mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            <CheckBox mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+            <CheckBox mnemonicParsing="false" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+        </GridPane>
+    </HBox>
 </VBox>
