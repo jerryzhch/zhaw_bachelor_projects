@@ -1,6 +1,7 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
+import ch.zhaw.pm3.checkmates.exceptions.ChessFieldNodeIndexOutOfBoundException;
 import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import ch.zhaw.pm3.checkmates.services.GameSetupService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
@@ -63,12 +64,6 @@ public class ChessBoardControl extends GridPane {
         });
     }
 
-
-    public Node getChessFieldNode(int col, int row) {
-        // +1 to both since numbers and letters are also children of this pane
-        return getNodeByRowColumnIndex(row, col);
-    }
-
     private void createSideLetter(int character,int col, int row) {
         Label l = new Label();
         l.getStyleClass().add("side-label");
@@ -87,7 +82,7 @@ public class ChessBoardControl extends GridPane {
         this.add(l, col, row);
     }
 
-    private Node getNodeByRowColumnIndex(final int row, final int column) {
+    public Node getNodeByRowColumnIndex(final int row, final int column) throws ChessFieldNodeIndexOutOfBoundException {
         List<Node> children = this.getChildren();
         for (Node node : children) {
             if (getRowIndex(node) == row && getColumnIndex(node) == column) {
@@ -96,6 +91,6 @@ public class ChessBoardControl extends GridPane {
                 }
             }
         }
-        return null;
+        throw new ChessFieldNodeIndexOutOfBoundException();
     }
 }
