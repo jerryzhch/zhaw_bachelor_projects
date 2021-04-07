@@ -9,25 +9,25 @@ import ch.zhaw.pm3.checkmates.enums.FieldColor;
  *
  * @author nitscman
  */
-public class ChessFieldModel {
+public class ChessField {
 
-    private ChessPieceModel piece;
+    private ChessPiece piece;
     private FieldColor fieldColor;
     private int column;
     private int row;
 
-    public ChessFieldModel(FieldColor fieldColor, int column, int row) {
+    public ChessField(FieldColor fieldColor, int column, int row) {
         this.fieldColor = fieldColor;
         this.column = column;
         this.row = row;
     }
 
-    public ChessPieceModel getPiece() {
+    public ChessPiece getPiece() {
         return piece;
     }
 
 
-    public void setPiece(ChessPieceModel piece) {
+    public void setPiece(ChessPiece piece) {
         this.piece = piece;
     }
 
