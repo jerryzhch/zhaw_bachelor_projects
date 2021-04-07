@@ -56,7 +56,7 @@ public class GameConfigJsonCreator {
                         }
                     })
             );
-            Player p1 = new Player("Jack", new HashMap<PieceType, PieceConfigModel>() {{
+            Player p1 = new Player("Jack", new HashMap<>() {{
                 put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
                 put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
             }});
