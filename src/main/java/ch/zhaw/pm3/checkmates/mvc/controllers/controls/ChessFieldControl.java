@@ -1,8 +1,9 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.models.chessboard.ChessFieldModel;
-import ch.zhaw.pm3.checkmates.models.chessboard.ChessPieceModel;
+import ch.zhaw.pm3.checkmates.exceptions.ChessFieldNodeIndexOutOfBoundException;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
 import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
@@ -25,56 +26,63 @@ import java.util.List;
  * @author nitscman
  */
 public class ChessFieldControl extends AnchorPane {
-    private final ChessFieldModel field;
+    private final ChessField field;
     private final ChessBoardControl chessBoardControl;
     @FXML
     private AnchorPane fieldView;
     @FXML
     private AnchorPane pieceView;
 
-    public ChessFieldControl(ChessFieldModel chessFieldModel, ChessBoardControl chessBoardControl) throws IOException {
-        this.field = chessFieldModel;
+    public ChessFieldControl(ChessField chessField, ChessBoardControl chessBoardControl) throws IOException {
+        this.field = chessField;
         this.chessBoardControl = chessBoardControl;
-        setBackgroundColor(chessFieldModel.getFieldColor().getColor());
+        setBackgroundColor(chessField.getFieldColor().getColor());
         ViewLoader.load(this, ViewType.ChessField);
         initialize();
     }
 
     @FXML
-    private void handleOnMouseClicked(MouseEvent event) throws NoSuchMethodException {
-        if(this.getStyleClass().contains("movable") || this.getStyleClass().contains("attackable")){
+    private void handleOnMouseClicked(MouseEvent event){
+        if (this.getStyleClass().contains("movable") || this.getStyleClass().contains("attackable")) {
             movePiece();
-        }
-        else{
+        } else {
             setAvailableFields();
         }
     }
 
-    private void movePiece(){
-        ChessGameLogic chessGameLogic = chessBoardControl.getChessGameLogic();
-        ChessFieldModel chessFieldModel = chessGameLogic.getSelectedField();
-        ChessFieldControl node = (ChessFieldControl) chessBoardControl.getChessFieldNode(chessFieldModel.getColumn(), chessFieldModel.getRow());
-        node.removePiece();
-        field.removePiece();
-        ChessPieceModel chessPieceModel = chessGameLogic.movePiece(field);
-        setPiece(chessPieceModel);
-        chessBoardControl.removeMovable();
+    private void movePiece() {
+        try {
+            ChessGameLogic chessGameLogic = chessBoardControl.getChessGameLogic();
+            ChessField chessField = chessGameLogic.getSelectedField();
+            ChessFieldControl node = (ChessFieldControl) chessBoardControl.getNodeByRowColumnIndex(chessField.getColumn(), chessField.getRow());
+            node.removePiece();
+            field.removePiece();
+            ChessPiece chessPiece = chessGameLogic.movePiece(field);
+            setPiece(chessPiece);
+            chessBoardControl.removeMovable();
+        } catch (ChessFieldNodeIndexOutOfBoundException e) {
+            e.printStackTrace();
+        }
     }
 
     private void setAvailableFields() {
         chessBoardControl.removeMovable();
         if (field.hasPiece()) {
             ChessGameLogic chessGameLogic = chessBoardControl.getChessGameLogic();
-            List<ChessFieldModel> movableChessFields = chessGameLogic.getMovableFields(field);
-            List<ChessFieldModel> attackableChessFields = chessGameLogic.getAttackableFields(field);
+            List<ChessField> movableChessFields = chessGameLogic.getMovableFields(field);
+            List<ChessField> attackableChessFields = chessGameLogic.getAttackableFields(field);
             movableChessFields.addAll(chessGameLogic.getMovableFieldsAlternativeFirstMove(field));
-            for (ChessFieldModel chessFieldModel : movableChessFields) {
-                Node node = this.chessBoardControl.getChessFieldNode(chessFieldModel.getColumn(), chessFieldModel.getRow());
-                node.getStyleClass().add("movable");
-            }
-            for (ChessFieldModel chessFieldModel : attackableChessFields) {
-                Node node = this.chessBoardControl.getChessFieldNode(chessFieldModel.getColumn(), chessFieldModel.getRow());
-                node.getStyleClass().add("attackable");
+            try {
+                for (ChessField chessField : movableChessFields) {
+                    Node node = this.chessBoardControl.getNodeByRowColumnIndex(chessField.getColumn(), chessField.getRow());
+                    node.getStyleClass().add("movable");
+                }
+                for (ChessField chessField : attackableChessFields) {
+                    Node node = this.chessBoardControl.getNodeByRowColumnIndex(chessField.getColumn(), chessField.getRow());
+                    node.getStyleClass().add("attackable");
+                }
+            } catch (ChessFieldNodeIndexOutOfBoundException e) {
+                e.printStackTrace();
             }
         }
     }
@@ -99,7 +107,7 @@ public class ChessFieldControl extends AnchorPane {
         pieceView.getStyleClass().remove(getPiece().getPlayer().getColor());
     }
 
-    public ChessPieceModel getPiece() {
+    public ChessPiece getPiece() {
         return field.getPiece();
     }
 
@@ -108,7 +116,7 @@ public class ChessFieldControl extends AnchorPane {
      *
      * @param piece the new piece
      */
-    private void setPiece(ChessPieceModel piece) {
+    private void setPiece(ChessPiece piece) {
         pieceView.getStyleClass().add(piece.getImage());
         pieceView.getStyleClass().add(piece.getPlayer().getColor());
     }
