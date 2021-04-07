@@ -23,9 +23,9 @@ import java.util.logging.Logger;
  */
 public class ConfigFileService {
     private static final Logger LOGGER = Logger.getLogger(ConfigFileService.class.getName());
-    private static boolean initialized;
     private static final Gson gson = FxGson.create();
     private static final String APPENDIX = "_ChessUltimate_GameConfig.json";
+    private static boolean initialized;
     private static File CONFIG_DIRECTORY;
     private static Map<String, GameConfig> gameConfigs;
     private static FileIO fileIO;
