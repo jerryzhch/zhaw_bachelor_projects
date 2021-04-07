@@ -52,8 +52,11 @@ public class ConfigFileService {
         fileIO = new FileIO();
         CONFIG_DIRECTORY = rootDir;
 
-        if (!checkIfRootFolderExists()) CONFIG_DIRECTORY.mkdir();
-        LOGGER.log(Level.INFO, "CONFIG_FOLDER created\n");
+        if (!checkIfRootFolderExists())
+            if(CONFIG_DIRECTORY.mkdir())
+                LOGGER.log(Level.INFO, "CONFIG_FOLDER created\n");
+            else
+                LOGGER.log(Level.INFO, "CONFIG_FOLDER could not be created\n");
 
         gameConfigs = getGameConfigsFromFiles();
 
