@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <VBox xmlns="http://javafx.com/javafx/11.0.1"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="ch.zhaw.pm3.checkmates.mvc.controllers.DynamicModeController"
+      fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.DynamicModeController"
       fx:id="VBoxDynamicMode">
     <children>
         <HBox fx:id="HBoxBodyWrapper">

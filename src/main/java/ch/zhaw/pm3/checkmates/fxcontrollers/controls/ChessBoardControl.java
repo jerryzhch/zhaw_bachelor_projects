@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.mvc.controllers.controls;
+package ch.zhaw.pm3.checkmates.fxcontrollers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.exceptions.ChessFieldNodeIndexOutOfBoundException;

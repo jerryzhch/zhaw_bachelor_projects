@@ -1,7 +1,7 @@
 package ch.zhaw.pm3.checkmates;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.mvc.controllers.GameModeSelectionController;
+import ch.zhaw.pm3.checkmates.fxcontrollers.GameModeSelectionController;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.application.Application;
 import javafx.scene.Scene;
