@@ -82,7 +82,7 @@ public class ChessBoardControl extends GridPane {
         this.add(l, col, row);
     }
 
-    public Node getNodeByRowColumnIndex(final int row, final int column) throws ChessFieldNodeIndexOutOfBoundException {
+    public Node getNodeByRowColumnIndex(final int column, final int row) throws ChessFieldNodeIndexOutOfBoundException {
         List<Node> children = this.getChildren();
         for (Node node : children) {
             if (getRowIndex(node) == row && getColumnIndex(node) == column) {
