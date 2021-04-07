@@ -5,7 +5,6 @@ import ch.zhaw.pm3.checkmates.exceptions.ChessFieldNodeIndexOutOfBoundException;
 import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import ch.zhaw.pm3.checkmates.services.GameSetupService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
-import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
