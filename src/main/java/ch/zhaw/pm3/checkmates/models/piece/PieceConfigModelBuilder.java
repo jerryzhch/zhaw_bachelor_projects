@@ -134,20 +134,11 @@ public class PieceConfigModelBuilder {
         this.alternativeFirstMoves = alternativeFirstMoveProperty;
     }
 
-    /**
-     * creates empty config builder
-     *
-     * @return self for chaining
-     */
-    public PieceConfigModelBuilder createPiece() {
-        this.pieceType = pieceType;
-        return this;
-    }
 
     /**
      * Adds a Property to a defined Piece
      *
-     * @param property
+     * @param property  the property
      * @return self for chaining
      * @throws PieceTypeNotSetException  if create Piece has not been called
      * @throws PropertyNotFoundException if Property not Instance of Attack, Movement, AlternateFirstMove or Skill
