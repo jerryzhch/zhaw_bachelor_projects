@@ -77,6 +77,7 @@ public class PiecePlacement {
      * @param playerTop player who's placements get flipped (Black)
      * @param playerBot player on Bot (White)
      */
+    //ToDo the if condition is strange, since the if the first criteria is met the second criteria is never reached
     public PiecePlacement(String[][] playerTop, String[][] playerBot) throws UnequalBoardsException {
         if (playerBot.length < 1 && (playerBot.length != playerTop.length || playerBot[0].length != playerTop[0].length)) {
             throw new UnequalBoardsException();
