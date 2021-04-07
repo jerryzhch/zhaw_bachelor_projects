@@ -18,7 +18,7 @@ import java.util.ResourceBundle;
 
 public class GameModeSelectionController implements Initializable {
 
-    private Parent dynamicMode;
+    private final Parent dynamicMode;
     @FXML
     private AnchorPane body;
     @FXML
