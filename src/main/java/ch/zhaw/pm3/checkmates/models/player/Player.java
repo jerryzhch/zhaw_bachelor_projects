@@ -11,11 +11,11 @@ import java.util.Map;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class PlayerModel {
+public class Player {
     private final String name;
     private final Map<PieceType, PieceConfigModel> pieceConfigs;
 
-    public PlayerModel(String name, Map<PieceType, PieceConfigModel> playerToPieceConfigs) {
+    public Player(String name, Map<PieceType, PieceConfigModel> playerToPieceConfigs) {
         this.name = name;
         this.pieceConfigs = playerToPieceConfigs;
     }

@@ -5,11 +5,11 @@ package ch.zhaw.pm3.checkmates.models.piece.properties;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class DirectionProperty {
+public class Direction {
     private final int x;
     private final int y;
 
-    public DirectionProperty(int x, int y) {
+    public Direction(int x, int y) {
         this.x = x;
         this.y = y;
     }

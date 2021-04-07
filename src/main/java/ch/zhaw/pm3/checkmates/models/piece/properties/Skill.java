@@ -6,36 +6,36 @@ package ch.zhaw.pm3.checkmates.models.piece.properties;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class SkillProperties {
+public class Skill {
     private final boolean ignoreCollision;
     private final boolean castling;
     private final boolean enPassant;
-    private final boolean canPromote;
+    private final boolean isPromotable;
 
-    public SkillProperties(Boolean ignoreCollision, Boolean castling, Boolean enPassant, Boolean canPromote) {
+    public Skill(Boolean ignoreCollision, Boolean castling, Boolean enPassant, Boolean isPromotable) {
         this.ignoreCollision = ignoreCollision;
         this.castling = castling;
         this.enPassant = enPassant;
-        this.canPromote = canPromote;
+        this.isPromotable = isPromotable;
     }
 
     /*
      * Getter methods
      * */
-    public boolean canIgnoreCollision() {
+    public boolean ignoreCollision() {
         return ignoreCollision;
     }
 
-    public boolean canDoCastling() {
+    public boolean canCastle() {
         return castling;
     }
 
-    public boolean canDoEnPassant() {
+    public boolean canCaptureEnPassant() {
         return enPassant;
     }
 
-    public boolean CanPromote() {
-        return canPromote;
+    public boolean isPromotable() {
+        return isPromotable;
     }
 
 }

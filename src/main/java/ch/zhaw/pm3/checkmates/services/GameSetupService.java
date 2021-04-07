@@ -1,7 +1,7 @@
 package ch.zhaw.pm3.checkmates.services;
 
-import ch.zhaw.pm3.checkmates.models.GameConfigModel;
-import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoardModel;
+import ch.zhaw.pm3.checkmates.models.GameConfig;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -19,7 +19,7 @@ public class GameSetupService {
         //ToDo get the chessBoardModel
         int id = games.size() + 1;
         //TODO setup of running game
-        games.put(id, new ChessGameLogic(new GameConfigModel(),new ChessBoardModel()));
+        games.put(id, new ChessGameLogic(new GameConfig(),new ChessBoard()));
         return id;
     }
 

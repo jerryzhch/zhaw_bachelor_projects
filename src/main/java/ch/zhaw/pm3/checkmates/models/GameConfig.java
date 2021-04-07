@@ -4,7 +4,7 @@ import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.exceptions.PieceTypeNotSetException;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModelBuilder;
-import ch.zhaw.pm3.checkmates.models.player.PlayerModel;
+import ch.zhaw.pm3.checkmates.models.player.Player;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -15,17 +15,17 @@ import java.util.Map;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class GameConfigModel {
+public class GameConfig {
     private final String configName;
-    private final Map<String, PlayerModel> players;
+    private final Map<String, Player> players;
 
     /**
      * Standard Game Config
      */
-    public GameConfigModel() {
+    public GameConfig() {
         this.configName = "Standard Chess Game";
 
-        Map<String, PlayerModel> players = new HashMap<>();
+        Map<String, Player> players = new HashMap<>();
         Map<PieceType, PieceConfigModel> whiteConfig = new HashMap<>();
         Map<PieceType, PieceConfigModel> blackConfig = new HashMap<>();
 
@@ -47,8 +47,8 @@ public class GameConfigModel {
             System.out.println("Something is very Wrong");
         }
 
-        PlayerModel white = new PlayerModel("White", whiteConfig);
-        PlayerModel black = new PlayerModel("Black", blackConfig);
+        Player white = new Player("White", whiteConfig);
+        Player black = new Player("Black", blackConfig);
 
         players.put(white.getName(), white);
         players.put(black.getName(), black);
@@ -56,12 +56,12 @@ public class GameConfigModel {
         this.players = players;
     }
 
-    public GameConfigModel(String configName, Map<String, PlayerModel> players) {
+    public GameConfig(String configName, Map<String, Player> players) {
         this.configName = configName;
         this.players = players;
     }
 
-    public Map<String, PlayerModel> getPlayers() {
+    public Map<String, Player> getPlayers() {
         return players;
     }
 

@@ -16,10 +16,10 @@ import java.util.List;
  */
 public class PieceConfigModelBuilder {
     private PieceType pieceType;
-    private SkillProperties skills = new SkillProperties(false, false, false, false);
-    private MovementProperties movementProperties = new MovementProperties(new ArrayList<>());
-    private AttackProperties attackProperties = new AttackProperties(new ArrayList<>());
-    private AlternateFirstMovementProperties alternativeFirstMoves = new AlternateFirstMovementProperties(new ArrayList<>());
+    private Skill skills = new Skill(false, false, false, false);
+    private Movement movement = new Movement(new ArrayList<>());
+    private Attack attack = new Attack(new ArrayList<>());
+    private AlternateFirstMovement alternativeFirstMoves = new AlternateFirstMovement(new ArrayList<>());
 
     /**
      * Builder for PieceConfig
@@ -35,102 +35,102 @@ public class PieceConfigModelBuilder {
      */
     public PieceConfigModelBuilder(PieceType type) {
         this.pieceType = type;
-        SkillProperties skills = new SkillProperties(false, false, false, false);
-        MovementProperties movementProperties = new MovementProperties(new ArrayList<>());
-        AttackProperties attackProperties = new AttackProperties(new ArrayList<>());
-        AlternateFirstMovementProperties alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
+        Skill skills = new Skill(false, false, false, false);
+        Movement movement = new Movement(new ArrayList<>());
+        Attack attack = new Attack(new ArrayList<>());
+        AlternateFirstMovement alternativeFirstMoveProperty = new AlternateFirstMovement(new ArrayList<>());
 
         switch (type) {
             case PAWN:
-                skills = new SkillProperties(false, false, true, true);
-                List<DirectionAndRangeProperty> mp = new ArrayList<>();
-                mp.add(new DirectionAndRangeProperty(new DirectionProperty(0, 1), new RangeProperty(1, 1)));
-                movementProperties = new MovementProperties(mp);
+                skills = new Skill(false, false, true, true);
+                List<DirectionAndRange> mp = new ArrayList<>();
+                mp.add(new DirectionAndRange(new Direction(0, 1), new Range(1, 1)));
+                movement = new Movement(mp);
 
-                List<DirectionAndRangeProperty> ap = new ArrayList<>();
-                ap.add(new DirectionAndRangeProperty(new DirectionProperty(1, 1), new RangeProperty(1, 1)));
-                ap.add(new DirectionAndRangeProperty(new DirectionProperty(-1, 1), new RangeProperty(1, 1)));
-                attackProperties = new AttackProperties(ap);
+                List<DirectionAndRange> ap = new ArrayList<>();
+                ap.add(new DirectionAndRange(new Direction(1, 1), new Range(1, 1)));
+                ap.add(new DirectionAndRange(new Direction(-1, 1), new Range(1, 1)));
+                attack = new Attack(ap);
 
-                List<DirectionAndRangeProperty> amp = new ArrayList<>();
-                amp.add(new DirectionAndRangeProperty(new DirectionProperty(0, 1), new RangeProperty(1, 2)));
-                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(amp);
+                List<DirectionAndRange> amp = new ArrayList<>();
+                amp.add(new DirectionAndRange(new Direction(0, 1), new Range(1, 2)));
+                alternativeFirstMoveProperty = new AlternateFirstMovement(amp);
                 break;
             case KING:
-                skills = new SkillProperties(false, true, false, false);
+                skills = new Skill(false, true, false, false);
 
-                List<DirectionAndRangeProperty> mk = new ArrayList<>();
-                mk.add(new DirectionAndRangeProperty(new DirectionProperty(0, 1), new RangeProperty(1, 1)));
-                mk.add(new DirectionAndRangeProperty(new DirectionProperty(0, -1), new RangeProperty(1, 1)));
-                mk.add(new DirectionAndRangeProperty(new DirectionProperty(1, 0), new RangeProperty(1, 1)));
-                mk.add(new DirectionAndRangeProperty(new DirectionProperty(-1, 0), new RangeProperty(1, 1)));
-                mk.add(new DirectionAndRangeProperty(new DirectionProperty(1, 1), new RangeProperty(1, 1)));
-                mk.add(new DirectionAndRangeProperty(new DirectionProperty(1, -1), new RangeProperty(1, 1)));
-                mk.add(new DirectionAndRangeProperty(new DirectionProperty(-1, 1), new RangeProperty(1, 1)));
-                mk.add(new DirectionAndRangeProperty(new DirectionProperty(-1, -1), new RangeProperty(1, 1)));
-                movementProperties = new MovementProperties(mk);
-                attackProperties = new AttackProperties(mk);
+                List<DirectionAndRange> mk = new ArrayList<>();
+                mk.add(new DirectionAndRange(new Direction(0, 1), new Range(1, 1)));
+                mk.add(new DirectionAndRange(new Direction(0, -1), new Range(1, 1)));
+                mk.add(new DirectionAndRange(new Direction(1, 0), new Range(1, 1)));
+                mk.add(new DirectionAndRange(new Direction(-1, 0), new Range(1, 1)));
+                mk.add(new DirectionAndRange(new Direction(1, 1), new Range(1, 1)));
+                mk.add(new DirectionAndRange(new Direction(1, -1), new Range(1, 1)));
+                mk.add(new DirectionAndRange(new Direction(-1, 1), new Range(1, 1)));
+                mk.add(new DirectionAndRange(new Direction(-1, -1), new Range(1, 1)));
+                movement = new Movement(mk);
+                attack = new Attack(mk);
 
-                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovement(new ArrayList<>());
                 break;
             case QUEEN:
-                List<DirectionAndRangeProperty> mq = new ArrayList<>();
-                mq.add(new DirectionAndRangeProperty(new DirectionProperty(0, 1), new RangeProperty(1, 8)));
-                mq.add(new DirectionAndRangeProperty(new DirectionProperty(0, -1), new RangeProperty(1, 8)));
-                mq.add(new DirectionAndRangeProperty(new DirectionProperty(1, 0), new RangeProperty(1, 8)));
-                mq.add(new DirectionAndRangeProperty(new DirectionProperty(-1, 0), new RangeProperty(1, 8)));
-                mq.add(new DirectionAndRangeProperty(new DirectionProperty(1, 1), new RangeProperty(1, 8)));
-                mq.add(new DirectionAndRangeProperty(new DirectionProperty(1, -1), new RangeProperty(1, 8)));
-                mq.add(new DirectionAndRangeProperty(new DirectionProperty(-1, 1), new RangeProperty(1, 8)));
-                mq.add(new DirectionAndRangeProperty(new DirectionProperty(-1, -1), new RangeProperty(1, 8)));
-                movementProperties = new MovementProperties(mq);
-                attackProperties = new AttackProperties(mq);
+                List<DirectionAndRange> mq = new ArrayList<>();
+                mq.add(new DirectionAndRange(new Direction(0, 1), new Range(1, 8)));
+                mq.add(new DirectionAndRange(new Direction(0, -1), new Range(1, 8)));
+                mq.add(new DirectionAndRange(new Direction(1, 0), new Range(1, 8)));
+                mq.add(new DirectionAndRange(new Direction(-1, 0), new Range(1, 8)));
+                mq.add(new DirectionAndRange(new Direction(1, 1), new Range(1, 8)));
+                mq.add(new DirectionAndRange(new Direction(1, -1), new Range(1, 8)));
+                mq.add(new DirectionAndRange(new Direction(-1, 1), new Range(1, 8)));
+                mq.add(new DirectionAndRange(new Direction(-1, -1), new Range(1, 8)));
+                movement = new Movement(mq);
+                attack = new Attack(mq);
 
-                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovement(new ArrayList<>());
                 break;
             case ROOK:
-                skills = new SkillProperties(false, true, false, false);
+                skills = new Skill(false, true, false, false);
 
-                List<DirectionAndRangeProperty> mr = new ArrayList<>();
-                mr.add(new DirectionAndRangeProperty(new DirectionProperty(0, 1), new RangeProperty(1, 8)));
-                mr.add(new DirectionAndRangeProperty(new DirectionProperty(0, -1), new RangeProperty(1, 8)));
-                mr.add(new DirectionAndRangeProperty(new DirectionProperty(1, 0), new RangeProperty(1, 8)));
-                mr.add(new DirectionAndRangeProperty(new DirectionProperty(-1, 0), new RangeProperty(1, 8)));
-                movementProperties = new MovementProperties(mr);
-                attackProperties = new AttackProperties(mr);
+                List<DirectionAndRange> mr = new ArrayList<>();
+                mr.add(new DirectionAndRange(new Direction(0, 1), new Range(1, 8)));
+                mr.add(new DirectionAndRange(new Direction(0, -1), new Range(1, 8)));
+                mr.add(new DirectionAndRange(new Direction(1, 0), new Range(1, 8)));
+                mr.add(new DirectionAndRange(new Direction(-1, 0), new Range(1, 8)));
+                movement = new Movement(mr);
+                attack = new Attack(mr);
 
-                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovement(new ArrayList<>());
                 break;
             case BISHOP:
-                List<DirectionAndRangeProperty> mb = new ArrayList<>();
-                mb.add(new DirectionAndRangeProperty(new DirectionProperty(1, 1), new RangeProperty(1, 8)));
-                mb.add(new DirectionAndRangeProperty(new DirectionProperty(1, -1), new RangeProperty(1, 8)));
-                mb.add(new DirectionAndRangeProperty(new DirectionProperty(-1, 1), new RangeProperty(1, 8)));
-                mb.add(new DirectionAndRangeProperty(new DirectionProperty(-1, -1), new RangeProperty(1, 8)));
-                movementProperties = new MovementProperties(mb);
-                attackProperties = new AttackProperties(mb);
+                List<DirectionAndRange> mb = new ArrayList<>();
+                mb.add(new DirectionAndRange(new Direction(1, 1), new Range(1, 8)));
+                mb.add(new DirectionAndRange(new Direction(1, -1), new Range(1, 8)));
+                mb.add(new DirectionAndRange(new Direction(-1, 1), new Range(1, 8)));
+                mb.add(new DirectionAndRange(new Direction(-1, -1), new Range(1, 8)));
+                movement = new Movement(mb);
+                attack = new Attack(mb);
 
-                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
+                alternativeFirstMoveProperty = new AlternateFirstMovement(new ArrayList<>());
                 break;
             case KNIGHT:
-                List<DirectionAndRangeProperty> mh = new ArrayList<>();
-                mh.add(new DirectionAndRangeProperty(new DirectionProperty(1, 2), new RangeProperty(1, 1)));
-                mh.add(new DirectionAndRangeProperty(new DirectionProperty(-1, 2), new RangeProperty(1, 1)));
-                mh.add(new DirectionAndRangeProperty(new DirectionProperty(1, -2), new RangeProperty(1, 1)));
-                mh.add(new DirectionAndRangeProperty(new DirectionProperty(-1, -2), new RangeProperty(1, 1)));
-                mh.add(new DirectionAndRangeProperty(new DirectionProperty(2, 1), new RangeProperty(1, 1)));
-                mh.add(new DirectionAndRangeProperty(new DirectionProperty(2, -1), new RangeProperty(1, 1)));
-                mh.add(new DirectionAndRangeProperty(new DirectionProperty(-2, 1), new RangeProperty(1, 1)));
-                mh.add(new DirectionAndRangeProperty(new DirectionProperty(-2, -1), new RangeProperty(1, 1)));
-                movementProperties = new MovementProperties(mh);
-                attackProperties = new AttackProperties(mh);
-                alternativeFirstMoveProperty = new AlternateFirstMovementProperties(new ArrayList<>());
+                List<DirectionAndRange> mh = new ArrayList<>();
+                mh.add(new DirectionAndRange(new Direction(1, 2), new Range(1, 1)));
+                mh.add(new DirectionAndRange(new Direction(-1, 2), new Range(1, 1)));
+                mh.add(new DirectionAndRange(new Direction(1, -2), new Range(1, 1)));
+                mh.add(new DirectionAndRange(new Direction(-1, -2), new Range(1, 1)));
+                mh.add(new DirectionAndRange(new Direction(2, 1), new Range(1, 1)));
+                mh.add(new DirectionAndRange(new Direction(2, -1), new Range(1, 1)));
+                mh.add(new DirectionAndRange(new Direction(-2, 1), new Range(1, 1)));
+                mh.add(new DirectionAndRange(new Direction(-2, -1), new Range(1, 1)));
+                movement = new Movement(mh);
+                attack = new Attack(mh);
+                alternativeFirstMoveProperty = new AlternateFirstMovement(new ArrayList<>());
                 break;
         }
 
         this.skills = skills;
-        this.movementProperties = movementProperties;
-        this.attackProperties = attackProperties;
+        this.movement = movement;
+        this.attack = attack;
         this.alternativeFirstMoves = alternativeFirstMoveProperty;
     }
 
@@ -156,20 +156,20 @@ public class PieceConfigModelBuilder {
         if (this.pieceType == null) {
             throw new PieceTypeNotSetException();
         }
-        if (property instanceof AttackProperties) {
-            this.attackProperties = (AttackProperties) property;
+        if (property instanceof Attack) {
+            this.attack = (Attack) property;
             return this;
         }
-        if (property instanceof AlternateFirstMovementProperties) {
-            this.alternativeFirstMoves = (AlternateFirstMovementProperties) property;
+        if (property instanceof AlternateFirstMovement) {
+            this.alternativeFirstMoves = (AlternateFirstMovement) property;
             return this;
         }
-        if (property instanceof SkillProperties) {
-            this.skills = (SkillProperties) property;
+        if (property instanceof Skill) {
+            this.skills = (Skill) property;
             return this;
         }
-        if (property instanceof MovementProperties) {
-            this.movementProperties = (MovementProperties) property;
+        if (property instanceof Movement) {
+            this.movement = (Movement) property;
             return this;
         }
         throw new PropertyNotFoundException(property);
@@ -182,6 +182,6 @@ public class PieceConfigModelBuilder {
         if (this.pieceType == null) {
             throw new PieceTypeNotSetException();
         }
-        return new PieceConfigModel(pieceType, skills, movementProperties, attackProperties, alternativeFirstMoves);
+        return new PieceConfigModel(pieceType, skills, movement, attack, alternativeFirstMoves);
     }
 }

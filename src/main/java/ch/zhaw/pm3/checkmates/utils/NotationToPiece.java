@@ -2,8 +2,8 @@ package ch.zhaw.pm3.checkmates.utils;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.models.chessboard.ChessPieceModel;
-import ch.zhaw.pm3.checkmates.models.piece.properties.SkillProperties;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 
 import java.util.Locale;
 
@@ -16,7 +16,7 @@ public class NotationToPiece {
      * @param notation String visualisation of Piece
      * @return ChessPieceModel by notation
      */
-    public static ChessPieceModel createPieceFromNotation(String notation, SkillProperties skillProperties) throws IllegalStateException {
+    public static ChessPiece createPieceFromNotation(String notation, Skill skill) throws IllegalStateException {
         PlayerColor playerColor;
         PieceType pieceType;
         notation = notation.toLowerCase(Locale.ROOT);
@@ -57,6 +57,6 @@ public class NotationToPiece {
                 throw new IllegalStateException("Unexpected value for Color: " + notation.charAt(1));
 
         }
-        return new ChessPieceModel(pieceType, playerColor, skillProperties);
+        return new ChessPiece(pieceType, playerColor, skill);
     }
 }
