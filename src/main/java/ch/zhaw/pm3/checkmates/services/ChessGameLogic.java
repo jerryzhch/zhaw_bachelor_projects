@@ -1,13 +1,13 @@
 package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.models.GameConfigModel;
-import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoardModel;
-import ch.zhaw.pm3.checkmates.models.chessboard.ChessFieldModel;
-import ch.zhaw.pm3.checkmates.models.chessboard.ChessPieceModel;
+import ch.zhaw.pm3.checkmates.models.GameConfig;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
-import ch.zhaw.pm3.checkmates.models.piece.properties.DirectionAndRangeProperty;
-import ch.zhaw.pm3.checkmates.models.player.PlayerModel;
+import ch.zhaw.pm3.checkmates.models.piece.properties.DirectionAndRange;
+import ch.zhaw.pm3.checkmates.models.player.Player;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -22,22 +22,22 @@ public class ChessGameLogic {
     private final int chessBoardSize;
     private final int playerCount;
     private final String[] players;
-    private final GameConfigModel config;
-    private ChessFieldModel selectedField;
-    private ChessFieldModel[][] chessFields;
+    private final GameConfig config;
+    private ChessField selectedField;
+    private ChessField[][] chessFields;
     private int turnCount = 0;
 
 
     //TODO Let Board handle setting classes on fields
-    public ChessGameLogic(GameConfigModel config, ChessBoardModel chessBoardModel) {
-        this.chessBoardSize = chessBoardModel.getSize();
-        this.chessFields = chessBoardModel.getFields();
+    public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
+        this.chessBoardSize = chessBoard.getSize();
+        this.chessFields = chessBoard.getFields();
         this.config = config;
         this.players = this.config.getPlayers().values()
                 .stream()
-                .map(PlayerModel::getName).toArray(String[]::new);
+                .map(Player::getName).toArray(String[]::new);
         this.playerCount = players.length;
-        this.chessFields = chessBoardModel.getFields();
+        this.chessFields = chessBoard.getFields();
         this.selectedField = null;
     }
 
@@ -47,8 +47,8 @@ public class ChessGameLogic {
      *
      * @param targetField represents the field on which the piece should be moved
      */
-    public ChessPieceModel movePiece(ChessFieldModel targetField) {
-        ChessPieceModel piece = null;
+    public ChessPiece movePiece(ChessField targetField) {
+        ChessPiece piece = null;
         if(selectedField.hasPiece()) {
             piece = selectedField.getPiece();
             selectedField.removePiece();
@@ -75,7 +75,7 @@ public class ChessGameLogic {
      *
      * @return ChessFieldModel[][]
      */
-    public ChessFieldModel[][] getChessFields() {
+    public ChessField[][] getChessFields() {
         return chessFields;
     }
 
@@ -84,7 +84,7 @@ public class ChessGameLogic {
      *
      * @return ChessFieldModel
      */
-    public ChessFieldModel getSelectedField() {
+    public ChessField getSelectedField() {
         return selectedField;
     }
 
@@ -95,7 +95,7 @@ public class ChessGameLogic {
      * @param y int for the corresponding y axes on the chessboard
      * @return ChessFieldModel || null
      */
-    public ChessFieldModel getChessField(int x, int y) {
+    public ChessField getChessField(int x, int y) {
         if (validateCoordinates(x, y)) {
             return chessFields[x][y];
         }
@@ -117,9 +117,9 @@ public class ChessGameLogic {
      * @param selectedField    field where piece is standing
      * @return List<ChessFieldModel>
      */
-    public List<ChessFieldModel> getMovableFields(ChessFieldModel selectedField) {
+    public List<ChessField> getMovableFields(ChessField selectedField) {
         this.selectedField = selectedField;
-        List<DirectionAndRangeProperty> moves = getPieceConfiguration(selectedField).getMovementProperties().getDirectionsAndRanges();
+        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getMovementProperties().getDirectionsAndRanges();
         return getAvailableFields(selectedField, moves);
     }
 
@@ -130,8 +130,8 @@ public class ChessGameLogic {
      * @param selectedField    field where piece is standing
      * @return List<ChessFieldModel>
      */
-    public List<ChessFieldModel> getMovableFieldsAlternativeFirstMove(ChessFieldModel selectedField) {
-        List<DirectionAndRangeProperty> moves = getPieceConfiguration(selectedField).getAlternativeFirstMoves().getDirectionsAndRanges();
+    public List<ChessField> getMovableFieldsAlternativeFirstMove(ChessField selectedField) {
+        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getAlternativeFirstMoves().getDirectionsAndRanges();
         if (selectedField.getPiece().hasMoved()) {
             return new LinkedList<>();
         }
@@ -144,22 +144,22 @@ public class ChessGameLogic {
      * @param selectedField    field where piece is standing
      * @return List<ChessFieldModel>
      */
-    public List<ChessFieldModel> getAttackableFields(ChessFieldModel selectedField) {
-        List<DirectionAndRangeProperty> attacks = getPieceConfiguration(selectedField).getAttackProperties().getDirectionsAndRanges();
-        List<ChessFieldModel> chessFieldModels = new LinkedList<>();
+    public List<ChessField> getAttackableFields(ChessField selectedField) {
+        List<DirectionAndRange> attacks = getPieceConfiguration(selectedField).getAttackProperties().getDirectionsAndRanges();
+        List<ChessField> chessFields = new LinkedList<>();
         if(!isPieceOwnedByCurrentPlayer(selectedField))
-            return chessFieldModels;
+            return chessFields;
         boolean ignoresCollision = selectedField.getPiece().ignoresCollision();
-        for (DirectionAndRangeProperty vector : attacks) {
+        for (DirectionAndRange vector : attacks) {
             for (int i = vector.getRange().getMin(); i <= vector.getRange().getMax(); i++) {
                 int x = selectedField.getColumn() + vector.getDirection().getX() * i;
                 int y = selectedField.getRow() + vector.getDirection().getY() * getCoordinateAdjustment() * i;
                 if (validateCoordinates(x, y)) {
-                    ChessFieldModel field = chessFields[x][y];
-                    ChessPieceModel piece = field.getPiece();
+                    ChessField field = this.chessFields[x][y];
+                    ChessPiece piece = field.getPiece();
                     if (piece != null) {
                         if (piece.getPlayer() != getPlayerColorByTurn()) {
-                            chessFieldModels.add(field);
+                            chessFields.add(field);
                             if (!ignoresCollision) {
                                 break;
                             }
@@ -168,7 +168,7 @@ public class ChessGameLogic {
                 }
             }
         };
-        return chessFieldModels;
+        return chessFields;
     }
 
     /**
@@ -178,36 +178,36 @@ public class ChessGameLogic {
      * @param moves            represents the movement vectors of a piece
      * @return List<ChessFieldModel>
      */
-    private List<ChessFieldModel> getAvailableFields(ChessFieldModel selectedField, List<DirectionAndRangeProperty> moves) {
-        List<ChessFieldModel> chessFieldModels = new LinkedList<>();
+    private List<ChessField> getAvailableFields(ChessField selectedField, List<DirectionAndRange> moves) {
+        List<ChessField> chessFields = new LinkedList<>();
         if(!isPieceOwnedByCurrentPlayer(selectedField))
-            return chessFieldModels;
+            return chessFields;
         boolean ignoresCollision = selectedField.getPiece().ignoresCollision();
-        for (DirectionAndRangeProperty vector : moves) {
+        for (DirectionAndRange vector : moves) {
             for (int i = vector.getRange().getMin(); i <= vector.getRange().getMax(); i++) {
                 int x = selectedField.getColumn() + vector.getDirection().getX() * i;
                 int y = selectedField.getRow() + vector.getDirection().getY() * getCoordinateAdjustment() * i;
                 if (validateCoordinates(x, y)) {
-                    ChessFieldModel field = chessFields[x][y];
+                    ChessField field = this.chessFields[x][y];
                     if (!ignoresCollision && field.hasPiece()) {
                         break;
                     } else {
-                        chessFieldModels.add(field);
+                        chessFields.add(field);
                     }
                 }
             }
         }
-        return chessFieldModels;
+        return chessFields;
     }
 
     /**
      * checks if current player owns piece on field given by event
      *
-     * @param chessFieldModel the given field to check
+     * @param chessField the given field to check
      * @return true if current player owns piece on field specified in event
      */
-    private boolean isPieceOwnedByCurrentPlayer(ChessFieldModel chessFieldModel) {
-        return chessFieldModel.hasPiece() && getPlayerColorByTurn() == chessFieldModel.getPiece().getPlayer();
+    private boolean isPieceOwnedByCurrentPlayer(ChessField chessField) {
+        return chessField.hasPiece() && getPlayerColorByTurn() == chessField.getPiece().getPlayer();
     }
 
     /**
@@ -220,12 +220,12 @@ public class ChessGameLogic {
     /**
      * checks if player if different piece owned by current player was selected
      *
-     * @param chessFieldModel the given field to check
+     * @param chessField the given field to check
      * @return true if current player owns piece on field specified in event
      */
-    private boolean isPieceOwnedByAnotherPlayer(ChessFieldModel chessFieldModel) {
-        return chessFieldModel.hasPiece() &&
-                getPlayerColorByTurn() != chessFieldModel.getPiece().getPlayer();
+    private boolean isPieceOwnedByAnotherPlayer(ChessField chessField) {
+        return chessField.hasPiece() &&
+                getPlayerColorByTurn() != chessField.getPiece().getPlayer();
     }
 
     /**
@@ -242,10 +242,10 @@ public class ChessGameLogic {
 
     /**
      *
-     * @param chessFieldModel the given chessField
+     * @param chessField the given chessField
      * @return PieceConfigModel the specified configuration
      */
-    private PieceConfigModel getPieceConfiguration(ChessFieldModel chessFieldModel) {
-        return this.config.getPlayers().get(players[turnCount % playerCount]).getPieceConfig(chessFieldModel.getPiece().getType());
+    private PieceConfigModel getPieceConfiguration(ChessField chessField) {
+        return this.config.getPlayers().get(players[turnCount % playerCount]).getPieceConfig(chessField.getPiece().getType());
     }
 }
