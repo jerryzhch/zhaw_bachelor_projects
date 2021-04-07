@@ -70,14 +70,6 @@ public class ChessGameLogic {
         return chessBoardSize;
     }
 
-    /**
-     * gets all the chessFields in the current game
-     *
-     * @return ChessFieldModel[][]
-     */
-    public ChessField[][] getChessFields() {
-        return chessFields;
-    }
 
     /**
      * gets the last selectedField which was set over the getMovableFields Method
@@ -217,16 +209,6 @@ public class ChessGameLogic {
         return PlayerColor.values()[turnCount % playerCount];
     }
 
-    /**
-     * checks if player if different piece owned by current player was selected
-     *
-     * @param chessField the given field to check
-     * @return true if current player owns piece on field specified in event
-     */
-    private boolean isPieceOwnedByAnotherPlayer(ChessField chessField) {
-        return chessField.hasPiece() &&
-                getPlayerColorByTurn() != chessField.getPiece().getPlayer();
-    }
 
     /**
      * Validates if the given coordinates are in the specified fields range
