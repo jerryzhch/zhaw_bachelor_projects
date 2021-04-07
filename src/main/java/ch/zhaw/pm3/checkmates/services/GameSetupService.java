@@ -24,7 +24,7 @@ public class GameSetupService {
     }
 
     public static HashMap<Integer, String> getGameConfigs() {
-        return new HashMap<Integer, String>();
+        return new HashMap<>();
     }
 
     public static ChessGameLogic getGame(int i) {
