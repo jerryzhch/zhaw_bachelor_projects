@@ -61,7 +61,7 @@ public class ChessBoardControl extends GridPane {
         });
     }
 
-    private void createSideLetter(int character,int col, int row) {
+    private void createSideLetter(int character, int col, int row) {
         Label l = new Label();
         l.getStyleClass().add("side-label");
         l.getStyleClass().add("letter");
