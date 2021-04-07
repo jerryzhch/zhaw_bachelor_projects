@@ -18,7 +18,6 @@ import java.util.ResourceBundle;
 
 public class GameModeSelectionController implements Initializable {
 
-    private DynamicModeController dynamicModeController;
     private Parent dynamicMode;
     @FXML
     private AnchorPane body;
@@ -41,7 +40,7 @@ public class GameModeSelectionController implements Initializable {
 
     public GameModeSelectionController() throws IOException {
         ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader<>(ViewType.DynamicMode.getPath());
-        dynamicModeController = dynamicModeViewLoader.getController();
+        DynamicModeController dynamicModeController = dynamicModeViewLoader.getController();
         dynamicMode = dynamicModeViewLoader.getRoot();
     }
 
