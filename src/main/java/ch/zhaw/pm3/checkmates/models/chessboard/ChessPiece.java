@@ -2,7 +2,7 @@ package ch.zhaw.pm3.checkmates.models.chessboard;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.models.piece.properties.SkillProperties;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 
 
 /**
@@ -10,13 +10,13 @@ import ch.zhaw.pm3.checkmates.models.piece.properties.SkillProperties;
  *
  * @author nitscman
  */
-public class ChessPieceModel {
+public class ChessPiece {
     private final PlayerColor player;
     private final PieceType type;
-    private final SkillProperties skills;
+    private final Skill skills;
     private boolean hasMoved;
 
-    public ChessPieceModel(PieceType type, PlayerColor playerColor, SkillProperties skills) {
+    public ChessPiece(PieceType type, PlayerColor playerColor, Skill skills) {
         this.type = type;
         this.player = playerColor;
         this.skills = skills;
@@ -47,14 +47,14 @@ public class ChessPieceModel {
     }
 
     public boolean ignoresCollision() {
-        return skills.canIgnoreCollision();
+        return skills.ignoreCollision();
     }
 
     public boolean canCastle() {
-        return skills.canDoCastling();
+        return skills.canCastle();
     }
 
     public boolean canCaptureEnPassant() {
-        return skills.canDoEnPassant();
+        return skills.canCaptureEnPassant();
     }
 }
