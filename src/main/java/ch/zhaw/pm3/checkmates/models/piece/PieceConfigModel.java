@@ -45,7 +45,6 @@ public class PieceConfigModel {
         return attack;
     }
 
-
     public Movement getAlternativeFirstMoves() {
         return alternativeFirstMoves;
     }

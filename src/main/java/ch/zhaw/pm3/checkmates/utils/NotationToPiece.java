@@ -16,7 +16,7 @@ public class NotationToPiece {
      * @param notation String visualisation of Piece
      * @return ChessPieceModel by notation
      */
-    public static ChessPiece createPieceFromNotation(String notation, Skill skill) throws IllegalStateException {
+    public static ChessPiece createPieceFromNotation(String notation, Skill skills) throws IllegalStateException {
         PlayerColor playerColor;
         PieceType pieceType;
         notation = notation.toLowerCase(Locale.ROOT);
@@ -57,6 +57,6 @@ public class NotationToPiece {
                 throw new IllegalStateException("Unexpected value for Color: " + notation.charAt(1));
 
         }
-        return new ChessPiece(pieceType, playerColor, skill);
+        return new ChessPiece(pieceType, playerColor, skills);
     }
 }
