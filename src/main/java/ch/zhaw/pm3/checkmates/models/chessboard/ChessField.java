@@ -50,4 +50,8 @@ public class ChessField {
     public FieldColor getFieldColor(){
         return fieldColor;
     }
+
+    public String getSVGPath(){
+        return piece.getType().getSVGPath();
+    }
 }
