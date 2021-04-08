@@ -24,18 +24,18 @@ public class ViewLoader<T> {
         controller = loader.getController();
     }
 
+    public static <T extends Parent> void load(T component, ViewType v) throws IOException {
+        FXMLLoader loader = new FXMLLoader(App.class.getClassLoader().getResource(v.getPath()));
+        loader.setRoot(component);
+        loader.setControllerFactory(clazz -> component);
+        loader.load();
+    }
+
     public Parent getRoot() {
         return parent;
     }
 
     public T getController() {
         return controller;
-    }
-
-    public static <T extends Parent> void load(T component, ViewType v) throws IOException {
-        FXMLLoader loader = new FXMLLoader(App.class.getClassLoader().getResource(v.getPath()));
-        loader.setRoot(component);
-        loader.setControllerFactory(clazz -> component);
-        loader.load();
     }
 }
