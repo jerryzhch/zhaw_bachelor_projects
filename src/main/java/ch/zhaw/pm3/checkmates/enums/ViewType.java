@@ -4,8 +4,7 @@ public enum ViewType {
     ChessBoard("ChessBoard.fxml"),
     ChessField("ChessField.fxml"),
     DynamicMode("DynamicMode.fxml"),
-    GameModeSelection("GameModeSelection.fxml"),
-    ;
+    GameModeSelection("GameModeSelection.fxml");
     private final String path;
 
     ViewType(String path) {

@@ -1,8 +1,8 @@
 package ch.zhaw.pm3.checkmates.mvc.controllers;
 
-import ch.zhaw.pm3.checkmates.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.gameservices.ChessGameService;
+import ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessBoardControl;
+import ch.zhaw.pm3.checkmates.services.GameSetupService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -41,7 +41,7 @@ public class GameModeSelectionController implements Initializable {
     private Button btnBack;
 
     public GameModeSelectionController() throws IOException {
-        ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader(ViewType.DynamicMode.getPath());
+        ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader<>(ViewType.DynamicMode.getPath());
         dynamicModeController = dynamicModeViewLoader.getController();
         dynamicMode = dynamicModeViewLoader.getRoot();
     }
@@ -52,7 +52,7 @@ public class GameModeSelectionController implements Initializable {
     }
 
     @FXML
-    private void btnBackClick(){
+    private void btnBackClick() {
         setNewBody(vBoxWrapper);
         btnBack.setVisible(false);
     }
@@ -70,12 +70,18 @@ public class GameModeSelectionController implements Initializable {
 
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
-        setNewBody(new ChessBoardControl(new ChessGameService()));
+        btnBack.setVisible(true);
+        int newGameid = GameSetupService.createNewGame();
+        ChessBoardControl chessBoardControl = GameSetupService.getGame(newGameid);
+        setNewBody(chessBoardControl);
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
-        setNewBody(new ChessBoardControl(new ChessGameService()));
+        btnBack.setVisible(true);
+        int newGameid = GameSetupService.createNewGame();
+        ChessBoardControl chessBoardControl = GameSetupService.getGame(newGameid);
+        setNewBody(chessBoardControl);
     }
 
     private void setNewBody(Node node) {
@@ -86,5 +92,4 @@ public class GameModeSelectionController implements Initializable {
         body.setLeftAnchor(node, 0.0);
         body.getChildren().setAll(node);
     }
-
 }
