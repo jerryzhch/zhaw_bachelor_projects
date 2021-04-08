@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
 <fx:root type="AnchorPane" xmlns="http://javafx.com/javafx"
          xmlns:fx="http://javafx.com/fxml"
-         fx:controller="ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessFieldControl"
-         fx:id="fieldView"
+         fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessFieldControl"
          styleClass="chess-field"
-         onMouseClicked="#handleOnMouseClicked"
-         AnchorPane.bottomAnchor="0" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
-    <AnchorPane AnchorPane.bottomAnchor="5" AnchorPane.topAnchor="5" AnchorPane.leftAnchor="5"
-                AnchorPane.rightAnchor="5" fx:id="pieceView">
-    </AnchorPane>
+         AnchorPane.topAnchor="5" AnchorPane.leftAnchor="5" AnchorPane.bottomAnchor="5" AnchorPane.rightAnchor="5">
+
+    <Region fx:id="svgRegion"/>
+
 </fx:root>

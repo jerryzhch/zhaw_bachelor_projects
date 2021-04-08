@@ -1,0 +1,53 @@
+package ch.zhaw.pm3.checkmates.models.piece;
+
+import ch.zhaw.pm3.checkmates.enums.PieceType;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Attack;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Movement;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
+
+/**
+ * PieceConfigModel implements the Model property for each piece created in the application within the MVC-Pattern. It receives
+ * initial data and data from the Controller, stores them into the fields and notifies the Controller
+ * through the bind methods, if updates to the View are necessary.
+ * <p>
+ * It uses a handful proprietary properties defined, created and stored a separate package
+ *
+ * @author Agboola, Jeremiah (agboojer)
+ */
+public class PieceConfigModel {
+    private PieceType pieceType;
+    private Skill skills;
+    private final Movement movement;
+    private final Attack attack;
+    private final Movement alternativeFirstMoves;
+
+    public PieceConfigModel(PieceType pieceType, Skill skills,
+                            Movement movement, Attack attack, Movement alternativeFirstMoves) {
+        this.pieceType = pieceType;
+        this.skills = skills;
+        this.movement = movement;
+        this.attack = attack;
+        this.alternativeFirstMoves = alternativeFirstMoves;
+    }
+
+    /*
+     * Getter methods
+     * */
+    public PieceType getPieceType() {
+        return pieceType;
+    }
+
+    public Movement getMovementProperties() {
+        return movement;
+    }
+
+    public Attack getAttackProperties() {
+        return attack;
+    }
+
+    public Movement getAlternativeFirstMoves() {
+        return alternativeFirstMoves;
+    }
+
+}
+

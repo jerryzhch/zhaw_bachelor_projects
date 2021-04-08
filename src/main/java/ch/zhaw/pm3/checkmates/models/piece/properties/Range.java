@@ -1,15 +1,15 @@
-package ch.zhaw.pm3.checkmates.mvc.models.piece.properties;
+package ch.zhaw.pm3.checkmates.models.piece.properties;
 
 /**
  * This class holds a property of the range of a chess piece
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class RangeProperty {
+public class Range {
     private final int min;
     private final int max;
 
-    public RangeProperty(int min, int max) {
+    public Range(int min, int max) {
         this.min = min;
         this.max = max;
     }

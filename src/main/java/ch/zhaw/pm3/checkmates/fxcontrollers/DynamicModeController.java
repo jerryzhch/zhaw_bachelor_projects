@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.mvc.controllers;
+package ch.zhaw.pm3.checkmates.fxcontrollers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Menu;
