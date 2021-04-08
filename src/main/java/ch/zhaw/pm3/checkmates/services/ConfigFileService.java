@@ -53,7 +53,7 @@ public class ConfigFileService {
         CONFIG_DIRECTORY = rootDir;
 
         if (!checkIfRootFolderExists())
-            if(CONFIG_DIRECTORY.mkdir())
+            if (CONFIG_DIRECTORY.mkdir())
                 LOGGER.log(Level.INFO, "CONFIG_FOLDER created\n");
             else
                 LOGGER.log(Level.INFO, "CONFIG_FOLDER could not be created\n");

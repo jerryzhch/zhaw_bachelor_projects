@@ -1,4 +1,5 @@
 package ch.zhaw.pm3.checkmates.fxcontrollers.controls;
+
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
@@ -28,16 +29,16 @@ public class ChessFieldControl extends AnchorPane {
         svgRegion.setMaxSize(this.getWidth() * 1.9, this.getHeight() * 1.9);
     }
 
-    public void setSVG(String svgPath){
+    public void setSVG(String svgPath) {
         svg.setContent(svgPath);
         svgRegion.setShape(svg);
     }
 
-    public void addSvgCssClass(String svgCssClass){
+    public void addSvgCssClass(String svgCssClass) {
         svgRegion.getStyleClass().add(svgCssClass);
     }
 
-    public void removeSvgCssClass(String svgCssClass){
+    public void removeSvgCssClass(String svgCssClass) {
         svgRegion.getStyleClass().remove(svgCssClass);
     }
 }
