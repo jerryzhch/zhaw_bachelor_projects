@@ -70,7 +70,14 @@ public class ChessGameLogic {
         return chessBoardSize;
     }
 
-
+    /**
+     * gets all the chessFields in the current game
+     *
+     * @return ChessFieldModel[][]
+     */
+    public ChessField[][] getChessFields() {
+        return chessFields;
+    }
     /**
      * gets the last selectedField which was set over the getMovableFields Method
      *
@@ -147,15 +154,12 @@ public class ChessGameLogic {
                 int x = selectedField.getColumn() + vector.getDirection().getX() * i;
                 int y = selectedField.getRow() + vector.getDirection().getY() * getCoordinateAdjustment() * i;
                 if (validateCoordinates(x, y)) {
-                    ChessField field = this.chessFields[x][y];
-                    ChessPiece piece = field.getPiece();
-                    if (piece != null) {
-                        if (piece.getPlayer() != getPlayerColorByTurn()) {
-                            chessFields.add(field);
-                            if (!ignoresCollision) {
-                                break;
-                            }
-                        }
+                    ChessField field = getChessField(x,y);
+                    if(isPieceOwnedByCurrentPlayer(field) && !ignoresCollision){
+                        break;
+                    }
+                    if (field.hasPiece() && !isPieceOwnedByCurrentPlayer(field)) {
+                        chessFields.add(field);
                     }
                 }
             }
@@ -180,7 +184,7 @@ public class ChessGameLogic {
                 int x = selectedField.getColumn() + vector.getDirection().getX() * i;
                 int y = selectedField.getRow() + vector.getDirection().getY() * getCoordinateAdjustment() * i;
                 if (validateCoordinates(x, y)) {
-                    ChessField field = this.chessFields[x][y];
+                    ChessField field = getChessField(x,y);
                     if (!ignoresCollision && field.hasPiece()) {
                         break;
                     } else {
