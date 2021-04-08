@@ -13,7 +13,10 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.*;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.GridPane;
 
 import java.io.IOException;
 import java.util.List;
@@ -28,10 +31,10 @@ public class ChessBoardControl extends GridPane {
     private final ChessGameLogic chessGameLogic;
     private final Double size = 700.0;
     private final ChessFieldControl[] chessFieldsPane;
+
     /**
      * init a ChessBoardUiComponent manually
      * when done call displayComponent on your component
-     *
      */
     public ChessBoardControl() throws IOException {
         int gameId = GameSetupService.createNewGame();
@@ -41,28 +44,52 @@ public class ChessBoardControl extends GridPane {
         initialize();
     }
 
-    public ChessGameLogic getChessGameLogic(){
+    public ChessGameLogic getChessGameLogic() {
         return chessGameLogic;
     }
 
-    private void initialize() throws IOException{
+    /**
+     * removes the piece from the field
+     *
+     * @param chessFieldPane the new piece
+     */
+    public void removePieceFromUI(ChessFieldControl chessFieldPane) {
+        ChessPiece piece = getChessPieceFromNode(chessFieldPane);
+        chessFieldPane.setSVG("");
+        chessFieldPane.removeSvgCssClass(piece.getPlayer().getColor());
+    }
+
+    /**
+     * removes the piece from the field
+     *
+     * @param chessFieldPane the new piece
+     */
+    public void removeAttackedPieceFromUI(ChessFieldControl chessFieldPane) {
+        ChessField chessField = getChessFieldFromNode(chessFieldPane);
+        if (chessField.hasPiece()) {
+            chessFieldPane.setSVG("");
+            chessFieldPane.removeSvgCssClass(chessField.getPiece().getPlayer().getColor());
+        }
+    }
+
+    private void initialize() throws IOException {
         this.getStyleClass().add("chess-board");
         this.setMinSize(size, size);
         for (int i = 0; i < chessGameLogic.getChessBoardSize(); i++) {
             createSideLetter(97 + i, i, 7);
-            createSideNumber( 0, i);
+            createSideNumber(0, i);
             for (int j = 0; j < chessGameLogic.getChessBoardSize(); j++) {
                 ChessFieldControl chessFieldPane = new ChessFieldControl();
                 chessFieldPane.getStyleClass().add("chess-field");
-                ChessField chessField = chessGameLogic.getChessField(i,j);
+                ChessField chessField = chessGameLogic.getChessField(i, j);
 
                 chessFieldPane.setBackground(new Background(new BackgroundFill(chessField.getFieldColor().getColor(), CornerRadii.EMPTY, Insets.EMPTY)));
                 chessFieldPane.setMinSize(size / 9, size / 9);
 
-                chessFieldPane.addEventFilter(MouseEvent.MOUSE_CLICKED, event ->{
+                chessFieldPane.addEventFilter(MouseEvent.MOUSE_CLICKED, event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
                         Node node = (Node) event.getTarget();
-                        if(!(node instanceof ChessFieldControl))
+                        if (!(node instanceof ChessFieldControl))
                             node = node.getParent();
                         ChessField chessFieldFromEvent = getChessFieldFromNode(node);
                         if (chessFieldPane.getStyleClass().contains("movable") || chessFieldPane.getStyleClass().contains("attackable")) {
@@ -72,26 +99,26 @@ public class ChessBoardControl extends GridPane {
                         }
                     }
                 });
-                chessFieldsPane[get2DIndexTo1D(i,j)] = chessFieldPane;
+                chessFieldsPane[get2DIndexTo1D(i, j)] = chessFieldPane;
 
-                if(chessField.hasPiece()){
+                if (chessField.hasPiece()) {
                     chessFieldPane.setSVG(chessField.getSVGPath());
                     chessFieldPane.addSvgCssClass(chessField.getPiece().getPlayer().getColor());
                 }
-                this.add(chessFieldPane, i , j);
+                this.add(chessFieldPane, i, j);
             }
         }
     }
 
     private ChessFieldControl getChessFieldControlByRowColumnIndex(int column, int row) throws ChessFieldNodeIndexOutOfBoundException {
-        return chessFieldsPane[get2DIndexTo1D(column,row)];
+        return chessFieldsPane[get2DIndexTo1D(column, row)];
     }
 
     private void createSideLetter(int character, int col, int row) {
         Label l = new Label();
         l.getStyleClass().add("side-label");
         l.getStyleClass().add("letter");
-        l.setText(Character.toString((char)character));
+        l.setText(Character.toString((char) character));
         l.setAlignment(Pos.BOTTOM_LEFT);
         this.add(l, col, row);
     }
@@ -105,7 +132,7 @@ public class ChessBoardControl extends GridPane {
         this.add(l, col, row);
     }
 
-    private int get2DIndexTo1D(int column, int row){
+    private int get2DIndexTo1D(int column, int row) {
         return column * getChessGameLogic().getChessBoardSize() + row;
     }
 
@@ -147,37 +174,16 @@ public class ChessBoardControl extends GridPane {
     }
 
     private void removeMovable() {
-        for(ChessFieldControl chessFieldPane : chessFieldsPane){
+        for (ChessFieldControl chessFieldPane : chessFieldsPane) {
             chessFieldPane.getStyleClass().removeAll("movable");
             chessFieldPane.getStyleClass().removeAll("attackable");
         }
     }
-    /**
-     * removes the piece from the field
-     *
-     * @param chessFieldPane the new piece
-     */
-    public void removePieceFromUI(ChessFieldControl chessFieldPane) {
-        ChessPiece piece = getChessPieceFromNode(chessFieldPane);
-        chessFieldPane.setSVG("");
-        chessFieldPane.removeSvgCssClass(piece.getPlayer().getColor());
-    }
-    /**
-     * removes the piece from the field
-     *
-     * @param chessFieldPane the new piece
-     */
-    public void removeAttackedPieceFromUI(ChessFieldControl chessFieldPane) {
-        ChessField chessField = getChessFieldFromNode(chessFieldPane);
-        if(chessField.hasPiece()) {
-            chessFieldPane.setSVG("");
-            chessFieldPane.removeSvgCssClass(chessField.getPiece().getPlayer().getColor());
-        }
-    }
+
     /**
      * removes if necessary and set new piece
      *
-     * @param piece the new piece
+     * @param piece          the new piece
      * @param chessFieldPane the new piece
      */
     private void setPieceToUI(ChessPiece piece, ChessFieldControl chessFieldPane) {
@@ -186,10 +192,10 @@ public class ChessBoardControl extends GridPane {
     }
 
     private ChessPiece getChessPieceFromNode(Node pane) {
-        return chessGameLogic.getChessField(GridPane.getColumnIndex(pane),GridPane.getRowIndex(pane)).getPiece();
+        return chessGameLogic.getChessField(GridPane.getColumnIndex(pane), GridPane.getRowIndex(pane)).getPiece();
     }
 
     private ChessField getChessFieldFromNode(Node pane) {
-        return chessGameLogic.getChessField(GridPane.getColumnIndex(pane),GridPane.getRowIndex(pane));
+        return chessGameLogic.getChessField(GridPane.getColumnIndex(pane), GridPane.getRowIndex(pane));
     }
 }

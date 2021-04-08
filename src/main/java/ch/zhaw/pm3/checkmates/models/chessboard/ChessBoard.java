@@ -22,6 +22,14 @@ public class ChessBoard {
         createDefaultBoard();
     }
 
+    public ChessField[][] getFields() {
+        return fields;
+    }
+
+    public int getSize(){
+        return chessBoardSize;
+    }
+
     private void createDefaultBoard() {
         for (int i = 0; i < chessBoardSize; i++) {
             for (int j = 0; j < chessBoardSize; j++) {
@@ -34,14 +42,5 @@ public class ChessBoard {
                 fields[i][j] = field;
             }
         }
-    }
-
-    public ChessField[][] getFields() {
-        return fields;
-    }
-
-
-    public int getSize(){
-        return chessBoardSize;
     }
 }

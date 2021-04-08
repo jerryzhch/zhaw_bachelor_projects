@@ -13,7 +13,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * GameConfigJsonCreator Class provides a main method to create json files outside the main application. For dev use only;
+ * GameConfigJsonCreator Class provides a main method to create json files outside the main application.
+ * For dev use only; will not be included into the release (master) branch.
  *
  * @author Agboola, Jeremiah (agboojer)
  */

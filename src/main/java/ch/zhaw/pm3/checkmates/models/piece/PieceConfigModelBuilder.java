@@ -138,7 +138,7 @@ public class PieceConfigModelBuilder {
     /**
      * Adds a Property to a defined Piece
      *
-     * @param property  the property
+     * @param property the property
      * @return self for chaining
      * @throws PieceTypeNotSetException  if create Piece has not been called
      * @throws PropertyNotFoundException if Property not Instance of Attack, Movement, AlternateFirstMove or Skill

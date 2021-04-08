@@ -10,8 +10,8 @@ import java.util.List;
 public class Attack {
     private List<DirectionAndRange> directionsAndRanges;
 
-    public Attack(List<DirectionAndRange> directionAndRange) {
-        this.directionsAndRanges = directionAndRange;
+    public Attack(List<DirectionAndRange> directionsAndRanges) {
+        this.directionsAndRanges = directionsAndRanges;
     }
 
     /*

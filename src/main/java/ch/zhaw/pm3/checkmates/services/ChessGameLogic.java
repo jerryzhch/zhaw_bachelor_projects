@@ -49,7 +49,7 @@ public class ChessGameLogic {
      */
     public ChessPiece movePiece(ChessField targetField) {
         ChessPiece piece = null;
-        if(selectedField.hasPiece()) {
+        if (selectedField.hasPiece()) {
             piece = selectedField.getPiece();
             selectedField.removePiece();
             targetField.setPiece(piece);
@@ -78,6 +78,7 @@ public class ChessGameLogic {
     public ChessField[][] getChessFields() {
         return chessFields;
     }
+
     /**
      * gets the last selectedField which was set over the getMovableFields Method
      *
@@ -102,18 +103,9 @@ public class ChessGameLogic {
     }
 
     /**
-     * return 1 if current player is on the bottom and -1 if he is on top
-     *
-     * @return 1 || -1
-     */
-    private int getCoordinateAdjustment() {
-        return turnCount % playerCount == 0 ? -1 : 1;
-    }
-
-    /**
      * sets class Movable on all movable Fields defined by config for selected piece
      *
-     * @param selectedField    field where piece is standing
+     * @param selectedField field where piece is standing
      * @return List<ChessFieldModel>
      */
     public List<ChessField> getMovableFields(ChessField selectedField) {
@@ -126,7 +118,7 @@ public class ChessGameLogic {
     /**
      * sets class Movable on all movable Fields defined by config for selected piece but only if the piece has not moved yet
      *
-     * @param selectedField    field where piece is standing
+     * @param selectedField field where piece is standing
      * @return List<ChessFieldModel>
      */
     public List<ChessField> getMovableFieldsAlternativeFirstMove(ChessField selectedField) {
@@ -140,13 +132,13 @@ public class ChessGameLogic {
     /**
      * sets class Attackable on all fields which could be attacked (and have a piece on it)
      *
-     * @param selectedField    field where piece is standing
+     * @param selectedField field where piece is standing
      * @return List<ChessFieldModel>
      */
     public List<ChessField> getAttackableFields(ChessField selectedField) {
         List<DirectionAndRange> attacks = getPieceConfiguration(selectedField).getAttackProperties().getDirectionsAndRanges();
         List<ChessField> chessFields = new LinkedList<>();
-        if(!isPieceOwnedByCurrentPlayer(selectedField))
+        if (!isPieceOwnedByCurrentPlayer(selectedField))
             return chessFields;
         boolean ignoresCollision = selectedField.getPiece().ignoresCollision();
         for (DirectionAndRange vector : attacks) {
@@ -154,8 +146,8 @@ public class ChessGameLogic {
                 int x = selectedField.getColumn() + vector.getDirection().getX() * i;
                 int y = selectedField.getRow() + vector.getDirection().getY() * getCoordinateAdjustment() * i;
                 if (validateCoordinates(x, y)) {
-                    ChessField field = getChessField(x,y);
-                    if(isPieceOwnedByCurrentPlayer(field) && !ignoresCollision){
+                    ChessField field = getChessField(x, y);
+                    if (isPieceOwnedByCurrentPlayer(field) && !ignoresCollision) {
                         break;
                     }
                     if (field.hasPiece() && !isPieceOwnedByCurrentPlayer(field)) {
@@ -163,20 +155,30 @@ public class ChessGameLogic {
                     }
                 }
             }
-        };
+        }
+        ;
         return chessFields;
+    }
+
+    /**
+     * return 1 if current player is on the bottom and -1 if he is on top
+     *
+     * @return 1 || -1
+     */
+    private int getCoordinateAdjustment() {
+        return turnCount % playerCount == 0 ? -1 : 1;
     }
 
     /**
      * gets the available fields
      *
-     * @param selectedField    represents the field on which the piece is currently standing
-     * @param moves            represents the movement vectors of a piece
+     * @param selectedField represents the field on which the piece is currently standing
+     * @param moves         represents the movement vectors of a piece
      * @return List<ChessFieldModel>
      */
     private List<ChessField> getAvailableFields(ChessField selectedField, List<DirectionAndRange> moves) {
         List<ChessField> chessFields = new LinkedList<>();
-        if(!isPieceOwnedByCurrentPlayer(selectedField))
+        if (!isPieceOwnedByCurrentPlayer(selectedField))
             return chessFields;
         boolean ignoresCollision = selectedField.getPiece().ignoresCollision();
         for (DirectionAndRange vector : moves) {
@@ -184,7 +186,7 @@ public class ChessGameLogic {
                 int x = selectedField.getColumn() + vector.getDirection().getX() * i;
                 int y = selectedField.getRow() + vector.getDirection().getY() * getCoordinateAdjustment() * i;
                 if (validateCoordinates(x, y)) {
-                    ChessField field = getChessField(x,y);
+                    ChessField field = getChessField(x, y);
                     if (!ignoresCollision && field.hasPiece()) {
                         break;
                     } else {
@@ -227,7 +229,6 @@ public class ChessGameLogic {
 
 
     /**
-     *
      * @param chessField the given chessField
      * @return PieceConfigModel the specified configuration
      */

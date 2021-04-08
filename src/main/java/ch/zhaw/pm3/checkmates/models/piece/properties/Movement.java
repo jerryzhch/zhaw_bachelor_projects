@@ -9,7 +9,7 @@ import java.util.List;
  * @author Agboola, Jeremiah (agboojer)
  */
 public class Movement {
-    List<DirectionAndRange> directionsAndRanges;
+    private List<DirectionAndRange> directionsAndRanges;
 
     public Movement(List<DirectionAndRange> directionsAndRanges) {
         this.directionsAndRanges = directionsAndRanges;

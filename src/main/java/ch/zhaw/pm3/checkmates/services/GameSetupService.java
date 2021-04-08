@@ -19,7 +19,7 @@ public class GameSetupService {
         //ToDo get the chessBoardModel
         int id = games.size() + 1;
         //TODO setup of running game
-        games.put(id, new ChessGameLogic(new GameConfig(),new ChessBoard()));
+        games.put(id, new ChessGameLogic(new GameConfig(), new ChessBoard()));
         return id;
     }
 
