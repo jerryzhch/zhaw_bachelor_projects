@@ -2,7 +2,7 @@ package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFound;
 import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitialized;
-import ch.zhaw.pm3.checkmates.mvc.models.GameConfigModel;
+import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.utils.FileIO;
 import com.google.common.io.Files;
 import com.google.gson.Gson;
@@ -27,7 +27,7 @@ public class ConfigFileService {
     private static final String APPENDIX = "_ChessUltimate_GameConfig.json";
     private static boolean initialized;
     private static File CONFIG_DIRECTORY;
-    private static Map<String, GameConfigModel> gameConfigs;
+    private static Map<String, GameConfig> gameConfigs;
     private static FileIO fileIO;
 
     /**
@@ -52,8 +52,11 @@ public class ConfigFileService {
         fileIO = new FileIO();
         CONFIG_DIRECTORY = rootDir;
 
-        if (!checkIfRootFolderExists()) CONFIG_DIRECTORY.mkdir();
-        LOGGER.log(Level.INFO, "CONFIG_FOLDER created\n");
+        if (!checkIfRootFolderExists())
+            if(CONFIG_DIRECTORY.mkdir())
+                LOGGER.log(Level.INFO, "CONFIG_FOLDER created\n");
+            else
+                LOGGER.log(Level.INFO, "CONFIG_FOLDER could not be created\n");
 
         gameConfigs = getGameConfigsFromFiles();
 
@@ -67,7 +70,7 @@ public class ConfigFileService {
      * @return gameConfigs: Map of all stored gameConfigs
      * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
      */
-    public static Map<String, GameConfigModel> getGameConfigs() throws ServiceNotInitialized {
+    public static Map<String, GameConfig> getGameConfigs() throws ServiceNotInitialized {
         checkIfInitialized();
         return gameConfigs;
     }
@@ -77,9 +80,9 @@ public class ConfigFileService {
      * @return GameConfigModel object (if it exists)
      * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
      */
-    public static GameConfigModel getGameConfig(String gameConfigName) throws ServiceNotInitialized, GameConfigNotFound {
+    public static GameConfig getGameConfig(String gameConfigName) throws ServiceNotInitialized, GameConfigNotFound {
         checkIfInitialized();
-        GameConfigModel g = gameConfigs.get(gameConfigName);
+        GameConfig g = gameConfigs.get(gameConfigName);
         if (g == null) {
             LOGGER.log(Level.WARNING, "Config requested with key " + gameConfigName + " does not exist\n");
             throw new GameConfigNotFound("GameConfigModel with key: " + gameConfigName + " does not exist");
@@ -93,7 +96,7 @@ public class ConfigFileService {
      * @return true, if the operation succeeded
      * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
      */
-    public static boolean saveGameConfig(String gameConfigName, GameConfigModel gameConfig) throws ServiceNotInitialized, IOException {
+    public static boolean saveGameConfig(String gameConfigName, GameConfig gameConfig) throws ServiceNotInitialized, IOException {
         checkIfInitialized();
         saveToFileAsJson(gameConfigName, gameConfig);
         LOGGER.log(Level.INFO, "Config File saved to Configs folder successfully\n");
@@ -130,18 +133,18 @@ public class ConfigFileService {
         }
     }
 
-    private static Map<String, GameConfigModel> getGameConfigsFromFiles() throws ServiceNotInitialized {
+    private static Map<String, GameConfig> getGameConfigsFromFiles() throws ServiceNotInitialized {
         List<File> filesFound = fileIO.getFilesInFolder(CONFIG_DIRECTORY); // get all files in folder
         if (filesFound.isEmpty()) {
             LOGGER.log(Level.WARNING, "No Files were found --> Creating empty GameConfig Map\n");
             return new HashMap<>();
         }
 
-        Map<String, GameConfigModel> gc = new HashMap<>();
+        Map<String, GameConfig> gc = new HashMap<>();
         for (File file : filesFound) {
             try {
                 if (Files.getFileExtension(file.getPath()).equals(".json")) { // only consider json files
-                    GameConfigModel g = gson.fromJson(fileIO.readFile(file), GameConfigModel.class); // deserialize to java object (GameConfigModel)
+                    GameConfig g = gson.fromJson(fileIO.readFile(file), GameConfig.class); // deserialize to java object (GameConfigModel)
                     gc.put(g.getConfigName(), g);
                 }
             } catch (IOException e) {
@@ -152,7 +155,7 @@ public class ConfigFileService {
         return gc;
     }
 
-    private static void saveToFileAsJson(String gameConfigName, GameConfigModel gameConfig) throws IOException {
+    private static void saveToFileAsJson(String gameConfigName, GameConfig gameConfig) throws IOException {
         File file = fileIO.getFile(CONFIG_DIRECTORY, gameConfigName + APPENDIX); // get/create file "xyz.json"
         String gameConfigAsJson = gson.toJson(gameConfig); // serialize object to json
         if (!file.isFile()) {

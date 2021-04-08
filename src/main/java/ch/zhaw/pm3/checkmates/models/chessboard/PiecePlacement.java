@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.mvc.models.chessboard;
+package ch.zhaw.pm3.checkmates.models.chessboard;
 
 import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
 
@@ -8,14 +8,14 @@ import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
  *
  * @author nitscman
  */
-public class PiecePlacementModel {
+public class PiecePlacement {
 
     public String[][] placement = new String[8][8];
 
     /**
      * Default placement
      */
-    public PiecePlacementModel() {
+    public PiecePlacement() {
         placement[0][0] = "RB";
         placement[7][0] = "RB";
 
@@ -67,7 +67,7 @@ public class PiecePlacementModel {
      *
      * @param placement of all Pieces
      */
-    public PiecePlacementModel(String[][] placement) {
+    public PiecePlacement(String[][] placement) {
         this.placement = placement;
     }
 
@@ -77,7 +77,8 @@ public class PiecePlacementModel {
      * @param playerTop player who's placements get flipped (Black)
      * @param playerBot player on Bot (White)
      */
-    public PiecePlacementModel(String[][] playerTop, String[][] playerBot) throws UnequalBoardsException {
+    //ToDo the if condition is strange, since the if the first criteria is met the second criteria is never reached
+    public PiecePlacement(String[][] playerTop, String[][] playerBot) throws UnequalBoardsException {
         if (playerBot.length < 1 && (playerBot.length != playerTop.length || playerBot[0].length != playerTop[0].length)) {
             throw new UnequalBoardsException();
         }

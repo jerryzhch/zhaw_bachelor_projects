@@ -992,7 +992,6 @@ VBox > .split-menu-button.last > .arrow-button {
 }
 
 .button:hover {
-    -fx-background-color: none;
     -fx-background-color: linear-gradient(to bottom, #ffa500, transparent);
     -fx-border: 5px;
 }

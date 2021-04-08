@@ -1,8 +1,7 @@
-package ch.zhaw.pm3.checkmates.mvc.controllers;
+package ch.zhaw.pm3.checkmates.fxcontrollers;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.mvc.controllers.controls.ChessBoardControl;
-import ch.zhaw.pm3.checkmates.services.GameSetupService;
+import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -19,8 +18,7 @@ import java.util.ResourceBundle;
 
 public class GameModeSelectionController implements Initializable {
 
-    private DynamicModeController dynamicModeController;
-    private Parent dynamicMode;
+    private final Parent dynamicMode;
     @FXML
     private AnchorPane body;
     @FXML
@@ -42,7 +40,7 @@ public class GameModeSelectionController implements Initializable {
 
     public GameModeSelectionController() throws IOException {
         ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader<>(ViewType.DynamicMode.getPath());
-        dynamicModeController = dynamicModeViewLoader.getController();
+        DynamicModeController dynamicModeController = dynamicModeViewLoader.getController();
         dynamicMode = dynamicModeViewLoader.getRoot();
     }
 
@@ -71,16 +69,14 @@ public class GameModeSelectionController implements Initializable {
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
         btnBack.setVisible(true);
-        int newGameid = GameSetupService.createNewGame();
-        ChessBoardControl chessBoardControl = GameSetupService.getGame(newGameid);
+        ChessBoardControl chessBoardControl = new ChessBoardControl();
         setNewBody(chessBoardControl);
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
         btnBack.setVisible(true);
-        int newGameid = GameSetupService.createNewGame();
-        ChessBoardControl chessBoardControl = GameSetupService.getGame(newGameid);
+        ChessBoardControl chessBoardControl = new ChessBoardControl();
         setNewBody(chessBoardControl);
     }
 
