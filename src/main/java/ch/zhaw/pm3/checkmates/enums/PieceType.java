@@ -1,5 +1,11 @@
 package ch.zhaw.pm3.checkmates.enums;
 
+/**
+ * Piece Type enum.
+ * Contains pawn, rook, knight, bishop, queen, king
+ *
+ * @author nitscman
+ */
 public enum PieceType {
     PAWN("Pawn"), //Bauer
     ROOK("Rook"), // turm

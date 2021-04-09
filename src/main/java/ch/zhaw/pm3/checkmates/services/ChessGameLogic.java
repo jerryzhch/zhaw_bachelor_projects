@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * Handles GameLogic of a ChessGame
  *
- * @author nitscman
+ * @author acharsaf
  */
 public class ChessGameLogic {
     private final int chessBoardSize;
@@ -27,8 +27,6 @@ public class ChessGameLogic {
     private ChessField[][] chessFields;
     private int turnCount = 0;
 
-
-    //TODO Let Board handle setting classes on fields
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
@@ -40,7 +38,6 @@ public class ChessGameLogic {
         this.chessFields = chessBoard.getFields();
         this.selectedField = null;
     }
-
 
     /**
      * moves the selected piece to field designated by event

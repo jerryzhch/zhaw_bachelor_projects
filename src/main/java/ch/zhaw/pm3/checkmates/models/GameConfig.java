@@ -13,14 +13,14 @@ import java.util.Map;
  * GameConfigModel implements the Model property for each game configuration created in the application within the MVC-Pattern. It receives
  * initial data and stores them into the fields.
  *
- * @author Agboola, Jeremiah (agboojer)
+ * @author agboojer
  */
 public class GameConfig {
     private final String configName;
     private final Map<String, Player> players;
 
     /**
-     * Standard Game Config
+     * GameConfig Constructor
      */
     public GameConfig() {
         this.configName = "Standard Chess Game";
@@ -56,15 +56,26 @@ public class GameConfig {
         this.players = players;
     }
 
+    /**
+     * GameConfig Constructor
+     */
     public GameConfig(String configName, Map<String, Player> players) {
         this.configName = configName;
         this.players = players;
     }
 
+    /**
+     * gets the specified player Map
+     * @return Map
+     */
     public Map<String, Player> getPlayers() {
         return players;
     }
 
+    /**
+     * gets the specified Config Name
+     * @return config Name
+     */
     public String getConfigName() {
         return configName;
     }

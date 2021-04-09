@@ -10,12 +10,10 @@ import javafx.stage.Stage;
 import java.util.Objects;
 
 
-//TODO: refactor this so that everything dealing with View/GUI is a separate class and
-// this App class only has a on-liner start method.
-// TODO: reference image sources
-
 /**
  * the main class of the application
+ *
+ * @author acharsaf
  */
 public class App extends Application {
 

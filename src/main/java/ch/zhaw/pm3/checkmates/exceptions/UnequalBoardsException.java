@@ -1,7 +1,8 @@
 package ch.zhaw.pm3.checkmates.exceptions;
 
 /**
- * An Exception
+ * UnequalBoardsException
+ *
  * @author nitscman
  */
 public class UnequalBoardsException extends Exception {

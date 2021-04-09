@@ -29,15 +29,34 @@ public class ChessFieldControl extends AnchorPane {
         svgRegion.setMaxSize(this.getWidth() * 1.9, this.getHeight() * 1.9);
     }
 
+    /**
+     * Method requires SVG path as parameter of type String
+     * and sets it to the SVG region
+     *
+     * @param svgPath
+     */
     public void setSVG(String svgPath) {
         svg.setContent(svgPath);
         svgRegion.setShape(svg);
     }
 
+
+    /**
+     * Method requires SVG Css Class Name as parameter of type String
+     * and adds it to the SVG region
+     *
+     * @param svgCssClass
+     */
     public void addSvgCssClass(String svgCssClass) {
         svgRegion.getStyleClass().add(svgCssClass);
     }
 
+    /**
+     * Method requires SVG Css Class Name as parameter of type String
+     * and removes it from the SVG region
+     *
+     * @param svgCssClass
+     */
     public void removeSvgCssClass(String svgCssClass) {
         svgRegion.getStyleClass().remove(svgCssClass);
     }

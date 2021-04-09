@@ -1,7 +1,8 @@
 package ch.zhaw.pm3.checkmates.exceptions;
 
 /**
- * An Exception
+ * PropertyNotFoundException
+ *
  * @author nitscman
  */
 public class PropertyNotFoundException extends Exception {

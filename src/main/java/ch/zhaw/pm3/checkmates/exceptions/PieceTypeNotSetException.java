@@ -2,7 +2,8 @@ package ch.zhaw.pm3.checkmates.exceptions;
 
 
 /**
- * An Exception
+ * PieceTypeNotSetException
+ *
  * @author nitscman
  */
 public class PieceTypeNotSetException extends Exception {

@@ -2,7 +2,8 @@ package ch.zhaw.pm3.checkmates.exceptions;
 
 
 /**
- * An Exception
+ * ChessFieldNodeIndexOutOfBoundException
+ *
  * @author acharsaf
  */
 public class ChessFieldNodeIndexOutOfBoundException extends Exception {
