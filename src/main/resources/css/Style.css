@@ -987,12 +987,23 @@ VBox > .split-menu-button.last > .arrow-button {
     -fx-font-size: 20px;
 }
 
-.button:selected {
-
+#btnPlayComputer:hover {
+    -fx-background-color: linear-gradient(to bottom right, #ffa500, transparent);
+    -fx-border: 5px;
 }
 
-.button:hover {
-    -fx-background-color: linear-gradient(to bottom, #ffa500, transparent);
+#btnPlayPlayer:hover {
+    -fx-background-color: linear-gradient(to bottom left, #ffa500, transparent);
+    -fx-border: 5px;
+}
+
+#btnInfo:hover {
+    -fx-background-color: linear-gradient(to top left, #ffa500, transparent);
+    -fx-border: 5px;
+}
+
+#btnDynamicMode:hover {
+    -fx-background-color: linear-gradient(to top right, #ffa500, transparent);
     -fx-border: 5px;
 }
 

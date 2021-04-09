@@ -150,6 +150,10 @@ public class ChessGameLogic {
                     if (isPieceOwnedByCurrentPlayer(field) && !ignoresCollision) {
                         break;
                     }
+                    if (field.hasPiece()) {
+                        chessFields.add(field);
+                        break;
+                    }
                     if (field.hasPiece() && !isPieceOwnedByCurrentPlayer(field)) {
                         chessFields.add(field);
                     }

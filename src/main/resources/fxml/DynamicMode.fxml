@@ -15,7 +15,7 @@
             <HBox>
                 <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="125.0" text="Add Piece"/>
                 <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="118.0"
-                        text="Remvoe piece"/>
+                        text="Remove piece"/>
             </HBox>
         </VBox>
         <Pane fx:id="PaneMid" minWidth="25.0"/>
