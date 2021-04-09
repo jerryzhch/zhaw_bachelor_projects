@@ -38,12 +38,22 @@ public class GameModeSelectionController implements Initializable {
     @FXML
     private Button btnBack;
 
+
+    /**
+     * constructor initializes dynamicMode View and its controller
+     */
     public GameModeSelectionController() throws IOException {
         ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader<>(ViewType.DynamicMode.getPath());
         DynamicModeController dynamicModeController = dynamicModeViewLoader.getController();
         dynamicMode = dynamicModeViewLoader.getRoot();
     }
 
+    /**
+     * method called on controller creation
+     *
+     * @param location  location of the FXML file
+     * @param resources
+     */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         btnBack.setVisible(false);

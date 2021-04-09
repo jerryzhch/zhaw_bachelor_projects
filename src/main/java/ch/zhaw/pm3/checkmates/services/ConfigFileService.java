@@ -1,7 +1,7 @@
 package ch.zhaw.pm3.checkmates.services;
 
-import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFound;
-import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitialized;
+import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFoundException;
+import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitializedException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.utils.FileIO;
 import com.google.common.io.Files;
@@ -41,14 +41,14 @@ public class ConfigFileService {
      * Parameterless defaultInitialize method defines the default folder for storing json files called "config_files"
      * located in the root directory
      */
-    public static void defaultInitialize() throws ServiceNotInitialized {
+    public static void defaultInitialize() throws ServiceNotInitializedException {
         customInitialize(new File("config_files/"));
     }
 
     /**
      * @param rootDir: Directory where all files are to be stored/located
      */
-    public static void customInitialize(File rootDir) throws ServiceNotInitialized {
+    public static void customInitialize(File rootDir) throws ServiceNotInitializedException {
         fileIO = new FileIO();
         CONFIG_DIRECTORY = rootDir;
 
@@ -68,9 +68,9 @@ public class ConfigFileService {
 
     /**
      * @return gameConfigs: Map of all stored gameConfigs
-     * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
+     * @throws ServiceNotInitializedException : customInitialize() (or defaultInitialize()) was not called
      */
-    public static Map<String, GameConfig> getGameConfigs() throws ServiceNotInitialized {
+    public static Map<String, GameConfig> getGameConfigs() throws ServiceNotInitializedException {
         checkIfInitialized();
         return gameConfigs;
     }
@@ -78,14 +78,14 @@ public class ConfigFileService {
     /**
      * @param gameConfigName: Name of GameConfig
      * @return GameConfigModel object (if it exists)
-     * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
+     * @throws ServiceNotInitializedException : customInitialize() (or defaultInitialize()) was not called
      */
-    public static GameConfig getGameConfig(String gameConfigName) throws ServiceNotInitialized, GameConfigNotFound {
+    public static GameConfig getGameConfig(String gameConfigName) throws ServiceNotInitializedException, GameConfigNotFoundException {
         checkIfInitialized();
         GameConfig g = gameConfigs.get(gameConfigName);
         if (g == null) {
             LOGGER.log(Level.WARNING, "Config requested with key " + gameConfigName + " does not exist\n");
-            throw new GameConfigNotFound("GameConfigModel with key: " + gameConfigName + " does not exist");
+            throw new GameConfigNotFoundException("GameConfigModel with key: " + gameConfigName + " does not exist");
         }
         return g;
     }
@@ -94,9 +94,9 @@ public class ConfigFileService {
      * @param gameConfigName: Name of GameConfig
      * @param gameConfig:     GameConfig Object
      * @return true, if the operation succeeded
-     * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
+     * @throws ServiceNotInitializedException : customInitialize() (or defaultInitialize()) was not called
      */
-    public static boolean saveGameConfig(String gameConfigName, GameConfig gameConfig) throws ServiceNotInitialized, IOException {
+    public static boolean saveGameConfig(String gameConfigName, GameConfig gameConfig) throws ServiceNotInitializedException, IOException {
         checkIfInitialized();
         saveToFileAsJson(gameConfigName, gameConfig);
         LOGGER.log(Level.INFO, "Config File saved to Configs folder successfully\n");
@@ -108,9 +108,9 @@ public class ConfigFileService {
     /**
      * @param gameConfigName: Name of GameConfig
      * @return true, if the operation succeeded
-     * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
+     * @throws ServiceNotInitializedException : customInitialize() (or defaultInitialize()) was not called
      */
-    public static boolean deleteGameConfig(String gameConfigName) throws ServiceNotInitialized {
+    public static boolean deleteGameConfig(String gameConfigName) throws ServiceNotInitializedException {
         checkIfInitialized();
         if (fileIO.deleteFileFromString(CONFIG_DIRECTORY, gameConfigName + APPENDIX)) {
             LOGGER.log(Level.INFO, "Config File deleted from Configs folder successfully\n");
@@ -123,17 +123,17 @@ public class ConfigFileService {
     }
 
     /**
-     * @throws ServiceNotInitialized: customInitialize() (or defaultInitialize()) was not called
+     * @throws ServiceNotInitializedException : customInitialize() (or defaultInitialize()) was not called
      */
-    private static void checkIfInitialized() throws ServiceNotInitialized {
+    private static void checkIfInitialized() throws ServiceNotInitializedException {
         if (!initialized) {
             LOGGER.log(Level.SEVERE, "ConfigFileService was not initialized!\n");
-            throw new ServiceNotInitialized(ConfigFileService.class.getName() + " was not initialized\n " +
+            throw new ServiceNotInitializedException(ConfigFileService.class.getName() + " was not initialized\n " +
                     "Please run customInitialize()" + " or defaultInitialize()\n");
         }
     }
 
-    private static Map<String, GameConfig> getGameConfigsFromFiles() throws ServiceNotInitialized {
+    private static Map<String, GameConfig> getGameConfigsFromFiles() throws ServiceNotInitializedException {
         List<File> filesFound = fileIO.getFilesInFolder(CONFIG_DIRECTORY); // get all files in folder
         if (filesFound.isEmpty()) {
             LOGGER.log(Level.WARNING, "No Files were found --> Creating empty GameConfig Map\n");
@@ -149,7 +149,7 @@ public class ConfigFileService {
                 }
             } catch (IOException e) {
                 LOGGER.log(Level.SEVERE, "Files to GameConfigModel Conversion failed!\n" + e.getMessage() + "\n");
-                throw new ServiceNotInitialized("Error during GameConfig files reading!");
+                throw new ServiceNotInitializedException("Error during GameConfig files reading!");
             }
         }
         return gc;

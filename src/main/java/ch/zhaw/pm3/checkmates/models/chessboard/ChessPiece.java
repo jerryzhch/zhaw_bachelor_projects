@@ -26,16 +26,8 @@ public class ChessPiece {
         return type;
     }
 
-    public String getImage() {
-        return type.getImage();
-    }
-
     public PlayerColor getPlayer() {
         return player;
-    }
-
-    public boolean getHasMoved() {
-        return hasMoved;
     }
 
     public void setHasMoved() {
@@ -48,13 +40,5 @@ public class ChessPiece {
 
     public boolean ignoresCollision() {
         return skills.ignoreCollision();
-    }
-
-    public boolean canCastle() {
-        return skills.canCastle();
-    }
-
-    public boolean canCaptureEnPassant() {
-        return skills.canCaptureEnPassant();
     }
 }

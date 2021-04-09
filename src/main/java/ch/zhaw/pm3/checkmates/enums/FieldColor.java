@@ -4,7 +4,8 @@ import javafx.scene.paint.Color;
 
 /**
  * Field Color enum for the chess fields.
- * Contains brown or beige
+ * Contains brown and beige
+ *
  * @author acharsaf
  */
 public enum FieldColor {

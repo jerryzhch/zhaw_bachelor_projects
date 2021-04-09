@@ -1,5 +1,11 @@
 package ch.zhaw.pm3.checkmates.enums;
 
+/**
+ * Player Color enum
+ * Contains WHITE and BLACK
+ *
+ * @author acharsaf
+ */
 public enum PlayerColor {
     WHITE("WHITE"),
     BLACK("BLACK");

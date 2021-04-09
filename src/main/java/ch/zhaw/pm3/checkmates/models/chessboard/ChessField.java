@@ -16,6 +16,13 @@ public class ChessField {
     private int column;
     private int row;
 
+    /**
+     * creates new chess field with dedicated field color and column and row coordinates
+     *
+     * @param fieldColor
+     * @param column
+     * @param row
+     */
     public ChessField(FieldColor fieldColor, int column, int row) {
         this.fieldColor = fieldColor;
         this.column = column;
@@ -31,11 +38,11 @@ public class ChessField {
         this.piece = piece;
     }
 
-    public void removePiece(){
+    public void removePiece() {
         this.piece = null;
     }
 
-    public boolean hasPiece(){
+    public boolean hasPiece() {
         return piece != null;
     }
 
@@ -47,11 +54,11 @@ public class ChessField {
         return column;
     }
 
-    public FieldColor getFieldColor(){
+    public FieldColor getFieldColor() {
         return fieldColor;
     }
 
-    public String getSVGPath(){
+    public String getSVGPath() {
         return piece.getType().getSVGPath();
     }
 }
