@@ -38,7 +38,7 @@
                         </rowConstraints>
                         <AnchorPane>
                             <Button id="btnPlayComputer" fx:id="btnPlayComputer" mnemonicParsing="false"
-                                    onMouseClicked="#btnPlayComputerClick" text="Play vs Computer"
+                                    onMouseClicked="#btnPlayComputerClick" text="Play vs Computer (AI coming soon)"
                                     textAlignment="CENTER" AnchorPane.bottomAnchor="15.0"
                                     AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0"
                                     AnchorPane.topAnchor="0.0">
@@ -54,7 +54,7 @@
                         </AnchorPane>
                         <AnchorPane GridPane.rowIndex="1">
                             <Button id="btnDynamicMode" fx:id="btnDynamicMode" mnemonicParsing="false"
-                                    onMouseClicked="#btnDynamicModeClick" text="Use the Dynamic Mode"
+                                    onMouseClicked="#btnDynamicModeClick" text="Use the Dynamic Mode (coming soon)"
                                     textAlignment="CENTER" AnchorPane.bottomAnchor="15.0"
                                     AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.0"
                                     AnchorPane.topAnchor="0.0">
@@ -62,7 +62,7 @@
                         </AnchorPane>
                         <AnchorPane GridPane.columnIndex="1" GridPane.rowIndex="1">
                             <Button id="btnInfo" fx:id="btnInfo" mnemonicParsing="false"
-                                    onMouseClicked="#btnInfoClick" text="Info" textAlignment="CENTER"
+                                    onMouseClicked="#btnInfoClick" text="Statistics (coming soon)" textAlignment="CENTER"
                                     AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="15.0"
                                     AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="0.0">
                             </Button>
@@ -79,7 +79,7 @@
                             </Label>
                         </FlowPane>
                         <Label prefHeight="72.0" prefWidth="283.0"
-                               text="The ch.zhaw.pm3.checkmates.services of strategies and tactics is back. Be ready to compete online"/>
+                               text="Version 0.1. Be ready to compete online"/>
                     </VBox>
                 </HBox>
             </VBox>
