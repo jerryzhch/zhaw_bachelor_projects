@@ -20,6 +20,7 @@ import java.util.List;
  */
 public class ChessGameLogic {
     private final int chessBoardSize;
+    private final ChessBoard chessBoard;
     private final int playerCount;
     private final String[] players;
     private final GameConfig config;
@@ -29,7 +30,8 @@ public class ChessGameLogic {
 
 
     //TODO Let Board handle setting classes on fields
-    public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
+    public ChessGameLogic(GameConfig config) {
+        chessBoard = new ChessBoard();
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;
@@ -160,7 +162,6 @@ public class ChessGameLogic {
                 }
             }
         }
-        ;
         return chessFields;
     }
 
