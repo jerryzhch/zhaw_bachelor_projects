@@ -12,7 +12,7 @@ import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
  * <p>
  * It uses a handful proprietary properties defined, created and stored a separate package
  *
- * @author Agboola, Jeremiah (agboojer)
+ * @author agboojer
  */
 public class PieceConfigModel {
     private PieceType pieceType;
@@ -21,6 +21,14 @@ public class PieceConfigModel {
     private final Attack attack;
     private final Movement alternativeFirstMoves;
 
+    /**
+     *
+     * @param pieceType the specified PieceType for the piece
+     * @param skills the specified properties option for the pieces
+     * @param movement the specified movement option for the pieces
+     * @param attack the specified attack movement option for the pieces
+     * @param alternativeFirstMoves the specified alternative move on the first turn for the pieces
+     */
     public PieceConfigModel(PieceType pieceType, Skill skills,
                             Movement movement, Attack attack, Movement alternativeFirstMoves) {
         this.pieceType = pieceType;

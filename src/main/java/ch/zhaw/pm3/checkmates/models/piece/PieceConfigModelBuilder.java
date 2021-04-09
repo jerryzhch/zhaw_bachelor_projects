@@ -22,13 +22,6 @@ public class PieceConfigModelBuilder {
     private AlternateFirstMovement alternativeFirstMoves = new AlternateFirstMovement(new ArrayList<>());
 
     /**
-     * Builder for PieceConfig
-     */
-    public PieceConfigModelBuilder() {
-
-    }
-
-    /**
      * Builder for default PieceConfig
      *
      * @param type The PieceType you need the default of

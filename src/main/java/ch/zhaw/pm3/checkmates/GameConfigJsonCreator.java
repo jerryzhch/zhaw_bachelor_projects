@@ -16,9 +16,14 @@ import java.util.Map;
  * GameConfigJsonCreator Class provides a main method to create json files outside the main application.
  * For dev use only; will not be included into the release (master) branch.
  *
- * @author Agboola, Jeremiah (agboojer)
+ * @author agboojer
  */
 public class GameConfigJsonCreator {
+
+    /**
+     * the main class for creating a demo json
+     * @param args the command line args
+     */
     public static void main(String[] args) {
         try {
             DirectionAndRange d1 = new DirectionAndRange(new Direction(1, 1), new Range(1, 1));

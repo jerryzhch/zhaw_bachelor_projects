@@ -15,7 +15,11 @@ import java.util.HashMap;
 public class GameSetupService {
     private static final HashMap<Integer, ChessGameLogic> games = new HashMap<>();
 
-    public static int createNewGame() throws IOException {
+    /**
+     * creates a new chessGameLogic and puts its in the internal hashmap
+     * @return id the specified key in the hashmap
+     */
+    public static int createNewGame() {
         //ToDo get the chessBoardModel
         int id = games.size() + 1;
         //TODO setup of running game
@@ -23,11 +27,12 @@ public class GameSetupService {
         return id;
     }
 
-    public static HashMap<Integer, String> getGameConfigs() {
-        return new HashMap<>();
-    }
-
-    public static ChessGameLogic getGame(int i) {
-        return games.get(i);
+    /**
+     * gets the specified ChessGameLogic by the given index
+     * @param index
+     * @return ChessGameLogic
+     */
+    public static ChessGameLogic getGame(int index) {
+        return games.get(index);
     }
 }

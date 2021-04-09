@@ -7,6 +7,11 @@ import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 
 import java.util.Locale;
 
+/**
+ * NotationToPiece creates a ChessPiece
+ *
+ * @author agboojer
+ */
 public class NotationToPiece {
 
     /**
