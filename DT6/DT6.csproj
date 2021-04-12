@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+    <StartupObject>DT6.SocketClient</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="DT6 - Copy.cs.bak" />
+  </ItemGroup>
+
+</Project>
