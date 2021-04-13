@@ -6,6 +6,7 @@ import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
+import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.properties.DirectionAndRange;
 import ch.zhaw.pm3.checkmates.models.player.Player;
 
@@ -28,6 +29,7 @@ public class ChessGameLogic {
     private int turnCount = 0;
 
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
+        chessBoard.createDefaultBoard(config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new));
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;
