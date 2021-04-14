@@ -32,7 +32,7 @@ spezielles Feature auch mit Multiplayer!
 | Hornung Adrian | hornuadr | hornuadr@students.zhaw.ch
 
 
-### Cross-Platform Application for Zurich's Guilds and Societies
+### Cross-Platform Application for Zurich's Guilds and Societies (aka Zunftapp)
 An interactive application for Zurich's Guilds and Societies with an integrated calender and membership directory.
 
 [GitHub](https://github.zhaw.ch/ritsctob/zunft-app)
