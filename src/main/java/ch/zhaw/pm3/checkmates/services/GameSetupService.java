@@ -3,7 +3,6 @@ package ch.zhaw.pm3.checkmates.services;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 
-import java.io.IOException;
 import java.util.HashMap;
 
 
@@ -17,6 +16,7 @@ public class GameSetupService {
 
     /**
      * creates a new chessGameLogic and puts its in the internal hashmap
+     *
      * @return id the specified key in the hashmap
      */
     public static int createNewGame() {
@@ -29,6 +29,7 @@ public class GameSetupService {
 
     /**
      * gets the specified ChessGameLogic by the given index
+     *
      * @param index
      * @return ChessGameLogic
      */

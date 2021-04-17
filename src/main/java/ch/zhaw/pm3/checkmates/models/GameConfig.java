@@ -1,9 +1,11 @@
 package ch.zhaw.pm3.checkmates.models;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
+import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
 import ch.zhaw.pm3.checkmates.exceptions.PieceTypeNotSetException;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModelBuilder;
+import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.player.Player;
 
 import java.util.HashMap;
@@ -47,11 +49,17 @@ public class GameConfig {
             System.out.println("Something is very Wrong");
         }
 
-        Player white = new Player("White", whiteConfig);
-        Player black = new Player("Black", blackConfig);
+        Player white = null;
+        Player black = null;
+        try {
+            white = new Player("White", whiteConfig, new PiecePositions("W"));
+            black = new Player("Black", blackConfig, new PiecePositions("B"));
 
-        players.put(white.getName(), white);
-        players.put(black.getName(), black);
+            players.put(white.getName(), white);
+            players.put(black.getName(), black);
+        } catch (IllegalPieceColorException e) {
+            e.printStackTrace();
+        }
 
         this.players = players;
     }
@@ -66,6 +74,7 @@ public class GameConfig {
 
     /**
      * gets the specified player Map
+     *
      * @return Map
      */
     public Map<String, Player> getPlayers() {
@@ -74,6 +83,7 @@ public class GameConfig {
 
     /**
      * gets the specified Config Name
+     *
      * @return config Name
      */
     public String getConfigName() {

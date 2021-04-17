@@ -3,6 +3,7 @@ package ch.zhaw.pm3.checkmates;
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
+import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.properties.*;
 import ch.zhaw.pm3.checkmates.models.player.Player;
 import ch.zhaw.pm3.checkmates.services.ConfigFileService;
@@ -22,6 +23,7 @@ public class GameConfigJsonCreator {
 
     /**
      * the main class for creating a demo json
+     *
      * @param args the command line args
      */
     public static void main(String[] args) {
@@ -65,13 +67,13 @@ public class GameConfigJsonCreator {
             Player p1 = new Player("Jack", new HashMap<>() {{
                 put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
                 put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
-            }});
+            }}, new PiecePositions("W"));
 
 
             Player p2 = new Player("Mike", new HashMap<>() {{
                 put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
                 put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
-            }});
+            }}, new PiecePositions("B"));
 
 
             Map<String, Player> player = new HashMap<>() {{

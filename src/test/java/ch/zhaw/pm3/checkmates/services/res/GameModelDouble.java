@@ -1,8 +1,10 @@
 package ch.zhaw.pm3.checkmates.services.res;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
+import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
+import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.properties.*;
 import ch.zhaw.pm3.checkmates.models.player.Player;
 
@@ -50,19 +52,26 @@ public class GameModelDouble {
                     }
                 })
         );
-        Player p1 = new Player("Jack", new HashMap<>() {{
-            put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
-            put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
-        }});
+        Player p1 = null;
+        Player p2 = null;
+        try {
+            p1 = new Player("Jack", new HashMap<>() {{
+                put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
+                put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
+            }}, new PiecePositions("W"));
+            p2 = new Player("Mike", new HashMap<>() {{
+                put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
+                put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
+            }}, new PiecePositions("B"));
+        } catch (IllegalPieceColorException e) {
+            e.printStackTrace();
+        }
 
-        Player p2 = new Player("Mike", new HashMap<>() {{
-            put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
-            put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
-        }});
-
+        Player finalP = p1;
+        Player finalP1 = p2;
         Map<String, Player> player = new HashMap<>() {{
-            put(p1.getName(), p1);
-            put(p2.getName(), p2);
+            put(finalP.getName(), finalP);
+            put(finalP1.getName(), finalP1);
         }};
         gameConfig = new GameConfig("gameMockConfig", player);
     }

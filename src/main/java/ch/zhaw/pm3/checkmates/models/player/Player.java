@@ -1,6 +1,7 @@
 package ch.zhaw.pm3.checkmates.models.player;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
+import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 
 import java.util.Map;
@@ -14,10 +15,12 @@ import java.util.Map;
 public class Player {
     private final String name;
     private final Map<PieceType, PieceConfigModel> pieceConfigs;
+    private final PiecePositions startingPositions;
 
-    public Player(String name, Map<PieceType, PieceConfigModel> playerToPieceConfigs) {
+    public Player(String name, Map<PieceType, PieceConfigModel> playerToPieceConfigs, PiecePositions startingPositions) {
         this.name = name;
         this.pieceConfigs = playerToPieceConfigs;
+        this.startingPositions = startingPositions;
     }
 
     public String getName() {
@@ -31,4 +34,10 @@ public class Player {
     public PieceConfigModel getPieceConfig(PieceType type) {
         return pieceConfigs.get(type);
     }
+
+    public PiecePositions getStartingPositions() {
+        return startingPositions;
+    }
+
+
 }

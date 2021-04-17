@@ -79,18 +79,27 @@ public class PiecePlacement {
      */
     //ToDo the if condition is strange, since the if the first criteria is met the second criteria is never reached
     public PiecePlacement(String[][] playerTop, String[][] playerBot) throws UnequalBoardsException {
-        if (playerBot.length < 1 && (playerBot.length != playerTop.length || playerBot[0].length != playerTop[0].length)) {
+        if ((playerBot.length != playerTop.length || playerBot[0].length != playerTop[0].length) && playerBot.length < 1) {
             throw new UnequalBoardsException();
         }
         String[][] placement = new String[8][8];
 
         for (int i = 0; i < placement.length; i++) {
-            for (int j = 0; j < placement[i].length; j++) {
-                String piece = playerBot[i][j];
+            for (int j = 0; j < playerTop[i].length; j++) {
+                String piece = playerTop[i][j];
                 if (piece.length() == 0) {
                     piece = playerTop[placement.length - i][placement.length - j];
                 }
                 placement[i][j] = piece;
+            }
+        }
+        for (int i = 0; i < placement.length; i++) {
+            for (int j = 0; j < playerBot[i].length; j++) {
+                String piece = playerBot[i][j];
+                if (piece.length() == 0) {
+                    piece = playerBot[placement.length - i][placement.length - j];
+                }
+                placement[i][j+6] = piece;
             }
         }
         this.placement = placement;

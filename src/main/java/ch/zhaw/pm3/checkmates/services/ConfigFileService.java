@@ -143,7 +143,7 @@ public class ConfigFileService {
         Map<String, GameConfig> gc = new HashMap<>();
         for (File file : filesFound) {
             try {
-                if (Files.getFileExtension(file.getPath()).equals(".json")) { // only consider json files
+                if (Files.getFileExtension(file.getPath()).equals("json")) { // only consider json files
                     GameConfig g = gson.fromJson(fileIO.readFile(file), GameConfig.class); // deserialize to java object (GameConfigModel)
                     gc.put(g.getConfigName(), g);
                 }
