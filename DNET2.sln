@@ -13,7 +13,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DT6", "DT6\DT6.csproj", "{7
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DT7_Service", "DT7_Service\DT7_Service.csproj", "{956D8B1B-93EC-416A-A8D7-CBD632478D19}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DT7_ClientCore", "DT7_ClientCore\DT7_ClientCore.csproj", "{A1E11A97-7488-49ED-A980-D40BE532E710}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DT7_ClientCore", "DT7_ClientCore\DT7_ClientCore.csproj", "{A1E11A97-7488-49ED-A980-D40BE532E710}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DT8", "DT8\DT8.csproj", "{83F7248B-E4FE-4DA4-956B-5D1A30E2C09C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +47,10 @@ Global
 		{A1E11A97-7488-49ED-A980-D40BE532E710}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A1E11A97-7488-49ED-A980-D40BE532E710}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A1E11A97-7488-49ED-A980-D40BE532E710}.Release|Any CPU.Build.0 = Release|Any CPU
+		{83F7248B-E4FE-4DA4-956B-5D1A30E2C09C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83F7248B-E4FE-4DA4-956B-5D1A30E2C09C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83F7248B-E4FE-4DA4-956B-5D1A30E2C09C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83F7248B-E4FE-4DA4-956B-5D1A30E2C09C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
