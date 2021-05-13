@@ -21,6 +21,11 @@ public class GameConfig {
     private final String configName;
     private final Map<String, Player> players;
 
+    public Map<PieceType, PieceConfigModel> getWhiteConfig() {
+        return whiteConfig;
+    }
+
+    private Map<PieceType, PieceConfigModel> whiteConfig;
     /**
      * GameConfig Constructor
      */
@@ -28,7 +33,7 @@ public class GameConfig {
         this.configName = "Standard Chess Game";
 
         Map<String, Player> players = new HashMap<>();
-        Map<PieceType, PieceConfigModel> whiteConfig = new HashMap<>();
+        whiteConfig = new HashMap<>();
         Map<PieceType, PieceConfigModel> blackConfig = new HashMap<>();
 
         try {
@@ -46,7 +51,7 @@ public class GameConfig {
             blackConfig.put(PieceType.KNIGHT, new PieceConfigModelBuilder(PieceType.KNIGHT).get());
             blackConfig.put(PieceType.BISHOP, new PieceConfigModelBuilder(PieceType.BISHOP).get());
         } catch (PieceTypeNotSetException ex) {
-            System.out.println("Something is very Wrong");
+            System.out.println("Something went very Wrong");
         }
 
         Player white = null;
