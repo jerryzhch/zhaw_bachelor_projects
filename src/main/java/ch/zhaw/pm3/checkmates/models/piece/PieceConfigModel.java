@@ -1,9 +1,7 @@
 package ch.zhaw.pm3.checkmates.models.piece;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Attack;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Movement;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
+import ch.zhaw.pm3.checkmates.models.piece.properties.*;
 
 /**
  * PieceConfigModel implements the Model property for each piece created in the application within the MVC-Pattern. It receives
@@ -21,6 +19,7 @@ public class PieceConfigModel {
     private final Attack attack;
     private final Movement alternativeFirstMoves;
 
+    private String pieceName;
     /**
      *
      * @param pieceType the specified PieceType for the piece
@@ -32,6 +31,7 @@ public class PieceConfigModel {
     public PieceConfigModel(PieceType pieceType, Skill skills,
                             Movement movement, Attack attack, Movement alternativeFirstMoves) {
         this.pieceType = pieceType;
+        this.pieceName = pieceType.name();
         this.skills = skills;
         this.movement = movement;
         this.attack = attack;
@@ -57,5 +57,8 @@ public class PieceConfigModel {
         return alternativeFirstMoves;
     }
 
+    public String getPieceName(){
+        return pieceName;
+    }
 }
 
