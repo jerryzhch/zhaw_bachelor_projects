@@ -31,14 +31,15 @@ public class PiecePositions {
      */
     public PiecePositions(String color) throws IllegalPieceColorException {
         this.piecePositions = new String[8][4];
-            piecePositions[0] = new String[]{"P" + color, "R" + color};
-            piecePositions[1] = new String[]{"P" + color, "H" + color};
-            piecePositions[2] = new String[]{"P" + color, "B" + color};
-            piecePositions[3] = new String[]{"P" + color, "K" + color};
-            piecePositions[4] = new String[]{"P" + color, "Q" + color};
-            piecePositions[5] = new String[]{"P" + color, "B" + color};
-            piecePositions[6] = new String[]{"P" + color, "H" + color};
-            piecePositions[7] = new String[]{"P" + color, "R" + color};
+
+        piecePositions[0] = new String[]{"P" + color, "R" + color};
+        piecePositions[1] = new String[]{"P" + color, "H" + color};
+        piecePositions[2] = new String[]{"P" + color, "B" + color};
+        piecePositions[3] = new String[]{"P" + color, "Q" + color};
+        piecePositions[4] = new String[]{"P" + color, "K" + color};
+        piecePositions[5] = new String[]{"P" + color, "B" + color};
+        piecePositions[6] = new String[]{"P" + color, "H" + color};
+        piecePositions[7] = new String[]{"P" + color, "R" + color};
     }
 
     public String[][] getPiecePositions() {

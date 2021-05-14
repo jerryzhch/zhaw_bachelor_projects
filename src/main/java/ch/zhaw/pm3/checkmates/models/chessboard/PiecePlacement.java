@@ -87,7 +87,7 @@ public class PiecePlacement {
         String[][] playerTopFlipped = new String[playerTop.length][playerTop[0].length];
         for (int i = 0; i < playerTopFlipped.length; i++) {
             for (int j = 0; j < playerTop[i].length; j++) {
-                playerTopFlipped[playerTop.length-1 - i][playerTop[i].length-1 - j] = playerTop[i][j];
+                playerTopFlipped[i][playerTop[i].length-1 - j] = playerTop[i][j];
             }
         }
 
