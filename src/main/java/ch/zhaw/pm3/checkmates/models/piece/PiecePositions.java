@@ -31,16 +31,6 @@ public class PiecePositions {
      */
     public PiecePositions(String color) throws IllegalPieceColorException {
         this.piecePositions = new String[8][4];
-        if (color.equals("B")) { // black (top) pieces positions
-            piecePositions[0] = new String[]{"P" + color, "R" + color};
-            piecePositions[1] = new String[]{"P" + color, "H" + color};
-            piecePositions[2] = new String[]{"P" + color, "B" + color};
-            piecePositions[3] = new String[]{"P" + color, "Q" + color};
-            piecePositions[4] = new String[]{"P" + color, "K" + color};
-            piecePositions[5] = new String[]{"P" + color, "B" + color};
-            piecePositions[6] = new String[]{"P" + color, "H" + color};
-            piecePositions[7] = new String[]{"P" + color, "R" + color};
-        } else if (color.equals("W")) {// white (bottom) pieces positions
             piecePositions[0] = new String[]{"P" + color, "R" + color};
             piecePositions[1] = new String[]{"P" + color, "H" + color};
             piecePositions[2] = new String[]{"P" + color, "B" + color};
@@ -49,9 +39,6 @@ public class PiecePositions {
             piecePositions[5] = new String[]{"P" + color, "B" + color};
             piecePositions[6] = new String[]{"P" + color, "H" + color};
             piecePositions[7] = new String[]{"P" + color, "R" + color};
-        } else {
-            throw new IllegalPieceColorException("Color Code was neither B nor W");
-        }
     }
 
     public String[][] getPiecePositions() {
@@ -73,6 +60,7 @@ public class PiecePositions {
 
     /**
      * changes color
+     *
      * @param color PlayerColor for placement
      */
     public void setColor(PlayerColor color) {
@@ -87,6 +75,7 @@ public class PiecePositions {
 
     /**
      * changes color
+     *
      * @param color PlayerColor for placement
      */
     public void setColor(String color) {
