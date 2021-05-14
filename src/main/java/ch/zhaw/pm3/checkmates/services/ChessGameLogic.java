@@ -174,6 +174,15 @@ public class ChessGameLogic {
         return chessFields;
     }
 
+    public boolean checkIfPromote(ChessField currentField, ChessPiece piece){
+        PlayerColor pieceColor = piece.getPlayer();
+        if((pieceColor == PlayerColor.BLACK && currentField.getColumn() ==chessBoardSize-1) ||
+                (pieceColor == PlayerColor.WHITE && currentField.getColumn()==0)){
+            return true;
+        }
+        return false;
+    }
+
     /**
      * return 1 if current player is on the bottom and -1 if he is on top
      *
