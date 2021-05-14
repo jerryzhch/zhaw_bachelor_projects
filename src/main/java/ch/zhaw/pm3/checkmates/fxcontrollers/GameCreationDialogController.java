@@ -21,6 +21,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Controller for GameCreationDialog
+ */
 public class GameCreationDialogController extends GridPane {
 
     ObservableList<String> configOptions = FXCollections.observableArrayList();
@@ -77,8 +80,11 @@ public class GameCreationDialogController extends GridPane {
         });
     }
 
+    /**
+     * starts game
+     * @throws IOException
+     */
     public void startGame() throws IOException {
-        //defualt select on 0
         ChessBoardControl chessBoardControl = null;
 
         if (configSelection.getSelectionModel().getSelectedIndex() != 0) {
@@ -93,9 +99,6 @@ public class GameCreationDialogController extends GridPane {
                 for (int i = 0; i < players.length; i++) {
                     positions[i] = config.getPlayers().get(players[i]).getStartingPositions();
                 }
-
-                positions[0].setColor(PlayerColor.WHITE);
-                positions[1].setColor(PlayerColor.BLACK);
 
                 chessBoardControl = new ChessBoardControl(config, players, positions);
             } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {

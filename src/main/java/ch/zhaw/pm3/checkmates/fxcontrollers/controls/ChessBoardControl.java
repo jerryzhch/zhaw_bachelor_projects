@@ -46,6 +46,10 @@ public class ChessBoardControl extends GridPane {
         initialize();
     }
 
+    /**
+     * init a ChessBoardUiComponent with non default setup
+     * when done call displayComponent on your component
+     */
     public ChessBoardControl(GameConfig config, String[] players, PiecePositions[] positions) throws IOException {
         int gameId = GameSetupService.createGame(config, players, positions);
 

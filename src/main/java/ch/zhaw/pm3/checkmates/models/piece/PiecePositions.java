@@ -70,6 +70,11 @@ public class PiecePositions {
         return piecePositions[col][row];
     }
 
+
+    /**
+     * changes color
+     * @param color PlayerColor for placement
+     */
     public void setColor(PlayerColor color) {
         for (int i = 0; i < piecePositions.length; i++) {
             for (int j = 0; j < piecePositions[i].length; j++) {
@@ -79,6 +84,11 @@ public class PiecePositions {
         }
     }
 
+
+    /**
+     * changes color
+     * @param color PlayerColor for placement
+     */
     public void setColor(String color) {
         for (int i = 0; i < piecePositions.length; i++) {
             for (int j = 0; j < piecePositions[i].length; j++) {
