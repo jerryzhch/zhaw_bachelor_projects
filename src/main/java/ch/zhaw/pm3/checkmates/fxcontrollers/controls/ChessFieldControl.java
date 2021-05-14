@@ -17,16 +17,23 @@ import java.io.IOException;
  */
 public class ChessFieldControl extends AnchorPane {
     private final SVGPath svg;
+
+    @FXML
+    private AnchorPane chessFieldPane;
     @FXML
     private Region svgRegion;
 
-    public ChessFieldControl() throws IOException {
+    public ChessFieldControl(double height, double width) throws IOException {
         ViewLoader.load(this, ViewType.ChessField);
-        this.setHeight(40);
-        this.setWidth(40);
+        this.setHeight(height);
+        this.setWidth(width);
         svg = new SVGPath();
-        svgRegion.setMinSize(this.getWidth() * 1.9, this.getHeight() * 1.9);
-        svgRegion.setMaxSize(this.getWidth() * 1.9, this.getHeight() * 1.9);
+        chessFieldPane.setPrefSize(this.getWidth(), this.getHeight());
+        double anchorSize = 15.0;
+        chessFieldPane.setTopAnchor(svgRegion, anchorSize);
+        chessFieldPane.setRightAnchor(svgRegion, anchorSize);
+        chessFieldPane.setBottomAnchor(svgRegion, anchorSize);
+        chessFieldPane.setLeftAnchor(svgRegion, anchorSize);
     }
 
     /**
@@ -39,7 +46,6 @@ public class ChessFieldControl extends AnchorPane {
         svg.setContent(svgPath);
         svgRegion.setShape(svg);
     }
-
 
     /**
      * Method requires SVG Css Class Name as parameter of type String

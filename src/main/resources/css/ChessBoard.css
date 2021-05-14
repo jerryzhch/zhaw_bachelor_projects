@@ -1,9 +1,13 @@
 
 .chess-board .side-label.number {
-    -fx-padding: 5px;
+    -fx-padding: 1px;
+	-fx-font-size: 25px;
 }
 
-
+.chess-board .side-label.letter {
+    -fx-padding: 1px;
+	 -fx-font-size: 25px;
+}
 
 /*Player Color*/
 .chess-board .chess-field .BLACK {

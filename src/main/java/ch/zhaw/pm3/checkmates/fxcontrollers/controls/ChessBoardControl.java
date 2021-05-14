@@ -9,8 +9,10 @@ import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import ch.zhaw.pm3.checkmates.services.GameSetupService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
+import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
@@ -31,7 +33,7 @@ import java.util.List;
  */
 public class ChessBoardControl extends GridPane {
     private final ChessGameLogic chessGameLogic;
-    private final Double size = 700.0;
+    private final Double size = 800.0;
     private final ChessFieldControl[] chessFieldsPane;
 
     /**
@@ -90,22 +92,20 @@ public class ChessBoardControl extends GridPane {
 
     private void initialize() throws IOException {
         this.getStyleClass().add("chess-board");
-        this.setMinSize(size, size);
+        this.setPrefSize(size, size);
+        double chessBoardSize = chessGameLogic.getChessBoardSize();
         for (int i = 0; i < chessGameLogic.getChessBoardSize(); i++) {
-            createSideLetter(97 + i, i, 7);
-            createSideNumber(0, i);
             for (int j = 0; j < chessGameLogic.getChessBoardSize(); j++) {
-                ChessFieldControl chessFieldPane = new ChessFieldControl();
+                ChessFieldControl chessFieldPane = new ChessFieldControl(size / chessBoardSize,size / chessBoardSize);
                 chessFieldPane.getStyleClass().add("chess-field");
                 ChessField chessField = chessGameLogic.getChessField(i, j);
 
                 chessFieldPane.setBackground(new Background(new BackgroundFill(chessField.getFieldColor().getColor(), CornerRadii.EMPTY, Insets.EMPTY)));
-                chessFieldPane.setMinSize(size / 9, size / 9);
 
                 chessFieldPane.addEventFilter(MouseEvent.MOUSE_CLICKED, event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
                         Node node = (Node) event.getTarget();
-                        if (!(node instanceof ChessFieldControl))
+                        while (!(node instanceof ChessFieldControl))
                             node = node.getParent();
                         ChessField chessFieldFromEvent = getChessFieldFromNode(node);
                         if (chessFieldPane.getStyleClass().contains("movable") || chessFieldPane.getStyleClass().contains("attackable")) {
@@ -123,6 +123,8 @@ public class ChessBoardControl extends GridPane {
                 }
                 this.add(chessFieldPane, i, j);
             }
+            createSideLetter(97 + i, i, (int)chessBoardSize - 1);
+            createSideNumber(0, i);
         }
     }
 
@@ -135,8 +137,10 @@ public class ChessBoardControl extends GridPane {
         l.getStyleClass().add("side-label");
         l.getStyleClass().add("letter");
         l.setText(Character.toString((char) character));
-        l.setAlignment(Pos.BOTTOM_LEFT);
+        l.setAlignment(Pos.TOP_RIGHT);
         this.add(l, col, row);
+        GridPane.setHalignment(l, HPos.RIGHT);
+        GridPane.setValignment(l, VPos.BOTTOM);
     }
 
     private void createSideNumber(int col, int row) {
@@ -144,8 +148,9 @@ public class ChessBoardControl extends GridPane {
         l.getStyleClass().add("side-label");
         l.getStyleClass().add("number");
         l.setText(Integer.toString(8 - row));
-        l.setAlignment(Pos.BOTTOM_RIGHT);
         this.add(l, col, row);
+        GridPane.setHalignment(l, HPos.LEFT);
+        GridPane.setValignment(l, VPos.BOTTOM);
     }
 
     private int get2DIndexTo1D(int column, int row) {

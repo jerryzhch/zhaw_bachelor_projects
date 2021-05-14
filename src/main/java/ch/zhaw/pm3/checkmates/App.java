@@ -6,6 +6,8 @@ import ch.zhaw.pm3.checkmates.services.ConfigFileService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.Objects;
@@ -45,8 +47,9 @@ public class App extends Application {
             ViewLoader<GameModeSelectionController> gameModeViewLoader = new ViewLoader<>(ViewType.GameModeSelection.getPath());
             ConfigFileService.defaultInitialize();
             //Creating a Scene by passing the group object, height and width
-            Scene scene = new Scene(gameModeViewLoader.getRoot(), 1125, 790);
+            Scene scene = new Scene(gameModeViewLoader.getRoot(), 800, 850);
             //Setting the title to Stage.
+            primaryStage.getIcons().add(new Image(getClass().getClassLoader().getResource("img/pawn_icon.png").toExternalForm()));
             primaryStage.setTitle("Chess Ultimate");
             //Adding the scene to Stage
             primaryStage.setScene(scene);

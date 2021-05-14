@@ -25,26 +25,14 @@ import java.util.ResourceBundle;
 
 public class GameModeSelectionController implements Initializable {
 
-    private final Parent dynamicMode;
     @FXML
     private AnchorPane body;
     @FXML
-    private VBox vBoxWrapper;
-    @FXML
-    private Button btnPlayComputer;
-
-    @FXML
-    private Button btnPlayPlayer;
-
-    @FXML
-    private Button btnDynamicMode;
-
-    @FXML
-    private Button btnInfo;
-
+    private GridPane GrdPlayMode;
     @FXML
     private Button btnBack;
 
+    private final Parent dynamicMode;
 
     /**
      * constructor initializes dynamicMode View and its controller
@@ -68,7 +56,7 @@ public class GameModeSelectionController implements Initializable {
 
     @FXML
     private void btnBackClick() {
-        setNewBody(vBoxWrapper);
+        setNewBody(GrdPlayMode);
         btnBack.setVisible(false);
     }
 
