@@ -1,6 +1,7 @@
 package ch.zhaw.pm3.checkmates.models.chessboard;
 
 import ch.zhaw.pm3.checkmates.enums.FieldColor;
+import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
@@ -33,6 +34,8 @@ public class ChessBoard {
 
     public void createDefaultBoard(PiecePositions[] positions) {
         try {
+            positions[0].setColor(PlayerColor.WHITE);
+            positions[1].setColor(PlayerColor.BLACK);
             placement = new PiecePlacement(positions[1].getPiecePositions(), positions[0].getPiecePositions());
         } catch (UnequalBoardsException e) {
             e.printStackTrace();

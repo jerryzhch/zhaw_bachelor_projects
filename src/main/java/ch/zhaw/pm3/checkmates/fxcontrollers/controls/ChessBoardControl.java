@@ -2,8 +2,10 @@ package ch.zhaw.pm3.checkmates.fxcontrollers.controls;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.exceptions.ChessFieldNodeIndexOutOfBoundException;
+import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
+import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import ch.zhaw.pm3.checkmates.services.GameSetupService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
@@ -41,6 +43,20 @@ public class ChessBoardControl extends GridPane {
     public ChessBoardControl() throws IOException {
         int gameId = GameSetupService.createNewGame();
         chessGameLogic = GameSetupService.getGame(gameId);
+        chessFieldsPane = new ChessFieldControl[chessGameLogic.getChessBoardSize() * chessGameLogic.getChessBoardSize()];
+        ViewLoader.load(this, ViewType.ChessBoard);
+        initialize();
+    }
+
+    /**
+     * init a ChessBoardUiComponent with non default setup
+     * when done call displayComponent on your component
+     */
+    public ChessBoardControl(GameConfig config, String[] players, PiecePositions[] positions) throws IOException {
+        int gameId = GameSetupService.createGame(config, players, positions);
+
+        chessGameLogic = GameSetupService.getGame(gameId);
+
         chessFieldsPane = new ChessFieldControl[chessGameLogic.getChessBoardSize() * chessGameLogic.getChessBoardSize()];
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();

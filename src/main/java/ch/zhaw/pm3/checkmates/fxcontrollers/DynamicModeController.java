@@ -125,8 +125,10 @@ public class DynamicModeController implements Initializable {
 
     private void initialize_tblViewPieces()  {
         GameConfig gameConfig = cmbBoxConfigs.getSelectionModel().getSelectedItem();
-        ObservableList<PieceConfigModel> observablePiecesList = FXCollections.observableList(new ArrayList<>(gameConfig.getWhiteConfig().values()));
-        tblViewPieces.setItems(observablePiecesList);
+        if (gameConfig != null){
+            ObservableList<PieceConfigModel> observablePiecesList = FXCollections.observableList(new ArrayList<>(gameConfig.getWhiteConfig().values()));
+            tblViewPieces.setItems(observablePiecesList);
+        }
         tblViewPieces.setPlaceholder(new Label("No rows to display"));
         tblColumnPiecesName.setCellValueFactory(new PropertyValueFactory<>("pieceName"));
     }
@@ -134,8 +136,10 @@ public class DynamicModeController implements Initializable {
     private void initialize_tblViewMovementsAttackables(){
         tblViewPieces.getSelectionModel().selectFirst();
         PieceConfigModel pieceConfigModel = tblViewPieces.getSelectionModel().getSelectedItem();
-        tblViewMovements.setItems(FXCollections.observableList(pieceConfigModel.getMovementProperties().getDirectionsAndRanges()));
-        tblViewAttackables.setItems(FXCollections.observableList(pieceConfigModel.getAttackProperties().getDirectionsAndRanges()));
+        if (pieceConfigModel != null ){
+            tblViewMovements.setItems(FXCollections.observableList(pieceConfigModel.getMovementProperties().getDirectionsAndRanges()));
+            tblViewAttackables.setItems(FXCollections.observableList(pieceConfigModel.getAttackProperties().getDirectionsAndRanges()));
+        }
         tblViewMovements.setPlaceholder(new Label("No rows to display"));
         tblViewAttackables.setPlaceholder(new Label("No rows to display"));
     }
