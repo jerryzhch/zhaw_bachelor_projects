@@ -1,6 +1,7 @@
 package ch.zhaw.pm3.checkmates.models.player;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
+import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 
@@ -39,5 +40,7 @@ public class Player {
         return startingPositions;
     }
 
-
+    public void setPlayerColor(PlayerColor color){
+        getStartingPositions().setColor(color);
+    }
 }

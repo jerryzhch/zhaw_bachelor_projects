@@ -2,6 +2,7 @@ package ch.zhaw.pm3.checkmates;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.fxcontrollers.GameModeSelectionController;
+import ch.zhaw.pm3.checkmates.services.ConfigFileService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -42,6 +43,7 @@ public class App extends Application {
     private void mainWindow() {
         try {
             ViewLoader<GameModeSelectionController> gameModeViewLoader = new ViewLoader<>(ViewType.GameModeSelection.getPath());
+            ConfigFileService.defaultInitialize();
             //Creating a Scene by passing the group object, height and width
             Scene scene = new Scene(gameModeViewLoader.getRoot(), 1125, 790);
             //Setting the title to Stage.

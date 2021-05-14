@@ -1,16 +1,23 @@
 package ch.zhaw.pm3.checkmates.fxcontrollers;
 
+import ch.zhaw.pm3.checkmates.App;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.io.IOException;
 import java.net.URL;
@@ -67,7 +74,6 @@ public class GameModeSelectionController implements Initializable {
 
     @FXML
     private void btnDynamicModeClick(MouseEvent event) {
-        btnBack.setVisible(true);
         setNewBody(dynamicMode);
     }
 
@@ -78,19 +84,31 @@ public class GameModeSelectionController implements Initializable {
 
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
-        btnBack.setVisible(true);
         ChessBoardControl chessBoardControl = new ChessBoardControl();
         setNewBody(chessBoardControl);
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
-        btnBack.setVisible(true);
-        ChessBoardControl chessBoardControl = new ChessBoardControl();
-        setNewBody(chessBoardControl);
+        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.GameCreationDialog.getPath()));
+        Parent root1 = (GridPane) fxmlLoader.load();
+        ((GameCreationDialogController) fxmlLoader.getController()).setMainWindow(this);
+
+        Scene secondScene = new Scene(root1, 600, 600);
+        Stage newWindow = new Stage();
+        ((GameCreationDialogController) fxmlLoader.getController()).setStage(newWindow);
+        newWindow.initStyle(StageStyle.UNDECORATED);
+        newWindow.initModality(Modality.APPLICATION_MODAL);
+        newWindow.setTitle("Game Setup");
+        newWindow.setScene(secondScene);
+
+        newWindow.setX(200);
+        newWindow.setY(100);
+
+        newWindow.show();
     }
 
-    private void setNewBody(Node node) {
+    public void setNewBody(Node node) {
         btnBack.setVisible(true);
         body.setTopAnchor(node, 0.0);
         body.setRightAnchor(node, 0.0);

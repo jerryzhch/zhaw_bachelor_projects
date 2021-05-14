@@ -5,6 +5,8 @@ import ch.zhaw.pm3.checkmates.models.piece.properties.Attack;
 import ch.zhaw.pm3.checkmates.models.piece.properties.Movement;
 import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 
+import java.util.ArrayList;
+
 /**
  * PieceConfigModel implements the Model property for each piece created in the application within the MVC-Pattern. It receives
  * initial data and data from the Controller, stores them into the fields and notifies the Controller
@@ -46,15 +48,27 @@ public class PieceConfigModel {
     }
 
     public Movement getMovementProperties() {
-        return movement;
+        if (movement != null){
+            return movement;
+        } else {
+            return new Movement(new ArrayList<>());
+        }
     }
 
     public Attack getAttackProperties() {
-        return attack;
+        if (attack != null){
+            return attack;
+        } else {
+            return new Attack(new ArrayList<>());
+        }
     }
 
     public Movement getAlternativeFirstMoves() {
-        return alternativeFirstMoves;
+        if (alternativeFirstMoves != null){
+            return alternativeFirstMoves;
+        } else {
+            return new Movement(new ArrayList<>());
+        }
     }
 
 }

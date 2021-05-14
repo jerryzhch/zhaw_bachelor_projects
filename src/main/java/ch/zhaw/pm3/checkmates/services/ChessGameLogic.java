@@ -41,6 +41,17 @@ public class ChessGameLogic {
         this.selectedField = null;
     }
 
+    public ChessGameLogic(GameConfig config, String[] players, PiecePositions[] positions, ChessBoard chessBoard) {
+        chessBoard.createDefaultBoard(positions);
+        this.chessBoardSize = chessBoard.getSize();
+        this.chessFields = chessBoard.getFields();
+        this.config = config;
+        this.players = players;
+        this.playerCount = players.length;
+        this.chessFields = chessBoard.getFields();
+        this.selectedField = null;
+    }
+
     /**
      * moves the selected piece to field designated by event
      *

@@ -2,6 +2,7 @@ package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
+import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 
 import java.util.HashMap;
 
@@ -24,6 +25,13 @@ public class GameSetupService {
         int id = games.size() + 1;
         //TODO setup of running game
         games.put(id, new ChessGameLogic(new GameConfig(), new ChessBoard()));
+        return id;
+    }
+
+
+    public static int createGame(GameConfig config, String[] players, PiecePositions[] positions) {
+        int id = games.size() + 1;
+        games.put(id, new ChessGameLogic(config, players, positions, new ChessBoard()));
         return id;
     }
 
