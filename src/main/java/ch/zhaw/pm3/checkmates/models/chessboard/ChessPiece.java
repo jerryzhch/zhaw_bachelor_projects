@@ -38,6 +38,10 @@ public class ChessPiece {
         return hasMoved;
     }
 
+    public Skill getSkills() {
+        return skills;
+    }
+
     public boolean ignoresCollision() {
         return skills.ignoreCollision();
     }

@@ -167,9 +167,16 @@ public class ChessBoardControl extends GridPane {
             ChessPiece chessPiece = chessGameLogic.movePiece(moveToField);
             setPieceToUI(chessPiece, targetChessFieldControl);
             removeMovable();
+            if(chessPiece.getSkills().isPromotable() && chessGameLogic.checkIfPromote(moveToField, chessPiece)){
+                promotePiece(chessPiece);
+            }
         } catch (ChessFieldNodeIndexOutOfBoundException e) {
             e.printStackTrace();
         }
+    }
+
+    private void promotePiece(ChessPiece chessPiece) {
+        //todo UIII & Promote
     }
 
     private void setAvailableFields(ChessField srcField) {
