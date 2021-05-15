@@ -60,6 +60,10 @@ public class PieceConfigModel {
         return Objects.requireNonNullElseGet(alternativeFirstMoves, () -> new Movement(new ArrayList<>()));
     }
 
+    public Skill getSkills(){
+        return skills;
+    }
+
     public String getPieceName(){
         return pieceName;
     }

@@ -12,8 +12,8 @@ import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
  */
 public class ChessPiece {
     private final PlayerColor player;
-    private final PieceType type;
-    private final Skill skills;
+    private  PieceType type;
+    private  Skill skills;
     private boolean hasMoved;
 
     public ChessPiece(PieceType type, PlayerColor playerColor, Skill skills) {
@@ -28,6 +28,14 @@ public class ChessPiece {
 
     public PlayerColor getPlayer() {
         return player;
+    }
+
+    public void setType(PieceType type) {
+        this.type = type;
+    }
+
+    public void setSkills(Skill skills) {
+        this.skills = skills;
     }
 
     public void setHasMoved() {
