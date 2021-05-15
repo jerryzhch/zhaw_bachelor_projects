@@ -20,14 +20,13 @@ public class PieceConfigModel {
     private final Movement movement;
     private final Attack attack;
     private final Movement alternativeFirstMoves;
-
     private String pieceName;
+
     /**
-     *
-     * @param pieceType the specified PieceType for the piece
-     * @param skills the specified properties option for the pieces
-     * @param movement the specified movement option for the pieces
-     * @param attack the specified attack movement option for the pieces
+     * @param pieceType             the specified PieceType for the piece
+     * @param skills                the specified properties option for the pieces
+     * @param movement              the specified movement option for the pieces
+     * @param attack                the specified attack movement option for the pieces
      * @param alternativeFirstMoves the specified alternative move on the first turn for the pieces
      */
     public PieceConfigModel(PieceType pieceType, Skill skills,
@@ -48,7 +47,7 @@ public class PieceConfigModel {
     }
 
     public Movement getMovementProperties() {
-        if (movement != null){
+        if (movement != null) {
             return movement;
         } else {
             return new Movement(new ArrayList<>());
@@ -56,7 +55,7 @@ public class PieceConfigModel {
     }
 
     public Attack getAttackProperties() {
-        if (attack != null){
+        if (attack != null) {
             return attack;
         } else {
             return new Attack(new ArrayList<>());
@@ -64,18 +63,18 @@ public class PieceConfigModel {
     }
 
     public Movement getAlternativeFirstMoves() {
-        if (alternativeFirstMoves != null){
+        if (alternativeFirstMoves != null) {
             return alternativeFirstMoves;
         } else {
             return new Movement(new ArrayList<>());
         }
     }
 
-    public Skill getSkills(){
+    public Skill getSkills() {
         return skills;
     }
 
-    public String getPieceName(){
+    public String getPieceName() {
         return pieceName;
     }
 }
