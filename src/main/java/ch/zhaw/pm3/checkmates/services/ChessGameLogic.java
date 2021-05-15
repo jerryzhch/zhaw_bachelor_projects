@@ -1,6 +1,7 @@
 package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
+import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
@@ -12,6 +13,9 @@ import ch.zhaw.pm3.checkmates.models.player.Player;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 /**
@@ -27,6 +31,7 @@ public class ChessGameLogic {
     private ChessField selectedField;
     private ChessField[][] chessFields;
     private int turnCount = 0;
+    private static final Logger LOGGER = Logger.getLogger(ChessGameLogic.class.getName());
 
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
         chessBoard.createDefaultBoard(config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new));
@@ -70,6 +75,13 @@ public class ChessGameLogic {
         return piece;
     }
 
+    public GameConfig getConfig() {
+        return config;
+    }
+
+    public Map<String, Player> getPlayersfromGameConfig() {
+        return config.getPlayers();
+    }
 
     /**
      * gets the specified chessboard size for the current game
@@ -172,6 +184,25 @@ public class ChessGameLogic {
         }
         ;
         return chessFields;
+    }
+
+    /**
+     * checks whether a chess piece can be promoted
+     *
+     * @param currentField the current location of the piece
+     * @param piece        the piece to check
+     * @return
+     */
+    public boolean checkIfPromote(ChessField currentField, ChessPiece piece) {
+        PlayerColor pieceColor = piece.getPlayer();
+        if ((pieceColor == PlayerColor.BLACK && currentField.getRow() == chessBoardSize - 1) ||
+                (pieceColor == PlayerColor.WHITE && currentField.getRow() == 0)) {
+            LOGGER.log(Level.INFO, String.format("promote %s", piece.getType().getImage()));
+            return true;
+        }
+        
+        LOGGER.log(Level.INFO, String.format("Do not promote %s", piece.getType().getImage()));
+        return false;
     }
 
     /**

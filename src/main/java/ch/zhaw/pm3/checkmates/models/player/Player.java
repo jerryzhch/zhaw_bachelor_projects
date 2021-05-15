@@ -2,8 +2,8 @@ package ch.zhaw.pm3.checkmates.models.player;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
+import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 
 import java.util.Map;
 
@@ -24,6 +24,15 @@ public class Player {
         this.startingPositions = startingPositions;
     }
 
+    /**
+     * Returns the playerColor from startingPositions
+     *
+     * @return the color of the player
+     */
+    public PlayerColor getColorFromStartPosition() {
+        return startingPositions.getColor();
+    }
+
     public String getName() {
         return name;
     }
@@ -40,7 +49,7 @@ public class Player {
         return startingPositions;
     }
 
-    public void setPlayerColor(PlayerColor color){
+    public void setPlayerColor(PlayerColor color) {
         getStartingPositions().setColor(color);
     }
 }

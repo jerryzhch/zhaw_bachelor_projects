@@ -11,6 +11,7 @@ import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
  */
 public class PiecePositions {
     private final String[][] piecePositions;
+    private transient PlayerColor playerColor = null;
 
     /**
      * Custom chess piece starting position
@@ -65,12 +66,17 @@ public class PiecePositions {
      * @param color PlayerColor for placement
      */
     public void setColor(PlayerColor color) {
+        this.playerColor = color;
         for (int i = 0; i < piecePositions.length; i++) {
             for (int j = 0; j < piecePositions[i].length; j++) {
                 String piece = String.valueOf(getPiece(i, j).charAt(0)) + color.getColor().charAt(0);
                 piecePositions[i][j] = piece;
             }
         }
+    }
+
+    public PlayerColor getColor() {
+        return playerColor;
     }
 
 
@@ -80,6 +86,7 @@ public class PiecePositions {
      * @param color PlayerColor for placement
      */
     public void setColor(String color) {
+        this.playerColor = PlayerColor.valueOf(color);
         for (int i = 0; i < piecePositions.length; i++) {
             for (int j = 0; j < piecePositions[i].length; j++) {
                 String piece = getPiece(i, j).charAt(0) + color;
