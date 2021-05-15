@@ -18,22 +18,17 @@ import java.util.Map;
  * @author agboojer
  */
 public class GameConfig {
-    private final String configName;
     private final Map<String, Player> players;
+    private String configName;
 
-    public Map<PieceType, PieceConfigModel> getWhiteConfig() {
-        return whiteConfig;
-    }
 
-    private Map<PieceType, PieceConfigModel> whiteConfig;
     /**
      * GameConfig Constructor
      */
     public GameConfig() {
         this.configName = "Standard Chess Game";
-
         Map<String, Player> players = new HashMap<>();
-        whiteConfig = new HashMap<>();
+        Map<PieceType, PieceConfigModel> whiteConfig = new HashMap<>();
         Map<PieceType, PieceConfigModel> blackConfig = new HashMap<>();
 
         try {
@@ -54,8 +49,8 @@ public class GameConfig {
             System.out.println("Something went very Wrong");
         }
 
-        Player white = null;
-        Player black = null;
+        Player white;
+        Player black;
         try {
             white = new Player("White", whiteConfig, new PiecePositions("W"));
             black = new Player("Black", blackConfig, new PiecePositions("B"));
@@ -93,5 +88,9 @@ public class GameConfig {
      */
     public String getConfigName() {
         return configName;
+    }
+
+    public void setConfigName(String configName) {
+        this.configName = configName;
     }
 }

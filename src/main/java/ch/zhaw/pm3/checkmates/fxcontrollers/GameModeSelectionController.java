@@ -14,7 +14,6 @@ import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
@@ -32,22 +31,17 @@ public class GameModeSelectionController implements Initializable {
     @FXML
     private Button btnBack;
 
-    private final Parent dynamicMode;
-
     /**
      * constructor initializes dynamicMode View and its controller
      */
-    public GameModeSelectionController() throws IOException {
-        ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader<>(ViewType.DynamicMode.getPath());
-        DynamicModeController dynamicModeController = dynamicModeViewLoader.getController();
-        dynamicMode = dynamicModeViewLoader.getRoot();
+    public GameModeSelectionController() {
     }
 
     /**
      * method called on controller creation
      *
      * @param location  location of the FXML file
-     * @param resources
+     * @param resources TODO add desc
      */
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -61,8 +55,10 @@ public class GameModeSelectionController implements Initializable {
     }
 
     @FXML
-    private void btnDynamicModeClick(MouseEvent event) {
-        setNewBody(dynamicMode);
+    private void btnDynamicModeClick(MouseEvent event) throws IOException {
+        ViewLoader<GameConfiguratorController> dynamicModeViewLoader = new ViewLoader<>(ViewType.GameConfigurator.getPath());
+        GameConfiguratorController dynamicModeController = dynamicModeViewLoader.getController();
+        setNewBody(dynamicModeViewLoader.getRoot());
     }
 
     @FXML
@@ -79,14 +75,16 @@ public class GameModeSelectionController implements Initializable {
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.GameCreationDialog.getPath()));
-        Parent root1 = (GridPane) fxmlLoader.load();
+        Parent root1 = fxmlLoader.load();
         ((GameCreationDialogController) fxmlLoader.getController()).setMainWindow(this);
 
         Scene secondScene = new Scene(root1, 600, 600);
         Stage newWindow = new Stage();
         ((GameCreationDialogController) fxmlLoader.getController()).setStage(newWindow);
+
         newWindow.initStyle(StageStyle.UNDECORATED);
         newWindow.initModality(Modality.APPLICATION_MODAL);
+
         newWindow.setTitle("Game Setup");
         newWindow.setScene(secondScene);
 
@@ -96,12 +94,13 @@ public class GameModeSelectionController implements Initializable {
         newWindow.show();
     }
 
+    //TODO service
     public void setNewBody(Node node) {
         btnBack.setVisible(true);
-        body.setTopAnchor(node, 0.0);
-        body.setRightAnchor(node, 0.0);
-        body.setBottomAnchor(node, 0.0);
-        body.setLeftAnchor(node, 0.0);
+        AnchorPane.setTopAnchor(node, 0.0);
+        AnchorPane.setRightAnchor(node, 0.0);
+        AnchorPane.setBottomAnchor(node, 0.0);
+        AnchorPane.setLeftAnchor(node, 0.0);
         body.getChildren().setAll(node);
     }
 }

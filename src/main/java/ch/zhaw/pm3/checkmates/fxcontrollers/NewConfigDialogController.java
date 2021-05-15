@@ -1,0 +1,78 @@
+package ch.zhaw.pm3.checkmates.fxcontrollers;
+
+import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitializedException;
+import ch.zhaw.pm3.checkmates.models.GameConfig;
+import ch.zhaw.pm3.checkmates.models.player.Player;
+import ch.zhaw.pm3.checkmates.services.ConfigFileService;
+import javafx.fxml.FXML;
+import javafx.scene.control.TextField;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
+import javafx.stage.Stage;
+
+import java.io.IOException;
+
+public class NewConfigDialogController extends GridPane {
+
+    @FXML
+    public TextField playerName1;
+
+    @FXML
+    public TextField configName;
+
+    @FXML
+    public TextField playerName2;
+
+    private GameConfiguratorController mainWindow;
+    private GameConfig config;
+    private Stage stage;
+    private String[] playernames = new String[]{};
+
+
+    @FXML
+    public void initialize() {
+        this.config = new GameConfig();
+        this.playernames = this.config.getPlayers().keySet().toArray(new String[0]);
+    }
+
+    public void setMainWindow(GameConfiguratorController gameConfiguratorController) {
+        this.mainWindow = gameConfiguratorController;
+    }
+
+    /**
+     * Updates config with ui values
+     *
+     * @param mouseEvent FXML
+     */
+    public void saveConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException, IOException {
+        String name = configName.getText();
+        String pName1 = playerName1.getText();
+        String pName2 = playerName2.getText();
+        if (name.length() > 0 && pName1.length() > 0 && pName2.length() > 0 && !(pName1.equalsIgnoreCase(pName2))) {
+            this.config.setConfigName(name);
+            Player p1 = this.config.getPlayers().get(playernames[0]);
+            Player p2 = this.config.getPlayers().get(playernames[1]);
+            this.config.getPlayers().remove(playernames[0]);
+            this.config.getPlayers().remove(playernames[1]);
+
+            p1.setName(pName1);
+            p2.setName(pName2);
+
+            this.config.getPlayers().put(p1.getName(), p1);
+            this.config.getPlayers().put(p2.getName(), p2);
+
+            ConfigFileService.saveGameConfig(this.config.getConfigName(), config);
+
+            //TODO fix error
+            mainWindow.reloadConfigs();
+            stage.close();
+        } else {
+            System.out.println("Error");
+        }
+    }
+
+
+    public void setStage(Stage stage) {
+        this.stage = stage;
+    }
+}
