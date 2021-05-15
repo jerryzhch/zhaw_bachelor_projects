@@ -1,6 +1,5 @@
 package ch.zhaw.pm3.checkmates.fxcontrollers;
 
-import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFoundException;
 import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitializedException;
 import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
@@ -63,26 +62,24 @@ public class GameCreationDialogController extends GridPane {
         startingPlayer.setItems(playerOptions);
         configSelection.getSelectionModel().select(0);
 
-        configSelection.valueProperty().addListener(new ChangeListener<String>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                if (configSelection.getSelectionModel().getSelectedIndex() != 0) {
-                    playerOptions.clear();
-                    try {
-                        playerOptions.addAll(ConfigFileService.getGameConfig(newValue).getPlayers().keySet());
-                    } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
-                        e.printStackTrace();
-                    }
-                    startingPlayer.getSelectionModel().select(0);
-                    startingPlayerBox.setVisible(true);
+        configSelection.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (configSelection.getSelectionModel().getSelectedIndex() != 0) {
+                playerOptions.clear();
+                try {
+                    playerOptions.addAll(ConfigFileService.getGameConfig(newValue).getPlayers().keySet());
+                } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
+                    e.printStackTrace();
                 }
+                startingPlayer.getSelectionModel().select(0);
+                startingPlayerBox.setVisible(true);
             }
         });
     }
 
     /**
      * starts game
-     * @throws IOException
+     *
+     * @throws IOException if Configs could not be read
      */
     public void startGame() throws IOException {
         ChessBoardControl chessBoardControl = null;

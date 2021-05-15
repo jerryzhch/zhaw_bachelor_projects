@@ -4,6 +4,7 @@ import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.models.piece.properties.*;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  * PieceConfigModel implements the Model property for each piece created in the application within the MVC-Pattern. It receives
@@ -48,31 +49,23 @@ public class PieceConfigModel {
     }
 
     public Movement getMovementProperties() {
-        if (movement != null){
-            return movement;
-        } else {
-            return new Movement(new ArrayList<>());
-        }
+        return Objects.requireNonNullElseGet(movement, () -> new Movement(new ArrayList<>()));
     }
 
     public Attack getAttackProperties() {
-        if (attack != null){
-            return attack;
-        } else {
-            return new Attack(new ArrayList<>());
-        }
+        return Objects.requireNonNullElseGet(attack, () -> new Attack(new ArrayList<>()));
     }
 
     public Movement getAlternativeFirstMoves() {
-        if (alternativeFirstMoves != null){
-            return alternativeFirstMoves;
-        } else {
-            return new Movement(new ArrayList<>());
-        }
+        return Objects.requireNonNullElseGet(alternativeFirstMoves, () -> new Movement(new ArrayList<>()));
     }
 
     public String getPieceName(){
         return pieceName;
+    }
+
+    public Skill getSkills() {
+        return skills;
     }
 }
 
