@@ -175,21 +175,21 @@ public class ChessBoardControl extends GridPane {
             setPieceToUI(chessPiece, targetChessFieldControl);
             removeMovable();
             if(chessPiece.getType()== PieceType.PAWN/*chessPiece.getSkills().isPromotable()*/ && chessGameLogic.checkIfPromote(moveToField, chessPiece)){
-                promotePiece(chessPiece);
+                promotePiece(chessPiece,targetChessFieldControl);
             }
         } catch (ChessFieldNodeIndexOutOfBoundException e) {
             e.printStackTrace();
         }
     }
 
-    private void promotePiece(ChessPiece chessPiece) {
+    private void promotePiece(ChessPiece chessPiece, ChessFieldControl chessFieldControl) {
         Popup promotePopup = new Popup();
-        getPromotePopupContent(chessPiece,promotePopup);
+        getPromotePopupContent(chessPiece,promotePopup, chessFieldControl);
         promotePopup.show(this.getScene().getWindow());
         //todo UIII & Promote
     }
 
-    private void getPromotePopupContent(ChessPiece chessPiece, Popup promotePopup) {
+    private void getPromotePopupContent(ChessPiece chessPiece, Popup promotePopup, ChessFieldControl chessFieldControl) {
         GridPane popupContent = new GridPane();
         Label promoteLabel = new Label("promote to");
         popupContent.add(promoteLabel,0,0);
@@ -210,7 +210,7 @@ public class ChessBoardControl extends GridPane {
                                                   @Override
                                                   public void handle(ActionEvent event) {
                                                       promotePopup.hide();
-                                                      promoteChessPiece(chessPiece,currentButton.getText(), player);
+                                                      promoteChessPiece(chessPiece,currentButton.getText(), player, chessFieldControl);
                                                   }
                                               });
                             popupContent.add(currentButton, 0, pieceTypeCounter.get());
@@ -220,9 +220,10 @@ public class ChessBoardControl extends GridPane {
         promotePopup.getContent().add(popupContent);
     }
 
-    private void promoteChessPiece(ChessPiece chessPiece, String text, Player player){
+    private void promoteChessPiece(ChessPiece chessPiece, String text, Player player, ChessFieldControl chessFieldControl){
         chessPiece.setType(PieceType.valueOf(text.toUpperCase(Locale.ROOT)));
         chessPiece.setSkills(player.getPieceConfig(PieceType.valueOf(text.toUpperCase(Locale.ROOT))).getSkills());
+        setPieceToUI(chessPiece, chessFieldControl);
     }
 
     private void setAvailableFields(ChessField srcField) {
