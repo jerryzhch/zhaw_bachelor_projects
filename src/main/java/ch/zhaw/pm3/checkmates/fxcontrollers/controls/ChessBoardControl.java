@@ -6,7 +6,9 @@ import ch.zhaw.pm3.checkmates.exceptions.ChessFieldNodeIndexOutOfBoundException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
+import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 import ch.zhaw.pm3.checkmates.models.player.Player;
 import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import ch.zhaw.pm3.checkmates.services.GameSetupService;
@@ -23,13 +25,11 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
-import javafx.scene.shape.SVGPath;
 import javafx.stage.Popup;
 
 import java.io.IOException;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Locale;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
 
@@ -175,57 +175,60 @@ public class ChessBoardControl extends GridPane {
             setPieceToUI(chessPiece, targetChessFieldControl);
             removeMovable();
             if(chessPiece.getType()== PieceType.PAWN/*chessPiece.getSkills().isPromotable()*/ && chessGameLogic.checkIfPromote(moveToField, chessPiece)){
-                promotePiece(chessPiece,targetChessFieldControl);
+                showPromotionDialog(chessPiece,targetChessFieldControl);
             }
         } catch (ChessFieldNodeIndexOutOfBoundException e) {
             e.printStackTrace();
         }
     }
 
-    private void promotePiece(ChessPiece chessPiece, ChessFieldControl chessFieldControl) {
-        Popup promotePopup = new Popup();
-        getPromotePopupContent(chessPiece,promotePopup, chessFieldControl);
+    private void showPromotionDialog(ChessPiece chessPiece, ChessFieldControl chessFieldControl) {
+        Popup promotePopup = generatePromotionDialog(chessPiece,chessFieldControl, chessGameLogic.getPlayersfromGameConfig());
         promotePopup.show(this.getScene().getWindow());
-        //todo UIII & Promote
     }
 
-    private void getPromotePopupContent(ChessPiece chessPiece, Popup promotePopup, ChessFieldControl chessFieldControl) {
+    public Popup generatePromotionDialog(ChessPiece chessPiece, ChessFieldControl chessFieldControl, Map<String, Player> players){
+        Popup promotePopup = new Popup();
         GridPane popupContent = new GridPane();
         Label promoteLabel = new Label("promote to");
         popupContent.add(promoteLabel,0,0);
-        GameConfig gameConfig = chessGameLogic.getConfig();
-        gameConfig.getPlayers().forEach((name, player)-> {
+
+        players.forEach((name, player)-> {
             if(player.getColorFromStartPosition() == chessPiece.getPlayer()){
                 AtomicInteger pieceTypeCounter = new AtomicInteger();
                 pieceTypeCounter.set(0);
                 player.getPieceConfigs().forEach((pieceType, pieceConfigModel) -> {
-                    popupContent.add(generatePromoteButton(chessPiece, chessPiece,player, chessFieldControl,promotePopup,pieceType),0,pieceTypeCounter.incrementAndGet());
+                    if(!pieceConfigModel.getSkills().isPromotable()){
+                        Button currentButton = generatePromoteButton(pieceType);
+                        currentButton.setOnAction(generatePromoteButtonAction(chessPiece,chessFieldControl, promotePopup, pieceConfigModel));
+                        popupContent.add(currentButton,0,pieceTypeCounter.incrementAndGet());
+                    }
                 });
             }
         });
         promotePopup.getContent().add(popupContent);
+        return promotePopup;
     }
 
-    private Node generatePromoteButton(ChessPiece chessPiece, ChessPiece chessPiece1, Player player, ChessFieldControl chessFieldControl, Popup promotePopup,PieceType pieceType) {
-                    /*SVGPath svg = new SVGPath();
-                    svg.setContent(pieceType.getSVGPath()); -> If we want to use Pictures instead of text for buttons*/
+    private Button generatePromoteButton(PieceType pieceType) {
+        /*SVGPath svg = new SVGPath();
+        svg.setContent(pieceType.getSVGPath()); -> If we want to use Pictures instead of text for buttons*/
         Button currentButton = new Button(pieceType.getImage());
         currentButton.setPrefSize(75,25);
-        currentButton.setOnAction(generatePromoteButtonAction(chessPiece,currentButton,player,chessFieldControl, promotePopup));
         return currentButton;
     }
 
-    private EventHandler<ActionEvent> generatePromoteButtonAction(ChessPiece chessPiece, Button currentButton, Player player, ChessFieldControl chessFieldControl, Popup promotePopup) {
+    private EventHandler<ActionEvent> generatePromoteButtonAction(ChessPiece chessPiece,ChessFieldControl chessFieldControl, Popup promotePopup, PieceConfigModel pieceConfigModel) {
         EventHandler<ActionEvent> handler = event -> {
             promotePopup.hide();
-            promoteChessPiece(chessPiece, currentButton.getText(), player, chessFieldControl);
+            promoteChessPiece(chessPiece,pieceConfigModel, chessFieldControl);
         };
         return handler;
     }
 
-    private void promoteChessPiece(ChessPiece chessPiece, String text, Player player, ChessFieldControl chessFieldControl){
-        chessPiece.setType(PieceType.valueOf(text.toUpperCase(Locale.ROOT)));
-        chessPiece.setSkills(player.getPieceConfig(PieceType.valueOf(text.toUpperCase(Locale.ROOT))).getSkills());
+    private void promoteChessPiece(ChessPiece chessPiece, PieceConfigModel pieceConfigModel, ChessFieldControl chessFieldControl){
+        chessPiece.setType(pieceConfigModel.getPieceType());
+        chessPiece.setSkills(pieceConfigModel.getSkills());
         setPieceToUI(chessPiece, chessFieldControl);
     }
 
