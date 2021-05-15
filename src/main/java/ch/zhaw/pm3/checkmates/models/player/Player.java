@@ -24,9 +24,10 @@ public class Player {
         this.startingPositions = startingPositions;
     }
 
-    public PlayerColor getColorFromStartPosition(){
+    public PlayerColor getColorFromStartPosition() {
         return startingPositions.getColor();
     }
+
     public String getName() {
         return name;
     }
