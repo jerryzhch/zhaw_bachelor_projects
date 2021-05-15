@@ -75,7 +75,7 @@ public class PiecePositions {
         }
     }
 
-    public PlayerColor getColor(){
+    public PlayerColor getColor() {
         return playerColor;
     }
 

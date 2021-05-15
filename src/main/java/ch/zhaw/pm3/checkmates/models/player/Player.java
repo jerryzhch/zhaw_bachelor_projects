@@ -24,6 +24,11 @@ public class Player {
         this.startingPositions = startingPositions;
     }
 
+    /**
+     * Returns the playerColor from startingPositions
+     *
+     * @return the color of the player
+     */
     public PlayerColor getColorFromStartPosition() {
         return startingPositions.getColor();
     }
