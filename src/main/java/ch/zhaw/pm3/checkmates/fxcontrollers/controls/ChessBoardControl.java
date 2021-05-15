@@ -195,29 +195,32 @@ public class ChessBoardControl extends GridPane {
         popupContent.add(promoteLabel,0,0);
         GameConfig gameConfig = chessGameLogic.getConfig();
         gameConfig.getPlayers().forEach((name, player)-> {
-            if(player.getStartingPositions().getColor() == chessPiece.getPlayer()){
+            if(player.getColorFromStartPosition() == chessPiece.getPlayer()){
                 AtomicInteger pieceTypeCounter = new AtomicInteger();
                 pieceTypeCounter.set(0);
-                LinkedList<Button> buttons = new LinkedList<Button>();
                 player.getPieceConfigs().forEach((pieceType, pieceConfigModel) -> {
-                    pieceTypeCounter.incrementAndGet();
-                    SVGPath svg = new SVGPath();
-                    svg.setContent(pieceType.getSVGPath());
-                    Button currentButton = new Button(pieceType.getImage());
-                    buttons.add(currentButton);
-                    currentButton.setPrefSize(75,25);
-                    currentButton.setOnAction(new EventHandler<ActionEvent>() {
-                                                  @Override
-                                                  public void handle(ActionEvent event) {
-                                                      promotePopup.hide();
-                                                      promoteChessPiece(chessPiece,currentButton.getText(), player, chessFieldControl);
-                                                  }
-                                              });
-                            popupContent.add(currentButton, 0, pieceTypeCounter.get());
+                    popupContent.add(generatePromoteButton(chessPiece, chessPiece,player, chessFieldControl,promotePopup,pieceType),0,pieceTypeCounter.incrementAndGet());
                 });
             }
         });
         promotePopup.getContent().add(popupContent);
+    }
+
+    private Node generatePromoteButton(ChessPiece chessPiece, ChessPiece chessPiece1, Player player, ChessFieldControl chessFieldControl, Popup promotePopup,PieceType pieceType) {
+                    /*SVGPath svg = new SVGPath();
+                    svg.setContent(pieceType.getSVGPath()); -> If we want to use Pictures instead of text for buttons*/
+        Button currentButton = new Button(pieceType.getImage());
+        currentButton.setPrefSize(75,25);
+        currentButton.setOnAction(generatePromoteButtonAction(chessPiece,currentButton,player,chessFieldControl, promotePopup));
+        return currentButton;
+    }
+
+    private EventHandler<ActionEvent> generatePromoteButtonAction(ChessPiece chessPiece, Button currentButton, Player player, ChessFieldControl chessFieldControl, Popup promotePopup) {
+        EventHandler<ActionEvent> handler = event -> {
+            promotePopup.hide();
+            promoteChessPiece(chessPiece, currentButton.getText(), player, chessFieldControl);
+        };
+        return handler;
     }
 
     private void promoteChessPiece(ChessPiece chessPiece, String text, Player player, ChessFieldControl chessFieldControl){
