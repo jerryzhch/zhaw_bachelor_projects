@@ -12,6 +12,7 @@ import ch.zhaw.pm3.checkmates.models.player.Player;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
 
 /**
@@ -72,6 +73,10 @@ public class ChessGameLogic {
 
     public GameConfig getConfig() {
         return config;
+    }
+
+    public Map<String, Player> getPlayersfromGameConfig() {
+        return config.getPlayers();
     }
 
     /**
