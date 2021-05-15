@@ -71,6 +71,10 @@ public class PieceConfigModel {
         }
     }
 
+    public Skill getSkills(){
+        return skills;
+    }
+
     public String getPieceName(){
         return pieceName;
     }

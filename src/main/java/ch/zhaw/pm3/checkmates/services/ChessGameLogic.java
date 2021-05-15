@@ -70,6 +70,9 @@ public class ChessGameLogic {
         return piece;
     }
 
+    public GameConfig getConfig() {
+        return config;
+    }
 
     /**
      * gets the specified chessboard size for the current game
@@ -176,8 +179,8 @@ public class ChessGameLogic {
 
     public boolean checkIfPromote(ChessField currentField, ChessPiece piece){
         PlayerColor pieceColor = piece.getPlayer();
-        if((pieceColor == PlayerColor.BLACK && currentField.getColumn() ==chessBoardSize-1) ||
-                (pieceColor == PlayerColor.WHITE && currentField.getColumn()==0)){
+        if((pieceColor == PlayerColor.BLACK && currentField.getRow() ==chessBoardSize-1) ||
+                (pieceColor == PlayerColor.WHITE && currentField.getRow()==0)){
             return true;
         }
         return false;

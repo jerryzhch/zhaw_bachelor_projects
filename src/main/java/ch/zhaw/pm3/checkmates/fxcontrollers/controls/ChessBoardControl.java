@@ -1,29 +1,36 @@
 package ch.zhaw.pm3.checkmates.fxcontrollers.controls;
 
+import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.exceptions.ChessFieldNodeIndexOutOfBoundException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
+import ch.zhaw.pm3.checkmates.models.player.Player;
 import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import ch.zhaw.pm3.checkmates.services.GameSetupService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
-import javafx.scene.layout.GridPane;
+import javafx.scene.layout.*;
+import javafx.scene.shape.SVGPath;
+import javafx.stage.Popup;
 
 import java.io.IOException;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.atomic.AtomicInteger;
 
 
 /**
@@ -167,7 +174,7 @@ public class ChessBoardControl extends GridPane {
             ChessPiece chessPiece = chessGameLogic.movePiece(moveToField);
             setPieceToUI(chessPiece, targetChessFieldControl);
             removeMovable();
-            if(chessPiece.getSkills().isPromotable() && chessGameLogic.checkIfPromote(moveToField, chessPiece)){
+            if(chessPiece.getType()== PieceType.PAWN/*chessPiece.getSkills().isPromotable()*/ && chessGameLogic.checkIfPromote(moveToField, chessPiece)){
                 promotePiece(chessPiece);
             }
         } catch (ChessFieldNodeIndexOutOfBoundException e) {
@@ -176,7 +183,46 @@ public class ChessBoardControl extends GridPane {
     }
 
     private void promotePiece(ChessPiece chessPiece) {
+        Popup promotePopup = new Popup();
+        getPromotePopupContent(chessPiece,promotePopup);
+        promotePopup.show(this.getScene().getWindow());
         //todo UIII & Promote
+    }
+
+    private void getPromotePopupContent(ChessPiece chessPiece, Popup promotePopup) {
+        GridPane popupContent = new GridPane();
+        Label promoteLabel = new Label("promote to");
+        popupContent.add(promoteLabel,0,0);
+        GameConfig gameConfig = chessGameLogic.getConfig();
+        gameConfig.getPlayers().forEach((name, player)-> {
+            if(player.getStartingPositions().getColor() == chessPiece.getPlayer()){
+                AtomicInteger pieceTypeCounter = new AtomicInteger();
+                pieceTypeCounter.set(0);
+                LinkedList<Button> buttons = new LinkedList<Button>();
+                player.getPieceConfigs().forEach((pieceType, pieceConfigModel) -> {
+                    pieceTypeCounter.incrementAndGet();
+                    SVGPath svg = new SVGPath();
+                    svg.setContent(pieceType.getSVGPath());
+                    Button currentButton = new Button(pieceType.getImage());
+                    buttons.add(currentButton);
+                    currentButton.setPrefSize(75,25);
+                    currentButton.setOnAction(new EventHandler<ActionEvent>() {
+                                                  @Override
+                                                  public void handle(ActionEvent event) {
+                                                      promotePopup.hide();
+                                                      promoteChessPiece(chessPiece,currentButton.getText(), player);
+                                                  }
+                                              });
+                            popupContent.add(currentButton, 0, pieceTypeCounter.get());
+                });
+            }
+        });
+        promotePopup.getContent().add(popupContent);
+    }
+
+    private void promoteChessPiece(ChessPiece chessPiece, String text, Player player){
+        chessPiece.setType(PieceType.valueOf(text.toUpperCase(Locale.ROOT)));
+        chessPiece.setSkills(player.getPieceConfig(PieceType.valueOf(text.toUpperCase(Locale.ROOT))).getSkills());
     }
 
     private void setAvailableFields(ChessField srcField) {
