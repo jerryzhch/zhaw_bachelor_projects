@@ -1,7 +1,9 @@
 package ch.zhaw.pm3.checkmates.models.piece;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.models.piece.properties.*;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Attack;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Movement;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 
 import java.util.ArrayList;
 
