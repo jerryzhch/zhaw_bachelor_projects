@@ -65,6 +65,7 @@ public class NewConfigDialogController extends GridPane {
             ConfigFileService.saveGameConfig(this.config.getConfigName(), config);
 
             mainWindow.reloadConfigs();
+            mainWindow.enableBody();
             stage.hide();
         } else {
             System.out.println("Error");

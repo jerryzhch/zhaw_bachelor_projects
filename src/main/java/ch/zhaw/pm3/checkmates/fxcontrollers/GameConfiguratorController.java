@@ -18,6 +18,7 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Popup;
@@ -50,6 +51,7 @@ public class GameConfiguratorController extends GridPane {
     private Map<String, GameConfig> configs;
     private GameConfig config;
     private Player playerConfig;
+    private AnchorPane cssBody;
 
     @FXML
     public void initialize() throws ServiceNotInitializedException {
@@ -91,6 +93,7 @@ public class GameConfiguratorController extends GridPane {
         Popup popup = new Popup();
         ((NewConfigDialogController) fxmlLoader.getController()).setPopUp(popup);
         popup.getContent().add(root1);
+        cssBody.setDisable(true);
         popup.show(delete.getScene().getWindow());
     }
 
@@ -164,11 +167,13 @@ public class GameConfiguratorController extends GridPane {
         } catch (IOException e) {
             e.printStackTrace();
         }
+        ((MoveAdjustmentDialogController) fxmlLoader.getController()).setMainWindow(this);
         ((MoveAdjustmentDialogController) fxmlLoader.getController()).setPieceConfig(pieceConfig);
 
         Popup popup = new Popup();
         ((MoveAdjustmentDialogController) fxmlLoader.getController()).setPopUp(popup);
         popup.getContent().add(root1);
+        cssBody.setDisable(true);
         popup.show(delete.getScene().getWindow());
     }
 
@@ -201,6 +206,7 @@ public class GameConfiguratorController extends GridPane {
         Popup popup = new Popup();
         ((PiecePositionDialogController) fxmlLoader.getController()).setPopUp(popup);
         popup.getContent().add(root1);
+        cssBody.setDisable(true);
         popup.show(delete.getScene().getWindow());
 
     }
@@ -208,5 +214,13 @@ public class GameConfiguratorController extends GridPane {
     public void deleteConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException {
         ConfigFileService.deleteGameConfig(this.selectConfig.getSelectionModel().getSelectedItem());
         reloadConfigs();
+    }
+
+    public void setBody(AnchorPane cssBody) {
+        this.cssBody = cssBody;
+    }
+
+    public void enableBody() {
+        cssBody.setDisable(false);
     }
 }

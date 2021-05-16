@@ -26,13 +26,17 @@ public class MoveAdjustmentDialogController extends GridPane {
 
     private PieceConfigModel pieceConfig;
     private Popup stage;
+    private GameConfiguratorController mainWindow;
 
     public void setPieceConfig(PieceConfigModel pieceConfig) {
         this.pieceConfig = pieceConfig;
-
         createMoveTable(movementTable, pieceConfig.getMovementProperties());
         createMoveTable(alternateMovementTable, pieceConfig.getAlternativeFirstMoves());
         createMoveTable(attackTable, pieceConfig.getAttackProperties());
+    }
+
+    public void setMainWindow(GameConfiguratorController gameConfiguratorController) {
+        this.mainWindow = gameConfiguratorController;
     }
 
     @FXML
@@ -103,6 +107,8 @@ public class MoveAdjustmentDialogController extends GridPane {
         this.pieceConfig.setMovementProperties(tableToMoves(movementTable));
         this.pieceConfig.setAlternativeFirstMoves(tableToMoves(alternateMovementTable));
         this.pieceConfig.setAttackProperties(tableToMoves(attackTable));
+
+        mainWindow.enableBody();
         stage.hide();
     }
 

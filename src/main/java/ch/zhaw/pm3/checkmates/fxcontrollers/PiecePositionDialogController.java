@@ -54,6 +54,7 @@ public class PiecePositionDialogController extends GridPane {
         }
         if (hasKing) {
             this.playerConfig.setStartingPosition(new PiecePositions(s));
+            gameConfiguratorController.enableBody();
             stage.hide();
         }
     }

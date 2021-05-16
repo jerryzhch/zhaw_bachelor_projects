@@ -20,6 +20,8 @@ import java.io.IOException;
 public class GameModeSelectionController extends Pane {
 
     @FXML
+    public AnchorPane cssBody;
+    @FXML
     private AnchorPane body;
     @FXML
     private GridPane GrdPlayMode;
@@ -41,6 +43,7 @@ public class GameModeSelectionController extends Pane {
     @FXML
     private void btnDynamicModeClick(MouseEvent event) throws IOException {
         ViewLoader<GameConfiguratorController> gameConfiguratorControllerViewLoader = new ViewLoader<>(ViewType.GameConfigurator.getPath());
+        gameConfiguratorControllerViewLoader.getController().setBody(cssBody);
         setNewBody(gameConfiguratorControllerViewLoader.getRoot());
     }
 
@@ -63,7 +66,7 @@ public class GameModeSelectionController extends Pane {
         Popup popup = new Popup();
         ((GameCreationDialogController) fxmlLoader.getController()).setPopUp(popup);
         popup.getContent().add(root1);
-        this.setDisable(true);
+        cssBody.setDisable(true);
         popup.show(btnBack.getScene().getWindow());
     }
 
@@ -74,5 +77,9 @@ public class GameModeSelectionController extends Pane {
         AnchorPane.setBottomAnchor(node, 0.0);
         AnchorPane.setLeftAnchor(node, 0.0);
         body.getChildren().setAll(node);
+    }
+
+    public void enableBody() {
+        cssBody.setDisable(false);
     }
 }
