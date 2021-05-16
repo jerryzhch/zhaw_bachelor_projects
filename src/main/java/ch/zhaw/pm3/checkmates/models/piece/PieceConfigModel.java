@@ -1,11 +1,11 @@
 package ch.zhaw.pm3.checkmates.models.piece;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Attack;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Movement;
+import ch.zhaw.pm3.checkmates.models.piece.properties.DirectionAndRange;
 import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * PieceConfigModel implements the Model property for each piece created in the application within the MVC-Pattern. It receives
@@ -19,9 +19,9 @@ import java.util.ArrayList;
 public class PieceConfigModel {
     private PieceType pieceType;
     private Skill skills;
-    private final Movement movement;
-    private final Attack attack;
-    private final Movement alternativeFirstMoves;
+    private final List<DirectionAndRange> movements;
+    private final List<DirectionAndRange> attacks;
+    private final List<DirectionAndRange> alternativeFirstMoves;
     private String pieceName;
 
     /**
@@ -32,12 +32,12 @@ public class PieceConfigModel {
      * @param alternativeFirstMoves the specified alternative move on the first turn for the pieces
      */
     public PieceConfigModel(PieceType pieceType, Skill skills,
-                            Movement movement, Attack attack, Movement alternativeFirstMoves) {
+                            List<DirectionAndRange> movement, List<DirectionAndRange> attack, List<DirectionAndRange> alternativeFirstMoves) {
         this.pieceType = pieceType;
         this.pieceName = pieceType.name();
         this.skills = skills;
-        this.movement = movement;
-        this.attack = attack;
+        this.movements = movement;
+        this.attacks = attack;
         this.alternativeFirstMoves = alternativeFirstMoves;
     }
 
@@ -48,27 +48,27 @@ public class PieceConfigModel {
         return pieceType;
     }
 
-    public Movement getMovementProperties() {
-        if (movement != null) {
-            return movement;
+    public List<DirectionAndRange> getMovementProperties() {
+        if (movements != null) {
+            return movements;
         } else {
-            return new Movement(new ArrayList<>());
+            return new ArrayList<>();
         }
     }
 
-    public Attack getAttackProperties() {
-        if (attack != null) {
-            return attack;
+    public List<DirectionAndRange> getAttackProperties() {
+        if (attacks != null) {
+            return attacks;
         } else {
-            return new Attack(new ArrayList<>());
+            return new ArrayList<>();
         }
     }
 
-    public Movement getAlternativeFirstMoves() {
+    public List<DirectionAndRange> getAlternativeFirstMoves() {
         if (alternativeFirstMoves != null) {
             return alternativeFirstMoves;
         } else {
-            return new Movement(new ArrayList<>());
+            return new ArrayList<>();
         }
     }
 
