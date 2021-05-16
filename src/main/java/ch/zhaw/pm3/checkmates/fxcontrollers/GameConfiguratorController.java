@@ -45,6 +45,8 @@ public class GameConfiguratorController extends GridPane {
     public CheckBox differentPlayer;
     @FXML
     public GridPane pieceTable;
+    @FXML
+    public Button delete;
 
     private ObservableList<String> configOptions = FXCollections.observableArrayList();
     private ObservableList<String> playerOptions = FXCollections.observableArrayList();
@@ -65,10 +67,13 @@ public class GameConfiguratorController extends GridPane {
             if (newValue != null) {
                 try {
                     this.config = ConfigFileService.getGameConfig(newValue);
+                    this.delete.setVisible(true);
                     reloadPlayerConfig();
                 } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
                     e.printStackTrace();
                 }
+            }else {
+                this.delete.setVisible(false);
             }
         });
         reloadConfigs();
@@ -234,5 +239,10 @@ public class GameConfiguratorController extends GridPane {
 
         newWindow.show();
 
+    }
+
+    public void deleteConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException {
+        ConfigFileService.deleteGameConfig(this.selectConfig.getSelectionModel().getSelectedItem());
+        reloadConfigs();
     }
 }

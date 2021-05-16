@@ -56,9 +56,8 @@ public class GameModeSelectionController implements Initializable {
 
     @FXML
     private void btnDynamicModeClick(MouseEvent event) throws IOException {
-        ViewLoader<GameConfiguratorController> dynamicModeViewLoader = new ViewLoader<>(ViewType.GameConfigurator.getPath());
-        GameConfiguratorController dynamicModeController = dynamicModeViewLoader.getController();
-        setNewBody(dynamicModeViewLoader.getRoot());
+        ViewLoader<GameConfiguratorController> gameConfiguratorControllerViewLoader = new ViewLoader<>(ViewType.GameConfigurator.getPath());
+        setNewBody(gameConfiguratorControllerViewLoader.getRoot());
     }
 
     @FXML

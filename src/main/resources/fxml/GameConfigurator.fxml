@@ -13,6 +13,9 @@
             <Button onMouseClicked="#createNewConfig">
                 Create Config
             </Button>
+            <Button fx:id="delete" visible="false" onMouseClicked="#deleteConfig">
+                delete Config
+            </Button>
         </HBox>
         <HBox fx:id="playerBox">
             <CheckBox fx:id="differentPlayer" selected="true">
