@@ -4,6 +4,7 @@ import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.player.Player;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -28,14 +29,11 @@ public class PiecePositionDialogController extends GridPane {
             GridPane row = new GridPane();
             for (int j = 0; j < 8; j++) {
                 Pane field = new Pane();
-                field.getStyleClass().add("chessField");
-                field.getStyleClass().add("backgroundcolor");
 
                 TextField textField = new TextField();
                 textField.setText(piecePositions.getPiece(j, i));
+                textField.setTextFormatter(createPieceShortHandOnlyFormatter());
                 field.getChildren().add(textField);
-                //TODO contextmenu set piece
-
 
                 row.addColumn(j, field);
             }
@@ -49,19 +47,35 @@ public class PiecePositionDialogController extends GridPane {
 
     public void save(MouseEvent e) {
         String[][] s = new String[8][4];
+        boolean hasKing = false;
         for (int i = 0; i < board.getChildren().size(); i++) {
             for (int j = 0; j < 8; j++) {
-                s[j][i] = ((TextField) ((Pane) ((GridPane) board.getChildren().get(i)).getChildren().get(j)).getChildren().get(0)).getText();
+                String pieceNotation = ((TextField) ((Pane) ((GridPane) board.getChildren().get(i)).getChildren().get(j)).getChildren().get(0)).getText();
+                s[j][i] = pieceNotation;
+                if ("K".equals(pieceNotation)) {
+                    hasKing = true;
+                }
             }
         }
-        this.playerConfig.setStartingPosition(new PiecePositions(s));
-
-        newWindow.close();
+        if (hasKing) {
+            this.playerConfig.setStartingPosition(new PiecePositions(s));
+            newWindow.close();
+        }
     }
 
     public void setPlayer(Player playerConfig) {
         this.playerConfig = playerConfig;
         this.piecePositions = playerConfig.getStartingPositions();
         createBoard();
+    }
+
+    private TextFormatter<String> createPieceShortHandOnlyFormatter() {
+        return new TextFormatter<>((change) -> {
+            if (change.getControlNewText().matches("(P|B|R|K|H|Q)?")) {
+                return change;
+            } else {
+                return null;
+            }
+        });
     }
 }
