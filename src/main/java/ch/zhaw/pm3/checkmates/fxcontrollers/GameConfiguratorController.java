@@ -13,7 +13,6 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
@@ -21,9 +20,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
+import javafx.stage.Popup;
 
 import java.io.IOException;
 import java.util.Map;
@@ -91,21 +88,10 @@ public class GameConfiguratorController extends GridPane {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.NewConfigDialog.getPath()));
         Parent root1 = fxmlLoader.load();
         ((NewConfigDialogController) fxmlLoader.getController()).setMainWindow(this);
-
-        Scene secondScene = new Scene(root1, 600, 600);
-        Stage newWindow = new Stage();
-        ((NewConfigDialogController) fxmlLoader.getController()).setStage(newWindow);
-
-        newWindow.initStyle(StageStyle.UNDECORATED);
-        newWindow.initModality(Modality.APPLICATION_MODAL);
-
-        newWindow.setTitle("New Config Dialog");
-        newWindow.setScene(secondScene);
-
-        newWindow.setX(200);
-        newWindow.setY(100);
-
-        newWindow.show();
+        Popup popup = new Popup();
+        ((NewConfigDialogController) fxmlLoader.getController()).setPopUp(popup);
+        popup.getContent().add(root1);
+        popup.show(delete.getScene().getWindow());
     }
 
     public void saveConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException, IOException {
@@ -118,9 +104,6 @@ public class GameConfiguratorController extends GridPane {
         ConfigFileService.saveGameConfig(config.getConfigName(), config);
     }
 
-    //TODO delete on Back -> Service
-    //TODO service
-    //TODO throws error when config is changed
     public void reloadConfigs() throws ServiceNotInitializedException {
         configs = ConfigFileService.getGameConfigs();
         configOptions.clear();
@@ -181,22 +164,12 @@ public class GameConfiguratorController extends GridPane {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        ((MoveAdjustmentDialogController) fxmlLoader.getController()).setMainWindow(this);
         ((MoveAdjustmentDialogController) fxmlLoader.getController()).setPieceConfig(pieceConfig);
 
-        Scene secondScene = new Scene(root1, 600, 600);
-        Stage newWindow = new Stage();
-        ((MoveAdjustmentDialogController) fxmlLoader.getController()).setStage(newWindow);
-
-        newWindow.initStyle(StageStyle.UNDECORATED);
-        newWindow.initModality(Modality.APPLICATION_MODAL);
-
-        newWindow.setScene(secondScene);
-
-        newWindow.setX(200);
-        newWindow.setY(100);
-
-        newWindow.show();
+        Popup popup = new Popup();
+        ((MoveAdjustmentDialogController) fxmlLoader.getController()).setPopUp(popup);
+        popup.getContent().add(root1);
+        popup.show(delete.getScene().getWindow());
     }
 
     private GridPane getHeaderRow() {
@@ -225,19 +198,10 @@ public class GameConfiguratorController extends GridPane {
         ((PiecePositionDialogController) fxmlLoader.getController()).setMainWindow(this);
         ((PiecePositionDialogController) fxmlLoader.getController()).setPlayer(this.playerConfig);
 
-        Scene secondScene = new Scene(root1, 600, 600);
-        Stage newWindow = new Stage();
-        ((PiecePositionDialogController) fxmlLoader.getController()).setStage(newWindow);
-
-        newWindow.initStyle(StageStyle.UNDECORATED);
-        newWindow.initModality(Modality.APPLICATION_MODAL);
-
-        newWindow.setScene(secondScene);
-
-        newWindow.setX(200);
-        newWindow.setY(100);
-
-        newWindow.show();
+        Popup popup = new Popup();
+        ((PiecePositionDialogController) fxmlLoader.getController()).setPopUp(popup);
+        popup.getContent().add(root1);
+        popup.show(delete.getScene().getWindow());
 
     }
 

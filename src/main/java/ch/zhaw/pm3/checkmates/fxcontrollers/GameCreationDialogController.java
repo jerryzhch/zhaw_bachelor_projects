@@ -6,8 +6,6 @@ import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.services.ConfigFileService;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -16,7 +14,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.stage.Stage;
+import javafx.stage.Popup;
 
 import java.io.IOException;
 
@@ -28,7 +26,7 @@ public class GameCreationDialogController extends GridPane {
     ObservableList<String> configOptions = FXCollections.observableArrayList();
     ObservableList<String> playerOptions = FXCollections.observableArrayList("White", "Black");
     private GameModeSelectionController mainWindow;
-    private Stage stage;
+    private Popup stage;
 
     @FXML
     private Button cancel;
@@ -106,7 +104,7 @@ public class GameCreationDialogController extends GridPane {
         }
 
         mainWindow.setNewBody(chessBoardControl);
-        stage.close();
+        stage.hide();
     }
 
     public void setMainWindow(GameModeSelectionController gameModeSelectionController) {
@@ -118,12 +116,12 @@ public class GameCreationDialogController extends GridPane {
         startGame();
     }
 
-    public void setStage(Stage stage) {
-        this.stage = stage;
+    public void btnCancelClick(MouseEvent mouseEvent) {
+        stage.hide();
     }
 
-    public void btnCancelClick(MouseEvent mouseEvent) {
-        stage.close();
+    public void setPopUp(Popup popup) {
+        this.stage = popup;
     }
 }
 

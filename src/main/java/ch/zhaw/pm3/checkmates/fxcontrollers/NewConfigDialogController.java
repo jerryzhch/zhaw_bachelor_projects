@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.stage.Popup;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -25,7 +26,7 @@ public class NewConfigDialogController extends GridPane {
 
     private GameConfiguratorController mainWindow;
     private GameConfig config;
-    private Stage stage;
+    private Popup stage;
     private String[] playernames = new String[]{};
 
 
@@ -64,14 +65,13 @@ public class NewConfigDialogController extends GridPane {
             ConfigFileService.saveGameConfig(this.config.getConfigName(), config);
 
             mainWindow.reloadConfigs();
-            stage.close();
+            stage.hide();
         } else {
             System.out.println("Error");
         }
     }
 
-
-    public void setStage(Stage stage) {
-        this.stage = stage;
+    public void setPopUp(Popup popup) {
+        this.stage = popup;
     }
 }

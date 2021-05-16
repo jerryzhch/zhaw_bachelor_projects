@@ -11,7 +11,7 @@ import javafx.scene.control.TextFormatter;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Stage;
+import javafx.stage.Popup;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,17 +24,8 @@ public class MoveAdjustmentDialogController extends GridPane {
     @FXML
     public GridPane attackTable;
 
-    private GameConfiguratorController gameConfiguratorController;
-    private Stage newWindow;
     private PieceConfigModel pieceConfig;
-
-    public void setMainWindow(GameConfiguratorController gameConfiguratorController) {
-        this.gameConfiguratorController = gameConfiguratorController;
-    }
-
-    public void setStage(Stage newWindow) {
-        this.newWindow = newWindow;
-    }
+    private Popup stage;
 
     public void setPieceConfig(PieceConfigModel pieceConfig) {
         this.pieceConfig = pieceConfig;
@@ -109,11 +100,10 @@ public class MoveAdjustmentDialogController extends GridPane {
     }
 
     public void saveEdit(MouseEvent mouseEvent) {
-        //TODO cancel needs service and pieceConfigModel copy
         this.pieceConfig.setMovementProperties(tableToMoves(movementTable));
         this.pieceConfig.setAlternativeFirstMoves(tableToMoves(alternateMovementTable));
         this.pieceConfig.setAttackProperties(tableToMoves(attackTable));
-        newWindow.close();
+        stage.hide();
     }
 
     private List<DirectionAndRange> tableToMoves(GridPane table) {
@@ -145,5 +135,9 @@ public class MoveAdjustmentDialogController extends GridPane {
 
     public void addMovement(MouseEvent mouseEvent) {
         addEntryToTable(movementTable, new DirectionAndRange(new Direction(0, 0), new Range(0, 0)));
+    }
+
+    public void setPopUp(Popup popup) {
+        this.stage = popup;
     }
 }

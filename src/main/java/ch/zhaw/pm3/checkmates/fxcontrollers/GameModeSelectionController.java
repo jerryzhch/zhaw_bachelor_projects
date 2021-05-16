@@ -9,14 +9,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
+import javafx.stage.Popup;
 
 import java.io.IOException;
 import java.net.URL;
@@ -77,23 +74,12 @@ public class GameModeSelectionController implements Initializable {
         Parent root1 = fxmlLoader.load();
         ((GameCreationDialogController) fxmlLoader.getController()).setMainWindow(this);
 
-        Scene secondScene = new Scene(root1, 600, 600);
-        Stage newWindow = new Stage();
-        ((GameCreationDialogController) fxmlLoader.getController()).setStage(newWindow);
-
-        newWindow.initStyle(StageStyle.UNDECORATED);
-        newWindow.initModality(Modality.APPLICATION_MODAL);
-
-        newWindow.setTitle("Game Setup");
-        newWindow.setScene(secondScene);
-
-        newWindow.setX(200);
-        newWindow.setY(100);
-
-        newWindow.show();
+        Popup popup = new Popup();
+        ((GameCreationDialogController) fxmlLoader.getController()).setPopUp(popup);
+        popup.getContent().add(root1);
+        popup.show(btnBack.getScene().getWindow());
     }
 
-    //TODO service
     public void setNewBody(Node node) {
         btnBack.setVisible(true);
         AnchorPane.setTopAnchor(node, 0.0);

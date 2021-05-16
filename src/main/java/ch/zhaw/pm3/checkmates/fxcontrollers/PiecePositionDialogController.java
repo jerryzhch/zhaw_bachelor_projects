@@ -8,7 +8,7 @@ import javafx.scene.control.TextFormatter;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
+import javafx.stage.Popup;
 
 public class PiecePositionDialogController extends GridPane {
     @FXML
@@ -16,11 +16,10 @@ public class PiecePositionDialogController extends GridPane {
 
     private GameConfiguratorController gameConfiguratorController;
     private PiecePositions piecePositions;
-    private Stage newWindow;
     private Player playerConfig;
+    private Popup stage;
 
     public void setMainWindow(GameConfiguratorController gameConfiguratorController) {
-
         this.gameConfiguratorController = gameConfiguratorController;
     }
 
@@ -41,10 +40,6 @@ public class PiecePositionDialogController extends GridPane {
         }
     }
 
-    public void setStage(Stage newWindow) {
-        this.newWindow = newWindow;
-    }
-
     public void save(MouseEvent e) {
         String[][] s = new String[8][4];
         boolean hasKing = false;
@@ -59,7 +54,7 @@ public class PiecePositionDialogController extends GridPane {
         }
         if (hasKing) {
             this.playerConfig.setStartingPosition(new PiecePositions(s));
-            newWindow.close();
+            stage.hide();
         }
     }
 
@@ -77,5 +72,9 @@ public class PiecePositionDialogController extends GridPane {
                 return null;
             }
         });
+    }
+
+    public void setPopUp(Popup popup) {
+        this.stage = popup;
     }
 }
