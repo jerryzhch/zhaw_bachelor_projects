@@ -32,6 +32,14 @@ public class ChessBoard {
         return chessBoardSize;
     }
 
+    public void setField(ChessField field, int collum, int row) {
+        fields[collum][row] = field;
+    }
+
+    public void setPlacement(PiecePlacement placement) {
+        this.placement = placement;
+    }
+
     public void createDefaultBoard(PiecePositions[] positions) {
         try {
             positions[0].setColor(PlayerColor.WHITE);
@@ -48,7 +56,6 @@ public class ChessBoard {
                 if (pieceString != null) {
                     field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, new Skill(false, false, false, false)));
                 }
-                fields[i][j] = field;
             }
         }
     }

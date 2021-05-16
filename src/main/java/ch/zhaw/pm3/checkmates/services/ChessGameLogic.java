@@ -1,15 +1,19 @@
 package ch.zhaw.pm3.checkmates.services;
 
+import ch.zhaw.pm3.checkmates.enums.FieldColor;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
+import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
+import ch.zhaw.pm3.checkmates.models.chessboard.PiecePlacement;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.properties.DirectionAndRange;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 import ch.zhaw.pm3.checkmates.models.player.Player;
+import ch.zhaw.pm3.checkmates.utils.NotationToPiece;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -35,6 +39,7 @@ public class ChessGameLogic {
 
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
         chessBoard.createDefaultBoard(config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new));
+        preparePlayers(config, chessBoard);
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;
@@ -45,6 +50,43 @@ public class ChessGameLogic {
         this.chessFields = chessBoard.getFields();
         this.selectedField = null;
     }
+
+    private void preparePlayers(GameConfig config, ChessBoard chessBoard) {
+        PiecePositions[] positions = config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new);
+        PiecePlacement placement = null;
+
+        try {
+            positions[0].setColor(PlayerColor.WHITE);
+            positions[1].setColor(PlayerColor.BLACK);
+            placement = new PiecePlacement(positions[1].getPiecePositions(), positions[0].getPiecePositions());
+            chessBoard.setPlacement(placement);
+        } catch (UnequalBoardsException e) {
+            e.printStackTrace();
+        }
+        for (int i = 0; i < chessBoardSize; i++) {
+            for (int j = 0; j < chessBoardSize; j++) {
+                ChessField field = generateField(placement,i,j,config);
+                chessBoard.setField(field, i, j);
+            }
+        }
+    }
+
+    private ChessField generateField(PiecePlacement placement, int collum, int row, GameConfig config) {
+        FieldColor fieldColor = (collum + row) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
+        ChessField field = new ChessField(fieldColor, collum, row);
+        String pieceString = placement.getPiece(collum, row);
+        if (pieceString != null) {
+            Skill skills = getSkillsFromConfig(config,collum,row);
+            field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, skills));
+        }
+        return field;
+    }
+
+    private Skill getSkillsFromConfig(GameConfig config, int collum, int row) {
+        //todo
+        return null;
+    }
+
 
     public ChessGameLogic(GameConfig config, String[] players, PiecePositions[] positions, ChessBoard chessBoard) {
         chessBoard.createDefaultBoard(positions);
@@ -200,7 +242,7 @@ public class ChessGameLogic {
             LOGGER.log(Level.INFO, String.format("promote %s", piece.getType().getImage()));
             return true;
         }
-        
+
         LOGGER.log(Level.INFO, String.format("Do not promote %s", piece.getType().getImage()));
         return false;
     }
