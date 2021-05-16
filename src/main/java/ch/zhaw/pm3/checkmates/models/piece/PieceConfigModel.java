@@ -20,9 +20,9 @@ import java.util.Objects;
 public class PieceConfigModel {
     private PieceType pieceType;
     private Skill skills;
-    private final List<DirectionAndRange> movements;
-    private final List<DirectionAndRange> attacks;
-    private final List<DirectionAndRange> alternativeFirstMoves;
+    private List<DirectionAndRange> movements;
+    private List<DirectionAndRange> attacks;
+    private List<DirectionAndRange> alternativeFirstMoves;
     private String pieceName;
 
     /**
@@ -50,11 +50,11 @@ public class PieceConfigModel {
     }
 
     public List<DirectionAndRange> getMovementProperties() {
-        return Objects.requireNonNullElseGet(movement, () -> new ArrayList<>());
+        return Objects.requireNonNullElseGet(movements, () -> new ArrayList<>());
     }
 
     public List<DirectionAndRange> getAttackProperties() {
-        return Objects.requireNonNullElseGet(attack, () -> new ArrayList<>());
+        return Objects.requireNonNullElseGet(attacks, () -> new ArrayList<>());
     }
 
     public List<DirectionAndRange> getAlternativeFirstMoves() {
@@ -67,6 +67,18 @@ public class PieceConfigModel {
 
     public String getPieceName() {
         return pieceName;
+    }
+
+    public void setMovementProperties(List<DirectionAndRange> dirAndRanges) {
+        this.movements = dirAndRanges;
+    }
+
+    public void setAlternativeFirstMoves(List<DirectionAndRange> dirAndRanges) {
+        this.alternativeFirstMoves = dirAndRanges;
+    }
+
+    public void setAttackProperties(List<DirectionAndRange> dirAndRanges) {
+        this.attacks = dirAndRanges;
     }
 }
 

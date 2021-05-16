@@ -39,9 +39,9 @@ public class MoveAdjustmentDialogController extends GridPane {
     public void setPieceConfig(PieceConfigModel pieceConfig) {
         this.pieceConfig = pieceConfig;
 
-        createMoveTable(movementTable, pieceConfig.getMovementProperties().getDirectionsAndRanges());
-        createMoveTable(alternateMovementTable, pieceConfig.getAlternativeFirstMoves().getDirectionsAndRanges());
-        createMoveTable(attackTable, pieceConfig.getAttackProperties().getDirectionsAndRanges());
+        createMoveTable(movementTable, pieceConfig.getMovementProperties());
+        createMoveTable(alternateMovementTable, pieceConfig.getAlternativeFirstMoves());
+        createMoveTable(attackTable, pieceConfig.getAttackProperties());
     }
 
     @FXML
@@ -110,9 +110,9 @@ public class MoveAdjustmentDialogController extends GridPane {
 
     public void saveEdit(MouseEvent mouseEvent) {
         //TODO cancel needs service and pieceConfigModel copy
-        this.pieceConfig.getMovementProperties().setDirectionsAndRange(tableToMoves(movementTable));
-        this.pieceConfig.getAlternativeFirstMoves().setDirectionsAndRange(tableToMoves(alternateMovementTable));
-        this.pieceConfig.getAttackProperties().setDirectionsAndRange(tableToMoves(attackTable));
+        this.pieceConfig.setMovementProperties(tableToMoves(movementTable));
+        this.pieceConfig.setAlternativeFirstMoves(tableToMoves(alternateMovementTable));
+        this.pieceConfig.setAttackProperties(tableToMoves(attackTable));
         newWindow.close();
     }
 
