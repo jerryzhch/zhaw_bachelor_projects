@@ -58,11 +58,11 @@ public class GameModelDouble {
             p1 = new Player("Jack", new HashMap<>() {{
                 put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
                 put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
-            }}, new PiecePositions("W"));
+            }}, new PiecePositions());
             p2 = new Player("Mike", new HashMap<>() {{
                 put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
                 put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
-            }}, new PiecePositions("B"));
+            }}, new PiecePositions());
         } catch (IllegalPieceColorException e) {
             e.printStackTrace();
         }

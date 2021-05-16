@@ -1,7 +1,6 @@
 package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
@@ -24,6 +23,7 @@ import java.util.logging.Logger;
  * @author acharsaf
  */
 public class ChessGameLogic {
+    private static final Logger LOGGER = Logger.getLogger(ChessGameLogic.class.getName());
     private final int chessBoardSize;
     private final int playerCount;
     private final String[] players;
@@ -31,7 +31,6 @@ public class ChessGameLogic {
     private ChessField selectedField;
     private ChessField[][] chessFields;
     private int turnCount = 0;
-    private static final Logger LOGGER = Logger.getLogger(ChessGameLogic.class.getName());
 
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
         chessBoard.createDefaultBoard(config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new));
@@ -182,7 +181,6 @@ public class ChessGameLogic {
                 }
             }
         }
-        ;
         return chessFields;
     }
 
@@ -200,7 +198,7 @@ public class ChessGameLogic {
             LOGGER.log(Level.INFO, String.format("promote %s", piece.getType().getImage()));
             return true;
         }
-        
+
         LOGGER.log(Level.INFO, String.format("Do not promote %s", piece.getType().getImage()));
         return false;
     }

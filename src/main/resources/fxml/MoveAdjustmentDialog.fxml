@@ -17,6 +17,7 @@
                     </GridPane>
                 </content>
             </ScrollPane>
+<!--TODO Add new movement-->
         </VBox>
 
         <VBox>
@@ -28,6 +29,8 @@
                     </GridPane>
                 </content>
             </ScrollPane>
+
+            <!--TODO Add new movement-->
         </VBox>
 
         <VBox>
@@ -39,6 +42,8 @@
                     </GridPane>
                 </content>
             </ScrollPane>
+
+            <!--TODO Add new movement-->
         </VBox>
 
 

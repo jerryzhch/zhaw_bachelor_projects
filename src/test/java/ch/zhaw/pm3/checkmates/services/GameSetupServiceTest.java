@@ -19,8 +19,8 @@ class GameSetupServiceTest {
         ChessGameLogic game = GameSetupService.getGame(id);
         ChessBoard chessBoard = new ChessBoard();
         try {
-            PiecePositions pw = new PiecePositions("W");
-            PiecePositions pb = new PiecePositions("B");
+            PiecePositions pw = new PiecePositions();
+            PiecePositions pb = new PiecePositions();
             PiecePositions[] positions = new PiecePositions[]{
                     pw, pb
             };

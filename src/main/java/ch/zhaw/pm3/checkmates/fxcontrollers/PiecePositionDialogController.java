@@ -36,6 +36,7 @@ public class PiecePositionDialogController extends GridPane {
                 field.getChildren().add(textField);
                 //TODO contextmenu set piece
 
+
                 row.addColumn(j, field);
             }
             board.addRow(i, row);

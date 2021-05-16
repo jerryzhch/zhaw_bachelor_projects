@@ -24,7 +24,7 @@ class PlayerTest {
                 {
                     put(PieceType.PAWN, mock(PieceConfigModel.class));
                 }
-            }, new PiecePositions("W"));
+            }, new PiecePositions());
         } catch (IllegalPieceColorException e) {
             e.printStackTrace();
         }

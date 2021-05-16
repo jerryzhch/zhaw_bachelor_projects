@@ -72,7 +72,7 @@ public class GameConfiguratorController extends GridPane {
                 } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
                     e.printStackTrace();
                 }
-            }else {
+            } else {
                 this.delete.setVisible(false);
             }
         });
