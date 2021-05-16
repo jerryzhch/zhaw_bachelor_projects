@@ -53,28 +53,33 @@ public class GameConfiguratorController extends GridPane {
     private Player playerConfig;
 
     @FXML
-    public void initialize() {
-
+    public void initialize() throws ServiceNotInitializedException {
         differentPlayer.selectedProperty().addListener((observable, oldValue, newValue) -> playerSelect.setVisible(!newValue));
-        playerSelect.valueProperty().addListener((observable, oldValue, newValue) -> reloadPieceConfig());
-        selectConfig.valueProperty().addListener((observable, oldValue, newValue) -> {
-            //TODO changeConfig Method
-            try {
-                this.config = ConfigFileService.getGameConfig(newValue);
-            } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
-                e.printStackTrace();
+        playerSelect.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                this.playerConfig = this.config.getPlayers().get(newValue);
+                reloadPieceTable();
             }
-            playerBox.setVisible(true);
         });
-
+        selectConfig.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                try {
+                    this.config = ConfigFileService.getGameConfig(newValue);
+                    reloadPlayerConfig();
+                } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
         reloadConfigs();
     }
 
-    private void reloadPieceConfig() {
-        this.playerConfig = this.config.getPlayers().get(playerSelect.getSelectionModel().getSelectedItem());
-        reloadPieceTable();
+    private void reloadPlayerConfig() throws ServiceNotInitializedException, GameConfigNotFoundException {
+        playerOptions.clear();
+        playerOptions.addAll(config.getPlayers().keySet());
+        playerSelect.setItems(playerOptions);
+        playerSelect.getSelectionModel().select(0);
     }
-
 
     @FXML
     public void createNewConfig(MouseEvent mouseEvent) throws IOException {
@@ -111,26 +116,12 @@ public class GameConfiguratorController extends GridPane {
     //TODO delete on Back -> Service
     //TODO service
     //TODO throws error when config is changed
-    public void reloadConfigs() {
-        try {
-            configs = ConfigFileService.getGameConfigs();
-            configOptions.clear();
-            configOptions.addAll(configs.keySet());
-            selectConfig.setItems(configOptions);
-            if (configOptions.size() > 0) {
-                selectConfig.getSelectionModel().select(0);
-                config = ConfigFileService.getGameConfig(selectConfig.getSelectionModel().getSelectedItem());
-                playerOptions.clear();
-                playerOptions.addAll(config.getPlayers().keySet());
-            }
-            playerSelect.setItems(playerOptions);
-            if (playerOptions.size() > 0) {
-                playerSelect.getSelectionModel().select(0);
-                playerConfig = config.getPlayers().get(playerSelect.getSelectionModel().getSelectedItem());
-            }
-        } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
-            e.printStackTrace();
-        }
+    public void reloadConfigs() throws ServiceNotInitializedException {
+        configs = ConfigFileService.getGameConfigs();
+        configOptions.clear();
+        configOptions.addAll(configs.keySet());
+        selectConfig.setItems(configOptions);
+        selectConfig.getSelectionModel().select(0);
     }
 
     public void reloadPieceTable() {
@@ -174,12 +165,33 @@ public class GameConfiguratorController extends GridPane {
         editPiece.addEventHandler(MouseEvent.MOUSE_CLICKED, (e) -> openMoveConfigDialog(pieceConfig));
         row.addColumn(5, editPiece);
 
-
         return row;
     }
 
     private void openMoveConfigDialog(PieceConfigModel pieceConfig) {
-        //todo
+        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.MoveAdjustmentDialog.getPath()));
+        Parent root1 = null;
+        try {
+            root1 = fxmlLoader.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        ((MoveAdjustmentDialogController) fxmlLoader.getController()).setMainWindow(this);
+        ((MoveAdjustmentDialogController) fxmlLoader.getController()).setPieceConfig(pieceConfig);
+
+        Scene secondScene = new Scene(root1, 600, 600);
+        Stage newWindow = new Stage();
+        ((MoveAdjustmentDialogController) fxmlLoader.getController()).setStage(newWindow);
+
+        newWindow.initStyle(StageStyle.UNDECORATED);
+        newWindow.initModality(Modality.APPLICATION_MODAL);
+
+        newWindow.setScene(secondScene);
+
+        newWindow.setX(200);
+        newWindow.setY(100);
+
+        newWindow.show();
     }
 
     private GridPane getHeaderRow() {
@@ -195,5 +207,32 @@ public class GameConfiguratorController extends GridPane {
         row.addColumn(4, new Label("can Castle"));
 
         return row;
+    }
+
+    public void changeStartingPositions(MouseEvent mouseEvent) {
+        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.PiecePositionDialog.getPath()));
+        Parent root1 = null;
+        try {
+            root1 = fxmlLoader.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        ((PiecePositionDialogController) fxmlLoader.getController()).setMainWindow(this);
+        ((PiecePositionDialogController) fxmlLoader.getController()).setPlayer(this.playerConfig);
+
+        Scene secondScene = new Scene(root1, 600, 600);
+        Stage newWindow = new Stage();
+        ((PiecePositionDialogController) fxmlLoader.getController()).setStage(newWindow);
+
+        newWindow.initStyle(StageStyle.UNDECORATED);
+        newWindow.initModality(Modality.APPLICATION_MODAL);
+
+        newWindow.setScene(secondScene);
+
+        newWindow.setX(200);
+        newWindow.setY(100);
+
+        newWindow.show();
+
     }
 }

@@ -94,7 +94,7 @@ public class PiecePlacement {
         for (int i = 0; i < placement.length; i++) {
             for (int j = 0; j < playerTopFlipped[i].length; j++) {
                 String piece = playerTopFlipped[i][j];
-                if (piece.length() == 0) {
+                if (piece != null && piece.length() == 0) {
                     piece = playerTop[placement.length - i][placement.length - j];
                 }
                 placement[i][j] = piece;
@@ -103,10 +103,10 @@ public class PiecePlacement {
         for (int i = 0; i < placement.length; i++) {
             for (int j = 0; j < playerBot[i].length; j++) {
                 String piece = playerBot[i][j];
-                if (piece.length() == 0) {
-                    piece = playerBot[placement.length - i][placement.length - j];
+                if (piece != null && piece.length() == 0) {
+                    piece = playerBot[i][j];
                 }
-                placement[i][j + 6] = piece;
+                placement[i][j + 4] = piece;
             }
         }
         this.placement = placement;

@@ -10,7 +10,7 @@ import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
  * @author agboojer
  */
 public class PiecePositions {
-    private final String[][] piecePositions;
+    private String[][] piecePositions;
     private transient PlayerColor playerColor = null;
 
     /**
@@ -25,22 +25,23 @@ public class PiecePositions {
     /**
      * Default chess piece starting positions
      * <p>
+     * (n for null)
+     * n n n n n n n n
+     * n n n n n n n n
      * P P P P P P P P
      * R H B Q K B H R
-     *
-     * @param color either "B" for Black or "W" for white
      */
-    public PiecePositions(String color) throws IllegalPieceColorException {
+    public PiecePositions() throws IllegalPieceColorException {
         this.piecePositions = new String[8][4];
 
-        piecePositions[0] = new String[]{"P" + color, "R" + color};
-        piecePositions[1] = new String[]{"P" + color, "H" + color};
-        piecePositions[2] = new String[]{"P" + color, "B" + color};
-        piecePositions[3] = new String[]{"P" + color, "Q" + color};
-        piecePositions[4] = new String[]{"P" + color, "K" + color};
-        piecePositions[5] = new String[]{"P" + color, "B" + color};
-        piecePositions[6] = new String[]{"P" + color, "H" + color};
-        piecePositions[7] = new String[]{"P" + color, "R" + color};
+        piecePositions[0] = new String[]{null, null, "P", "R"};
+        piecePositions[1] = new String[]{null, null, "P", "H"};
+        piecePositions[2] = new String[]{null, null, "P", "B"};
+        piecePositions[3] = new String[]{null, null, "P", "Q"};
+        piecePositions[4] = new String[]{null, null, "P", "K"};
+        piecePositions[5] = new String[]{null, null, "P", "B"};
+        piecePositions[6] = new String[]{null, null, "P", "H"};
+        piecePositions[7] = new String[]{null, null, "P", "R"};
     }
 
     public String[][] getPiecePositions() {
@@ -59,6 +60,9 @@ public class PiecePositions {
         return piecePositions[col][row];
     }
 
+    public PlayerColor getColor() {
+        return playerColor;
+    }
 
     /**
      * changes color
@@ -69,16 +73,14 @@ public class PiecePositions {
         this.playerColor = color;
         for (int i = 0; i < piecePositions.length; i++) {
             for (int j = 0; j < piecePositions[i].length; j++) {
-                String piece = String.valueOf(getPiece(i, j).charAt(0)) + color.getColor().charAt(0);
-                piecePositions[i][j] = piece;
+                String p = getPiece(i, j);
+                if (p != null) {
+                    String piece = String.valueOf(p.charAt(0)) + color.getColor().charAt(0);
+                    piecePositions[i][j] = piece;
+                }
             }
         }
     }
-
-    public PlayerColor getColor() {
-        return playerColor;
-    }
-
 
     /**
      * changes color

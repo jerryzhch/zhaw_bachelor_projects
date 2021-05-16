@@ -6,7 +6,7 @@
          fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessFieldControl"
          styleClass="chess-field"
          AnchorPane.topAnchor="5" AnchorPane.leftAnchor="5" AnchorPane.bottomAnchor="5" AnchorPane.rightAnchor="5">
-        <AnchorPane fx:id="chessFieldPane">
-                <Region fx:id="svgRegion"/>
-        </AnchorPane>
+    <AnchorPane fx:id="chessFieldPane">
+        <Region fx:id="svgRegion"/>
+    </AnchorPane>
 </fx:root>

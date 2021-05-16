@@ -9,16 +9,16 @@
 
     <VBox>
         <HBox>
-            <ComboBox fx:id="selectConfig">Config</ComboBox>
+            <ComboBox fx:id="selectConfig"></ComboBox>
             <Button onMouseClicked="#createNewConfig">
                 Create Config
             </Button>
         </HBox>
-        <HBox visible="false" fx:id="playerBox">
+        <HBox fx:id="playerBox">
             <CheckBox fx:id="differentPlayer" selected="true">
                 equality
             </CheckBox>
-            <ComboBox fx:id="playerSelect" visible="false">Player</ComboBox>
+            <ComboBox fx:id="playerSelect" visible="false"></ComboBox>
         </HBox>
 
         <HBox fx:id="pieceBox">
@@ -35,6 +35,13 @@
                     <ColumnConstraints hgrow="SOMETIMES" percentWidth="10.0"/>
                 </columnConstraints>
             </GridPane>
+        </HBox>
+
+
+        <HBox>
+            <Button onMouseClicked="#changeStartingPositions">
+                Change Starting Positions
+            </Button>
         </HBox>
 
         <HBox>

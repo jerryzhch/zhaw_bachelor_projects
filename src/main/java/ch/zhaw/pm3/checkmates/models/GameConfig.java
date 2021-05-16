@@ -52,8 +52,8 @@ public class GameConfig {
         Player white;
         Player black;
         try {
-            white = new Player("White", whiteConfig, new PiecePositions("W"));
-            black = new Player("Black", blackConfig, new PiecePositions("B"));
+            white = new Player("White", whiteConfig, new PiecePositions());
+            black = new Player("Black", blackConfig, new PiecePositions());
 
             players.put(white.getName(), white);
             players.put(black.getName(), black);

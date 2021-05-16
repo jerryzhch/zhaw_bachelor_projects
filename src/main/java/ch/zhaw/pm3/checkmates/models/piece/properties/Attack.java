@@ -7,17 +7,8 @@ import java.util.List;
  *
  * @author Agboola, Jeremiah (agboojer)
  */
-public class Attack {
-    private List<DirectionAndRange> directionsAndRanges;
-
+public class Attack extends Movement {
     public Attack(List<DirectionAndRange> directionsAndRanges) {
-        this.directionsAndRanges = directionsAndRanges;
-    }
-
-    /*
-     * Getter method
-     * */
-    public List<DirectionAndRange> getDirectionsAndRanges() {
-        return directionsAndRanges;
+        super(directionsAndRanges);
     }
 }

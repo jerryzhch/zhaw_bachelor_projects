@@ -21,4 +21,8 @@ public class Movement {
     public List<DirectionAndRange> getDirectionsAndRanges() {
         return directionsAndRanges;
     }
+
+    public void setDirectionsAndRange(List<DirectionAndRange> directionsAndRanges) {
+        this.directionsAndRanges = directionsAndRanges;
+    }
 }

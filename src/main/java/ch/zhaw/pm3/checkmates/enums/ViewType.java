@@ -11,7 +11,9 @@ public enum ViewType {
     GameModeSelection("GameModeSelection.fxml"),
     NewConfigDialog("NewConfigDialog.fxml"),
     GameConfigurator("GameConfigurator.fxml"),
-    GameCreationDialog("GameCreationDialog.fxml");
+    GameCreationDialog("GameCreationDialog.fxml"),
+    MoveAdjustmentDialog("MoveAdjustmentDialog.fxml"),
+    PiecePositionDialog("PiecePositionDialog.fxml");
 
     private final String path;
 

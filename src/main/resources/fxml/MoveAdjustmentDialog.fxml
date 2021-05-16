@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.MoveAdjustmentDialogController"
+          prefHeight="800.0" prefWidth="600.0">
+
+    <VBox>
+        <VBox>
+            <Label>Movement</Label>
+            <ScrollPane>
+                <content>
+                    <GridPane fx:id="movementTable">
+
+                    </GridPane>
+                </content>
+            </ScrollPane>
+        </VBox>
+
+        <VBox>
+            <Label>Alternate First Move</Label>
+            <ScrollPane>
+                <content>
+                    <GridPane fx:id="alternateMovementTable">
+
+                    </GridPane>
+                </content>
+            </ScrollPane>
+        </VBox>
+
+        <VBox>
+            <Label>Attacks</Label>
+            <ScrollPane>
+                <content>
+                    <GridPane fx:id="attackTable">
+
+                    </GridPane>
+                </content>
+            </ScrollPane>
+        </VBox>
+
+
+        <Button onMouseClicked="#saveEdit">
+            Save
+        </Button>
+
+    </VBox>
+</GridPane>
