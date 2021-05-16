@@ -33,7 +33,9 @@ public class ChessGameLogic {
     private int turnCount = 0;
 
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
-        chessBoard.createDefaultBoard(config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new));
+        PiecePositions[] p = new PiecePositions[]{new PiecePositions(), new PiecePositions()};
+        chessBoard.createDefaultBoard(p);
+
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;

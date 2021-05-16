@@ -8,8 +8,10 @@
           prefHeight="800.0" prefWidth="600.0">
     <ScrollPane>
         <content>
-
             <VBox>
+                <Button onMouseClicked="#saveEdit">
+                    Save
+                </Button>
                 <VBox>
                     <Label>Movement</Label>
                     <ScrollPane minHeight="200">
@@ -53,10 +55,6 @@
                         Add Row
                     </Button>
                 </VBox>
-
-                <Button onMouseClicked="#saveEdit">
-                    Save
-                </Button>
             </VBox>
         </content>
     </ScrollPane>

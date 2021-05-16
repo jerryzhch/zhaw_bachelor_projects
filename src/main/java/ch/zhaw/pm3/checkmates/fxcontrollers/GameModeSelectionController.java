@@ -6,20 +6,18 @@ import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
 
-public class GameModeSelectionController implements Initializable {
+public class GameModeSelectionController extends Pane {
 
     @FXML
     private AnchorPane body;
@@ -32,17 +30,6 @@ public class GameModeSelectionController implements Initializable {
      * constructor initializes dynamicMode View and its controller
      */
     public GameModeSelectionController() {
-    }
-
-    /**
-     * method called on controller creation
-     *
-     * @param location  location of the FXML file
-     * @param resources TODO add desc
-     */
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        btnBack.setVisible(false);
     }
 
     @FXML
@@ -73,10 +60,10 @@ public class GameModeSelectionController implements Initializable {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.GameCreationDialog.getPath()));
         Parent root1 = fxmlLoader.load();
         ((GameCreationDialogController) fxmlLoader.getController()).setMainWindow(this);
-
         Popup popup = new Popup();
         ((GameCreationDialogController) fxmlLoader.getController()).setPopUp(popup);
         popup.getContent().add(root1);
+        this.setDisable(true);
         popup.show(btnBack.getScene().getWindow());
     }
 

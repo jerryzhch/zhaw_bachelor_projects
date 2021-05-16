@@ -45,7 +45,7 @@ public class ChessBoard {
                 FieldColor fieldColor = (i + j) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
                 ChessField field = new ChessField(fieldColor, i, j);
                 String pieceString = placement.getPiece(i, j);
-                if (pieceString != null) {
+                if (pieceString.length() == 2) {
                     field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, new Skill(false, false, false, false)));
                 }
                 fields[i][j] = field;

@@ -9,6 +9,11 @@
 
     <VBox>
         <HBox>
+            <Label>
+                Player can not have the same name. All Fields need to be filled
+            </Label>
+        </HBox>
+        <HBox>
             <Label>Config Name:</Label>
             <TextField fx:id="configName">
 

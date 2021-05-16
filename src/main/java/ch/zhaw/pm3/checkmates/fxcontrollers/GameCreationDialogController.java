@@ -104,6 +104,7 @@ public class GameCreationDialogController extends GridPane {
         }
 
         mainWindow.setNewBody(chessBoardControl);
+        mainWindow.setDisable(false);
         stage.hide();
     }
 

@@ -98,10 +98,17 @@ public class ConfigFileService {
      */
     public static boolean saveGameConfig(String gameConfigName, GameConfig gameConfig) throws ServiceNotInitializedException, IOException {
         checkIfInitialized();
-        saveToFileAsJson(gameConfigName, gameConfig);
+        boolean forceReload = saveToFileAsJson(gameConfigName, gameConfig);
         LOGGER.log(Level.INFO, "Config File saved to Configs folder successfully\n");
-        gameConfigs.put(gameConfigName, gameConfig);
-        LOGGER.log(Level.INFO, "Config saved to gameConfig map successfully\n");
+
+        if (forceReload) {
+            gameConfigs.remove(gameConfigName);
+            gameConfigs.put(gameConfigName, getGameConfigFromFile(new File(CONFIG_DIRECTORY + "/" + gameConfigName + APPENDIX)));
+
+        } else {
+            gameConfigs.put(gameConfigName, gameConfig);
+            LOGGER.log(Level.INFO, "Config saved to gameConfig map successfully\n");
+        }
         return true;
     }
 
@@ -143,8 +150,8 @@ public class ConfigFileService {
         Map<String, GameConfig> gc = new HashMap<>();
         for (File file : filesFound) {
             try {
-                if (Files.getFileExtension(file.getPath()).equals("json")) { // only consider json files
-                    GameConfig g = gson.fromJson(fileIO.readFile(file), GameConfig.class); // deserialize to java object (GameConfigModel)
+                GameConfig g = getGameConfigFromFile(file);
+                if (g != null) {
                     gc.put(g.getConfigName(), g);
                 }
             } catch (IOException e) {
@@ -155,15 +162,28 @@ public class ConfigFileService {
         return gc;
     }
 
-    private static void saveToFileAsJson(String gameConfigName, GameConfig gameConfig) throws IOException {
+    public static GameConfig getGameConfigFromFile(File file) throws IOException {
+        if (Files.getFileExtension(file.getPath()).equals("json")) { // only consider json files
+            return gson.fromJson(fileIO.readFile(file), GameConfig.class); // deserialize to java object (GameConfigModel)
+        }
+        return null;
+    }
+
+    /**
+     * @return overriden config
+     * @throws IOException
+     */
+    private static boolean saveToFileAsJson(String gameConfigName, GameConfig gameConfig) throws IOException {
         File file = fileIO.getFile(CONFIG_DIRECTORY, gameConfigName + APPENDIX); // get/create file "xyz.json"
         String gameConfigAsJson = gson.toJson(gameConfig); // serialize object to json
         if (!file.isFile()) {
             fileIO.postStringIntoFile(file, gameConfigAsJson, false); // store json into new file.
+            return false;
         } else {
             LOGGER.log(Level.WARNING, "File with name " + gameConfigName + APPENDIX + " exists. Overwriting...\n");
             fileIO.postStringIntoFile(file, gameConfigAsJson, true); // store json into existing file.
             LOGGER.log(Level.WARNING, "Overwrite of " + gameConfigName + APPENDIX + " successful\n");
+            return true;
         }
     }
 

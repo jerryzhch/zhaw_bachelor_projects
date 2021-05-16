@@ -1,7 +1,6 @@
 package ch.zhaw.pm3.checkmates.models;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
 import ch.zhaw.pm3.checkmates.exceptions.PieceTypeNotSetException;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModelBuilder;
@@ -51,15 +50,11 @@ public class GameConfig {
 
         Player white;
         Player black;
-        try {
-            white = new Player("White", whiteConfig, new PiecePositions());
-            black = new Player("Black", blackConfig, new PiecePositions());
+        white = new Player("White", whiteConfig, new PiecePositions());
+        black = new Player("Black", blackConfig, new PiecePositions());
 
-            players.put(white.getName(), white);
-            players.put(black.getName(), black);
-        } catch (IllegalPieceColorException e) {
-            e.printStackTrace();
-        }
+        players.put(white.getName(), white);
+        players.put(black.getName(), black);
 
         this.players = players;
     }
