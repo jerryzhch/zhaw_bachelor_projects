@@ -79,7 +79,7 @@ public class PiecePlacement {
      */
     //ToDo the if condition is strange, since the if the first criteria is met the second criteria is never reached
     public PiecePlacement(String[][] playerTop, String[][] playerBot) throws UnequalBoardsException {
-        if ((playerBot.length != playerTop.length || playerBot[0].length != playerTop[0].length) && playerBot.length < 1) {
+        if (playerBot.length == 0 || playerTop.length == 0 || !(playerBot.length == playerTop.length && playerBot[0].length == playerTop[0].length)) {
             throw new UnequalBoardsException();
         }
         String[][] placement = new String[8][8];
