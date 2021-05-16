@@ -1,7 +1,6 @@
 package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
@@ -132,7 +131,7 @@ public class ChessGameLogic {
      */
     public List<ChessField> getMovableFields(ChessField selectedField) {
         this.selectedField = selectedField;
-        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getMovementProperties().getDirectionsAndRanges();
+        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getMovementProperties();
         return getAvailableFields(selectedField, moves);
     }
 
@@ -144,7 +143,7 @@ public class ChessGameLogic {
      * @return List<ChessFieldModel>
      */
     public List<ChessField> getMovableFieldsAlternativeFirstMove(ChessField selectedField) {
-        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getAlternativeFirstMoves().getDirectionsAndRanges();
+        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getAlternativeFirstMoves();
         if (selectedField.getPiece().hasMoved()) {
             return new LinkedList<>();
         }
@@ -158,7 +157,7 @@ public class ChessGameLogic {
      * @return List<ChessFieldModel>
      */
     public List<ChessField> getAttackableFields(ChessField selectedField) {
-        List<DirectionAndRange> attacks = getPieceConfiguration(selectedField).getAttackProperties().getDirectionsAndRanges();
+        List<DirectionAndRange> attacks = getPieceConfiguration(selectedField).getAttackProperties();
         List<ChessField> chessFields = new LinkedList<>();
         if (!isPieceOwnedByCurrentPlayer(selectedField))
             return chessFields;
@@ -200,7 +199,7 @@ public class ChessGameLogic {
             LOGGER.log(Level.INFO, String.format("promote %s", piece.getType().getImage()));
             return true;
         }
-        
+
         LOGGER.log(Level.INFO, String.format("Do not promote %s", piece.getType().getImage()));
         return false;
     }

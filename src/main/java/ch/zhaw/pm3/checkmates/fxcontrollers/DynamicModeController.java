@@ -1,6 +1,5 @@
 package ch.zhaw.pm3.checkmates.fxcontrollers;
 
-import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFoundException;
 import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitializedException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
@@ -86,18 +85,22 @@ public class DynamicModeController implements Initializable {
     private ComboBox<GameConfig> cmbBoxConfigs;
 
 
-    private final Map<String,GameConfig> availableConfigs;
+    private final Map<String, GameConfig> availableConfigs;
+
     /**
      * The Constructor for the Dynamic Mode Controller
+     *
      * @throws ServiceNotInitializedException
      */
     public DynamicModeController() throws ServiceNotInitializedException {
         ConfigFileService.defaultInitialize();
         availableConfigs = ConfigFileService.getGameConfigs();
     }
+
     /**
      * public initialize method gets immediately called via Framework (IOC) after the construction of the class
      * the injected properties via FXML annotations are during this time already initialized
+     *
      * @param location
      * @param resources
      */
@@ -108,7 +111,7 @@ public class DynamicModeController implements Initializable {
         initialize_tblViewMovementsAttackables();
     }
 
-    private void  initialize_cmbBoxConfigs(){
+    private void initialize_cmbBoxConfigs() {
         ObservableList<GameConfig> observableConfigs = FXCollections.observableList(new ArrayList<>(availableConfigs.values()));
         cmbBoxConfigs.setItems(observableConfigs);
         cmbBoxConfigs.setPlaceholder(new Label("add an item first"));
@@ -123,9 +126,9 @@ public class DynamicModeController implements Initializable {
         cmbBoxConfigs.getSelectionModel().selectFirst();
     }
 
-    private void initialize_tblViewPieces()  {
+    private void initialize_tblViewPieces() {
         GameConfig gameConfig = cmbBoxConfigs.getSelectionModel().getSelectedItem();
-        if (gameConfig != null){
+        if (gameConfig != null) {
             ObservableList<PieceConfigModel> observablePiecesList = FXCollections.observableList(new ArrayList<>(gameConfig.getWhiteConfig().values()));
             tblViewPieces.setItems(observablePiecesList);
         }
@@ -133,12 +136,12 @@ public class DynamicModeController implements Initializable {
         tblColumnPiecesName.setCellValueFactory(new PropertyValueFactory<>("pieceName"));
     }
 
-    private void initialize_tblViewMovementsAttackables(){
+    private void initialize_tblViewMovementsAttackables() {
         tblViewPieces.getSelectionModel().selectFirst();
         PieceConfigModel pieceConfigModel = tblViewPieces.getSelectionModel().getSelectedItem();
-        if (pieceConfigModel != null ){
-            tblViewMovements.setItems(FXCollections.observableList(pieceConfigModel.getMovementProperties().getDirectionsAndRanges()));
-            tblViewAttackables.setItems(FXCollections.observableList(pieceConfigModel.getAttackProperties().getDirectionsAndRanges()));
+        if (pieceConfigModel != null) {
+            tblViewMovements.setItems(FXCollections.observableList(pieceConfigModel.getMovementProperties()));
+            tblViewAttackables.setItems(FXCollections.observableList(pieceConfigModel.getAttackProperties()));
         }
         tblViewMovements.setPlaceholder(new Label("No rows to display"));
         tblViewAttackables.setPlaceholder(new Label("No rows to display"));
