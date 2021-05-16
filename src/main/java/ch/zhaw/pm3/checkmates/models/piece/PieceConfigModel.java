@@ -6,7 +6,6 @@ import ch.zhaw.pm3.checkmates.models.piece.properties.Movement;
 import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 /**
@@ -26,6 +25,7 @@ public class PieceConfigModel {
     private Skill skills;
 
     private String pieceName;
+
     /**
      * @param pieceType             the specified PieceType for the piece
      * @param skills                the specified properties option for the pieces
@@ -62,11 +62,11 @@ public class PieceConfigModel {
         return Objects.requireNonNullElseGet(alternativeFirstMoves, () -> new Movement(new ArrayList<>()));
     }
 
-    public Skill getSkills(){
+    public Skill getSkills() {
         return skills;
     }
 
-    public String getPieceName(){
+    public String getPieceName() {
         return pieceName;
     }
 }
