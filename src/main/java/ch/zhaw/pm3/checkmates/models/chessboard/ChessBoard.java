@@ -39,24 +39,4 @@ public class ChessBoard {
     public void setPlacement(PiecePlacement placement) {
         this.placement = placement;
     }
-
-    public void createDefaultBoard(PiecePositions[] positions) {
-        try {
-            positions[0].setColor(PlayerColor.WHITE);
-            positions[1].setColor(PlayerColor.BLACK);
-            placement = new PiecePlacement(positions[1].getPiecePositions(), positions[0].getPiecePositions());
-        } catch (UnequalBoardsException e) {
-            e.printStackTrace();
-        }
-        for (int i = 0; i < chessBoardSize; i++) {
-            for (int j = 0; j < chessBoardSize; j++) {
-                FieldColor fieldColor = (i + j) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
-                ChessField field = new ChessField(fieldColor, i, j);
-                String pieceString = placement.getPiece(i, j);
-                if (pieceString != null) {
-                    field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, new Skill(false, false, false, false)));
-                }
-            }
-        }
-    }
 }

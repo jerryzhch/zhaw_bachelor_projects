@@ -1,6 +1,7 @@
 package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.enums.FieldColor;
+import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
@@ -38,8 +39,6 @@ public class ChessGameLogic {
     private static final Logger LOGGER = Logger.getLogger(ChessGameLogic.class.getName());
 
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
-        chessBoard.createDefaultBoard(config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new));
-        preparePlayers(config, chessBoard);
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;
@@ -49,6 +48,7 @@ public class ChessGameLogic {
         this.playerCount = players.length;
         this.chessFields = chessBoard.getFields();
         this.selectedField = null;
+        preparePlayers(config, chessBoard);
     }
 
     private void preparePlayers(GameConfig config, ChessBoard chessBoard) {
@@ -76,20 +76,49 @@ public class ChessGameLogic {
         ChessField field = new ChessField(fieldColor, collum, row);
         String pieceString = placement.getPiece(collum, row);
         if (pieceString != null) {
-            Skill skills = getSkillsFromConfig(config,collum,row);
+            Skill skills = null;
+            if(row <= 3) {
+                getSkillsFromConfig(config, pieceString, 1);
+            } else {
+                getSkillsFromConfig(config, pieceString, 0);
+
+            }
             field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, skills));
         }
         return field;
     }
 
-    private Skill getSkillsFromConfig(GameConfig config, int collum, int row) {
-        //todo
-        return null;
+    private Skill getSkillsFromConfig(GameConfig config, String pieceString, int playerNumber) {
+            Map<PieceType,PieceConfigModel> pieces = config.getPlayers().get(playerNumber).getPieceConfigs();
+            PieceConfigModel piece = null;
+            switch(pieceString){
+                case "p":
+                    piece = pieces.get(PieceType.PAWN);
+                    break;
+                case "k":
+                    piece = pieces.get(PieceType.KING);
+                    break;
+                case "q":
+                    piece = pieces.get(PieceType.QUEEN);
+                    break;
+                case "r":
+                    piece = pieces.get(PieceType.ROOK);
+                    break;
+                case "b":
+                    piece = pieces.get(PieceType.BISHOP);
+                    break;
+                case "h":
+                    piece = pieces.get(PieceType.KNIGHT);
+                    break;
+                default:
+                    throw new IllegalStateException("Unexpected value for PieceType: " + pieceString.charAt(0));
+            }
+            return piece.getSkills();
     }
 
 
     public ChessGameLogic(GameConfig config, String[] players, PiecePositions[] positions, ChessBoard chessBoard) {
-        chessBoard.createDefaultBoard(positions);
+        preparePlayers(config, chessBoard);
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;
