@@ -1,11 +1,11 @@
 package ch.zhaw.pm3.checkmates.models.piece;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Attack;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Movement;
+import ch.zhaw.pm3.checkmates.models.piece.properties.DirectionAndRange;
 import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -18,12 +18,11 @@ import java.util.Objects;
  * @author agboojer
  */
 public class PieceConfigModel {
-    private final Movement movement;
-    private final Attack attack;
-    private final Movement alternativeFirstMoves;
     private PieceType pieceType;
     private Skill skills;
-
+    private final List<DirectionAndRange> movements;
+    private final List<DirectionAndRange> attacks;
+    private final List<DirectionAndRange> alternativeFirstMoves;
     private String pieceName;
 
     /**
@@ -34,12 +33,12 @@ public class PieceConfigModel {
      * @param alternativeFirstMoves the specified alternative move on the first turn for the pieces
      */
     public PieceConfigModel(PieceType pieceType, Skill skills,
-                            Movement movement, Attack attack, Movement alternativeFirstMoves) {
+                            List<DirectionAndRange> movement, List<DirectionAndRange> attack, List<DirectionAndRange> alternativeFirstMoves) {
         this.pieceType = pieceType;
         this.pieceName = pieceType.name();
         this.skills = skills;
-        this.movement = movement;
-        this.attack = attack;
+        this.movements = movement;
+        this.attacks = attack;
         this.alternativeFirstMoves = alternativeFirstMoves;
     }
 
@@ -50,16 +49,16 @@ public class PieceConfigModel {
         return pieceType;
     }
 
-    public Movement getMovementProperties() {
-        return Objects.requireNonNullElseGet(movement, () -> new Movement(new ArrayList<>()));
+    public List<DirectionAndRange> getMovementProperties() {
+        return Objects.requireNonNullElseGet(movement, () -> new ArrayList<>());
     }
 
-    public Attack getAttackProperties() {
-        return Objects.requireNonNullElseGet(attack, () -> new Attack(new ArrayList<>()));
+    public List<DirectionAndRange> getAttackProperties() {
+        return Objects.requireNonNullElseGet(attack, () -> new ArrayList<>());
     }
 
-    public Movement getAlternativeFirstMoves() {
-        return Objects.requireNonNullElseGet(alternativeFirstMoves, () -> new Movement(new ArrayList<>()));
+    public List<DirectionAndRange> getAlternativeFirstMoves() {
+        return Objects.requireNonNullElseGet(alternativeFirstMoves, () -> new ArrayList<>());
     }
 
     public Skill getSkills() {

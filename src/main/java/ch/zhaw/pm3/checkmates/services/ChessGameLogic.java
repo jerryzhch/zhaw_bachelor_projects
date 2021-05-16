@@ -131,7 +131,7 @@ public class ChessGameLogic {
      */
     public List<ChessField> getMovableFields(ChessField selectedField) {
         this.selectedField = selectedField;
-        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getMovementProperties().getDirectionsAndRanges();
+        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getMovementProperties();
         return getAvailableFields(selectedField, moves);
     }
 
@@ -143,7 +143,7 @@ public class ChessGameLogic {
      * @return List<ChessFieldModel>
      */
     public List<ChessField> getMovableFieldsAlternativeFirstMove(ChessField selectedField) {
-        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getAlternativeFirstMoves().getDirectionsAndRanges();
+        List<DirectionAndRange> moves = getPieceConfiguration(selectedField).getAlternativeFirstMoves();
         if (selectedField.getPiece().hasMoved()) {
             return new LinkedList<>();
         }
@@ -157,7 +157,7 @@ public class ChessGameLogic {
      * @return List<ChessFieldModel>
      */
     public List<ChessField> getAttackableFields(ChessField selectedField) {
-        List<DirectionAndRange> attacks = getPieceConfiguration(selectedField).getAttackProperties().getDirectionsAndRanges();
+        List<DirectionAndRange> attacks = getPieceConfiguration(selectedField).getAttackProperties();
         List<ChessField> chessFields = new LinkedList<>();
         if (!isPieceOwnedByCurrentPlayer(selectedField))
             return chessFields;
