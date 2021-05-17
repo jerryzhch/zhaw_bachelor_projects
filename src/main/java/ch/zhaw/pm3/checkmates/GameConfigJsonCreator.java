@@ -51,18 +51,18 @@ public class GameConfigJsonCreator {
             PieceConfigModel pieceConfigModel1 = new PieceConfigModel(
                     PieceType.KING,
                     new Skill(false, true, false, false),
-                    new Movement(directionAndRange), new Attack(directionAndRange),
+                    directionAndRange, directionAndRange,
                     null
             );
             PieceConfigModel pieceConfigModel2 = new PieceConfigModel(PieceType.PAWN,
                     new Skill(false, false, true, true),
-                    new Movement(directionAndRange),
-                    new Attack(directionAndRange),
-                    new Movement(new ArrayList<>() {
+                    directionAndRange,
+                    directionAndRange,
+                    new ArrayList<>() {
                         {
                             add(dPawnFirstMove);
                         }
-                    })
+                    }
             );
             Player p1 = new Player("Jack", new HashMap<>() {{
                 put(pieceConfigModel1.getPieceType(), pieceConfigModel1);

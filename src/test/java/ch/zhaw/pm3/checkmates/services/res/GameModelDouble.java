@@ -5,7 +5,10 @@ import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
-import ch.zhaw.pm3.checkmates.models.piece.properties.*;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Direction;
+import ch.zhaw.pm3.checkmates.models.piece.properties.DirectionAndRange;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Range;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 import ch.zhaw.pm3.checkmates.models.player.Player;
 
 import java.util.ArrayList;
@@ -39,18 +42,18 @@ public class GameModelDouble {
         PieceConfigModel pieceConfigModel1 = new PieceConfigModel(
                 PieceType.KING,
                 new Skill(false, true, false, false),
-                new Movement(directionAndRange), new Attack(directionAndRange),
+                directionAndRange, directionAndRange,
                 null
         );
         PieceConfigModel pieceConfigModel2 = new PieceConfigModel(PieceType.PAWN,
                 new Skill(false, false, true, true),
-                new Movement(directionAndRange),
-                new Attack(directionAndRange),
-                new Movement(new ArrayList<>() {
+                directionAndRange,
+                directionAndRange,
+                new ArrayList<>() {
                     {
                         add(dPawnFirstMove);
                     }
-                })
+                }
         );
         Player p1 = null;
         Player p2 = null;
