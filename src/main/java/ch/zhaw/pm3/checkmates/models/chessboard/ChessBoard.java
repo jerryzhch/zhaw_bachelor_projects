@@ -16,7 +16,6 @@ import ch.zhaw.pm3.checkmates.utils.NotationToPiece;
 public class ChessBoard {
     private final int chessBoardSize = 8;
     private final ChessField[][] fields = new ChessField[chessBoardSize][chessBoardSize];
-    private PiecePlacement placement;
 
     /**
      * Creates a standard (8x8, Black & White) ChessBoard
@@ -34,9 +33,5 @@ public class ChessBoard {
 
     public void setField(ChessField field, int collum, int row) {
         fields[collum][row] = field;
-    }
-
-    public void setPlacement(PiecePlacement placement) {
-        this.placement = placement;
     }
 }

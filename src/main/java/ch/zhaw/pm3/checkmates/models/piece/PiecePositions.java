@@ -32,7 +32,7 @@ public class PiecePositions {
     public PiecePositions() throws IllegalPieceColorException {
         this.piecePositions = new String[8][4];
 
-        piecePositions[0] = new String[]{"P", "R" };
+        piecePositions[0] = new String[]{"P", "R"};
         piecePositions[1] = new String[]{"P", "H"};
         piecePositions[2] = new String[]{"P", "B"};
         piecePositions[3] = new String[]{"P", "Q"};
@@ -66,12 +66,6 @@ public class PiecePositions {
      */
     public void setColor(PlayerColor color) {
         this.playerColor = color;
-        for (int i = 0; i < piecePositions.length; i++) {
-            for (int j = 0; j < piecePositions[i].length; j++) {
-                String piece = String.valueOf(getPiece(i, j).charAt(0)) + color.getColor().charAt(0);
-                piecePositions[i][j] = piece;
-            }
-        }
     }
 
     public PlayerColor getColor() {
@@ -86,11 +80,5 @@ public class PiecePositions {
      */
     public void setColor(String color) {
         this.playerColor = PlayerColor.valueOf(color);
-        for (int i = 0; i < piecePositions.length; i++) {
-            for (int j = 0; j < piecePositions[i].length; j++) {
-                String piece = getPiece(i, j).charAt(0) + color;
-                piecePositions[i][j] = piece;
-            }
-        }
     }
 }

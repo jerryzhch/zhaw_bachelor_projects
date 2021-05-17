@@ -281,6 +281,7 @@ public class ChessBoardControl extends GridPane {
         LOGGER.log(Level.INFO, String.format("%s type set", chessPiece.getType().getImage()));
         chessPiece.setSkills(pieceConfigModel.getSkills());
         LOGGER.log(Level.INFO, String.format("%s skill set", chessPiece.getType().getImage()));
+        removePieceFromUI(chessFieldControl);
         setPieceToUI(chessPiece, chessFieldControl);
         LOGGER.log(Level.INFO, String.format("%s refreshed on UI", chessPiece.getType().getImage()));
     }
