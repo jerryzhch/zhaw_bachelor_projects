@@ -26,7 +26,11 @@ import javafx.stage.Popup;
 import java.io.IOException;
 import java.util.Map;
 
-
+/**
+ * Controller to do Dynamic Mode Configuration
+ *
+ * @author nitscman
+ */
 public class GameConfiguratorController extends GridPane {
 
     @FXML

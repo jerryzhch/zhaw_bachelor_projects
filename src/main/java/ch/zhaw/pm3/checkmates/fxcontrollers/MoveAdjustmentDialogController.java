@@ -16,6 +16,12 @@ import javafx.stage.Popup;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * Controller to do Dynamic Mode Configuration - Movement
+ *
+ * @author nitscman
+ */
 public class MoveAdjustmentDialogController extends GridPane {
     @FXML
     public GridPane movementTable;

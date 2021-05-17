@@ -10,6 +10,11 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 
+/**
+ * Controller to do Dynamic Mode Configuration - Piece Position
+ *
+ * @author nitscman
+ */
 public class PiecePositionDialogController extends GridPane {
     @FXML
     public GridPane board;

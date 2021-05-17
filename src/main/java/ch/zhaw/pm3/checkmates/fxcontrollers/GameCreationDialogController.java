@@ -20,6 +20,7 @@ import java.io.IOException;
 
 /**
  * Controller for GameCreationDialog
+ * @author nitscman
  */
 public class GameCreationDialogController extends GridPane {
 

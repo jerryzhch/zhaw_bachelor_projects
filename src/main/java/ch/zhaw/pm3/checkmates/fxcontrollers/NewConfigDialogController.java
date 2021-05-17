@@ -9,10 +9,14 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Popup;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Controller to do Dynamic Mode Configuration - create Config
+ *
+ * @author nitscman
+ */
 public class NewConfigDialogController extends GridPane {
 
     @FXML

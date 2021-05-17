@@ -17,6 +17,12 @@ import javafx.stage.Popup;
 
 import java.io.IOException;
 
+
+/**
+ * Main View
+ *
+ * @author acharsaf
+ */
 public class GameModeSelectionController extends Pane {
 
     @FXML
