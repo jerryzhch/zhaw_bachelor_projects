@@ -118,6 +118,7 @@ public class GameCreationDialogController extends GridPane {
     }
 
     public void btnCancelClick(MouseEvent mouseEvent) {
+        mainWindow.enableBody();
         stage.hide();
     }
 
