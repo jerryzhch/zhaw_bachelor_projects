@@ -179,7 +179,7 @@ public class ChessBoardControl extends GridPane {
             ChessPiece chessPiece = chessGameLogic.movePiece(moveToField);
             setPieceToUI(chessPiece, targetChessFieldControl);
             removeMovable();
-            if (chessPiece.getType() == PieceType.PAWN/*chessPiece.getSkills().isPromotable()*/ && chessGameLogic.checkIfPromote(moveToField, chessPiece)) {
+            if (chessPiece.getType() != PieceType.KING && chessPiece.getSkills().isPromotable() && chessGameLogic.checkIfPromote(moveToField, chessPiece)) {
                 LOGGER.log(Level.INFO, "promoting piece...");
                 showPromotionDialog(chessPiece, targetChessFieldControl);
             }
@@ -221,7 +221,7 @@ public class ChessBoardControl extends GridPane {
                 AtomicInteger pieceTypeCounter = new AtomicInteger();
                 pieceTypeCounter.set(0);
                 player.getPieceConfigs().forEach((pieceType, pieceConfigModel) -> {
-                    if (!pieceConfigModel.getSkills().isPromotable() && pieceType != PieceType.KING) {
+                    if (pieceType != PieceType.KING && pieceType != PieceType.PAWN) {
                         Button currentButton = generatePromoteButton(pieceType);
                         currentButton.setOnAction(generatePromoteButtonAction(chessPiece, chessFieldControl, promotePopup, pieceConfigModel));
                         popupContent.add(currentButton, 0, pieceTypeCounter.incrementAndGet());
@@ -241,8 +241,6 @@ public class ChessBoardControl extends GridPane {
      * @return a Button JavaFX Node
      */
     private Button generatePromoteButton(PieceType pieceType) {
-        /*SVGPath svg = new SVGPath();
-        svg.setContent(pieceType.getSVGPath()); If we want to use Pictures instead of text for buttons*/
         Button currentButton = new Button(pieceType.getImage());
         currentButton.setPrefSize(75, 25);
         return currentButton;
@@ -260,7 +258,6 @@ public class ChessBoardControl extends GridPane {
     private EventHandler<ActionEvent> generatePromoteButtonAction(ChessPiece chessPiece, ChessFieldControl chessFieldControl, Popup promotePopup, PieceConfigModel pieceConfigModel) {
         EventHandler<ActionEvent> handler = event -> {
             promotePopup.hide();
-            LOGGER.log(Level.INFO, "Popup hidden");
             this.setDisable(false);
             LOGGER.log(Level.INFO, "ChessBoardControl GridPane enabled");
             promoteChessPiece(chessPiece, pieceConfigModel, chessFieldControl);
@@ -283,7 +280,6 @@ public class ChessBoardControl extends GridPane {
         LOGGER.log(Level.INFO, String.format("%s skill set", chessPiece.getType().getImage()));
         removePieceFromUI(chessFieldControl);
         setPieceToUI(chessPiece, chessFieldControl);
-        LOGGER.log(Level.INFO, String.format("%s refreshed on UI", chessPiece.getType().getImage()));
     }
 
     private void setAvailableFields(ChessField srcField) {

@@ -40,6 +40,7 @@ public class ChessGameLogic {
 
     /**
      * Public Constructor
+     *
      * @param config
      * @param chessBoard
      */
@@ -58,6 +59,7 @@ public class ChessGameLogic {
 
     /**
      * Public Constructor
+     *
      * @param config
      * @param players
      * @param positions
@@ -217,8 +219,6 @@ public class ChessGameLogic {
             LOGGER.log(Level.INFO, String.format("promote %s", piece.getType().getImage()));
             return true;
         }
-
-        LOGGER.log(Level.INFO, String.format("Do not promote %s", piece.getType().getImage()));
         return false;
     }
 
@@ -300,6 +300,7 @@ public class ChessGameLogic {
 
     /**
      * prepares the piece placement of the corresponding players
+     *
      * @param config
      */
     private void preparePlayers(GameConfig config) {
@@ -314,13 +315,14 @@ public class ChessGameLogic {
         }
         for (int i = 0; i < chessBoardSize; i++) {
             for (int j = 0; j < chessBoardSize; j++) {
-                chessFields[i][j] = generateField(placement,i,j,config);
+                chessFields[i][j] = generateField(placement, i, j, config);
             }
         }
     }
 
     /**
      * Generates the chessField with the corresponding piece on it (including the piece skills)
+     *
      * @param placement
      * @param collum
      * @param row
@@ -334,7 +336,7 @@ public class ChessGameLogic {
         PlayerColor playerColor = null;
         if (pieceString != null) {
             Skill skills = null;
-            if(row <= 3) {
+            if (row <= 3) {
                 skills = getSkillsFromConfig(config, pieceString, players[0]);
                 playerColor = PlayerColor.BLACK;
             } else {
@@ -348,15 +350,16 @@ public class ChessGameLogic {
 
     /**
      * gets the correspoding skills of a piece (ignores collision, is promotable,..)
+     *
      * @param config
      * @param pieceString
      * @param playerName
      * @return
      */
     private Skill getSkillsFromConfig(GameConfig config, String pieceString, String playerName) {
-        Map<PieceType,PieceConfigModel> pieces = config.getPlayers().get(playerName).getPieceConfigs();
+        Map<PieceType, PieceConfigModel> pieces = config.getPlayers().get(playerName).getPieceConfigs();
         PieceConfigModel piece = null;
-        switch(pieceString.toLowerCase()){
+        switch (pieceString.toLowerCase()) {
             case "p":
                 piece = pieces.get(PieceType.PAWN);
                 break;
