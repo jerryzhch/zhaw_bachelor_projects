@@ -1,7 +1,6 @@
 package ch.zhaw.pm3.checkmates.services.res;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
@@ -57,18 +56,15 @@ public class GameModelDouble {
         );
         Player p1 = null;
         Player p2 = null;
-        try {
-            p1 = new Player("Jack", new HashMap<>() {{
-                put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
-                put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
-            }}, new PiecePositions());
-            p2 = new Player("Mike", new HashMap<>() {{
-                put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
-                put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
-            }}, new PiecePositions());
-        } catch (IllegalPieceColorException e) {
-            e.printStackTrace();
-        }
+        p1 = new Player("Jack", new HashMap<>() {{
+            put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
+            put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
+        }}, new PiecePositions());
+        p2 = new Player("Mike", new HashMap<>() {{
+            put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
+            put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
+        }}, new PiecePositions());
+
 
         Player finalP = p1;
         Player finalP1 = p2;
