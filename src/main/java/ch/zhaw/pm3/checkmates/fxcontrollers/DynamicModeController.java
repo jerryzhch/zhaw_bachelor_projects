@@ -129,8 +129,8 @@ public class DynamicModeController implements Initializable {
     private void initialize_tblViewPieces() {
         GameConfig gameConfig = cmbBoxConfigs.getSelectionModel().getSelectedItem();
         if (gameConfig != null) {
-            ObservableList<PieceConfigModel> observablePiecesList = FXCollections.observableList(new ArrayList<>(gameConfig.getWhiteConfig().values()));
-            tblViewPieces.setItems(observablePiecesList);
+/*            ObservableList<PieceConfigModel> observablePiecesList = FXCollections.observableList(new ArrayList<>(gameConfig.getWhiteConfig().values()));
+            tblViewPieces.setItems(observablePiecesList);*/
         }
         tblViewPieces.setPlaceholder(new Label("No rows to display"));
         tblColumnPiecesName.setCellValueFactory(new PropertyValueFactory<>("pieceName"));

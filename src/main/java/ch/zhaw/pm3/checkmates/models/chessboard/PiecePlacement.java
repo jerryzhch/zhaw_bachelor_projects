@@ -16,49 +16,49 @@ public class PiecePlacement {
      * Default placement
      */
     public PiecePlacement() {
-        placement[0][0] = "RB";
-        placement[7][0] = "RB";
+        placement[0][0] = "R";
+        placement[7][0] = "R";
 
-        placement[1][0] = "HB";
-        placement[6][0] = "HB";
+        placement[1][0] = "H";
+        placement[6][0] = "H";
 
-        placement[2][0] = "BB";
-        placement[5][0] = "BB";
+        placement[2][0] = "B";
+        placement[5][0] = "B";
 
-        placement[4][0] = "KB";
-        placement[3][0] = "QB";
+        placement[4][0] = "K";
+        placement[3][0] = "Q";
 
-        placement[0][1] = "PB";
-        placement[1][1] = "PB";
-        placement[2][1] = "PB";
-        placement[3][1] = "PB";
-        placement[4][1] = "PB";
-        placement[5][1] = "PB";
-        placement[6][1] = "PB";
-        placement[7][1] = "PB";
+        placement[0][1] = "P";
+        placement[1][1] = "P";
+        placement[2][1] = "P";
+        placement[3][1] = "P";
+        placement[4][1] = "P";
+        placement[5][1] = "P";
+        placement[6][1] = "P";
+        placement[7][1] = "P";
 
         //White Pieces
-        placement[0][7] = "RW";
-        placement[7][7] = "RW";
+        placement[0][7] = "R";
+        placement[7][7] = "R";
 
-        placement[1][7] = "HW";
-        placement[6][7] = "HW";
+        placement[1][7] = "H";
+        placement[6][7] = "H";
 
-        placement[2][7] = "BW";
-        placement[5][7] = "BW";
+        placement[2][7] = "B";
+        placement[5][7] = "B";
 
-        placement[4][7] = "KW";
-        placement[3][7] = "QW";
+        placement[4][7] = "K";
+        placement[3][7] = "Q";
 
 
-        placement[0][6] = "PW";
-        placement[1][6] = "PW";
-        placement[2][6] = "PW";
-        placement[3][6] = "PW";
-        placement[4][6] = "PW";
-        placement[5][6] = "PW";
-        placement[6][6] = "PW";
-        placement[7][6] = "PW";
+        placement[0][6] = "P";
+        placement[1][6] = "P";
+        placement[2][6] = "P";
+        placement[3][6] = "P";
+        placement[4][6] = "P";
+        placement[5][6] = "P";
+        placement[6][6] = "P";
+        placement[7][6] = "P";
     }
 
 

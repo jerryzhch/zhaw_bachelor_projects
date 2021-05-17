@@ -1,14 +1,20 @@
 package ch.zhaw.pm3.checkmates.services;
 
+import ch.zhaw.pm3.checkmates.enums.FieldColor;
+import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.PlayerColor;
+import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
+import ch.zhaw.pm3.checkmates.models.chessboard.PiecePlacement;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.piece.properties.DirectionAndRange;
+import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 import ch.zhaw.pm3.checkmates.models.player.Player;
+import ch.zhaw.pm3.checkmates.utils.NotationToPiece;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -32,8 +38,13 @@ public class ChessGameLogic {
     private int turnCount = 0;
     private static final Logger LOGGER = Logger.getLogger(ChessGameLogic.class.getName());
 
+    /**
+     * Public Constructor
+     *
+     * @param config
+     * @param chessBoard
+     */
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
-        chessBoard.createDefaultBoard(config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new));
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;
@@ -43,10 +54,18 @@ public class ChessGameLogic {
         this.playerCount = players.length;
         this.chessFields = chessBoard.getFields();
         this.selectedField = null;
+        preparePlayers(config);
     }
 
+    /**
+     * Public Constructor
+     *
+     * @param config
+     * @param players
+     * @param positions
+     * @param chessBoard
+     */
     public ChessGameLogic(GameConfig config, String[] players, PiecePositions[] positions, ChessBoard chessBoard) {
-        chessBoard.createDefaultBoard(positions);
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;
@@ -54,6 +73,7 @@ public class ChessGameLogic {
         this.playerCount = players.length;
         this.chessFields = chessBoard.getFields();
         this.selectedField = null;
+        preparePlayers(config);
     }
 
     /**
@@ -199,8 +219,6 @@ public class ChessGameLogic {
             LOGGER.log(Level.INFO, String.format("promote %s", piece.getType().getImage()));
             return true;
         }
-
-        LOGGER.log(Level.INFO, String.format("Do not promote %s", piece.getType().getImage()));
         return false;
     }
 
@@ -278,5 +296,91 @@ public class ChessGameLogic {
      */
     private PieceConfigModel getPieceConfiguration(ChessField chessField) {
         return this.config.getPlayers().get(players[turnCount % playerCount]).getPieceConfig(chessField.getPiece().getType());
+    }
+
+    /**
+     * prepares the piece placement of the corresponding players
+     *
+     * @param config
+     */
+    private void preparePlayers(GameConfig config) {
+        PiecePositions[] positions = config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new);
+        PiecePlacement placement = null;
+        try {
+            positions[0].setColor(PlayerColor.WHITE);
+            positions[1].setColor(PlayerColor.BLACK);
+            placement = new PiecePlacement(positions[1].getPiecePositions(), positions[0].getPiecePositions());
+        } catch (UnequalBoardsException e) {
+            e.printStackTrace();
+        }
+        for (int i = 0; i < chessBoardSize; i++) {
+            for (int j = 0; j < chessBoardSize; j++) {
+                chessFields[i][j] = generateField(placement, i, j, config);
+            }
+        }
+    }
+
+    /**
+     * Generates the chessField with the corresponding piece on it (including the piece skills)
+     *
+     * @param placement
+     * @param collum
+     * @param row
+     * @param config
+     * @return
+     */
+    private ChessField generateField(PiecePlacement placement, int collum, int row, GameConfig config) {
+        FieldColor fieldColor = (collum + row) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
+        ChessField field = new ChessField(fieldColor, collum, row);
+        String pieceString = placement.getPiece(collum, row);
+        PlayerColor playerColor = null;
+        if (pieceString != null) {
+            Skill skills = null;
+            if (row <= 3) {
+                skills = getSkillsFromConfig(config, pieceString, players[0]);
+                playerColor = PlayerColor.BLACK;
+            } else {
+                skills = getSkillsFromConfig(config, pieceString, players[1]);
+                playerColor = PlayerColor.WHITE;
+            }
+            field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, skills, playerColor));
+        }
+        return field;
+    }
+
+    /**
+     * gets the correspoding skills of a piece (ignores collision, is promotable,..)
+     *
+     * @param config
+     * @param pieceString
+     * @param playerName
+     * @return
+     */
+    private Skill getSkillsFromConfig(GameConfig config, String pieceString, String playerName) {
+        Map<PieceType, PieceConfigModel> pieces = config.getPlayers().get(playerName).getPieceConfigs();
+        PieceConfigModel piece = null;
+        switch (pieceString.toLowerCase()) {
+            case "p":
+                piece = pieces.get(PieceType.PAWN);
+                break;
+            case "k":
+                piece = pieces.get(PieceType.KING);
+                break;
+            case "q":
+                piece = pieces.get(PieceType.QUEEN);
+                break;
+            case "r":
+                piece = pieces.get(PieceType.ROOK);
+                break;
+            case "b":
+                piece = pieces.get(PieceType.BISHOP);
+                break;
+            case "h":
+                piece = pieces.get(PieceType.KNIGHT);
+                break;
+            default:
+                throw new IllegalStateException("Unexpected value for PieceType: " + pieceString.charAt(0));
+        }
+        return piece.getSkills();
     }
 }

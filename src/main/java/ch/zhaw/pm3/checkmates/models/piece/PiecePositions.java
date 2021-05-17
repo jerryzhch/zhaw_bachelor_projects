@@ -28,19 +28,18 @@ public class PiecePositions {
      * P P P P P P P P
      * R H B Q K B H R
      *
-     * @param color either "B" for Black or "W" for white
      */
-    public PiecePositions(String color) throws IllegalPieceColorException {
+    public PiecePositions() throws IllegalPieceColorException {
         this.piecePositions = new String[8][4];
 
-        piecePositions[0] = new String[]{"P" + color, "R" + color};
-        piecePositions[1] = new String[]{"P" + color, "H" + color};
-        piecePositions[2] = new String[]{"P" + color, "B" + color};
-        piecePositions[3] = new String[]{"P" + color, "Q" + color};
-        piecePositions[4] = new String[]{"P" + color, "K" + color};
-        piecePositions[5] = new String[]{"P" + color, "B" + color};
-        piecePositions[6] = new String[]{"P" + color, "H" + color};
-        piecePositions[7] = new String[]{"P" + color, "R" + color};
+        piecePositions[0] = new String[]{"P", "R"};
+        piecePositions[1] = new String[]{"P", "H"};
+        piecePositions[2] = new String[]{"P", "B"};
+        piecePositions[3] = new String[]{"P", "Q"};
+        piecePositions[4] = new String[]{"P", "K"};
+        piecePositions[5] = new String[]{"P", "B"};
+        piecePositions[6] = new String[]{"P", "H"};
+        piecePositions[7] = new String[]{"P", "R"};
     }
 
     public String[][] getPiecePositions() {
@@ -67,12 +66,6 @@ public class PiecePositions {
      */
     public void setColor(PlayerColor color) {
         this.playerColor = color;
-        for (int i = 0; i < piecePositions.length; i++) {
-            for (int j = 0; j < piecePositions[i].length; j++) {
-                String piece = String.valueOf(getPiece(i, j).charAt(0)) + color.getColor().charAt(0);
-                piecePositions[i][j] = piece;
-            }
-        }
     }
 
     public PlayerColor getColor() {
@@ -87,11 +80,5 @@ public class PiecePositions {
      */
     public void setColor(String color) {
         this.playerColor = PlayerColor.valueOf(color);
-        for (int i = 0; i < piecePositions.length; i++) {
-            for (int j = 0; j < piecePositions[i].length; j++) {
-                String piece = getPiece(i, j).charAt(0) + color;
-                piecePositions[i][j] = piece;
-            }
-        }
     }
 }
