@@ -1,7 +1,6 @@
 package ch.zhaw.pm3.checkmates.models.player;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,15 +18,11 @@ class PlayerTest {
 
     @BeforeEach
     void setUp() {
-        try {
-            p = new Player("Peter", new HashMap<>() {
-                {
-                    put(PieceType.PAWN, mock(PieceConfigModel.class));
-                }
-            }, new PiecePositions());
-        } catch (IllegalPieceColorException e) {
-            e.printStackTrace();
-        }
+        p = new Player("Peter", new HashMap<>() {
+            {
+                put(PieceType.PAWN, mock(PieceConfigModel.class));
+            }
+        }, new PiecePositions());
     }
 
     @Test

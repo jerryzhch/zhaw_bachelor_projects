@@ -1,10 +1,8 @@
 package ch.zhaw.pm3.checkmates.services;
 
-import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
-import ch.zhaw.pm3.checkmates.models.player.Player;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -12,22 +10,13 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 class GameSetupServiceTest {
 
-
+    //TODO Fix
     @Test
     public void createNewGameTest() {
         int id = GameSetupService.createNewGame();
         ChessGameLogic game = GameSetupService.getGame(id);
         ChessBoard chessBoard = new ChessBoard();
-        try {
-            PiecePositions pw = new PiecePositions();
-            PiecePositions pb = new PiecePositions();
-            PiecePositions[] positions = new PiecePositions[]{
-                    pw, pb
-            };
-            chessBoard.createDefaultBoard(positions);
-        } catch (IllegalPieceColorException e) {
-            e.printStackTrace();
-        }
+
         ChessField[][] defaultField = chessBoard.getFields();
 
         for (int i = 0; i < defaultField.length; i++) {

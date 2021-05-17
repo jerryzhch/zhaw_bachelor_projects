@@ -91,12 +91,7 @@ public class GameCreationDialogController extends GridPane {
 
                 GameConfig config = ConfigFileService.getGameConfig(configSelection.getSelectionModel().getSelectedItem());
 
-                PiecePositions[] positions = new PiecePositions[playerOptions.size()];
-                for (int i = 0; i < players.length; i++) {
-                    positions[i] = config.getPlayers().get(players[i]).getStartingPositions();
-                }
-
-                chessBoardControl = new ChessBoardControl(config, players, positions);
+                chessBoardControl = new ChessBoardControl(config, players);
             } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
                 e.printStackTrace();
             }

@@ -52,7 +52,7 @@ public class PiecePositionDialogController extends GridPane {
             for (int j = 0; j < 8; j++) {
                 String pieceNotation = ((TextField) ((Pane) ((GridPane) board.getChildren().get(i)).getChildren().get(j)).getChildren().get(0)).getText();
                 s[j][i] = pieceNotation;
-                if ("K".equals(pieceNotation)) {
+                if (pieceNotation.startsWith("K")) {
                     hasKing = true;
                 }
             }
@@ -72,7 +72,7 @@ public class PiecePositionDialogController extends GridPane {
 
     private TextFormatter<String> createPieceShortHandOnlyFormatter() {
         return new TextFormatter<>((change) -> {
-            if (change.getControlNewText().matches("(P|B|R|K|H|Q)?")) {
+            if (change.getControlNewText().matches("(([PBRKHQ])?|([PBRKHQ]).*)")) {
                 return change;
             } else {
                 return null;

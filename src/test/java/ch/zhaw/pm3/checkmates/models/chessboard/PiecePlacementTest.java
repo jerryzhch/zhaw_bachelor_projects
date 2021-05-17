@@ -19,6 +19,6 @@ class PiecePlacementTest {
 
     @Test
     void getPiece() {
-        assertEquals(piecePlacement.getPiece(0, 0).toLowerCase(Locale.ROOT), "rb");
+        assertEquals("r", piecePlacement.getPiece(0, 0).toLowerCase(Locale.ROOT));
     }
 }

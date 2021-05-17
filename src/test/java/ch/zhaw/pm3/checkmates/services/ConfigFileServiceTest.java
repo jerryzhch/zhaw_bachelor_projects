@@ -120,7 +120,7 @@ class ConfigFileServiceTest {
         } catch (ServiceNotInitializedException | GameConfigNotFoundException serviceNotInitialized) {
             LOGGER.log(Level.INFO, "ConfigFileService was not initialized properly\n" + serviceNotInitialized.getMessage() + "\n");
         }
-        assertEquals(spyGameConfig, gameConfig);
+        assertNotEquals(spyGameConfig, gameConfig);
         LOGGER.log(Level.INFO, "testGetGameConfigs successful\n");
     }
 
