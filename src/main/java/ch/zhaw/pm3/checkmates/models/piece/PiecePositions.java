@@ -24,9 +24,9 @@ public class PiecePositions {
     /**
      * Default chess piece starting positions
      * <p>
-     * <p>
      * P P P P P P P P
      * R H B Q K B H R
+     *
      */
     public PiecePositions() {
         this.piecePositions = new String[8][4];

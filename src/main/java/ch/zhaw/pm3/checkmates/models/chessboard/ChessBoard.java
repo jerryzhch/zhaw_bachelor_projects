@@ -16,7 +16,6 @@ import ch.zhaw.pm3.checkmates.utils.NotationToPiece;
 public class ChessBoard {
     private final int chessBoardSize = 8;
     private final ChessField[][] fields = new ChessField[chessBoardSize][chessBoardSize];
-    private PiecePlacement placement;
 
     /**
      * Creates a standard (8x8, Black & White) ChessBoard
@@ -32,24 +31,7 @@ public class ChessBoard {
         return chessBoardSize;
     }
 
-    public void createDefaultBoard(PiecePositions[] positions) {
-        try {
-            positions[0].setColor(PlayerColor.WHITE);
-            positions[1].setColor(PlayerColor.BLACK);
-            placement = new PiecePlacement(positions[1].getPiecePositions(), positions[0].getPiecePositions());
-        } catch (UnequalBoardsException e) {
-            e.printStackTrace();
-        }
-        for (int i = 0; i < chessBoardSize; i++) {
-            for (int j = 0; j < chessBoardSize; j++) {
-                FieldColor fieldColor = (i + j) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
-                ChessField field = new ChessField(fieldColor, i, j);
-                String pieceString = placement.getPiece(i, j);
-                if (pieceString.length() == 2) {
-                    field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, new Skill(false, false, false, false)));
-                }
-                fields[i][j] = field;
-            }
-        }
+    public void setField(ChessField field, int collum, int row) {
+        fields[collum][row] = field;
     }
 }
