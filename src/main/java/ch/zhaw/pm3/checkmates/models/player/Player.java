@@ -14,9 +14,9 @@ import java.util.Map;
  * @author Agboola, Jeremiah (agboojer)
  */
 public class Player {
-    private final String name;
-    private final Map<PieceType, PieceConfigModel> pieceConfigs;
-    private final PiecePositions startingPositions;
+    private Map<PieceType, PieceConfigModel> pieceConfigs;
+    private PiecePositions startingPositions;
+    private String name;
 
     public Player(String name, Map<PieceType, PieceConfigModel> playerToPieceConfigs, PiecePositions startingPositions) {
         this.name = name;
@@ -37,8 +37,16 @@ public class Player {
         return name;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public Map<PieceType, PieceConfigModel> getPieceConfigs() {
         return pieceConfigs;
+    }
+
+    public void setPieceConfigs(Map<PieceType, PieceConfigModel> pieceConfigs) {
+        this.pieceConfigs = pieceConfigs;
     }
 
     public PieceConfigModel getPieceConfig(PieceType type) {
@@ -51,5 +59,9 @@ public class Player {
 
     public void setPlayerColor(PlayerColor color) {
         getStartingPositions().setColor(color);
+    }
+
+    public void setStartingPosition(PiecePositions startingPositions) {
+        this.startingPositions = startingPositions;
     }
 }

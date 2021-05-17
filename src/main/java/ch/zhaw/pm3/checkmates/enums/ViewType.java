@@ -8,9 +8,13 @@ package ch.zhaw.pm3.checkmates.enums;
 public enum ViewType {
     ChessBoard("ChessBoard.fxml"),
     ChessField("ChessField.fxml"),
-    DynamicMode("DynamicMode.fxml"),
     GameModeSelection("GameModeSelection.fxml"),
-    GameCreationDialog("GameCreationDialog.fxml");
+    NewConfigDialog("NewConfigDialog.fxml"),
+    GameConfigurator("GameConfigurator.fxml"),
+    GameCreationDialog("GameCreationDialog.fxml"),
+    MoveAdjustmentDialog("MoveAdjustmentDialog.fxml"),
+    PiecePositionDialog("PiecePositionDialog.fxml");
+
     private final String path;
 
     ViewType(String path) {
@@ -20,4 +24,5 @@ public enum ViewType {
     public String getPath() {
         return path;
     }
+
 }

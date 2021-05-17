@@ -29,6 +29,7 @@ import java.util.logging.Logger;
  * @author acharsaf
  */
 public class ChessGameLogic {
+    private static final Logger LOGGER = Logger.getLogger(ChessGameLogic.class.getName());
     private final int chessBoardSize;
     private final int playerCount;
     private final String[] players;
@@ -36,13 +37,12 @@ public class ChessGameLogic {
     private ChessField selectedField;
     private ChessField[][] chessFields;
     private int turnCount = 0;
-    private static final Logger LOGGER = Logger.getLogger(ChessGameLogic.class.getName());
 
     /**
      * Public Constructor
      *
-     * @param config
-     * @param chessBoard
+     * @param config     config
+     * @param chessBoard board
      */
     public ChessGameLogic(GameConfig config, ChessBoard chessBoard) {
         this.chessBoardSize = chessBoard.getSize();
@@ -60,12 +60,11 @@ public class ChessGameLogic {
     /**
      * Public Constructor
      *
-     * @param config
-     * @param players
-     * @param positions
-     * @param chessBoard
+     * @param config     config
+     * @param players    players
+     * @param chessBoard board
      */
-    public ChessGameLogic(GameConfig config, String[] players, PiecePositions[] positions, ChessBoard chessBoard) {
+    public ChessGameLogic(GameConfig config, String[] players, ChessBoard chessBoard) {
         this.chessBoardSize = chessBoard.getSize();
         this.chessFields = chessBoard.getFields();
         this.config = config;
@@ -201,7 +200,6 @@ public class ChessGameLogic {
                 }
             }
         }
-        ;
         return chessFields;
     }
 
@@ -210,7 +208,7 @@ public class ChessGameLogic {
      *
      * @param currentField the current location of the piece
      * @param piece        the piece to check
-     * @return
+     * @return true if promotable is set in Skill
      */
     public boolean checkIfPromote(ChessField currentField, ChessPiece piece) {
         PlayerColor pieceColor = piece.getPlayer();
@@ -301,7 +299,7 @@ public class ChessGameLogic {
     /**
      * prepares the piece placement of the corresponding players
      *
-     * @param config
+     * @param config config
      */
     private void preparePlayers(GameConfig config) {
         PiecePositions[] positions = config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new);
@@ -315,6 +313,7 @@ public class ChessGameLogic {
         }
         for (int i = 0; i < chessBoardSize; i++) {
             for (int j = 0; j < chessBoardSize; j++) {
+                assert placement != null;
                 chessFields[i][j] = generateField(placement, i, j, config);
             }
         }
@@ -323,19 +322,19 @@ public class ChessGameLogic {
     /**
      * Generates the chessField with the corresponding piece on it (including the piece skills)
      *
-     * @param placement
-     * @param collum
-     * @param row
-     * @param config
-     * @return
+     * @param placement PiecePositions
+     * @param col column of field
+     * @param row row of field
+     * @param config config
+     * @return new Field
      */
-    private ChessField generateField(PiecePlacement placement, int collum, int row, GameConfig config) {
-        FieldColor fieldColor = (collum + row) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
-        ChessField field = new ChessField(fieldColor, collum, row);
-        String pieceString = placement.getPiece(collum, row);
-        PlayerColor playerColor = null;
-        if (pieceString != null) {
-            Skill skills = null;
+    private ChessField generateField(PiecePlacement placement, int col, int row, GameConfig config) {
+        FieldColor fieldColor = (col + row) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
+        ChessField field = new ChessField(fieldColor, col, row);
+        String pieceString = placement.getPiece(col, row);
+        PlayerColor playerColor;
+        if (!pieceString.equals("")) {
+            Skill skills;
             if (row <= 3) {
                 skills = getSkillsFromConfig(config, pieceString, players[0]);
                 playerColor = PlayerColor.BLACK;
@@ -349,33 +348,33 @@ public class ChessGameLogic {
     }
 
     /**
-     * gets the correspoding skills of a piece (ignores collision, is promotable,..)
+     * gets the corresponding skills of a piece (ignores collision, is promotable,..)
      *
-     * @param config
-     * @param pieceString
-     * @param playerName
-     * @return
+     * @param config config
+     * @param pieceString Shorthand Notation of Piece
+     * @param playerName Name of Player
+     * @return Skill defined in Player Config
      */
     private Skill getSkillsFromConfig(GameConfig config, String pieceString, String playerName) {
         Map<PieceType, PieceConfigModel> pieces = config.getPlayers().get(playerName).getPieceConfigs();
-        PieceConfigModel piece = null;
-        switch (pieceString.toLowerCase()) {
-            case "p":
+        PieceConfigModel piece;
+        switch (pieceString.toLowerCase().charAt(0)) {
+            case 'p':
                 piece = pieces.get(PieceType.PAWN);
                 break;
-            case "k":
+            case 'k':
                 piece = pieces.get(PieceType.KING);
                 break;
-            case "q":
+            case 'q':
                 piece = pieces.get(PieceType.QUEEN);
                 break;
-            case "r":
+            case 'r':
                 piece = pieces.get(PieceType.ROOK);
                 break;
-            case "b":
+            case 'b':
                 piece = pieces.get(PieceType.BISHOP);
                 break;
-            case "h":
+            case 'h':
                 piece = pieces.get(PieceType.KNIGHT);
                 break;
             default:

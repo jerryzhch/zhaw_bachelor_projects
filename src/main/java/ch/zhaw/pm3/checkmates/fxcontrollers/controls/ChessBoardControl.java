@@ -64,8 +64,8 @@ public class ChessBoardControl extends GridPane {
      * init a ChessBoardUiComponent with non default setup
      * when done call displayComponent on your component
      */
-    public ChessBoardControl(GameConfig config, String[] players, PiecePositions[] positions) throws IOException {
-        int gameId = GameSetupService.createGame(config, players, positions);
+    public ChessBoardControl(GameConfig config, String[] players) throws IOException {
+        int gameId = GameSetupService.createGame(config, players);
 
         chessGameLogic = GameSetupService.getGame(gameId);
 
@@ -256,14 +256,13 @@ public class ChessBoardControl extends GridPane {
      * @return the event handler
      */
     private EventHandler<ActionEvent> generatePromoteButtonAction(ChessPiece chessPiece, ChessFieldControl chessFieldControl, Popup promotePopup, PieceConfigModel pieceConfigModel) {
-        EventHandler<ActionEvent> handler = event -> {
+        return event -> {
             promotePopup.hide();
             this.setDisable(false);
             LOGGER.log(Level.INFO, "ChessBoardControl GridPane enabled");
             promoteChessPiece(chessPiece, pieceConfigModel, chessFieldControl);
             LOGGER.log(Level.INFO, String.format("%s promoted", chessPiece.getType().getImage()));
         };
-        return handler;
     }
 
     /**

@@ -77,9 +77,8 @@ public class PiecePlacement {
      * @param playerTop player who's placements get flipped (Black)
      * @param playerBot player on Bot (White)
      */
-    //ToDo the if condition is strange, since the if the first criteria is met the second criteria is never reached
     public PiecePlacement(String[][] playerTop, String[][] playerBot) throws UnequalBoardsException {
-        if ((playerBot.length != playerTop.length || playerBot[0].length != playerTop[0].length) && playerBot.length < 1) {
+        if (playerBot.length == 0 || playerTop.length == 0 || !(playerBot.length == playerTop.length && playerBot[0].length == playerTop[0].length)) {
             throw new UnequalBoardsException();
         }
         String[][] placement = new String[8][8];
@@ -87,26 +86,21 @@ public class PiecePlacement {
         String[][] playerTopFlipped = new String[playerTop.length][playerTop[0].length];
         for (int i = 0; i < playerTopFlipped.length; i++) {
             for (int j = 0; j < playerTop[i].length; j++) {
-                playerTopFlipped[i][playerTop[i].length-1 - j] = playerTop[i][j];
+                playerTopFlipped[i][playerTop[i].length - 1 - j] = playerTop[i][j];
             }
         }
 
         for (int i = 0; i < placement.length; i++) {
-            for (int j = 0; j < playerTopFlipped[i].length; j++) {
-                String piece = playerTopFlipped[i][j];
-                if (piece.length() == 0) {
-                    piece = playerTop[placement.length - i][placement.length - j];
-                }
-                placement[i][j] = piece;
-            }
+            System.arraycopy(playerTopFlipped[i], 0, placement[i], 0, playerTopFlipped[i].length);
         }
+
         for (int i = 0; i < placement.length; i++) {
             for (int j = 0; j < playerBot[i].length; j++) {
                 String piece = playerBot[i][j];
                 if (piece.length() == 0) {
-                    piece = playerBot[placement.length - i][placement.length - j];
+                    piece = playerBot[i][j];
                 }
-                placement[i][j + 6] = piece;
+                placement[i][j + 4] = piece;
             }
         }
         this.placement = placement;

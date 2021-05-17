@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.NewConfigDialogController"
+          prefHeight="400.0" prefWidth="600.0">
+
+    <VBox>
+        <HBox>
+            <Label>
+                Player can not have the same name. All Fields need to be filled
+            </Label>
+        </HBox>
+        <HBox>
+            <Label>Config Name:</Label>
+            <TextField fx:id="configName">
+
+            </TextField>
+        </HBox>
+        <HBox>
+            <Label>Player Name 1:</Label>
+            <TextField fx:id="playerName1">
+            </TextField>
+        </HBox>
+        <HBox>
+            <Label>Player Name 2:</Label>
+            <TextField fx:id="playerName2">
+            </TextField>
+        </HBox>
+
+        <HBox>
+            <Button onMouseClicked="#saveConfig">Create</Button>
+        </HBox>
+    </VBox>
+
+</GridPane>

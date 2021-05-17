@@ -1,7 +1,6 @@
 package ch.zhaw.pm3.checkmates.models;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
-import ch.zhaw.pm3.checkmates.exceptions.IllegalPieceColorException;
 import ch.zhaw.pm3.checkmates.exceptions.PieceTypeNotSetException;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModelBuilder;
@@ -18,22 +17,17 @@ import java.util.Map;
  * @author agboojer
  */
 public class GameConfig {
-    private final String configName;
     private final Map<String, Player> players;
+    private String configName;
 
-    public Map<PieceType, PieceConfigModel> getWhiteConfig() {
-        return whiteConfig;
-    }
 
-    private Map<PieceType, PieceConfigModel> whiteConfig;
     /**
      * GameConfig Constructor
      */
     public GameConfig() {
         this.configName = "Standard Chess Game";
-
         Map<String, Player> players = new HashMap<>();
-        whiteConfig = new HashMap<>();
+        Map<PieceType, PieceConfigModel> whiteConfig = new HashMap<>();
         Map<PieceType, PieceConfigModel> blackConfig = new HashMap<>();
 
         try {
@@ -54,17 +48,13 @@ public class GameConfig {
             System.out.println("Something went very Wrong");
         }
 
-        Player white = null;
-        Player black = null;
-        try {
-            white = new Player("White", whiteConfig, new PiecePositions());
-            black = new Player("Black", blackConfig, new PiecePositions());
+        Player white;
+        Player black;
+        white = new Player("White", whiteConfig, new PiecePositions());
+        black = new Player("Black", blackConfig, new PiecePositions());
 
-            players.put(white.getName(), white);
-            players.put(black.getName(), black);
-        } catch (IllegalPieceColorException e) {
-            e.printStackTrace();
-        }
+        players.put(white.getName(), white);
+        players.put(black.getName(), black);
 
         this.players = players;
     }
@@ -93,5 +83,9 @@ public class GameConfig {
      */
     public String getConfigName() {
         return configName;
+    }
+
+    public void setConfigName(String configName) {
+        this.configName = configName;
     }
 }

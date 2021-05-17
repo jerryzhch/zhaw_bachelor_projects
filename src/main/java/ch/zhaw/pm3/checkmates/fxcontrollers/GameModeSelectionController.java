@@ -6,25 +6,27 @@ import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
-import javafx.stage.StageStyle;
+import javafx.scene.layout.Pane;
+import javafx.stage.Popup;
 
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
 
-public class GameModeSelectionController implements Initializable {
 
+/**
+ * Main View
+ *
+ * @author acharsaf
+ */
+public class GameModeSelectionController extends Pane {
+
+    @FXML
+    public AnchorPane cssBody;
     @FXML
     private AnchorPane body;
     @FXML
@@ -32,26 +34,10 @@ public class GameModeSelectionController implements Initializable {
     @FXML
     private Button btnBack;
 
-    private final Parent dynamicMode;
-
     /**
      * constructor initializes dynamicMode View and its controller
      */
-    public GameModeSelectionController() throws IOException {
-        ViewLoader<DynamicModeController> dynamicModeViewLoader = new ViewLoader<>(ViewType.DynamicMode.getPath());
-        DynamicModeController dynamicModeController = dynamicModeViewLoader.getController();
-        dynamicMode = dynamicModeViewLoader.getRoot();
-    }
-
-    /**
-     * method called on controller creation
-     *
-     * @param location  location of the FXML file
-     * @param resources
-     */
-    @Override
-    public void initialize(URL location, ResourceBundle resources) {
-        btnBack.setVisible(false);
+    public GameModeSelectionController() {
     }
 
     @FXML
@@ -61,8 +47,10 @@ public class GameModeSelectionController implements Initializable {
     }
 
     @FXML
-    private void btnDynamicModeClick(MouseEvent event) {
-        setNewBody(dynamicMode);
+    private void btnDynamicModeClick(MouseEvent event) throws IOException {
+        ViewLoader<GameConfiguratorController> gameConfiguratorControllerViewLoader = new ViewLoader<>(ViewType.GameConfigurator.getPath());
+        gameConfiguratorControllerViewLoader.getController().setBody(cssBody);
+        setNewBody(gameConfiguratorControllerViewLoader.getRoot());
     }
 
     @FXML
@@ -79,29 +67,25 @@ public class GameModeSelectionController implements Initializable {
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.GameCreationDialog.getPath()));
-        Parent root1 = (GridPane) fxmlLoader.load();
+        Parent root1 = fxmlLoader.load();
         ((GameCreationDialogController) fxmlLoader.getController()).setMainWindow(this);
-
-        Scene secondScene = new Scene(root1, 600, 600);
-        Stage newWindow = new Stage();
-        ((GameCreationDialogController) fxmlLoader.getController()).setStage(newWindow);
-        newWindow.initStyle(StageStyle.UNDECORATED);
-        newWindow.initModality(Modality.APPLICATION_MODAL);
-        newWindow.setTitle("Game Setup");
-        newWindow.setScene(secondScene);
-
-        newWindow.setX(200);
-        newWindow.setY(100);
-
-        newWindow.show();
+        Popup popup = new Popup();
+        ((GameCreationDialogController) fxmlLoader.getController()).setPopUp(popup);
+        popup.getContent().add(root1);
+        cssBody.setDisable(true);
+        popup.show(btnBack.getScene().getWindow());
     }
 
     public void setNewBody(Node node) {
         btnBack.setVisible(true);
-        body.setTopAnchor(node, 0.0);
-        body.setRightAnchor(node, 0.0);
-        body.setBottomAnchor(node, 0.0);
-        body.setLeftAnchor(node, 0.0);
+        AnchorPane.setTopAnchor(node, 0.0);
+        AnchorPane.setRightAnchor(node, 0.0);
+        AnchorPane.setBottomAnchor(node, 0.0);
+        AnchorPane.setLeftAnchor(node, 0.0);
         body.getChildren().setAll(node);
+    }
+
+    public void enableBody() {
+        cssBody.setDisable(false);
     }
 }

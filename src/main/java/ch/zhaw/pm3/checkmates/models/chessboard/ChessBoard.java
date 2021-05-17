@@ -1,13 +1,5 @@
 package ch.zhaw.pm3.checkmates.models.chessboard;
 
-import ch.zhaw.pm3.checkmates.enums.FieldColor;
-import ch.zhaw.pm3.checkmates.enums.PlayerColor;
-import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
-import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
-import ch.zhaw.pm3.checkmates.utils.NotationToPiece;
-
-
 /**
  * Model of ChessBoard
  *
@@ -31,7 +23,4 @@ public class ChessBoard {
         return chessBoardSize;
     }
 
-    public void setField(ChessField field, int collum, int row) {
-        fields[collum][row] = field;
-    }
 }

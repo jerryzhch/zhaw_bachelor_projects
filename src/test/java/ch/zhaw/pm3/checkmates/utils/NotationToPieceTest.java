@@ -7,7 +7,7 @@ import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
-import static ch.zhaw.pm3.checkmates.utils.NotationToPiece.*;
+import static ch.zhaw.pm3.checkmates.utils.NotationToPiece.createPieceFromNotation;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -20,34 +20,26 @@ class NotationToPieceTest {
     void testCreateWhitePieces() {
         PlayerColor c = PlayerColor.WHITE;
 
-        ChessPiece piece = createPieceFromNotation("pw", skill);
+        ChessPiece piece = createPieceFromNotation("pw", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.PAWN, c);
 
-        piece = createPieceFromNotation("PW", skill);
-        checkPiece(piece, PieceType.PAWN, c);
 
-        piece = createPieceFromNotation("RW", skill);
+        piece = createPieceFromNotation("Ro", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.ROOK, c);
 
-        piece = createPieceFromNotation("RW", skill);
-        checkPiece(piece, PieceType.ROOK, c);
-
-        piece = createPieceFromNotation("Qw", skill);
+        piece = createPieceFromNotation("Qo", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.QUEEN, c);
 
-        piece = createPieceFromNotation("QW", skill);
-        checkPiece(piece, PieceType.QUEEN, c);
-
-        piece = createPieceFromNotation("HW", skill);
+        piece = createPieceFromNotation("Ho", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.KNIGHT, c);
 
-        piece = createPieceFromNotation("hw", skill);
+        piece = createPieceFromNotation("hi", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.KNIGHT, c);
 
-        piece = createPieceFromNotation("KW", skill);
+        piece = createPieceFromNotation("Kp", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.KING, c);
 
-        piece = createPieceFromNotation("BW", skill);
+        piece = createPieceFromNotation("Bp", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.BISHOP, c);
     }
 
@@ -55,48 +47,36 @@ class NotationToPieceTest {
     void testCreateBlackPieces() {
         PlayerColor c = PlayerColor.BLACK;
 
-        ChessPiece piece = createPieceFromNotation("pb", skill);
+        ChessPiece piece = createPieceFromNotation("pb", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.PAWN, c);
 
-        piece = createPieceFromNotation("PB", skill);
+        piece = createPieceFromNotation("PB", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.PAWN, c);
 
-        piece = createPieceFromNotation("RB", skill);
+        piece = createPieceFromNotation("RB", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.ROOK, c);
 
-        piece = createPieceFromNotation("Rb", skill);
+        piece = createPieceFromNotation("Rb", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.ROOK, c);
 
-        piece = createPieceFromNotation("Qb", skill);
+        piece = createPieceFromNotation("Qb", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.QUEEN, c);
 
-        piece = createPieceFromNotation("QB", skill);
+        piece = createPieceFromNotation("QB", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.QUEEN, c);
 
-        piece = createPieceFromNotation("Hb", skill);
+        piece = createPieceFromNotation("Hb", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.KNIGHT, c);
 
-        piece = createPieceFromNotation("hb", skill);
+        piece = createPieceFromNotation("hb", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.KNIGHT, c);
 
-        piece = createPieceFromNotation("Kb", skill);
+        piece = createPieceFromNotation("Kn", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.KING, c);
 
-        piece = createPieceFromNotation("Bb", skill);
+        piece = createPieceFromNotation("Bo", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.BISHOP, c);
     }
-
-
-    @Test
-    void testCreateRedPiece() {
-        assertThrows(IllegalStateException.class, () -> createPieceFromNotation("PR", skill));
-    }
-
-    @Test
-    void testCreateBadPiece() {
-        assertThrows(IllegalStateException.class, () -> createPieceFromNotation("ÜW", skill));
-    }
-
 
     public void checkPiece(ChessPiece piece, PieceType type, PlayerColor color) {
         assertSame(color, piece.getPlayer());
