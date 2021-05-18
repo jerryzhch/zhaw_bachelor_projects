@@ -20,26 +20,26 @@ class NotationToPieceTest {
     void testCreateWhitePieces() {
         PlayerColor c = PlayerColor.WHITE;
 
-        ChessPiece piece = createPieceFromNotation("pw", skill, PlayerColor.WHITE);
+        ChessPiece piece = createPieceFromNotation("p", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.PAWN, c);
 
 
-        piece = createPieceFromNotation("Ro", skill, PlayerColor.WHITE);
+        piece = createPieceFromNotation("R", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.ROOK, c);
 
-        piece = createPieceFromNotation("Qo", skill, PlayerColor.WHITE);
+        piece = createPieceFromNotation("Q", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.QUEEN, c);
 
-        piece = createPieceFromNotation("Ho", skill, PlayerColor.WHITE);
+        piece = createPieceFromNotation("H", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.KNIGHT, c);
 
-        piece = createPieceFromNotation("hi", skill, PlayerColor.WHITE);
+        piece = createPieceFromNotation("h", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.KNIGHT, c);
 
-        piece = createPieceFromNotation("Kp", skill, PlayerColor.WHITE);
+        piece = createPieceFromNotation("K", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.KING, c);
 
-        piece = createPieceFromNotation("Bp", skill, PlayerColor.WHITE);
+        piece = createPieceFromNotation("B", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.BISHOP, c);
     }
 
@@ -47,34 +47,28 @@ class NotationToPieceTest {
     void testCreateBlackPieces() {
         PlayerColor c = PlayerColor.BLACK;
 
-        ChessPiece piece = createPieceFromNotation("pb", skill, PlayerColor.BLACK);
+        ChessPiece piece = createPieceFromNotation("p", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.PAWN, c);
 
-        piece = createPieceFromNotation("PB", skill, PlayerColor.BLACK);
+        piece = createPieceFromNotation("P", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.PAWN, c);
 
-        piece = createPieceFromNotation("RB", skill, PlayerColor.BLACK);
+        piece = createPieceFromNotation("R", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.ROOK, c);
 
-        piece = createPieceFromNotation("Rb", skill, PlayerColor.BLACK);
-        checkPiece(piece, PieceType.ROOK, c);
-
-        piece = createPieceFromNotation("Qb", skill, PlayerColor.BLACK);
+        piece = createPieceFromNotation("Q", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.QUEEN, c);
 
-        piece = createPieceFromNotation("QB", skill, PlayerColor.BLACK);
-        checkPiece(piece, PieceType.QUEEN, c);
-
-        piece = createPieceFromNotation("Hb", skill, PlayerColor.BLACK);
+        piece = createPieceFromNotation("H", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.KNIGHT, c);
 
-        piece = createPieceFromNotation("hb", skill, PlayerColor.BLACK);
+        piece = createPieceFromNotation("h", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.KNIGHT, c);
 
-        piece = createPieceFromNotation("Kn", skill, PlayerColor.BLACK);
+        piece = createPieceFromNotation("K", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.KING, c);
 
-        piece = createPieceFromNotation("Bo", skill, PlayerColor.BLACK);
+        piece = createPieceFromNotation("B", skill, PlayerColor.BLACK);
         checkPiece(piece, PieceType.BISHOP, c);
     }
 

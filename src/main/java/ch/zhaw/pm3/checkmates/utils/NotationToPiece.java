@@ -26,7 +26,7 @@ public class NotationToPiece {
     public static ChessPiece createPieceFromNotation(String notation, Skill skills, PlayerColor playerColor) throws IllegalStateException {
         PieceType pieceType;
         notation = notation.toLowerCase(Locale.ROOT);
-        if (notation.length() <= 1) throw new IllegalStateException("Notation has wrong length");
+        if (notation.length() != 1) throw new IllegalStateException("Notation has wrong length");
 
         switch (notation.charAt(0)) {
             case 'p':

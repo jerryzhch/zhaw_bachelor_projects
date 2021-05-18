@@ -320,7 +320,7 @@ public class ChessGameLogic {
     }
 
     /**
-     * Generates the chessField with the corresponding piece on it (including the piece skills)
+     * Generates the chessField with the corresponding piece on it (including the piece skills). Public for tests
      *
      * @param placement PiecePositions
      * @param col column of field
@@ -328,12 +328,12 @@ public class ChessGameLogic {
      * @param config config
      * @return new Field
      */
-    private ChessField generateField(PiecePlacement placement, int col, int row, GameConfig config) {
+    public ChessField generateField(PiecePlacement placement, int col, int row, GameConfig config) {
         FieldColor fieldColor = (col + row) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
         ChessField field = new ChessField(fieldColor, col, row);
         String pieceString = placement.getPiece(col, row);
         PlayerColor playerColor;
-        if (!pieceString.equals("")) {
+        if (pieceString != null && !pieceString.isEmpty()) {
             Skill skills;
             if (row <= 3) {
                 skills = getSkillsFromConfig(config, pieceString, players[0]);

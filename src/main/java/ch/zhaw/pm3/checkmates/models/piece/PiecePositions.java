@@ -72,7 +72,7 @@ public class PiecePositions {
             for (int j = 0; j < piecePositions[i].length; j++) {
                 String p = getPiece(i, j);
                 if (!p.equals("")) {
-                    String piece = String.valueOf(p.charAt(0)) + color.getColor().charAt(0);
+                    String piece = ""+String.valueOf(p.charAt(0));
                     piecePositions[i][j] = piece;
                 }
             }
