@@ -54,7 +54,8 @@ public class ChessGameLogic {
         this.playerCount = players.length;
         this.chessFields = chessBoard.getFields();
         this.selectedField = null;
-        preparePlayers(config);
+        PiecePositions[] positions = config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new);
+        preparePlayers(config, positions);
     }
 
     /**
@@ -72,7 +73,7 @@ public class ChessGameLogic {
         this.playerCount = players.length;
         this.chessFields = chessBoard.getFields();
         this.selectedField = null;
-        preparePlayers(config);
+        preparePlayers(config, new PiecePositions[]{config.getPlayers().get(players[0]).getStartingPositions(), config.getPlayers().get(players[1]).getStartingPositions()});
     }
 
     /**
@@ -221,6 +222,34 @@ public class ChessGameLogic {
     }
 
     /**
+     * Generates the chessField with the corresponding piece on it (including the piece skills). Public for tests
+     *
+     * @param placement PiecePositions
+     * @param col       column of field
+     * @param row       row of field
+     * @param config    config
+     * @return new Field
+     */
+    public ChessField generateField(PiecePlacement placement, int col, int row, GameConfig config) {
+        FieldColor fieldColor = (col + row) % 2 == 1 ? FieldColor.BLACK : FieldColor.WHITE;
+        ChessField field = new ChessField(fieldColor, col, row);
+        String pieceString = placement.getPiece(col, row);
+        PlayerColor playerColor;
+        if (pieceString != null && !pieceString.isEmpty()) {
+            Skill skills;
+            if (row <= 3) {
+                skills = getSkillsFromConfig(config, pieceString, players[0]);
+                playerColor = PlayerColor.BLACK;
+            } else {
+                skills = getSkillsFromConfig(config, pieceString, players[1]);
+                playerColor = PlayerColor.WHITE;
+            }
+            field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, skills, playerColor));
+        }
+        return field;
+    }
+
+    /**
      * return 1 if current player is on the bottom and -1 if he is on top
      *
      * @return 1 || -1
@@ -301,8 +330,7 @@ public class ChessGameLogic {
      *
      * @param config config
      */
-    private void preparePlayers(GameConfig config) {
-        PiecePositions[] positions = config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new);
+    private void preparePlayers(GameConfig config, PiecePositions[] positions) {
         PiecePlacement placement = null;
         try {
             positions[0].setColor(PlayerColor.WHITE);
@@ -320,39 +348,11 @@ public class ChessGameLogic {
     }
 
     /**
-     * Generates the chessField with the corresponding piece on it (including the piece skills). Public for tests
-     *
-     * @param placement PiecePositions
-     * @param col column of field
-     * @param row row of field
-     * @param config config
-     * @return new Field
-     */
-    public ChessField generateField(PiecePlacement placement, int col, int row, GameConfig config) {
-        FieldColor fieldColor = (col + row) % 2 == 1 ? FieldColor.Brown : FieldColor.Beige;
-        ChessField field = new ChessField(fieldColor, col, row);
-        String pieceString = placement.getPiece(col, row);
-        PlayerColor playerColor;
-        if (pieceString != null && !pieceString.isEmpty()) {
-            Skill skills;
-            if (row <= 3) {
-                skills = getSkillsFromConfig(config, pieceString, players[0]);
-                playerColor = PlayerColor.BLACK;
-            } else {
-                skills = getSkillsFromConfig(config, pieceString, players[1]);
-                playerColor = PlayerColor.WHITE;
-            }
-            field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, skills, playerColor));
-        }
-        return field;
-    }
-
-    /**
      * gets the corresponding skills of a piece (ignores collision, is promotable,..)
      *
-     * @param config config
+     * @param config      config
      * @param pieceString Shorthand Notation of Piece
-     * @param playerName Name of Player
+     * @param playerName  Name of Player
      * @return Skill defined in Player Config
      */
     private Skill getSkillsFromConfig(GameConfig config, String pieceString, String playerName) {

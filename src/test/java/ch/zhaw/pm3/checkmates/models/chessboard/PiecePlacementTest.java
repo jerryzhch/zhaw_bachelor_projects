@@ -11,7 +11,6 @@ class PiecePlacementTest {
 
     PiecePlacement piecePlacement;
 
-
     @BeforeEach
     void setUp() {
         piecePlacement = new PiecePlacement();

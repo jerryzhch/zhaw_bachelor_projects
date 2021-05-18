@@ -3,11 +3,12 @@ package ch.zhaw.pm3.checkmates.models.chessboard;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ChessBoardTest {
 
     ChessBoard board;
+
     @BeforeEach
     void setUp() {
         board = new ChessBoard();

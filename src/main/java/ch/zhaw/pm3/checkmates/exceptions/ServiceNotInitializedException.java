@@ -1,6 +1,5 @@
 package ch.zhaw.pm3.checkmates.exceptions;
 
-
 /**
  * ServiceNotInitializedException
  *

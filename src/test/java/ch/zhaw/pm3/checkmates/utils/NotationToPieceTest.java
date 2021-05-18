@@ -9,7 +9,6 @@ import org.junit.jupiter.api.TestInstance;
 
 import static ch.zhaw.pm3.checkmates.utils.NotationToPiece.createPieceFromNotation;
 import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class NotationToPieceTest {
@@ -22,7 +21,6 @@ class NotationToPieceTest {
 
         ChessPiece piece = createPieceFromNotation("p", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.PAWN, c);
-
 
         piece = createPieceFromNotation("R", skill, PlayerColor.WHITE);
         checkPiece(piece, PieceType.ROOK, c);
@@ -72,7 +70,7 @@ class NotationToPieceTest {
         checkPiece(piece, PieceType.BISHOP, c);
     }
 
-    public void checkPiece(ChessPiece piece, PieceType type, PlayerColor color) {
+    private void checkPiece(ChessPiece piece, PieceType type, PlayerColor color) {
         assertSame(color, piece.getPlayer());
         assertSame(type, piece.getType());
     }

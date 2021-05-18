@@ -11,7 +11,7 @@ import java.util.Map;
  * PlayerModel implements the Model property for each player created in the application within the MVC-Pattern. It receives
  * initial data and stores them into the fields.
  *
- * @author Agboola, Jeremiah (agboojer)
+ * @author agboojer
  */
 public class Player {
     private Map<PieceType, PieceConfigModel> pieceConfigs;

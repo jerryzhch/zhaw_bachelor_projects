@@ -2,14 +2,11 @@ package ch.zhaw.pm3.checkmates.fxcontrollers;
 
 import ch.zhaw.pm3.checkmates.exceptions.GameConfigNotFoundException;
 import ch.zhaw.pm3.checkmates.exceptions.ServiceNotInitializedException;
-import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
-import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.services.ConfigFileService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
@@ -20,17 +17,15 @@ import java.io.IOException;
 
 /**
  * Controller for GameCreationDialog
+ *
  * @author nitscman
  */
 public class GameCreationDialogController extends GridPane {
 
-    ObservableList<String> configOptions = FXCollections.observableArrayList();
-    ObservableList<String> playerOptions = FXCollections.observableArrayList("White", "Black");
+    private final ObservableList<String> configOptions = FXCollections.observableArrayList();
+    private final ObservableList<String> playerOptions = FXCollections.observableArrayList("White", "Black");
     private GameModeSelectionController mainWindow;
     private Popup stage;
-
-    @FXML
-    private Button cancel;
 
     @FXML
     private ComboBox<String> configSelection;
@@ -41,14 +36,10 @@ public class GameCreationDialogController extends GridPane {
     @FXML
     private HBox startingPlayerBox;
 
-    @FXML
-    private Button startGame;
-
     public GameCreationDialogController() {
         mainWindow = null;
     }
 
-    @FXML
     public void initialize() {
         configOptions.add("default");
         try {
@@ -80,8 +71,9 @@ public class GameCreationDialogController extends GridPane {
      *
      * @throws IOException if Configs could not be read
      */
+    @FXML
     public void startGame() throws IOException {
-        ChessBoardControl chessBoardControl = null;
+        ChessBoardController chessBoardControl = null;
 
         if (configSelection.getSelectionModel().getSelectedIndex() != 0) {
             try {
@@ -91,12 +83,12 @@ public class GameCreationDialogController extends GridPane {
 
                 GameConfig config = ConfigFileService.getGameConfig(configSelection.getSelectionModel().getSelectedItem());
 
-                chessBoardControl = new ChessBoardControl(config, players);
+                chessBoardControl = new ChessBoardController(config, players);
             } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
                 e.printStackTrace();
             }
         } else {
-            chessBoardControl = new ChessBoardControl();
+            chessBoardControl = new ChessBoardController();
         }
 
         mainWindow.setNewBody(chessBoardControl);
@@ -108,11 +100,6 @@ public class GameCreationDialogController extends GridPane {
         mainWindow = gameModeSelectionController;
     }
 
-    @FXML
-    private void btnStartGameClick(MouseEvent event) throws IOException {
-        startGame();
-    }
-
     public void btnCancelClick(MouseEvent mouseEvent) {
         mainWindow.enableBody();
         stage.hide();
@@ -120,6 +107,11 @@ public class GameCreationDialogController extends GridPane {
 
     public void setPopUp(Popup popup) {
         this.stage = popup;
+    }
+
+    @FXML
+    private void btnStartGameClick(MouseEvent event) throws IOException {
+        startGame();
     }
 }
 

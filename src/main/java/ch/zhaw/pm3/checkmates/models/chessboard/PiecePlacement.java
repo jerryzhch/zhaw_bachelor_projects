@@ -61,16 +61,6 @@ public class PiecePlacement {
         placement[7][6] = "P";
     }
 
-
-    /**
-     * Setup Placement
-     *
-     * @param placement of all Pieces
-     */
-    public PiecePlacement(String[][] placement) {
-        this.placement = placement;
-    }
-
     /**
      * Setup Placement with two 8 by 8 array and creates a single Placement
      *

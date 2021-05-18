@@ -28,23 +28,18 @@ public class PiecePositionDialogController extends GridPane {
         this.gameConfiguratorController = gameConfiguratorController;
     }
 
-    private void createBoard() {
-        for (int i = 0; i < 4; i++) {
-            GridPane row = new GridPane();
-            for (int j = 0; j < 8; j++) {
-                Pane field = new Pane();
-
-                TextField textField = new TextField();
-                textField.setText(piecePositions.getPiece(j, i));
-                textField.setTextFormatter(createPieceShortHandOnlyFormatter());
-                field.getChildren().add(textField);
-
-                row.addColumn(j, field);
-            }
-            board.addRow(i, row);
-        }
+    public void setPopUp(Popup popup) {
+        this.stage = popup;
     }
 
+    public void btnCancelClick(MouseEvent mouseEvent) {
+        gameConfiguratorController.enableBody();
+        stage.hide();
+    }
+
+    /**
+     * @param e
+     */
     public void save(MouseEvent e) {
         String[][] s = new String[8][4];
         boolean hasKing = false;
@@ -80,7 +75,21 @@ public class PiecePositionDialogController extends GridPane {
         });
     }
 
-    public void setPopUp(Popup popup) {
-        this.stage = popup;
+    private void createBoard() {
+        for (int i = 0; i < 4; i++) {
+            GridPane row = new GridPane();
+            for (int j = 0; j < 8; j++) {
+                Pane field = new Pane();
+
+                TextField textField = new TextField();
+                textField.setText(piecePositions.getPiece(j, i));
+                textField.setTextFormatter(createPieceShortHandOnlyFormatter());
+                field.getChildren().add(textField);
+
+                row.addColumn(j, field);
+            }
+            board.addRow(i, row);
+        }
     }
+
 }

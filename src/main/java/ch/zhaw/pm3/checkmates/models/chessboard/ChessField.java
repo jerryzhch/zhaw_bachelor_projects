@@ -19,9 +19,9 @@ public class ChessField {
     /**
      * creates new chess field with dedicated field color and column and row coordinates
      *
-     * @param fieldColor
-     * @param column
-     * @param row
+     * @param fieldColor fieldColor
+     * @param column     y-axis
+     * @param row        x-axis
      */
     public ChessField(FieldColor fieldColor, int column, int row) {
         this.fieldColor = fieldColor;

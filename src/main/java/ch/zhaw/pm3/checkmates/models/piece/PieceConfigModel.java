@@ -53,12 +53,24 @@ public class PieceConfigModel {
         return Objects.requireNonNullElseGet(movements, () -> new ArrayList<>());
     }
 
+    public void setMovementProperties(List<DirectionAndRange> dirAndRanges) {
+        this.movements = dirAndRanges;
+    }
+
     public List<DirectionAndRange> getAttackProperties() {
         return Objects.requireNonNullElseGet(attacks, () -> new ArrayList<>());
     }
 
+    public void setAttackProperties(List<DirectionAndRange> dirAndRanges) {
+        this.attacks = dirAndRanges;
+    }
+
     public List<DirectionAndRange> getAlternativeFirstMoves() {
         return Objects.requireNonNullElseGet(alternativeFirstMoves, () -> new ArrayList<>());
+    }
+
+    public void setAlternativeFirstMoves(List<DirectionAndRange> dirAndRanges) {
+        this.alternativeFirstMoves = dirAndRanges;
     }
 
     public Skill getSkills() {
@@ -67,18 +79,6 @@ public class PieceConfigModel {
 
     public String getPieceName() {
         return pieceName;
-    }
-
-    public void setMovementProperties(List<DirectionAndRange> dirAndRanges) {
-        this.movements = dirAndRanges;
-    }
-
-    public void setAlternativeFirstMoves(List<DirectionAndRange> dirAndRanges) {
-        this.alternativeFirstMoves = dirAndRanges;
-    }
-
-    public void setAttackProperties(List<DirectionAndRange> dirAndRanges) {
-        this.attacks = dirAndRanges;
     }
 }
 

@@ -9,8 +9,8 @@ import javafx.scene.paint.Color;
  * @author acharsaf
  */
 public enum FieldColor {
-    Brown(Color.BROWN),
-    Beige(Color.GRAY);
+    BLACK(Color.BROWN),
+    WHITE(Color.GRAY);
 
     private final Color color;
 

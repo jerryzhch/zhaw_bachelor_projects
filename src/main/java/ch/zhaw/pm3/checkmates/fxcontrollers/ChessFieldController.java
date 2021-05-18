@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.fxcontrollers.controls;
+package ch.zhaw.pm3.checkmates.fxcontrollers;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
@@ -15,7 +15,7 @@ import java.io.IOException;
  *
  * @author nitscman
  */
-public class ChessFieldControl extends AnchorPane {
+public class ChessFieldController extends AnchorPane {
     private final SVGPath svg;
 
     @FXML
@@ -23,24 +23,24 @@ public class ChessFieldControl extends AnchorPane {
     @FXML
     private Region svgRegion;
 
-    public ChessFieldControl(double height, double width) throws IOException {
+    public ChessFieldController(double height, double width) throws IOException {
         ViewLoader.load(this, ViewType.ChessField);
         this.setHeight(height);
         this.setWidth(width);
         svg = new SVGPath();
         chessFieldPane.setPrefSize(this.getWidth(), this.getHeight());
         double anchorSize = 15.0;
-        chessFieldPane.setTopAnchor(svgRegion, anchorSize);
-        chessFieldPane.setRightAnchor(svgRegion, anchorSize);
-        chessFieldPane.setBottomAnchor(svgRegion, anchorSize);
-        chessFieldPane.setLeftAnchor(svgRegion, anchorSize);
+        setTopAnchor(svgRegion, anchorSize);
+        setRightAnchor(svgRegion, anchorSize);
+        setBottomAnchor(svgRegion, anchorSize);
+        setLeftAnchor(svgRegion, anchorSize);
     }
 
     /**
      * Method requires SVG path as parameter of type String
      * and sets it to the SVG region
      *
-     * @param svgPath
+     * @param svgPath svgPath
      */
     public void setSVG(String svgPath) {
         svg.setContent(svgPath);
@@ -51,7 +51,7 @@ public class ChessFieldControl extends AnchorPane {
      * Method requires SVG Css Class Name as parameter of type String
      * and adds it to the SVG region
      *
-     * @param svgCssClass
+     * @param svgCssClass svgCssClass
      */
     public void addSvgCssClass(String svgCssClass) {
         svgRegion.getStyleClass().add(svgCssClass);
@@ -61,7 +61,7 @@ public class ChessFieldControl extends AnchorPane {
      * Method requires SVG Css Class Name as parameter of type String
      * and removes it from the SVG region
      *
-     * @param svgCssClass
+     * @param svgCssClass svgCssClass
      */
     public void removeSvgCssClass(String svgCssClass) {
         svgRegion.getStyleClass().remove(svgCssClass);

@@ -7,12 +7,12 @@ package ch.zhaw.pm3.checkmates.enums;
  * @author nitscman
  */
 public enum PieceType {
-    PAWN("Pawn"), //Bauer
-    ROOK("Rook"), // turm
-    KNIGHT("Knight"), // pferd/springer
-    BISHOP("Bishop"), // läufer/ das ding was diagonal läuft
-    QUEEN("Queen"), // dame
-    KING("King"); // könig
+    PAWN("Pawn"),
+    ROOK("Rook"),
+    KNIGHT("Knight"),
+    BISHOP("Bishop"),
+    QUEEN("Queen"),
+    KING("King");
 
     private final String image;
 

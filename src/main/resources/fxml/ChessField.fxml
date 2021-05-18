@@ -3,7 +3,7 @@
 <?import javafx.scene.layout.*?>
 <fx:root type="AnchorPane" xmlns="http://javafx.com/javafx"
          xmlns:fx="http://javafx.com/fxml"
-         fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessFieldControl"
+         fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.ChessFieldController"
          styleClass="chess-field"
          AnchorPane.topAnchor="5" AnchorPane.leftAnchor="5" AnchorPane.bottomAnchor="5" AnchorPane.rightAnchor="5">
     <AnchorPane fx:id="chessFieldPane">

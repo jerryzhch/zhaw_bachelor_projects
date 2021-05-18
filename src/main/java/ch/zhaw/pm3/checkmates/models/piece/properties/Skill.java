@@ -4,7 +4,7 @@ package ch.zhaw.pm3.checkmates.models.piece.properties;
 /**
  * This class holds properties for skills of a chess piece
  *
- * @author Agboola, Jeremiah (agboojer)
+ * @author agboojer
  */
 public class Skill {
     private boolean ignoreCollision;

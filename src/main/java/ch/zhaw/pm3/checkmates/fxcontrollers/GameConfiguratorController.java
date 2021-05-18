@@ -10,6 +10,7 @@ import ch.zhaw.pm3.checkmates.models.player.Player;
 import ch.zhaw.pm3.checkmates.services.ConfigFileService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -33,12 +34,12 @@ import java.util.Map;
  */
 public class GameConfiguratorController extends GridPane {
 
+    private final ObservableList<String> configOptions = FXCollections.observableArrayList();
+    private final ObservableList<String> playerOptions = FXCollections.observableArrayList();
     @FXML
     public HBox playerBox;
-
     @FXML
     public HBox pieceBox;
-
     @FXML
     public ComboBox<String> selectConfig;
     @FXML
@@ -49,15 +50,10 @@ public class GameConfiguratorController extends GridPane {
     public GridPane pieceTable;
     @FXML
     public Button delete;
-
-    private ObservableList<String> configOptions = FXCollections.observableArrayList();
-    private ObservableList<String> playerOptions = FXCollections.observableArrayList();
-    private Map<String, GameConfig> configs;
     private GameConfig config;
     private Player playerConfig;
     private AnchorPane cssBody;
 
-    @FXML
     public void initialize() throws ServiceNotInitializedException {
         differentPlayer.selectedProperty().addListener((observable, oldValue, newValue) -> playerSelect.setVisible(!newValue));
         playerSelect.valueProperty().addListener((observable, oldValue, newValue) -> {
@@ -82,13 +78,6 @@ public class GameConfiguratorController extends GridPane {
         reloadConfigs();
     }
 
-    private void reloadPlayerConfig() throws ServiceNotInitializedException, GameConfigNotFoundException {
-        playerOptions.clear();
-        playerOptions.addAll(config.getPlayers().keySet());
-        playerSelect.setItems(playerOptions);
-        playerSelect.getSelectionModel().select(0);
-    }
-
     @FXML
     public void createNewConfig(MouseEvent mouseEvent) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.NewConfigDialog.getPath()));
@@ -99,6 +88,7 @@ public class GameConfiguratorController extends GridPane {
         popup.getContent().add(root1);
         cssBody.setDisable(true);
         popup.show(delete.getScene().getWindow());
+        popup.getScene().setOnKeyPressed(Event::consume);
     }
 
     public void saveConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException, IOException {
@@ -112,17 +102,44 @@ public class GameConfiguratorController extends GridPane {
     }
 
     public void reloadConfigs() throws ServiceNotInitializedException {
-        configs = ConfigFileService.getGameConfigs();
+        Map<String, GameConfig> configs = ConfigFileService.getGameConfigs();
         configOptions.clear();
         configOptions.addAll(configs.keySet());
         selectConfig.setItems(configOptions);
         selectConfig.getSelectionModel().select(0);
     }
 
-    public void reloadPieceTable() {
-        pieceTable.getChildren().removeAll(pieceTable.getChildren());
-        pieceTable.addRow(0, getHeaderRow());
-        this.playerConfig.getPieceConfigs().forEach((key, piece) -> pieceTable.addRow(pieceTable.getRowCount(), createRowFromPiece(piece)));
+    public void changeStartingPositions(MouseEvent mouseEvent) {
+        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.PiecePositionDialog.getPath()));
+        Parent root1 = null;
+        try {
+            root1 = fxmlLoader.load();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        ((PiecePositionDialogController) fxmlLoader.getController()).setMainWindow(this);
+        ((PiecePositionDialogController) fxmlLoader.getController()).setPlayer(this.playerConfig);
+
+        Popup popup = new Popup();
+        ((PiecePositionDialogController) fxmlLoader.getController()).setPopUp(popup);
+        popup.getContent().add(root1);
+        cssBody.setDisable(true);
+        popup.show(delete.getScene().getWindow());
+        popup.getScene().setOnKeyPressed(Event::consume);
+
+    }
+
+    public void deleteConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException {
+        ConfigFileService.deleteGameConfig(this.selectConfig.getSelectionModel().getSelectedItem());
+        reloadConfigs();
+    }
+
+    public void setBody(AnchorPane cssBody) {
+        this.cssBody = cssBody;
+    }
+
+    public void enableBody() {
+        cssBody.setDisable(false);
     }
 
     private GridPane createRowFromPiece(PieceConfigModel pieceConfig) {
@@ -179,6 +196,7 @@ public class GameConfiguratorController extends GridPane {
         popup.getContent().add(root1);
         cssBody.setDisable(true);
         popup.show(delete.getScene().getWindow());
+        popup.getScene().setOnKeyPressed(Event::consume);
     }
 
     private GridPane getHeaderRow() {
@@ -196,35 +214,16 @@ public class GameConfiguratorController extends GridPane {
         return row;
     }
 
-    public void changeStartingPositions(MouseEvent mouseEvent) {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.PiecePositionDialog.getPath()));
-        Parent root1 = null;
-        try {
-            root1 = fxmlLoader.load();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        ((PiecePositionDialogController) fxmlLoader.getController()).setMainWindow(this);
-        ((PiecePositionDialogController) fxmlLoader.getController()).setPlayer(this.playerConfig);
-
-        Popup popup = new Popup();
-        ((PiecePositionDialogController) fxmlLoader.getController()).setPopUp(popup);
-        popup.getContent().add(root1);
-        cssBody.setDisable(true);
-        popup.show(delete.getScene().getWindow());
-
+    private void reloadPlayerConfig() throws ServiceNotInitializedException, GameConfigNotFoundException {
+        playerOptions.clear();
+        playerOptions.addAll(config.getPlayers().keySet());
+        playerSelect.setItems(playerOptions);
+        playerSelect.getSelectionModel().select(0);
     }
 
-    public void deleteConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException {
-        ConfigFileService.deleteGameConfig(this.selectConfig.getSelectionModel().getSelectedItem());
-        reloadConfigs();
-    }
-
-    public void setBody(AnchorPane cssBody) {
-        this.cssBody = cssBody;
-    }
-
-    public void enableBody() {
-        cssBody.setDisable(false);
+    private void reloadPieceTable() {
+        pieceTable.getChildren().removeAll(pieceTable.getChildren());
+        pieceTable.addRow(0, getHeaderRow());
+        this.playerConfig.getPieceConfigs().forEach((key, piece) -> pieceTable.addRow(pieceTable.getRowCount(), createRowFromPiece(piece)));
     }
 }

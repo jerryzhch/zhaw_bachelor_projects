@@ -1,4 +1,4 @@
-package ch.zhaw.pm3.checkmates.fxcontrollers.controls;
+package ch.zhaw.pm3.checkmates.fxcontrollers;
 
 import ch.zhaw.pm3.checkmates.enums.PieceType;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
@@ -7,7 +7,6 @@ import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
 import ch.zhaw.pm3.checkmates.models.piece.PieceConfigModel;
-import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 import ch.zhaw.pm3.checkmates.models.player.Player;
 import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import ch.zhaw.pm3.checkmates.services.GameSetupService;
@@ -42,20 +41,20 @@ import java.util.logging.Logger;
  *
  * @author nitscman
  */
-public class ChessBoardControl extends GridPane {
+public class ChessBoardController extends GridPane {
+    private static final Logger LOGGER = Logger.getLogger(ChessBoardController.class.getName());
     private final ChessGameLogic chessGameLogic;
     private final Double size = 800.0;
-    private final ChessFieldControl[] chessFieldsPane;
-    private static final Logger LOGGER = Logger.getLogger(ChessBoardControl.class.getName());
+    private final ChessFieldController[] chessFieldsPane;
 
     /**
      * init a ChessBoardUiComponent manually
      * when done call displayComponent on your component
      */
-    public ChessBoardControl() throws IOException {
+    public ChessBoardController() throws IOException {
         int gameId = GameSetupService.createNewGame();
         chessGameLogic = GameSetupService.getGame(gameId);
-        chessFieldsPane = new ChessFieldControl[chessGameLogic.getChessBoardSize() * chessGameLogic.getChessBoardSize()];
+        chessFieldsPane = new ChessFieldController[chessGameLogic.getChessBoardSize() * chessGameLogic.getChessBoardSize()];
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
     }
@@ -64,17 +63,17 @@ public class ChessBoardControl extends GridPane {
      * init a ChessBoardUiComponent with non default setup
      * when done call displayComponent on your component
      */
-    public ChessBoardControl(GameConfig config, String[] players) throws IOException {
+    public ChessBoardController(GameConfig config, String[] players) throws IOException {
         int gameId = GameSetupService.createGame(config, players);
 
         chessGameLogic = GameSetupService.getGame(gameId);
 
-        chessFieldsPane = new ChessFieldControl[chessGameLogic.getChessBoardSize() * chessGameLogic.getChessBoardSize()];
+        chessFieldsPane = new ChessFieldController[chessGameLogic.getChessBoardSize() * chessGameLogic.getChessBoardSize()];
         ViewLoader.load(this, ViewType.ChessBoard);
         initialize();
     }
 
-    public ChessGameLogic getChessGameLogic() {
+    private ChessGameLogic getChessGameLogic() {
         return chessGameLogic;
     }
 
@@ -83,7 +82,7 @@ public class ChessBoardControl extends GridPane {
      *
      * @param chessFieldPane the new piece
      */
-    public void removePieceFromUI(ChessFieldControl chessFieldPane) {
+    private void removePieceFromUI(ChessFieldController chessFieldPane) {
         ChessPiece piece = getChessPieceFromNode(chessFieldPane);
         chessFieldPane.setSVG("");
         chessFieldPane.removeSvgCssClass(piece.getPlayer().getColor());
@@ -94,7 +93,7 @@ public class ChessBoardControl extends GridPane {
      *
      * @param chessFieldPane the new piece
      */
-    public void removeAttackedPieceFromUI(ChessFieldControl chessFieldPane) {
+    private void removeAttackedPieceFromUI(ChessFieldController chessFieldPane) {
         ChessField chessField = getChessFieldFromNode(chessFieldPane);
         if (chessField.hasPiece()) {
             chessFieldPane.setSVG("");
@@ -108,7 +107,7 @@ public class ChessBoardControl extends GridPane {
         double chessBoardSize = chessGameLogic.getChessBoardSize();
         for (int i = 0; i < chessGameLogic.getChessBoardSize(); i++) {
             for (int j = 0; j < chessGameLogic.getChessBoardSize(); j++) {
-                ChessFieldControl chessFieldPane = new ChessFieldControl(size / chessBoardSize, size / chessBoardSize);
+                ChessFieldController chessFieldPane = new ChessFieldController(size / chessBoardSize, size / chessBoardSize);
                 chessFieldPane.getStyleClass().add("chess-field");
                 ChessField chessField = chessGameLogic.getChessField(i, j);
 
@@ -117,11 +116,11 @@ public class ChessBoardControl extends GridPane {
                 chessFieldPane.addEventFilter(MouseEvent.MOUSE_CLICKED, event -> {
                     if (event.getButton() == MouseButton.PRIMARY) {
                         Node node = (Node) event.getTarget();
-                        while (!(node instanceof ChessFieldControl))
+                        while (!(node instanceof ChessFieldController))
                             node = node.getParent();
                         ChessField chessFieldFromEvent = getChessFieldFromNode(node);
                         if (chessFieldPane.getStyleClass().contains("movable") || chessFieldPane.getStyleClass().contains("attackable")) {
-                            movePiece(chessFieldFromEvent, (ChessFieldControl) node);
+                            movePiece(chessFieldFromEvent, (ChessFieldController) node);
                         } else {
                             setAvailableFields(chessFieldFromEvent);
                         }
@@ -140,7 +139,7 @@ public class ChessBoardControl extends GridPane {
         }
     }
 
-    private ChessFieldControl getChessFieldControlByRowColumnIndex(int column, int row) throws ChessFieldNodeIndexOutOfBoundException {
+    private ChessFieldController getChessFieldControlByRowColumnIndex(int column, int row) throws ChessFieldNodeIndexOutOfBoundException {
         return chessFieldsPane[get2DIndexTo1D(column, row)];
     }
 
@@ -169,11 +168,11 @@ public class ChessBoardControl extends GridPane {
         return column * getChessGameLogic().getChessBoardSize() + row;
     }
 
-    private void movePiece(ChessField moveToField, ChessFieldControl targetChessFieldControl) {
+    private void movePiece(ChessField moveToField, ChessFieldController targetChessFieldControl) {
         try {
             ChessGameLogic chessGameLogic = getChessGameLogic();
             ChessField chessField = chessGameLogic.getSelectedField();
-            ChessFieldControl chessFieldPane = getChessFieldControlByRowColumnIndex(chessField.getColumn(), chessField.getRow());
+            ChessFieldController chessFieldPane = getChessFieldControlByRowColumnIndex(chessField.getColumn(), chessField.getRow());
             removePieceFromUI(chessFieldPane);
             removeAttackedPieceFromUI(targetChessFieldControl);
             ChessPiece chessPiece = chessGameLogic.movePiece(moveToField);
@@ -194,7 +193,7 @@ public class ChessBoardControl extends GridPane {
      * @param chessPiece        chess piece to promote
      * @param chessFieldControl location of the piece
      */
-    private void showPromotionDialog(ChessPiece chessPiece, ChessFieldControl chessFieldControl) {
+    private void showPromotionDialog(ChessPiece chessPiece, ChessFieldController chessFieldControl) {
         this.setDisable(true);
         LOGGER.log(Level.INFO, "disabled ChessBoardControl GridPane");
         Popup promotePopup = generatePromotionDialog(chessPiece, chessFieldControl, chessGameLogic.getPlayersfromGameConfig());
@@ -210,7 +209,7 @@ public class ChessBoardControl extends GridPane {
      * @param players           list of players playing the game
      * @return a Popup JavaFX Node
      */
-    private Popup generatePromotionDialog(ChessPiece chessPiece, ChessFieldControl chessFieldControl, Map<String, Player> players) {
+    private Popup generatePromotionDialog(ChessPiece chessPiece, ChessFieldController chessFieldControl, Map<String, Player> players) {
         Popup promotePopup = new Popup();
         GridPane popupContent = new GridPane();
         Label promoteLabel = new Label("promote to");
@@ -231,6 +230,7 @@ public class ChessBoardControl extends GridPane {
             }
         });
         promotePopup.getContent().add(popupContent);
+        promotePopup.setHideOnEscape(false);
         return promotePopup;
     }
 
@@ -255,7 +255,7 @@ public class ChessBoardControl extends GridPane {
      * @param pieceConfigModel  the pieceConfigModel to which the piece will be promoted
      * @return the event handler
      */
-    private EventHandler<ActionEvent> generatePromoteButtonAction(ChessPiece chessPiece, ChessFieldControl chessFieldControl, Popup promotePopup, PieceConfigModel pieceConfigModel) {
+    private EventHandler<ActionEvent> generatePromoteButtonAction(ChessPiece chessPiece, ChessFieldController chessFieldControl, Popup promotePopup, PieceConfigModel pieceConfigModel) {
         return event -> {
             promotePopup.hide();
             this.setDisable(false);
@@ -272,7 +272,7 @@ public class ChessBoardControl extends GridPane {
      * @param pieceConfigModel  the pieceConfigModel to which the piece will be promoted
      * @param chessFieldControl the location of the piece
      */
-    private void promoteChessPiece(ChessPiece chessPiece, PieceConfigModel pieceConfigModel, ChessFieldControl chessFieldControl) {
+    private void promoteChessPiece(ChessPiece chessPiece, PieceConfigModel pieceConfigModel, ChessFieldController chessFieldControl) {
         chessPiece.setType(pieceConfigModel.getPieceType());
         LOGGER.log(Level.INFO, String.format("%s type set", chessPiece.getType().getImage()));
         chessPiece.setSkills(pieceConfigModel.getSkills());
@@ -290,11 +290,11 @@ public class ChessBoardControl extends GridPane {
             movableChessFields.addAll(chessGameLogic.getMovableFieldsAlternativeFirstMove(srcField));
             try {
                 for (ChessField chessField : movableChessFields) {
-                    ChessFieldControl chessFieldControl = getChessFieldControlByRowColumnIndex(chessField.getColumn(), chessField.getRow());
+                    ChessFieldController chessFieldControl = getChessFieldControlByRowColumnIndex(chessField.getColumn(), chessField.getRow());
                     chessFieldControl.getStyleClass().add("movable");
                 }
                 for (ChessField chessField : attackableChessFields) {
-                    ChessFieldControl chessFieldControl = getChessFieldControlByRowColumnIndex(chessField.getColumn(), chessField.getRow());
+                    ChessFieldController chessFieldControl = getChessFieldControlByRowColumnIndex(chessField.getColumn(), chessField.getRow());
                     chessFieldControl.getStyleClass().add("attackable");
                 }
             } catch (ChessFieldNodeIndexOutOfBoundException e) {
@@ -304,7 +304,7 @@ public class ChessBoardControl extends GridPane {
     }
 
     private void removeMovable() {
-        for (ChessFieldControl chessFieldPane : chessFieldsPane) {
+        for (ChessFieldController chessFieldPane : chessFieldsPane) {
             chessFieldPane.getStyleClass().removeAll("movable");
             chessFieldPane.getStyleClass().removeAll("attackable");
         }
@@ -316,7 +316,7 @@ public class ChessBoardControl extends GridPane {
      * @param piece          the new piece
      * @param chessFieldPane the new piece
      */
-    private void setPieceToUI(ChessPiece piece, ChessFieldControl chessFieldPane) {
+    private void setPieceToUI(ChessPiece piece, ChessFieldController chessFieldPane) {
         chessFieldPane.setSVG(piece.getType().getSVGPath());
         chessFieldPane.addSvgCssClass(piece.getPlayer().getColor());
     }

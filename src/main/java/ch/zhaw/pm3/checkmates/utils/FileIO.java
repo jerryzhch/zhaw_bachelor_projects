@@ -13,6 +13,7 @@ public class FileIO {
 
     /**
      * gets all files in the given directory
+     *
      * @param rootDir the given directory
      * @return List of File
      */
@@ -22,7 +23,8 @@ public class FileIO {
 
     /**
      * gets the specified file from a dir and a filename
-     * @param rootDir the given directory
+     *
+     * @param rootDir  the given directory
      * @param fileName the given filename
      * @return File
      */
@@ -32,9 +34,10 @@ public class FileIO {
 
     /**
      * saves the specified file into the directory
-     * @param file the given file to save
-     * @param s the given content to save
-     * @param overwriteFile  the flag which indicates whether an existing file should be overwritten
+     *
+     * @param file          the given file to save
+     * @param s             the given content to save
+     * @param overwriteFile the flag which indicates whether an existing file should be overwritten
      * @throws IOException
      */
     public void postStringIntoFile(File file, String s, boolean overwriteFile) throws IOException {
@@ -45,8 +48,9 @@ public class FileIO {
 
     /**
      * deletes the specified file in a given directory
-     * @param rootDir the given directory
-     * @param filename  the specified file for deleten
+     *
+     * @param rootDir  the given directory
+     * @param filename the specified file for deleten
      * @return true if file was sucessfully deleted
      */
     public boolean deleteFileFromString(File rootDir, String filename) {
@@ -55,6 +59,7 @@ public class FileIO {
 
     /**
      * reads from a given File
+     *
      * @param file the given File
      * @return string the file content
      * @throws IOException

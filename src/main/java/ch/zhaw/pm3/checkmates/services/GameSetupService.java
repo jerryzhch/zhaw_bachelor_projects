@@ -2,7 +2,6 @@ package ch.zhaw.pm3.checkmates.services;
 
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
-import ch.zhaw.pm3.checkmates.models.piece.PiecePositions;
 
 import java.util.HashMap;
 
@@ -28,7 +27,8 @@ public class GameSetupService {
 
     /**
      * creates a new chessGameLogic depending on multiple params and puts its in the internal hashmap
-     * @param config Config
+     *
+     * @param config  Config
      * @param players Players
      * @return id the specified key in the hashmap
      */

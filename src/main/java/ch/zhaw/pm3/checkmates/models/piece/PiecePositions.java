@@ -26,7 +26,6 @@ public class PiecePositions {
      * <p>
      * P P P P P P P P
      * R H B Q K B H R
-     *
      */
     public PiecePositions() {
         this.piecePositions = new String[8][4];
@@ -72,7 +71,7 @@ public class PiecePositions {
             for (int j = 0; j < piecePositions[i].length; j++) {
                 String p = getPiece(i, j);
                 if (!p.equals("")) {
-                    String piece = ""+String.valueOf(p.charAt(0));
+                    String piece = "" + String.valueOf(p.charAt(0));
                     piecePositions[i][j] = piece;
                 }
             }

@@ -54,8 +54,8 @@ public class GameModelDouble {
                     }
                 }
         );
-        Player p1 = null;
-        Player p2 = null;
+        Player p1;
+        Player p2;
         p1 = new Player("Jack", new HashMap<>() {{
             put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
             put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
@@ -64,7 +64,6 @@ public class GameModelDouble {
             put(pieceConfigModel1.getPieceType(), pieceConfigModel1);
             put(pieceConfigModel2.getPieceType(), pieceConfigModel2);
         }}, new PiecePositions());
-
 
         Player finalP = p1;
         Player finalP1 = p2;
