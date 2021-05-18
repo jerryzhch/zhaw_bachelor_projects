@@ -17,6 +17,9 @@
             <Button onMouseClicked="#save">
                 Save
             </Button>
+            <Button fx:id="cancel" onMouseClicked="#btnCancelClick" style="-fx-padding: 5;">
+                Cancel
+            </Button>
         </HBox>
     </VBox>
 

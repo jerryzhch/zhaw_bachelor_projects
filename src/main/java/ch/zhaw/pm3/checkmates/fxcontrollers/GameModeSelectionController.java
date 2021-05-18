@@ -2,7 +2,6 @@ package ch.zhaw.pm3.checkmates.fxcontrollers;
 
 import ch.zhaw.pm3.checkmates.App;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.fxcontrollers.controls.ChessBoardControl;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -40,6 +39,19 @@ public class GameModeSelectionController extends Pane {
     public GameModeSelectionController() {
     }
 
+    public void setNewBody(Node node) {
+        btnBack.setVisible(true);
+        AnchorPane.setTopAnchor(node, 0.0);
+        AnchorPane.setRightAnchor(node, 0.0);
+        AnchorPane.setBottomAnchor(node, 0.0);
+        AnchorPane.setLeftAnchor(node, 0.0);
+        body.getChildren().setAll(node);
+    }
+
+    public void enableBody() {
+        cssBody.setDisable(false);
+    }
+
     @FXML
     private void btnBackClick() {
         setNewBody(GrdPlayMode);
@@ -60,7 +72,7 @@ public class GameModeSelectionController extends Pane {
 
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
-        ChessBoardControl chessBoardControl = new ChessBoardControl();
+        ChessBoardController chessBoardControl = new ChessBoardController();
         setNewBody(chessBoardControl);
     }
 
@@ -76,16 +88,4 @@ public class GameModeSelectionController extends Pane {
         popup.show(btnBack.getScene().getWindow());
     }
 
-    public void setNewBody(Node node) {
-        btnBack.setVisible(true);
-        AnchorPane.setTopAnchor(node, 0.0);
-        AnchorPane.setRightAnchor(node, 0.0);
-        AnchorPane.setBottomAnchor(node, 0.0);
-        AnchorPane.setLeftAnchor(node, 0.0);
-        body.getChildren().setAll(node);
-    }
-
-    public void enableBody() {
-        cssBody.setDisable(false);
-    }
 }

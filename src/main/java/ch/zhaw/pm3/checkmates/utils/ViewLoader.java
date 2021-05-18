@@ -31,9 +31,10 @@ public class ViewLoader<T> {
 
     /**
      * Loads the specified control class
+     *
      * @param component the specified control
-     * @param v the specified view type from the enum
-     * @param <T> generic Type that enforces inheritance from Parent
+     * @param v         the specified view type from the enum
+     * @param <T>       generic Type that enforces inheritance from Parent
      * @throws IOException
      */
     public static <T extends Parent> void load(T component, ViewType v) throws IOException {
@@ -45,6 +46,7 @@ public class ViewLoader<T> {
 
     /**
      * gets the specified Root Object of the Controller
+     *
      * @return
      */
     public Parent getRoot() {
@@ -53,6 +55,7 @@ public class ViewLoader<T> {
 
     /**
      * gets the specified controller
+     *
      * @return returns the specified Controller
      */
     public T getController() {

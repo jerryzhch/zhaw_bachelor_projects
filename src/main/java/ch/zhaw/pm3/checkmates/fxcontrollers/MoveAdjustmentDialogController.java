@@ -16,7 +16,6 @@ import javafx.stage.Popup;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * Controller to do Dynamic Mode Configuration - Movement
  *
@@ -45,12 +44,37 @@ public class MoveAdjustmentDialogController extends GridPane {
         this.mainWindow = gameConfiguratorController;
     }
 
-    @FXML
-    public void initialize() {
+    public void saveEdit(MouseEvent mouseEvent) {
+        this.pieceConfig.setMovementProperties(tableToMoves(movementTable));
+        this.pieceConfig.setAlternativeFirstMoves(tableToMoves(alternateMovementTable));
+        this.pieceConfig.setAttackProperties(tableToMoves(attackTable));
+
+        mainWindow.enableBody();
+        stage.hide();
     }
 
+    public void addAttack(MouseEvent mouseEvent) {
+        addEntryToTable(attackTable, new DirectionAndRange(new Direction(0, 0), new Range(0, 0)));
+    }
 
-    public GridPane createMoveTable(GridPane table, List<DirectionAndRange> directionAndRanges) {
+    public void addAlternateMovement(MouseEvent mouseEvent) {
+        addEntryToTable(alternateMovementTable, new DirectionAndRange(new Direction(0, 0), new Range(0, 0)));
+    }
+
+    public void addMovement(MouseEvent mouseEvent) {
+        addEntryToTable(movementTable, new DirectionAndRange(new Direction(0, 0), new Range(0, 0)));
+    }
+
+    public void setPopUp(Popup popup) {
+        this.stage = popup;
+    }
+
+    public void btnCancelClick(MouseEvent mouseEvent) {
+        mainWindow.enableBody();
+        stage.hide();
+    }
+
+    private void createMoveTable(GridPane table, List<DirectionAndRange> directionAndRanges) {
         GridPane headerRow = new GridPane();
         ColumnConstraints cc = new ColumnConstraints();
         cc.setPercentWidth(25);
@@ -64,7 +88,6 @@ public class MoveAdjustmentDialogController extends GridPane {
         directionAndRanges.forEach(directionAndRange -> {
             addEntryToTable(table, directionAndRange);
         });
-        return table;
     }
 
     private void addEntryToTable(GridPane table, DirectionAndRange directionAndRange) {
@@ -109,15 +132,6 @@ public class MoveAdjustmentDialogController extends GridPane {
         });
     }
 
-    public void saveEdit(MouseEvent mouseEvent) {
-        this.pieceConfig.setMovementProperties(tableToMoves(movementTable));
-        this.pieceConfig.setAlternativeFirstMoves(tableToMoves(alternateMovementTable));
-        this.pieceConfig.setAttackProperties(tableToMoves(attackTable));
-
-        mainWindow.enableBody();
-        stage.hide();
-    }
-
     private List<DirectionAndRange> tableToMoves(GridPane table) {
         List<DirectionAndRange> directionAndRanges = new ArrayList<>();
 
@@ -135,21 +149,5 @@ public class MoveAdjustmentDialogController extends GridPane {
         }
 
         return directionAndRanges;
-    }
-
-    public void addAttack(MouseEvent mouseEvent) {
-        addEntryToTable(attackTable, new DirectionAndRange(new Direction(0, 0), new Range(0, 0)));
-    }
-
-    public void addAlternateMovement(MouseEvent mouseEvent) {
-        addEntryToTable(alternateMovementTable, new DirectionAndRange(new Direction(0, 0), new Range(0, 0)));
-    }
-
-    public void addMovement(MouseEvent mouseEvent) {
-        addEntryToTable(movementTable, new DirectionAndRange(new Direction(0, 0), new Range(0, 0)));
-    }
-
-    public void setPopUp(Popup popup) {
-        this.stage = popup;
     }
 }

@@ -7,7 +7,6 @@ import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.util.Objects;

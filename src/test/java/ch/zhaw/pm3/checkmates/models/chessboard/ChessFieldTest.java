@@ -16,7 +16,7 @@ class ChessFieldTest {
 
     @BeforeEach
     void setUp() {
-        f = new ChessField(FieldColor.Brown, 1, 1);
+        f = new ChessField(FieldColor.BLACK, 1, 1);
         f.setPiece(new ChessPiece(PieceType.PAWN, PlayerColor.WHITE, mock(Skill.class)));
     }
 
@@ -35,7 +35,6 @@ class ChessFieldTest {
     void removePiece() {
         f.removePiece();
         assertNull(f.getPiece());
-
     }
 
     @Test
@@ -55,8 +54,7 @@ class ChessFieldTest {
 
     @Test
     void getFieldColor() {
-
-        assertEquals(f.getFieldColor(), FieldColor.Brown);
+        assertEquals(f.getFieldColor(), FieldColor.BLACK);
     }
 
     @Test

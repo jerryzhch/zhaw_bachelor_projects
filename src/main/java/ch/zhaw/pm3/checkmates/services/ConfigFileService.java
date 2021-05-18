@@ -19,7 +19,7 @@ import java.util.logging.Logger;
 /**
  * ConfigFileService provides an interface for saving and retrieving game configurations.
  *
- * @author gboojer
+ * @author agboojer
  */
 public class ConfigFileService {
     private static final Logger LOGGER = Logger.getLogger(ConfigFileService.class.getName());

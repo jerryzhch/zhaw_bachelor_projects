@@ -26,16 +26,12 @@ public class ChessPiece {
         return type;
     }
 
-    public PlayerColor getPlayer() {
-        return player;
-    }
-
     public void setType(PieceType type) {
         this.type = type;
     }
 
-    public void setSkills(Skill skills) {
-        this.skills = skills;
+    public PlayerColor getPlayer() {
+        return player;
     }
 
     public void setHasMoved() {
@@ -48,6 +44,10 @@ public class ChessPiece {
 
     public Skill getSkills() {
         return skills;
+    }
+
+    public void setSkills(Skill skills) {
+        this.skills = skills;
     }
 
     public boolean ignoresCollision() {

@@ -6,8 +6,6 @@ import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
-import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
-import ch.zhaw.pm3.checkmates.models.piece.properties.Skill;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -23,7 +21,7 @@ class ChessGameLogicTest {
         ChessGameLogic game = new ChessGameLogic(config, board);
         ChessField field = game.getChessField(0, 0);
 
-        assertSame(field.getFieldColor(), FieldColor.Beige);
+        assertSame(field.getFieldColor(), FieldColor.WHITE);
         assertSame(field.getPiece().getType(), PieceType.ROOK);
         assertSame(field.getPiece().getPlayer(), PlayerColor.BLACK);
     }

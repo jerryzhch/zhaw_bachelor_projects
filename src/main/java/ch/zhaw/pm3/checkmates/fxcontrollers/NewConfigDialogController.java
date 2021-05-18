@@ -31,13 +31,12 @@ public class NewConfigDialogController extends GridPane {
     private GameConfiguratorController mainWindow;
     private GameConfig config;
     private Popup stage;
-    private String[] playernames = new String[]{};
+    private String[] playerNames = new String[]{};
 
 
-    @FXML
     public void initialize() {
         this.config = new GameConfig();
-        this.playernames = this.config.getPlayers().keySet().toArray(new String[0]);
+        this.playerNames = this.config.getPlayers().keySet().toArray(new String[0]);
     }
 
     public void setMainWindow(GameConfiguratorController gameConfiguratorController) {
@@ -55,10 +54,10 @@ public class NewConfigDialogController extends GridPane {
         String pName2 = playerName2.getText();
         if (name.length() > 0 && pName1.length() > 0 && pName2.length() > 0 && !(pName1.equalsIgnoreCase(pName2))) {
             this.config.setConfigName(name);
-            Player p1 = this.config.getPlayers().get(playernames[0]);
-            Player p2 = this.config.getPlayers().get(playernames[1]);
-            this.config.getPlayers().remove(playernames[0]);
-            this.config.getPlayers().remove(playernames[1]);
+            Player p1 = this.config.getPlayers().get(playerNames[0]);
+            Player p2 = this.config.getPlayers().get(playerNames[1]);
+            this.config.getPlayers().remove(playerNames[0]);
+            this.config.getPlayers().remove(playerNames[1]);
 
             p1.setName(pName1);
             p2.setName(pName2);
@@ -72,11 +71,17 @@ public class NewConfigDialogController extends GridPane {
             mainWindow.enableBody();
             stage.hide();
         } else {
+            // TODO: LOOOOOOOOOGGGGER
             System.out.println("Error");
         }
     }
 
     public void setPopUp(Popup popup) {
         this.stage = popup;
+    }
+
+    public void btnCancelClick(MouseEvent mouseEvent) {
+        mainWindow.enableBody();
+        stage.hide();
     }
 }

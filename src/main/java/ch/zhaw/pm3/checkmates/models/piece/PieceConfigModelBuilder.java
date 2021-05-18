@@ -19,8 +19,8 @@ import java.util.List;
  * @author nitscman
  */
 public class PieceConfigModelBuilder {
-    private PieceType pieceType;
-    private Skill skills = new Skill(false, false, false, false);
+    private final PieceType pieceType;
+    private Skill skills;
     private List<DirectionAndRange> movement;
     private List<DirectionAndRange> attack;
     private List<DirectionAndRange> alternativeFirstMoves;
@@ -41,7 +41,6 @@ public class PieceConfigModelBuilder {
             case PAWN:
                 skills = new Skill(false, false, true, true);
                 movement.add(new DirectionAndRange(new Direction(0, 1), new Range(1, 1)));
-
 
                 attack.add(new DirectionAndRange(new Direction(1, 1), new Range(1, 1)));
                 attack.add(new DirectionAndRange(new Direction(-1, 1), new Range(1, 1)));

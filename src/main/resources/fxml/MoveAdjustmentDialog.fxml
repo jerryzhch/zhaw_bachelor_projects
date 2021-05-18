@@ -12,6 +12,9 @@
                 <Button onMouseClicked="#saveEdit">
                     Save
                 </Button>
+                <Button fx:id="cancel" onMouseClicked="#btnCancelClick" style="-fx-padding: 5;">
+                    Cancel
+                </Button>
                 <VBox>
                     <Label>Movement</Label>
                     <ScrollPane minHeight="200">
