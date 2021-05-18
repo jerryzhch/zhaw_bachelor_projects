@@ -64,7 +64,10 @@ Smartes Social Media App das einem dabei hilft neue Freunde und Dates zu finden.
 ### SmartAir - Handprint Dominique Henri
 Endpoint für Bewegungsdaten von Flughafen.
 
-[GitHub](https://github.zhaw.ch/Handprint/smartAir)
+
+#### GitHub
+ - [Backend](https://github.zhaw.ch/Handprint/smartAir)
+ - [Frontend](https://github.zhaw.ch/Handprint/smartair-ui)
 
 | Name | Kürzel | E-Mail |
 | - | - | - |
