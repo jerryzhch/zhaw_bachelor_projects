@@ -29,7 +29,7 @@ class ConfigFileServiceTest {
     @BeforeAll
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        GameConfig gameConfig = new GameModelDouble().getGameModelDouble();
+        GameConfig gameConfig = GameModelDouble.getGameModelDouble();
         try (MockedStatic<ConfigFileService> configFileServiceMock = mockStatic(ConfigFileService.class)) {
             configFileServiceMock.when(() -> ConfigFileService.customInitialize(any(File.class))).thenCallRealMethod();
             configFileServiceMock.when(ConfigFileService::getGameConfigs).thenCallRealMethod();
@@ -127,6 +127,12 @@ class ConfigFileServiceTest {
     @Test
     @Order(7)
     void testDelete() {
+        // check if saving to map is working
+        try {
+            ConfigFileService.customInitialize(testDBDirectory);
+        } catch (ServiceNotInitializedException e) {
+            e.printStackTrace();
+        }
         try {
             int mapSizeBefore = ConfigFileService.getGameConfigs().size();
             boolean result = ConfigFileService.deleteGameConfig(gameMockName);

@@ -34,8 +34,8 @@ public class ChessGameLogic {
     private final int playerCount;
     private final String[] players;
     private final GameConfig config;
+    private final ChessField[][] chessFields;
     private ChessField selectedField;
-    private ChessField[][] chessFields;
     private int turnCount = 0;
 
     /**
@@ -52,7 +52,6 @@ public class ChessGameLogic {
                 .stream()
                 .map(Player::getName).toArray(String[]::new);
         this.playerCount = players.length;
-        this.chessFields = chessBoard.getFields();
         this.selectedField = null;
         PiecePositions[] positions = config.getPlayers().values().stream().map(Player::getStartingPositions).toArray(PiecePositions[]::new);
         preparePlayers(config, positions);
@@ -71,7 +70,6 @@ public class ChessGameLogic {
         this.config = config;
         this.players = players;
         this.playerCount = players.length;
-        this.chessFields = chessBoard.getFields();
         this.selectedField = null;
         preparePlayers(config, new PiecePositions[]{config.getPlayers().get(players[0]).getStartingPositions(), config.getPlayers().get(players[1]).getStartingPositions()});
     }

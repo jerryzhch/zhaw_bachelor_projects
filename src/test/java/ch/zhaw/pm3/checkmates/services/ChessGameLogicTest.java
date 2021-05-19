@@ -6,19 +6,29 @@ import ch.zhaw.pm3.checkmates.enums.PlayerColor;
 import ch.zhaw.pm3.checkmates.models.GameConfig;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessBoard;
 import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
-import org.junit.jupiter.api.Test;
+import ch.zhaw.pm3.checkmates.models.chessboard.ChessPiece;
+import org.junit.jupiter.api.*;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class ChessGameLogicTest {
-    GameConfig config = new GameConfig();
-    ChessBoard board = new ChessBoard();
+    private final GameConfig config = new GameConfig();
+    private final ChessBoard board = new ChessBoard();
+    private ChessField field;
+    private ChessGameLogic game;
+
+    @BeforeAll
+    void setup() {
+        game = new ChessGameLogic(config, board);
+        field = game.getChessField(0, 6);
+    }
 
     @Test
-    public void testGetField() {
-        ChessGameLogic game = new ChessGameLogic(config, board);
+    void testGetField() {
         ChessField field = game.getChessField(0, 0);
 
         assertSame(field.getFieldColor(), FieldColor.WHITE);
@@ -27,8 +37,7 @@ class ChessGameLogicTest {
     }
 
     @Test
-    public void testGetAlternateMoves() {
-        ChessGameLogic game = new ChessGameLogic(config, board);
+    void testGetAlternateMoves() {
         ChessField field = game.getChessField(0, 6);
 
         List<ChessField> fields = game.getMovableFieldsAlternativeFirstMove(field);
@@ -37,34 +46,50 @@ class ChessGameLogicTest {
     }
 
     @Test
-    public void testGetMoves() {
-        ChessGameLogic game = new ChessGameLogic(config, board);
-        ChessField field = game.getChessField(0, 6);
-
+    void testGetMoves() {
         List<ChessField> fields = game.getMovableFields(field);
         assertTrue(fields.contains(game.getChessField(0, 5)));
     }
 
     @Test
-    public void testGetAttacksNoTarget() {
-        ChessGameLogic game = new ChessGameLogic(config, board);
+    void testGetAttacksNoTarget() {
         ChessField field = game.getChessField(0, 7);
 
         List<ChessField> fields = game.getAttackableFields(field);
         assertEquals(fields.size(), 0);
     }
 
-
-    /*
     @Test
-    public void testGetAttacks() {
-        ChessBoard b1 = new ChessBoard();
-        b1.getFields()[4][4].setPiece(new ChessPiece(PieceType.ROOK, PlayerColor.WHITE, new Skill(false, false, false, false)));
+    void testGetPlayersfromGameConfig() {
+        assertEquals(game.getPlayersfromGameConfig().size(), 2);
+    }
 
-        ChessGameLogic game = new ChessGameLogic(config, b1);
-        ChessField field = game.getChessField(4, 4);
+    @Test
+    void testGetChessFields() {
+        assertEquals(game.getChessFields().length, game.getChessFields()[1].length);
+    }
 
-        List<ChessField> fields = game.getAttackableFields(field);
-        assertEquals(fields.size(), 1);
-    }*/
+    @Test
+    void testMovePiece() {
+        ChessPiece piece = game.movePiece(game.getChessFields()[2][2]);
+        if (game.getSelectedField() != null)
+            assertTrue(piece == null || piece.equals(game.getSelectedField().getPiece()));
+    }
+
+    @Test
+    void testGetSelectedField() {
+        assertTrue((game.getSelectedField() == null || game.getSelectedField().equals(field)));
+    }
+
+    @Test
+    void testGetChessFieldOutside() {
+        assertNull(game.getChessField(10, 103));
+    }
+
+    @Test
+    void testCheckIfPromote() {
+        ChessField field = game.getChessField(1, 0);
+        assertFalse(game.checkIfPromote(field, game.getChessFields()[1][0].getPiece()));
+        assertTrue(game.checkIfPromote(field, game.getChessFields()[1][7].getPiece()));
+    }
 }

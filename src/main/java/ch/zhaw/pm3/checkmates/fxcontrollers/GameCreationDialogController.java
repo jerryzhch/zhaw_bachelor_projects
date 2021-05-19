@@ -23,7 +23,6 @@ import java.util.logging.Logger;
  * @author nitscman
  */
 public class GameCreationDialogController extends GridPane {
-
     private final ObservableList<String> configOptions = FXCollections.observableArrayList();
     private final ObservableList<String> playerOptions = FXCollections.observableArrayList("White", "Black");
     private final Logger LOGGER = Logger.getLogger(GameCreationDialogController.class.getName());

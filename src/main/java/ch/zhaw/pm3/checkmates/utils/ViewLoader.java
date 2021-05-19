@@ -13,9 +13,8 @@ import java.io.IOException;
  * @author acharsaf
  */
 public class ViewLoader<T> {
-
-    private Parent parent;
-    private T controller;
+    private final Parent parent;
+    private final T controller;
 
     /**
      * Loads the corresponding controller classes

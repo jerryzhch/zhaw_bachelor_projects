@@ -129,6 +129,13 @@ public class ConfigFileService {
         return false;
     }
 
+    public static GameConfig getGameConfigFromFile(File file) throws IOException {
+        if (Files.getFileExtension(file.getPath()).equals("json")) { // only consider json files
+            return gson.fromJson(fileIO.readFile(file), GameConfig.class); // deserialize to java object (GameConfigModel)
+        }
+        return null;
+    }
+
     /**
      * @throws ServiceNotInitializedException : customInitialize() (or defaultInitialize()) was not called
      */
@@ -162,16 +169,9 @@ public class ConfigFileService {
         return gc;
     }
 
-    public static GameConfig getGameConfigFromFile(File file) throws IOException {
-        if (Files.getFileExtension(file.getPath()).equals("json")) { // only consider json files
-            return gson.fromJson(fileIO.readFile(file), GameConfig.class); // deserialize to java object (GameConfigModel)
-        }
-        return null;
-    }
-
     /**
      * @return overriden config
-     * @throws IOException
+     * @throws IOException IOException
      */
     private static boolean saveToFileAsJson(String gameConfigName, GameConfig gameConfig) throws IOException {
         File file = fileIO.getFile(CONFIG_DIRECTORY, gameConfigName + APPENDIX); // get/create file "xyz.json"

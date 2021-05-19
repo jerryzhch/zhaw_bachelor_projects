@@ -23,7 +23,6 @@ import java.io.IOException;
  * @author acharsaf
  */
 public class GameModeSelectionController extends Pane {
-
     @FXML
     public AnchorPane cssBody;
     @FXML

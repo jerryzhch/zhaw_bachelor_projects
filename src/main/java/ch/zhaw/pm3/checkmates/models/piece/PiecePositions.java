@@ -9,7 +9,7 @@ import ch.zhaw.pm3.checkmates.enums.PlayerColor;
  * @author agboojer
  */
 public class PiecePositions {
-    private String[][] piecePositions;
+    private final String[][] piecePositions;
     private transient PlayerColor playerColor = null;
 
     /**
@@ -71,7 +71,7 @@ public class PiecePositions {
             for (int j = 0; j < piecePositions[i].length; j++) {
                 String p = getPiece(i, j);
                 if (!p.equals("")) {
-                    String piece = "" + String.valueOf(p.charAt(0));
+                    String piece = "" + p.charAt(0);
                     piecePositions[i][j] = piece;
                 }
             }

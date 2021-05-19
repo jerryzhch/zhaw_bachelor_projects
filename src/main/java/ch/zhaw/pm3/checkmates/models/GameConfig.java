@@ -23,12 +23,11 @@ public class GameConfig {
     private final Map<String, Player> players;
     private String configName;
 
-
     /**
      * GameConfig Constructor
      */
     public GameConfig() {
-        this.configName = "Standard Chess Game";
+        setConfigName("Standard Chess Game");
         Map<String, Player> players = new HashMap<>();
         Map<PieceType, PieceConfigModel> whiteConfig = new HashMap<>();
         Map<PieceType, PieceConfigModel> blackConfig = new HashMap<>();

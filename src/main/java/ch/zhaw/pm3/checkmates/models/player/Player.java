@@ -29,7 +29,7 @@ public class Player {
      *
      * @return the color of the player
      */
-    public PlayerColor getColorFromStartPosition() {
+    public PlayerColor getColorFromStartingPosition() {
         return startingPositions.getColor();
     }
 

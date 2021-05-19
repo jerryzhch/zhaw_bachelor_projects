@@ -1,11 +1,20 @@
 package ch.zhaw.pm3.checkmates.models;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class GameConfigTest {
-    GameConfig config = new GameConfig();
+    private GameConfig config;
+    private final String gameConfigName = "Standard Chess Game";
+
+    @BeforeAll
+    void setup() {
+        config = new GameConfig();
+    }
 
     @Test
     void getPlayers() {
@@ -15,7 +24,12 @@ class GameConfigTest {
     }
 
     @Test
+    void testSetConfigName() {
+        config.setConfigName(gameConfigName);
+    }
+
+    @Test
     void getConfigName() {
-        assertEquals(config.getConfigName(), "Standard Chess Game");
+        assertEquals(config.getConfigName(), gameConfigName);
     }
 }
