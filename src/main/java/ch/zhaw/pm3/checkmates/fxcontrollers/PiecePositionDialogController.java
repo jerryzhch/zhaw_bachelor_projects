@@ -10,12 +10,17 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 /**
  * Controller to do Dynamic Mode Configuration - Piece Position
  *
  * @author nitscman
  */
 public class PiecePositionDialogController extends GridPane {
+    private final Logger LOGGER = Logger.getLogger(PiecePositionDialogController.class.getName());
+
     @FXML
     public GridPane board;
 
@@ -38,7 +43,7 @@ public class PiecePositionDialogController extends GridPane {
     }
 
     /**
-     * @param e
+     * @param e FXML MouesEvent
      */
     public void save(MouseEvent e) {
         String[][] s = new String[8][4];
@@ -56,6 +61,8 @@ public class PiecePositionDialogController extends GridPane {
             this.playerConfig.setStartingPosition(new PiecePositions(s));
             gameConfiguratorController.enableBody();
             stage.hide();
+        } else {
+            LOGGER.log(Level.FINER, "Player has no King");
         }
     }
 

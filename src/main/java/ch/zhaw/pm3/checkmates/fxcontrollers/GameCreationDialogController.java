@@ -14,6 +14,8 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Popup;
 
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Controller for GameCreationDialog
@@ -24,6 +26,8 @@ public class GameCreationDialogController extends GridPane {
 
     private final ObservableList<String> configOptions = FXCollections.observableArrayList();
     private final ObservableList<String> playerOptions = FXCollections.observableArrayList("White", "Black");
+    private final Logger LOGGER = Logger.getLogger(GameCreationDialogController.class.getName());
+
     private GameModeSelectionController mainWindow;
     private Popup stage;
 
@@ -45,7 +49,7 @@ public class GameCreationDialogController extends GridPane {
         try {
             configOptions.addAll(ConfigFileService.getGameConfigs().keySet());
         } catch (ServiceNotInitializedException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
 
         configSelection.setItems(configOptions);
@@ -58,7 +62,7 @@ public class GameCreationDialogController extends GridPane {
                 try {
                     playerOptions.addAll(ConfigFileService.getGameConfig(newValue).getPlayers().keySet());
                 } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
-                    e.printStackTrace();
+                    LOGGER.log(Level.SEVERE, e.getMessage());
                 }
                 startingPlayer.getSelectionModel().select(0);
                 startingPlayerBox.setVisible(true);
@@ -80,12 +84,12 @@ public class GameCreationDialogController extends GridPane {
                 String[] players = new String[playerOptions.size()];
                 players[0] = startingPlayer.getSelectionModel().getSelectedItem();
                 players[1] = playerOptions.get(1 - startingPlayer.getSelectionModel().getSelectedIndex());
-
+                LOGGER.log(Level.INFO, "Start Game");
                 GameConfig config = ConfigFileService.getGameConfig(configSelection.getSelectionModel().getSelectedItem());
 
                 chessBoardControl = new ChessBoardController(config, players);
             } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
-                e.printStackTrace();
+                LOGGER.log(Level.SEVERE, e.getMessage());
             }
         } else {
             chessBoardControl = new ChessBoardController();

@@ -53,6 +53,8 @@ public class ChessBoardController extends GridPane {
      */
     public ChessBoardController() throws IOException {
         int gameId = GameSetupService.createNewGame();
+        LOGGER.log(Level.INFO, String.format("created new Game with ID %d", gameId));
+
         chessGameLogic = GameSetupService.getGame(gameId);
         chessFieldsPane = new ChessFieldController[chessGameLogic.getChessBoardSize() * chessGameLogic.getChessBoardSize()];
         ViewLoader.load(this, ViewType.ChessBoard);
@@ -183,7 +185,7 @@ public class ChessBoardController extends GridPane {
                 showPromotionDialog(chessPiece, targetChessFieldControl);
             }
         } catch (ChessFieldNodeIndexOutOfBoundException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
     }
 
@@ -298,7 +300,7 @@ public class ChessBoardController extends GridPane {
                     chessFieldControl.getStyleClass().add("attackable");
                 }
             } catch (ChessFieldNodeIndexOutOfBoundException e) {
-                e.printStackTrace();
+                LOGGER.log(Level.SEVERE, e.getMessage());
             }
         }
     }

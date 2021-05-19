@@ -8,6 +8,7 @@ import javafx.scene.layout.Region;
 import javafx.scene.shape.SVGPath;
 
 import java.io.IOException;
+import java.util.logging.Logger;
 
 
 /**
@@ -17,7 +18,6 @@ import java.io.IOException;
  */
 public class ChessFieldController extends AnchorPane {
     private final SVGPath svg;
-
     @FXML
     private AnchorPane chessFieldPane;
     @FXML

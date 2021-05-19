@@ -11,6 +11,8 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.Popup;
 
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Controller to do Dynamic Mode Configuration - create Config
@@ -18,6 +20,7 @@ import java.io.IOException;
  * @author nitscman
  */
 public class NewConfigDialogController extends GridPane {
+    private final Logger LOGGER = Logger.getLogger(NewConfigDialogController.class.getName());
 
     @FXML
     public TextField playerName1;
@@ -71,8 +74,7 @@ public class NewConfigDialogController extends GridPane {
             mainWindow.enableBody();
             stage.hide();
         } else {
-            // TODO: LOOOOOOOOOGGGGER
-            System.out.println("Error");
+            LOGGER.log(Level.FINER, "Input Validation failed");
         }
     }
 

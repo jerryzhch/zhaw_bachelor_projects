@@ -9,6 +9,8 @@ import ch.zhaw.pm3.checkmates.models.player.Player;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * GameConfigModel implements the Model property for each game configuration created in the application within the MVC-Pattern. It receives
@@ -17,6 +19,7 @@ import java.util.Map;
  * @author agboojer
  */
 public class GameConfig {
+    private transient final Logger LOGGER = Logger.getLogger(GameConfig.class.getName());
     private final Map<String, Player> players;
     private String configName;
 
@@ -45,7 +48,7 @@ public class GameConfig {
             blackConfig.put(PieceType.KNIGHT, new PieceConfigModelBuilder(PieceType.KNIGHT).get());
             blackConfig.put(PieceType.BISHOP, new PieceConfigModelBuilder(PieceType.BISHOP).get());
         } catch (PieceTypeNotSetException ex) {
-            System.out.println("Something went very Wrong");
+            LOGGER.log(Level.SEVERE, ex.getMessage());
         }
 
         Player white;
