@@ -6,8 +6,8 @@ package ch.zhaw.pm3.checkmates.models.piece.properties;
  * @author agboojer
  */
 public class DirectionAndRange {
-    private final Direction direction;
-    private final Range range;
+    private Direction direction;
+    private Range range;
 
     public DirectionAndRange(Direction direction, Range range) {
         this.direction = direction;
