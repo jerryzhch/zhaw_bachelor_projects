@@ -6,13 +6,12 @@ import ch.zhaw.pm3.checkmates.models.chessboard.ChessField;
 import ch.zhaw.pm3.checkmates.models.chessboard.PiecePlacement;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertSame;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.*;
 
 class GameSetupServiceTest {
 
     @Test
-    public void createNewGameTest() {
+    void testCreateNewGame() {
         int id = GameSetupService.createNewGame();
         ChessGameLogic game = GameSetupService.getGame(id);
         ChessBoard chessBoard = new ChessBoard();
@@ -37,6 +36,7 @@ class GameSetupServiceTest {
                 }
             }
         }
-
+        int id2 = GameSetupService.createGame(GameSetupService.getGame(id).getConfig(), GameSetupService.getGame(id).getConfig().getPlayers().keySet().toArray(new String[2]));
+        assertEquals(GameSetupService.getGame(id2).getConfig().getConfigName(), GameSetupService.getGame(id).getConfig().getConfigName());
     }
 }

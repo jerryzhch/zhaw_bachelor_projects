@@ -12,8 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class NotationToPieceTest {
-
-    Skill skill = new Skill(false, false, false, false);
+    private final Skill skill = new Skill(false, false, false, false);
 
     @Test
     void testCreateWhitePieces() {

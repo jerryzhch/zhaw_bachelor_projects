@@ -8,8 +8,7 @@ import java.util.Locale;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class PiecePlacementTest {
-
-    PiecePlacement piecePlacement;
+    private PiecePlacement piecePlacement;
 
     @BeforeEach
     void setUp() {
@@ -17,7 +16,7 @@ class PiecePlacementTest {
     }
 
     @Test
-    void getPiece() {
+    void testGetPiece() {
         assertEquals("r", piecePlacement.getPiece(0, 0).toLowerCase(Locale.ROOT));
     }
 }

@@ -6,8 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ChessBoardTest {
-
-    ChessBoard board;
+    private ChessBoard board;
 
     @BeforeEach
     void setUp() {
@@ -15,13 +14,13 @@ class ChessBoardTest {
     }
 
     @Test
-    void getFields() {
+    void testGetFields() {
         assertEquals(board.getFields().length, 8);
         assertEquals(board.getFields()[0].length, 8);
     }
 
     @Test
-    void getSize() {
+    void testGetSize() {
         assertEquals(board.getSize(), 8);
     }
 }

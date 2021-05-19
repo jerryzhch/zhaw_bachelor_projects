@@ -11,8 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 
 class ChessFieldTest {
-
-    ChessField f;
+    private ChessField f;
 
     @BeforeEach
     void setUp() {
@@ -21,44 +20,44 @@ class ChessFieldTest {
     }
 
     @Test
-    void getPiece() {
+    void testGetPiece() {
         assertEquals(f.getPiece().getType(), PieceType.PAWN);
     }
 
     @Test
-    void setPiece() {
+    void testSetPiece() {
         f.setPiece(new ChessPiece(PieceType.QUEEN, PlayerColor.WHITE, mock(Skill.class)));
         assertEquals(f.getPiece().getType(), PieceType.QUEEN);
     }
 
     @Test
-    void removePiece() {
+    void testRemovePiece() {
         f.removePiece();
         assertNull(f.getPiece());
     }
 
     @Test
-    void hasPiece() {
+    void testHasPiece() {
         assertTrue(f.hasPiece());
     }
 
     @Test
-    void getRow() {
+    void testGetRow() {
         assertEquals(f.getRow(), 1);
     }
 
     @Test
-    void getColumn() {
+    void testGetColumn() {
         assertEquals(f.getColumn(), 1);
     }
 
     @Test
-    void getFieldColor() {
+    void testGetFieldColor() {
         assertEquals(f.getFieldColor(), FieldColor.BLACK);
     }
 
     @Test
-    void getSVGPath() {
+    void testGetSVGPath() {
         assertNotNull(f.getSVGPath());
     }
 }

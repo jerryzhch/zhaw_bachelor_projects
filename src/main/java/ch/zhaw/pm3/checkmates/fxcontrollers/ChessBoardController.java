@@ -216,7 +216,7 @@ public class ChessBoardController extends GridPane {
         popupContent.add(promoteLabel, 0, 0);
 
         players.forEach((name, player) -> {
-            if (player.getColorFromStartPosition() == chessPiece.getPlayer()) {
+            if (player.getColorFromStartingPosition() == chessPiece.getPlayer()) {
                 AtomicInteger pieceTypeCounter = new AtomicInteger();
                 pieceTypeCounter.set(0);
                 player.getPieceConfigs().forEach((pieceType, pieceConfigModel) -> {

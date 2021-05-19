@@ -16,9 +16,9 @@ import java.util.List;
 import java.util.Map;
 
 public class GameModelDouble {
-    private final GameConfig gameConfig;
 
-    public GameModelDouble() {
+    public static GameConfig getGameModelDouble() {
+        GameConfig gameConfig;
         DirectionAndRange d1 = new DirectionAndRange(new Direction(1, 1), new Range(1, 1));
         DirectionAndRange d2 = new DirectionAndRange(new Direction(0, 1), new Range(1, 1));
         DirectionAndRange d3 = new DirectionAndRange(new Direction(-1, 1), new Range(1, 1));
@@ -72,9 +72,6 @@ public class GameModelDouble {
             put(finalP1.getName(), finalP1);
         }};
         gameConfig = new GameConfig("gameMockConfig", player);
-    }
-
-    public GameConfig getGameModelDouble() {
         return gameConfig;
     }
 }

@@ -9,7 +9,6 @@ import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
  * @author nitscman
  */
 public class PiecePlacement {
-
     public String[][] placement = new String[8][8];
 
     /**
