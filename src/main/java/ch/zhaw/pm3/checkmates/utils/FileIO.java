@@ -10,7 +10,6 @@ import java.util.List;
  * @author agboojer
  */
 public class FileIO {
-
     /**
      * gets all files in the given directory
      *
@@ -38,7 +37,7 @@ public class FileIO {
      * @param file          the given file to save
      * @param s             the given content to save
      * @param overwriteFile the flag which indicates whether an existing file should be overwritten
-     * @throws IOException
+     * @throws IOException IOException
      */
     public void postStringIntoFile(File file, String s, boolean overwriteFile) throws IOException {
         BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, !overwriteFile));
@@ -62,7 +61,7 @@ public class FileIO {
      *
      * @param file the given File
      * @return string the file content
-     * @throws IOException
+     * @throws IOException IOException
      */
     public String readFile(File file) throws IOException {
         InputStream inputStream = new FileInputStream(file);

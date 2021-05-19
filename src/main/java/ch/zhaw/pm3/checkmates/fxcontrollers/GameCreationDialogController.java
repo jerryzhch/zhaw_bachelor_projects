@@ -21,7 +21,6 @@ import java.io.IOException;
  * @author nitscman
  */
 public class GameCreationDialogController extends GridPane {
-
     private final ObservableList<String> configOptions = FXCollections.observableArrayList();
     private final ObservableList<String> playerOptions = FXCollections.observableArrayList("White", "Black");
     private GameModeSelectionController mainWindow;

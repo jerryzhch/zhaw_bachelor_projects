@@ -10,8 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ChessPieceTest {
-
-    ChessPiece p;
+    private ChessPiece p;
+    private final Skill skills = new Skill(true, false, true, false);
 
     @BeforeEach
     void setUp() {
@@ -19,23 +19,30 @@ class ChessPieceTest {
     }
 
     @Test
-    void getType() {
-        assertEquals(p.getType(), PieceType.PAWN);
+    void testSetAndType() {
+        p.setType(PieceType.BISHOP);
+        assertEquals(p.getType(), PieceType.BISHOP);
     }
 
     @Test
-    void getPlayer() {
+    void testSetAndGetSkills() {
+        p.setSkills(skills);
+        assertEquals(p.getSkills(), skills);
+    }
+
+    @Test
+    void testGetPlayer() {
         assertEquals(p.getPlayer(), PlayerColor.WHITE);
     }
 
     @Test
-    void setHasMoved() {
+    void testSetHasMoved() {
         p.setHasMoved();
         assertTrue(p.hasMoved());
     }
 
     @Test
-    void ignoresCollision() {
+    void testIgnoresCollision() {
         assertTrue(p.ignoresCollision());
     }
 }

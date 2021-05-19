@@ -10,11 +10,10 @@ import ch.zhaw.pm3.checkmates.enums.FieldColor;
  * @author nitscman
  */
 public class ChessField {
-
+    private final FieldColor fieldColor;
+    private final int column;
+    private final int row;
     private ChessPiece piece;
-    private FieldColor fieldColor;
-    private int column;
-    private int row;
 
     /**
      * creates new chess field with dedicated field color and column and row coordinates

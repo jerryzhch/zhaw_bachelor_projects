@@ -13,7 +13,6 @@ import java.util.Locale;
  * @author agboojer
  */
 public class NotationToPiece {
-
     /**
      * Turns Notation into a piece (ex PW = Pawn White or QB = Queen Black)
      * Beware Knight uses H as in Horse

@@ -18,7 +18,6 @@ import java.io.IOException;
  * @author nitscman
  */
 public class NewConfigDialogController extends GridPane {
-
     @FXML
     public TextField playerName1;
 

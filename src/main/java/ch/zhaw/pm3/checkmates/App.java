@@ -18,7 +18,6 @@ import java.util.Objects;
  * @author acharsaf
  */
 public class App extends Application {
-
     private Stage primaryStage;
 
     /**

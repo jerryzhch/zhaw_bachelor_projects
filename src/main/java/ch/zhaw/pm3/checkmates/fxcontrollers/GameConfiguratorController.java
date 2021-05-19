@@ -33,7 +33,6 @@ import java.util.Map;
  * @author nitscman
  */
 public class GameConfiguratorController extends GridPane {
-
     private final ObservableList<String> configOptions = FXCollections.observableArrayList();
     private final ObservableList<String> playerOptions = FXCollections.observableArrayList();
     @FXML
