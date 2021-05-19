@@ -26,6 +26,8 @@ import javafx.stage.Popup;
 
 import java.io.IOException;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Controller to do Dynamic Mode Configuration
@@ -33,6 +35,7 @@ import java.util.Map;
  * @author nitscman
  */
 public class GameConfiguratorController extends GridPane {
+    private final Logger LOGGER = Logger.getLogger(GameConfiguratorController.class.getName());
     private final ObservableList<String> configOptions = FXCollections.observableArrayList();
     private final ObservableList<String> playerOptions = FXCollections.observableArrayList();
     @FXML
@@ -68,7 +71,7 @@ public class GameConfiguratorController extends GridPane {
                     this.delete.setVisible(true);
                     reloadPlayerConfig();
                 } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
-                    e.printStackTrace();
+                    LOGGER.log(Level.SEVERE, e.getMessage());
                 }
             } else {
                 this.delete.setVisible(false);
@@ -92,6 +95,7 @@ public class GameConfiguratorController extends GridPane {
 
     public void saveConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException, IOException {
         if (differentPlayer.isSelected()) {
+            LOGGER.log(Level.INFO, "Overriding Player2 Conf with Player1 Conf");
             Player p1 = config.getPlayers().get(playerOptions.get(0));
             Player p2 = config.getPlayers().get(playerOptions.get(1));
             p2.setPieceConfigs(p1.getPieceConfigs());
@@ -114,7 +118,7 @@ public class GameConfiguratorController extends GridPane {
         try {
             root1 = fxmlLoader.load();
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
         ((PiecePositionDialogController) fxmlLoader.getController()).setMainWindow(this);
         ((PiecePositionDialogController) fxmlLoader.getController()).setPlayer(this.playerConfig);
@@ -185,7 +189,7 @@ public class GameConfiguratorController extends GridPane {
         try {
             root1 = fxmlLoader.load();
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
         ((MoveAdjustmentDialogController) fxmlLoader.getController()).setMainWindow(this);
         ((MoveAdjustmentDialogController) fxmlLoader.getController()).setPieceConfig(pieceConfig);

@@ -2,6 +2,9 @@ package ch.zhaw.pm3.checkmates.models.chessboard;
 
 import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 
 /**
  * Model of PiecePlacement
@@ -9,7 +12,8 @@ import ch.zhaw.pm3.checkmates.exceptions.UnequalBoardsException;
  * @author nitscman
  */
 public class PiecePlacement {
-    public String[][] placement = new String[8][8];
+    private final Logger LOGGER = Logger.getLogger(PiecePlacement.class.getName());
+    private String[][] placement = new String[8][8];
 
     /**
      * Default placement
@@ -71,7 +75,7 @@ public class PiecePlacement {
             throw new UnequalBoardsException();
         }
         String[][] placement = new String[8][8];
-
+        LOGGER.log(Level.FINE, "Flipping Piece Position");
         String[][] playerTopFlipped = new String[playerTop.length][playerTop[0].length];
         for (int i = 0; i < playerTopFlipped.length; i++) {
             for (int j = 0; j < playerTop[i].length; j++) {

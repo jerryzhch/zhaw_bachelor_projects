@@ -335,7 +335,7 @@ public class ChessGameLogic {
             positions[1].setColor(PlayerColor.BLACK);
             placement = new PiecePlacement(positions[1].getPiecePositions(), positions[0].getPiecePositions());
         } catch (UnequalBoardsException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
         for (int i = 0; i < chessBoardSize; i++) {
             for (int j = 0; j < chessBoardSize; j++) {

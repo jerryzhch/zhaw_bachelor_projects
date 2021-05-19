@@ -15,6 +15,8 @@ import javafx.stage.Popup;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Controller to do Dynamic Mode Configuration - Movement
@@ -22,6 +24,8 @@ import java.util.List;
  * @author nitscman
  */
 public class MoveAdjustmentDialogController extends GridPane {
+    private final Logger LOGGER = Logger.getLogger(MoveAdjustmentDialogController.class.getName());
+
     @FXML
     public GridPane movementTable;
     @FXML
@@ -85,9 +89,7 @@ public class MoveAdjustmentDialogController extends GridPane {
         headerRow.addColumn(3, new Label("Range Max"));
         table.addRow(table.getRowCount(), headerRow);
 
-        directionAndRanges.forEach(directionAndRange -> {
-            addEntryToTable(table, directionAndRange);
-        });
+        directionAndRanges.forEach(directionAndRange -> addEntryToTable(table, directionAndRange));
     }
 
     private void addEntryToTable(GridPane table, DirectionAndRange directionAndRange) {
@@ -144,7 +146,7 @@ public class MoveAdjustmentDialogController extends GridPane {
                 int rangeMax = Integer.parseInt(((TextField) row.getChildren().get(3)).getText());
                 directionAndRanges.add(new DirectionAndRange(new Direction(dirX, dirY), new Range(rangeMin, rangeMax)));
             } catch (NumberFormatException e) {
-                System.out.println("At least one value is NAN");
+                LOGGER.log(Level.WARNING, e.getMessage());
             }
         }
 

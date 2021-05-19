@@ -19,7 +19,7 @@ import java.util.logging.Logger;
  * @author agboojer
  */
 public class GameConfig {
-    private static final Logger LOGGER = Logger.getLogger(GameConfig.class.getName());
+    private transient final Logger LOGGER = Logger.getLogger(GameConfig.class.getName());
     private final Map<String, Player> players;
     private String configName;
 
@@ -47,7 +47,7 @@ public class GameConfig {
             blackConfig.put(PieceType.KNIGHT, new PieceConfigModelBuilder(PieceType.KNIGHT).get());
             blackConfig.put(PieceType.BISHOP, new PieceConfigModelBuilder(PieceType.BISHOP).get());
         } catch (PieceTypeNotSetException ex) {
-            LOGGER.log(Level.SEVERE, "Something went very wrong while creating GameConfig\n");
+            LOGGER.log(Level.SEVERE, ex.getMessage());
         }
 
         Player white;

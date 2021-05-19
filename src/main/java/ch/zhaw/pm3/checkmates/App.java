@@ -10,6 +10,8 @@ import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 /**
@@ -18,6 +20,7 @@ import java.util.Objects;
  * @author acharsaf
  */
 public class App extends Application {
+    private final Logger LOGGER = Logger.getLogger(App.class.getName());
     private Stage primaryStage;
 
     /**
@@ -47,7 +50,7 @@ public class App extends Application {
             //Creating a Scene by passing the group object, height and width
             Scene scene = new Scene(gameModeViewLoader.getRoot(), 800, 850);
             //Setting the title to Stage.
-            primaryStage.getIcons().add(new Image(getClass().getClassLoader().getResource("img/pawn_icon.png").toExternalForm()));
+            primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getClassLoader().getResource("img/pawn_icon.png")).toExternalForm()));
             primaryStage.setTitle("Chess Ultimate");
             //Adding the scene to Stage
             primaryStage.setScene(scene);
@@ -59,7 +62,7 @@ public class App extends Application {
             //Displaying the contents of the stage
             primaryStage.show();
         } catch (Exception e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
     }
 }
