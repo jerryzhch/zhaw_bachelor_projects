@@ -85,6 +85,7 @@ public class PiecePositionDialogController extends GridPane {
     private void createBoard() {
         for (int i = 0; i < 4; i++) {
             GridPane row = new GridPane();
+
             for (int j = 0; j < 8; j++) {
                 Pane field = new Pane();
 

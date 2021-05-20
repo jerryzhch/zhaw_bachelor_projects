@@ -14,7 +14,7 @@
     -fx-border-insets: 5px;
     -fx-background-insets: 5px;
 }
-.buttonBox{
+.button{
 	 -fx-padding: 5px;
 	-fx-background-color: Transparent;
     -fx-background-repeat: no-repeat;
@@ -29,37 +29,29 @@
 	-fx-font-size:20px;
 }
 
+
+
 .gameCreationLabel{
     -fx-font-size:20px;
     -fx-background-color: Transparent;
 }
 
-#btnPlayComputer:hover {
+#btnPlayComputer:hover, #btnPlayPlayer:hover {
     -fx-background-color: linear-gradient(to right, #a52a2a, transparent);
 }
 
-#btnPlayPlayer:hover {
-    -fx-background-color: linear-gradient(to right, #a52a2a, transparent);
-}
 
-#btnPuzzle:hover {
+
+#btnPuzzle:hover, #btnDynamicMode:hover {
     -fx-background-color: linear-gradient(to left, #a52a2a, transparent);
 }
 
-#btnDynamicMode:hover {
-    -fx-background-color: linear-gradient(to left, #a52a2a, transparent);
-}
-
-#btnInfo:hover {
+#btnInfo:hover, #startGame:hover, #cancel:hover, #btnSave:hover, #btnChangePositions:hover, .button:hover{
     -fx-background-color: linear-gradient(to top, #a52a2a, transparent);
 }
 
-#startGame:hover {
-    -fx-background-color: linear-gradient(to top, #a52a2a, transparent);
-}
-
-#cancel:hover {
-    -fx-background-color: linear-gradient(to top, #a52a2a, transparent);
+#delete:hover, #btnCreatConfig:hover {
+    -fx-background-color: linear-gradient(to bottom, #a52a2a, transparent);
 }
 
 #GrdPlayMode {

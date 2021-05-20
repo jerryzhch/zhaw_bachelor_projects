@@ -65,7 +65,10 @@ public class GameCreationDialogController extends GridPane {
                 }
                 startingPlayer.getSelectionModel().select(0);
                 startingPlayerBox.setVisible(true);
+            } else {
+                startingPlayerBox.setVisible(false);
             }
+
         });
     }
 

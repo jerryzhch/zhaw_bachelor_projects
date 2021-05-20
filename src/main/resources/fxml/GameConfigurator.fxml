@@ -1,56 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<GridPane xmlns="http://javafx.com/javafx"
-          xmlns:fx="http://javafx.com/fxml"
-          fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.GameConfiguratorController"
-          prefHeight="400.0" prefWidth="600.0">
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<GridPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.GameConfiguratorController">
 
     <VBox>
-        <HBox>
-            <ComboBox fx:id="selectConfig"></ComboBox>
-            <Button onMouseClicked="#createNewConfig">
+        <HBox alignment="CENTER">
+            <ComboBox fx:id="selectConfig" prefHeight="40.0" prefWidth="100.0">
+            <HBox.margin>
+               <Insets left="10.0" />
+            </HBox.margin></ComboBox>
+            <Button id="btnCreatConfig" fx:id="btnCreatConfig" onMouseClicked="#createNewConfig" styleClass="buttonBox">
                 Create Config
             </Button>
-            <Button fx:id="delete" visible="false" onMouseClicked="#deleteConfig">
+            <Button fx:id="delete" onMouseClicked="#deleteConfig" styleClass="buttonBox" text="Delete Config" visible="false">
                 delete Config
             </Button>
+         <VBox.margin>
+            <Insets />
+         </VBox.margin>
         </HBox>
-        <HBox fx:id="playerBox">
+        <HBox fx:id="playerBox" alignment="CENTER">
             <CheckBox fx:id="differentPlayer" selected="true">
                 equality
             </CheckBox>
-            <ComboBox fx:id="playerSelect" visible="false"></ComboBox>
+            <ComboBox fx:id="playerSelect" prefHeight="40.0" prefWidth="100.0">
+            <HBox.margin>
+               <Insets left="10.0" />
+            </HBox.margin></ComboBox>
         </HBox>
 
-        <HBox fx:id="pieceBox">
+        <HBox fx:id="pieceBox" alignment="CENTER">
             <!--Tables Suck-->
-            <GridPane fx:id="pieceTable" minWidth="700.00" maxWidth="700.00">
+            <GridPane fx:id="pieceTable" maxWidth="700.00" minWidth="700.00">
                 <columnConstraints>
-                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="15.0"/>
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="15.0" />
 
-                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0"/>
-                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0"/>
-                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0"/>
-                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0"/>
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0" />
 
-                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="10.0"/>
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="10.0" />
                 </columnConstraints>
             </GridPane>
         </HBox>
 
 
-        <HBox>
-            <Button onMouseClicked="#changeStartingPositions">
+        <HBox alignment="CENTER">
+            <Button id="btnChangePositions" onMouseClicked="#changeStartingPositions" prefHeight="40.0" styleClass="buttonBox">
                 Change Starting Positions
             </Button>
+         <VBox.margin>
+            <Insets bottom="10.0" left="10.0" top="10.0" />
+         </VBox.margin>
         </HBox>
 
-        <HBox>
-            <Button onMouseClicked="#saveConfig">
+        <HBox alignment="CENTER">
+            <Button id="btnSave" onMouseClicked="#saveConfig" prefHeight="40.0" prefWidth="80.0" styleClass="buttonBox">
                 Save
             </Button>
+         <VBox.margin>
+            <Insets left="10.0" />
+         </VBox.margin>
         </HBox>
     </VBox>
+   <columnConstraints>
+      <ColumnConstraints prefWidth="800.0" />
+   </columnConstraints>
+   <rowConstraints>
+      <RowConstraints />
+   </rowConstraints>
 </GridPane>
