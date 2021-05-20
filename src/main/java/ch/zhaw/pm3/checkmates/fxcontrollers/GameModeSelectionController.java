@@ -70,6 +70,11 @@ public class GameModeSelectionController extends Pane {
     }
 
     @FXML
+    private void btnPuzzleClick(MouseEvent event) {
+
+    }
+
+    @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
         ChessBoardController chessBoardControl = new ChessBoardController();
         setNewBody(chessBoardControl);

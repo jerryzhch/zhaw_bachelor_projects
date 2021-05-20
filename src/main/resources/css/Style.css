@@ -22,37 +22,60 @@
     -fx-overflow: hidden;
     -fx-outline: none;
 	-fx-border:5px;
-	-fx-border-color:#ffa500;
+	-fx-border-color:#a52a2a;
 	-fx-padding: 5px;
     -fx-border-insets: 5px;
     -fx-background-insets: 5px;
 	-fx-font-size:20px;
 }
 
+.gameCreationLabel{
+    -fx-font-size:20px;
+    -fx-background-color: Transparent;
+}
+
 #btnPlayComputer:hover {
-    -fx-background-color: linear-gradient(to bottom right, #ffa500, transparent);
+    -fx-background-color: linear-gradient(to right, #a52a2a, transparent);
 }
 
 #btnPlayPlayer:hover {
-    -fx-background-color: linear-gradient(to bottom left, #ffa500, transparent);
+    -fx-background-color: linear-gradient(to right, #a52a2a, transparent);
 }
 
-#btnInfo:hover {
-    -fx-background-color: linear-gradient(to top left, #ffa500, transparent);
+#btnPuzzle:hover {
+    -fx-background-color: linear-gradient(to left, #a52a2a, transparent);
 }
 
 #btnDynamicMode:hover {
-    -fx-background-color: linear-gradient(to top right, #ffa500, transparent);
+    -fx-background-color: linear-gradient(to left, #a52a2a, transparent);
+}
+
+#btnInfo:hover {
+    -fx-background-color: linear-gradient(to top, #a52a2a, transparent);
+}
+
+#startGame:hover {
+    -fx-background-color: linear-gradient(to top, #a52a2a, transparent);
+}
+
+#cancel:hover {
+    -fx-background-color: linear-gradient(to top, #a52a2a, transparent);
 }
 
 #GrdPlayMode {
-    -fx-background-image: url("../img/ChessPiecesAlignedTransparent.png");
+    -fx-background-image: url("../img/AllPieces.png");
     -fx-background-repeat: no-repeat;
-    -fx-background-size: 300 300;
-    -fx-background-position: center center;
-    -fx-background-color: white;
+    -fx-background-size: 400 400;
+    -fx-background-position: top center;
+    -fx-background-color: gray;
 	-fx-width:100%;
 	-fx-height:100%;
+}
+
+#GrdGameCreation {
+    -fx-background-color: lightgray;
+    -fx-width:100%;
+    -fx-height:100%;
 }
 
 #body, #marginPane, #contentRight, #VBoxDynamicMode {
@@ -65,11 +88,11 @@
 }
 
 #btnBack:hover {
-    -fx-text-fill: #2081F9;
+    -fx-text-fill: white;
 }
 
 #marginPane {
-	-fx-background-color: #ffa500;
+	-fx-background-color: #a52a2a;
 }
 
 .tab-pane .tab-header-area .tab-header-background {
@@ -126,13 +149,13 @@
 .combo-box .list-cell {
     -fx-background: linear-gradient(#ffa500 0%, #ffc500 100%);;
     -fx-background-color: transparent;
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: black;
     -fx-padding: 3 0 2 7;
-    -fx-cell-size: 1.66667em; 
+    -fx-cell-size: 3em;
 }
 
 .combo-box-popup .list-view {
-    -fx-background-color: #ffa500, #ffa500;
+    -fx-background-color: #a52a2a, #a52a2a;
     -fx-background-insets: 0, 1;
     -fx-effect: dropshadow( three-pass-box , rgba(0,0,0,0.6) , 8, 0.0 , 0 , 0 );
 }    
@@ -141,7 +164,7 @@
     -fx-padding: 4 0 4 5;
 
     /* No alternate highlighting */
-    -fx-background-color: #ffa500;
+    -fx-background-color: #a52a2a;
 }
 
 .combo-box-popup .list-view .list-cell:filled:selected, .combo-box-popup .list-view .list-cell:filled:selected:hover {
@@ -151,12 +174,12 @@
 }
 
 .combo-box-popup .list-view .list-cell:filled:hover {
-    -fx-background-color: #ffa500;
+    -fx-background-color: lightgray;
     -fx-text-fill: -fx-text-inner-color;
 }
 
 .combo-box-base  {
-    -fx-background-color: linear-gradient(#ffa500 0%, #ffc500 100%);
+    -fx-background-color: brown;
     -fx-background-radius: 5, 5, 4, 3;
     -fx-background-insets: 0 0 -1 0, 0, 1, 2;
     -fx-padding: 5px;
@@ -168,7 +191,7 @@
 }
 
 .combo-box-base:hover{
-    -fx-color: -fx-hover-base;
+    -fx-color: brown;
 }
 
 .combo-box-base:showing {
@@ -176,9 +199,8 @@
 }
 
 .combo-box-base:focused {
-    -fx-background-color: -fx-focus-color, -fx-outer-border, -fx-inner-border, -fx-body-color;
-    -fx-background-radius: 6.4, 4, 5, 3;
-    -fx-background-insets: -1.4, 0, 1, 2;
+    -fx-background-color: brown;
+
 }
 
 .combo-box-base:disabled {

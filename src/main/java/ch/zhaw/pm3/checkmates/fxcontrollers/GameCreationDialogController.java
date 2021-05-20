@@ -37,7 +37,7 @@ public class GameCreationDialogController extends GridPane {
     private ComboBox<String> startingPlayer;
 
     @FXML
-    private HBox startingPlayerBox;
+    private GridPane startingPlayerBox;
 
     public GameCreationDialogController() {
         mainWindow = null;
