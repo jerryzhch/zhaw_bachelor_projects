@@ -25,7 +25,7 @@ import java.util.logging.Logger;
  * @author acharsaf
  */
 public class GameModeSelectionController extends Pane {
-    private final Logger LOGGER = Logger.getLogger(App.class.getName());
+    private final Logger LOGGER = Logger.getLogger(GameModeSelectionController.class.getName());
     @FXML
     public AnchorPane cssBody;
     @FXML

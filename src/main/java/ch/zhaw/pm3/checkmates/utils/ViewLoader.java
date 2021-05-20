@@ -16,7 +16,7 @@ import java.util.logging.Logger;
  * @author acharsaf
  */
 public class ViewLoader<T> {
-    private static final Logger LOGGER = Logger.getLogger(ChessGameLogic.class.getName());
+    private static final Logger LOGGER = Logger.getLogger(ViewLoader.class.getName());
     private final Parent parent;
     private final T controller;
 
