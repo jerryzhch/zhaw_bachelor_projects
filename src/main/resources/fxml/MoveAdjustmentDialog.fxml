@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.MoveAdjustmentDialogController"
+          prefHeight="800.0" prefWidth="600.0">
+    <ScrollPane>
+        <content>
+            <VBox>
+                <Button onMouseClicked="#saveEdit">
+                    Save
+                </Button>
+                <Button fx:id="cancel" onMouseClicked="#btnCancelClick" style="-fx-padding: 5;">
+                    Cancel
+                </Button>
+                <VBox>
+                    <Label>Movement</Label>
+                    <ScrollPane minHeight="200">
+                        <content>
+                            <GridPane fx:id="movementTable">
+
+                            </GridPane>
+                        </content>
+                    </ScrollPane>
+                    <Button onMouseClicked="#addMovement">
+                        Add Row
+                    </Button>
+                </VBox>
+
+                <VBox>
+                    <Label>Alternate First Move</Label>
+                    <ScrollPane minHeight="200">
+                        <content>
+                            <GridPane fx:id="alternateMovementTable">
+
+                            </GridPane>
+                        </content>
+                    </ScrollPane>
+
+                    <Button onMouseClicked="#addAlternateMovement">
+                        Add Row
+                    </Button>
+                </VBox>
+
+                <VBox>
+                    <Label>Attacks</Label>
+                    <ScrollPane minHeight="200">
+                        <content>
+                            <GridPane fx:id="attackTable">
+
+                            </GridPane>
+                        </content>
+                    </ScrollPane>
+
+                    <Button onMouseClicked="#addAttack">
+                        Add Row
+                    </Button>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+</GridPane>

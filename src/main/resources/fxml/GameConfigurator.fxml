@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<GridPane xmlns="http://javafx.com/javafx"
+          xmlns:fx="http://javafx.com/fxml"
+          fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.GameConfiguratorController"
+          prefHeight="400.0" prefWidth="600.0">
+
+    <VBox>
+        <HBox>
+            <ComboBox fx:id="selectConfig"></ComboBox>
+            <Button onMouseClicked="#createNewConfig">
+                Create Config
+            </Button>
+            <Button fx:id="delete" visible="false" onMouseClicked="#deleteConfig">
+                delete Config
+            </Button>
+        </HBox>
+        <HBox fx:id="playerBox">
+            <CheckBox fx:id="differentPlayer" selected="true">
+                equality
+            </CheckBox>
+            <ComboBox fx:id="playerSelect" visible="false"></ComboBox>
+        </HBox>
+
+        <HBox fx:id="pieceBox">
+            <!--Tables Suck-->
+            <GridPane fx:id="pieceTable" minWidth="700.00" maxWidth="700.00">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="15.0"/>
+
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0"/>
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0"/>
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0"/>
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="20.0"/>
+
+                    <ColumnConstraints hgrow="SOMETIMES" percentWidth="10.0"/>
+                </columnConstraints>
+            </GridPane>
+        </HBox>
+
+
+        <HBox>
+            <Button onMouseClicked="#changeStartingPositions">
+                Change Starting Positions
+            </Button>
+        </HBox>
+
+        <HBox>
+            <Button onMouseClicked="#saveConfig">
+                Save
+            </Button>
+        </HBox>
+    </VBox>
+</GridPane>

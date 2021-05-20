@@ -1,24 +1,26 @@
 package ch.zhaw.pm3.checkmates;
 
 import ch.zhaw.pm3.checkmates.enums.ViewType;
-import ch.zhaw.pm3.checkmates.mvc.controllers.GameModeSelectionController;
+import ch.zhaw.pm3.checkmates.fxcontrollers.GameModeSelectionController;
+import ch.zhaw.pm3.checkmates.services.ConfigFileService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.application.Application;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.util.Objects;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
-
-//TODO: refactor this so that everything dealing with View/GUI is a separate class and
-// this App class only has a on-liner start method.
-// TODO: reference image sources
 
 /**
  * the main class of the application
+ *
+ * @author acharsaf
  */
 public class App extends Application {
-
+    private final Logger LOGGER = Logger.getLogger(App.class.getName());
     private Stage primaryStage;
 
     /**
@@ -44,10 +46,11 @@ public class App extends Application {
     private void mainWindow() {
         try {
             ViewLoader<GameModeSelectionController> gameModeViewLoader = new ViewLoader<>(ViewType.GameModeSelection.getPath());
-
+            ConfigFileService.defaultInitialize();
             //Creating a Scene by passing the group object, height and width
-            Scene scene = new Scene(gameModeViewLoader.getRoot(), 1125, 790);
+            Scene scene = new Scene(gameModeViewLoader.getRoot(), 800, 850);
             //Setting the title to Stage.
+            primaryStage.getIcons().add(new Image(Objects.requireNonNull(getClass().getClassLoader().getResource("img/pawn_icon.png")).toExternalForm()));
             primaryStage.setTitle("Chess Ultimate");
             //Adding the scene to Stage
             primaryStage.setScene(scene);
@@ -59,7 +62,7 @@ public class App extends Application {
             //Displaying the contents of the stage
             primaryStage.show();
         } catch (Exception e) {
-            e.printStackTrace();
+            LOGGER.log(Level.SEVERE, e.getMessage());
         }
     }
 }

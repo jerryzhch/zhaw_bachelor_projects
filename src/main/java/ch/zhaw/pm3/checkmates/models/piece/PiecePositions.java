@@ -1,0 +1,80 @@
+package ch.zhaw.pm3.checkmates.models.piece;
+
+import ch.zhaw.pm3.checkmates.enums.PlayerColor;
+
+/**
+ * PiecePositions models the starting positions of the chess pieces.
+ * Depending on the game situation, the default is used or a custom setting is provided.
+ *
+ * @author agboojer
+ */
+public class PiecePositions {
+    private final String[][] piecePositions;
+    private transient PlayerColor playerColor = null;
+
+    /**
+     * Custom chess piece starting position
+     *
+     * @param piecePositions custom piece starting piece positions
+     */
+    public PiecePositions(String[][] piecePositions) {
+        this.piecePositions = piecePositions;
+    }
+
+    /**
+     * Default chess piece starting positions
+     * <p>
+     * P P P P P P P P
+     * R H B Q K B H R
+     */
+    public PiecePositions() {
+        this.piecePositions = new String[8][4];
+
+        piecePositions[0] = new String[]{"", "", "P", "R"};
+        piecePositions[1] = new String[]{"", "", "P", "H"};
+        piecePositions[2] = new String[]{"", "", "P", "B"};
+        piecePositions[3] = new String[]{"", "", "P", "Q"};
+        piecePositions[4] = new String[]{"", "", "P", "K"};
+        piecePositions[5] = new String[]{"", "", "P", "B"};
+        piecePositions[6] = new String[]{"", "", "P", "H"};
+        piecePositions[7] = new String[]{"", "", "P", "R"};
+    }
+
+    public String[][] getPiecePositions() {
+        return piecePositions;
+    }
+
+
+    /**
+     * get value of field
+     *
+     * @param col column to get
+     * @param row row to get
+     * @return Shorthand for Piece
+     */
+    public String getPiece(int col, int row) {
+        return piecePositions[col][row];
+    }
+
+    public PlayerColor getColor() {
+        return playerColor;
+    }
+
+    /**
+     * changes color
+     *
+     * @param color PlayerColor for placement
+     */
+    public void setColor(PlayerColor color) {
+        this.playerColor = color;
+        for (int i = 0; i < piecePositions.length; i++) {
+            for (int j = 0; j < piecePositions[i].length; j++) {
+                String p = getPiece(i, j);
+                if (!p.equals("")) {
+                    String piece = "" + p.charAt(0);
+                    piecePositions[i][j] = piece;
+                }
+            }
+        }
+    }
+}

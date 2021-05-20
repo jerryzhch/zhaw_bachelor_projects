@@ -7,10 +7,14 @@ import javafx.scene.Parent;
 
 import java.io.IOException;
 
+/**
+ * the main class of the application
+ *
+ * @author acharsaf
+ */
 public class ViewLoader<T> {
-
-    private Parent parent;
-    private T controller;
+    private final Parent parent;
+    private final T controller;
 
     /**
      * Loads the corresponding controller classes
@@ -24,18 +28,36 @@ public class ViewLoader<T> {
         controller = loader.getController();
     }
 
-    public Parent getRoot() {
-        return parent;
-    }
-
-    public T getController() {
-        return controller;
-    }
-
+    /**
+     * Loads the specified control class
+     *
+     * @param component the specified control
+     * @param v         the specified view type from the enum
+     * @param <T>       generic Type that enforces inheritance from Parent
+     * @throws IOException
+     */
     public static <T extends Parent> void load(T component, ViewType v) throws IOException {
         FXMLLoader loader = new FXMLLoader(App.class.getClassLoader().getResource(v.getPath()));
         loader.setRoot(component);
         loader.setControllerFactory(clazz -> component);
         loader.load();
+    }
+
+    /**
+     * gets the specified Root Object of the Controller
+     *
+     * @return
+     */
+    public Parent getRoot() {
+        return parent;
+    }
+
+    /**
+     * gets the specified controller
+     *
+     * @return returns the specified Controller
+     */
+    public T getController() {
+        return controller;
     }
 }
