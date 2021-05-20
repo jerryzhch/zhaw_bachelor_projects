@@ -220,7 +220,7 @@ public class ChessGameLogic {
     }
 
     /**
-     * Generates the chessField with the corresponding piece on it (including the piece skills). Public for tests
+     * Generates the chessField with the corresponding piece on it (including the piece skills).
      *
      * @param placement PiecePositions
      * @param col       column of field
@@ -228,7 +228,7 @@ public class ChessGameLogic {
      * @param config    config
      * @return new Field
      */
-    public ChessField generateField(PiecePlacement placement, int col, int row, GameConfig config) {
+    private ChessField generateField(PiecePlacement placement, int col, int row, GameConfig config) {
         FieldColor fieldColor = (col + row) % 2 == 1 ? FieldColor.BLACK : FieldColor.WHITE;
         ChessField field = new ChessField(fieldColor, col, row);
         String pieceString = placement.getPiece(col, row);

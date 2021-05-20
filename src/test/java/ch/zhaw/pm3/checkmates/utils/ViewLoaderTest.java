@@ -3,6 +3,7 @@ package ch.zhaw.pm3.checkmates.utils;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
 import ch.zhaw.pm3.checkmates.fxcontrollers.ChessBoardController;
 import ch.zhaw.pm3.checkmates.fxcontrollers.GameConfiguratorController;
+import javafx.scene.layout.GridPane;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.mockito.Mock;
@@ -27,8 +28,7 @@ public class ViewLoaderTest {
     @Test
     void loadTest() {
         try {
-            ChessBoardController chessBoardController = new ChessBoardController();
-            ViewLoader.load(chessBoardController, ViewType.ChessBoard);
+            ViewLoader.load(new GridPane(), ViewType.ChessBoard);
         } catch (IOException e) {
             e.printStackTrace();
         }
