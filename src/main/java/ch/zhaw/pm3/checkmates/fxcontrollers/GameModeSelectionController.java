@@ -15,6 +15,8 @@ import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 /**
@@ -23,6 +25,7 @@ import java.io.IOException;
  * @author acharsaf
  */
 public class GameModeSelectionController extends Pane {
+    private final Logger LOGGER = Logger.getLogger(GameModeSelectionController.class.getName());
     @FXML
     public AnchorPane cssBody;
     @FXML
@@ -39,6 +42,7 @@ public class GameModeSelectionController extends Pane {
     }
 
     public void setNewBody(Node node) {
+        LOGGER.log(Level.INFO, "Setting Body in Selection Controller");
         btnBack.setVisible(true);
         AnchorPane.setTopAnchor(node, 0.0);
         AnchorPane.setRightAnchor(node, 0.0);
@@ -53,12 +57,14 @@ public class GameModeSelectionController extends Pane {
 
     @FXML
     private void btnBackClick() {
+        LOGGER.log(Level.INFO, "Going Back");
         setNewBody(GrdPlayMode);
         btnBack.setVisible(false);
     }
 
     @FXML
     private void btnDynamicModeClick(MouseEvent event) throws IOException {
+        LOGGER.log(Level.INFO, "Loading Dynamic Mode UI");
         ViewLoader<GameConfiguratorController> gameConfiguratorControllerViewLoader = new ViewLoader<>(ViewType.GameConfigurator.getPath());
         gameConfiguratorControllerViewLoader.getController().setBody(cssBody);
         setNewBody(gameConfiguratorControllerViewLoader.getRoot());
@@ -71,12 +77,14 @@ public class GameModeSelectionController extends Pane {
 
     @FXML
     private void btnPlayComputerClick(MouseEvent event) throws IOException {
+        LOGGER.log(Level.INFO, "Loading ChessBoard Mode UI vs Computer");
         ChessBoardController chessBoardControl = new ChessBoardController();
         setNewBody(chessBoardControl);
     }
 
     @FXML
     private void btnPlayPlayerClick(MouseEvent event) throws IOException {
+        LOGGER.log(Level.INFO, "Loading ChessBoard Mode UI vs Player");
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.GameCreationDialog.getPath()));
         Parent root1 = fxmlLoader.load();
         ((GameCreationDialogController) fxmlLoader.getController()).setMainWindow(this);

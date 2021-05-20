@@ -2,10 +2,13 @@ package ch.zhaw.pm3.checkmates.utils;
 
 import ch.zhaw.pm3.checkmates.App;
 import ch.zhaw.pm3.checkmates.enums.ViewType;
+import ch.zhaw.pm3.checkmates.services.ChessGameLogic;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * the main class of the application
@@ -13,6 +16,7 @@ import java.io.IOException;
  * @author acharsaf
  */
 public class ViewLoader<T> {
+    private static final Logger LOGGER = Logger.getLogger(ViewLoader.class.getName());
     private final Parent parent;
     private final T controller;
 
@@ -23,6 +27,7 @@ public class ViewLoader<T> {
      * @throws IOException file not found
      */
     public ViewLoader(String path) throws IOException {
+        LOGGER.log(Level.INFO, "View loader was initialized and view gets loaded");
         FXMLLoader loader = new FXMLLoader(App.class.getClassLoader().getResource(path));
         parent = loader.load();
         controller = loader.getController();
@@ -37,6 +42,7 @@ public class ViewLoader<T> {
      * @throws IOException
      */
     public static <T extends Parent> void load(T component, ViewType v) throws IOException {
+        LOGGER.log(Level.INFO, "Loading view static");
         FXMLLoader loader = new FXMLLoader(App.class.getClassLoader().getResource(v.getPath()));
         loader.setRoot(component);
         loader.setControllerFactory(clazz -> component);
@@ -49,6 +55,7 @@ public class ViewLoader<T> {
      * @return
      */
     public Parent getRoot() {
+        LOGGER.log(Level.INFO, "getting Root from ViewLoader");
         return parent;
     }
 
@@ -58,6 +65,7 @@ public class ViewLoader<T> {
      * @return returns the specified Controller
      */
     public T getController() {
+        LOGGER.log(Level.INFO, "getting Controller from ViewLoader");
         return controller;
     }
 }
