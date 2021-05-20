@@ -7,6 +7,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.stage.Popup;
 
@@ -87,9 +88,11 @@ public class PiecePositionDialogController extends GridPane {
             GridPane row = new GridPane();
 
             for (int j = 0; j < 8; j++) {
-                Pane field = new Pane();
+                HBox field = new HBox();
+                field.getStyleClass().add("cell");
 
                 TextField textField = new TextField();
+                textField.getStyleClass().add("cell-content");
                 textField.setText(piecePositions.getPiece(j, i));
                 textField.setTextFormatter(createPieceShortHandOnlyFormatter());
                 field.getChildren().add(textField);

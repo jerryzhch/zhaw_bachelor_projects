@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
@@ -7,7 +8,7 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<GridPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.PiecePositionDialogController">
+<GridPane prefHeight="170.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.PiecePositionDialogController">
     <VBox style="-fx-padding: 5">
         <HBox>
             <GridPane fx:id="board">
@@ -22,6 +23,9 @@
             <Button fx:id="cancel" onMouseClicked="#btnCancelClick" style="-fx-padding: 5;">
                 Cancel
             </Button>
+         <VBox.margin>
+            <Insets top="10.0" />
+         </VBox.margin>
         </HBox>
     </VBox>
    <columnConstraints>

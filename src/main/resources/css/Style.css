@@ -14,6 +14,30 @@
     -fx-border-insets: 5px;
     -fx-background-insets: 5px;
 }
+
+#gameConfigurator{
+    -fx-background-color: gray;
+}
+
+#cell{
+    -fx-max-width: 52;
+    -fx-min-width: 52;
+}
+
+#cell-content{
+    -fx-max-width: 50;
+    -fx-min-width: 50;
+}
+
+#infoLabel{
+    -fx-font-size: 20;
+    -fx-text-fill: brown;
+}
+
+.popup{
+    -fx-background-color: lightgray;
+}
+
 .button{
 	 -fx-padding: 5px;
 	-fx-background-color: Transparent;
@@ -29,7 +53,9 @@
 	-fx-font-size:20px;
 }
 
-
+.label{
+    -fx-font-size: 15;
+}
 
 .gameCreationLabel{
     -fx-font-size:20px;
