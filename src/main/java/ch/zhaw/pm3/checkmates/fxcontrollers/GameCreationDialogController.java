@@ -37,7 +37,7 @@ public class GameCreationDialogController extends GridPane {
     private ComboBox<String> startingPlayer;
 
     @FXML
-    private HBox startingPlayerBox;
+    private GridPane startingPlayerBox;
 
     public GameCreationDialogController() {
         mainWindow = null;
@@ -65,7 +65,10 @@ public class GameCreationDialogController extends GridPane {
                 }
                 startingPlayer.getSelectionModel().select(0);
                 startingPlayerBox.setVisible(true);
+            } else {
+                startingPlayerBox.setVisible(false);
             }
+
         });
     }
 

@@ -214,7 +214,7 @@ public class ChessBoardController extends GridPane {
     private Popup generatePromotionDialog(ChessPiece chessPiece, ChessFieldController chessFieldControl, Map<String, Player> players) {
         Popup promotePopup = new Popup();
         GridPane popupContent = new GridPane();
-        Label promoteLabel = new Label("promote to");
+        Label promoteLabel = new Label("Promote to");
         popupContent.add(promoteLabel, 0, 0);
 
         players.forEach((name, player) -> {
@@ -224,6 +224,7 @@ public class ChessBoardController extends GridPane {
                 player.getPieceConfigs().forEach((pieceType, pieceConfigModel) -> {
                     if (pieceType != PieceType.KING && pieceType != PieceType.PAWN) {
                         Button currentButton = generatePromoteButton(pieceType);
+                        currentButton.setPrefSize(120,40);
                         currentButton.setOnAction(generatePromoteButtonAction(chessPiece, chessFieldControl, promotePopup, pieceConfigModel));
                         popupContent.add(currentButton, 0, pieceTypeCounter.incrementAndGet());
                     }
