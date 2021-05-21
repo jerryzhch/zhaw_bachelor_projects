@@ -236,10 +236,10 @@ public class ChessGameLogic {
         if (pieceString != null && !pieceString.isEmpty()) {
             Skill skills;
             if (row <= 3) {
-                skills = getSkillsFromConfig(config, pieceString, players[0]);
+                skills = getSkillsFromConfig(config, pieceString, players[1]);
                 playerColor = PlayerColor.BLACK;
             } else {
-                skills = getSkillsFromConfig(config, pieceString, players[1]);
+                skills = getSkillsFromConfig(config, pieceString, players[0]);
                 playerColor = PlayerColor.WHITE;
             }
             field.setPiece(NotationToPiece.createPieceFromNotation(pieceString, skills, playerColor));
