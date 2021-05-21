@@ -27,6 +27,10 @@ dependencies {
 test {
     // Use junit platform for unit tests
     useJUnitPlatform()
+    reports {
+        junitXml.enabled = false
+        html.enabled = true
+    }
 }
 
 // Configuration for JavaFX plugin
