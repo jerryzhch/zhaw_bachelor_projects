@@ -13,7 +13,7 @@
 <AnchorPane fx:id="cssBody" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="850.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.GameModeSelectionController">
     <VBox fx:id="vBoxWrapper">
         <Pane id="marginPane" prefHeight="50.0" prefWidth="800.0">
-            <Button id="btnBack" fx:id="btnBack" onMouseClicked="#btnBackClick" text="🠔 back" />
+            <Button id="btnBack" fx:id="btnBack" onMouseClicked="#btnBackClick" text="🠔 back" visible="false" />
             <Label alignment="CENTER" layoutX="338.0" layoutY="13.0" styleClass="lblTitle" text="Chess Ultimate" wrapText="true">
                 <font>
                     <Font size="20.0" />
