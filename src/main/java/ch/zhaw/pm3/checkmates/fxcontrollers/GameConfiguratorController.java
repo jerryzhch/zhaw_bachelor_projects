@@ -52,6 +52,11 @@ public class GameConfiguratorController extends GridPane {
     public GridPane pieceTable;
     @FXML
     public Button delete;
+    @FXML
+    public Button btnSave;
+    @FXML
+    public Button btnPiecePosition;
+
     private GameConfig config;
     private Player playerConfig;
     private AnchorPane cssBody;
@@ -69,12 +74,20 @@ public class GameConfiguratorController extends GridPane {
                 try {
                     this.config = ConfigFileService.getGameConfig(newValue);
                     this.delete.setVisible(true);
+                    this.btnPiecePosition.setVisible(true);
+                    this.btnSave.setVisible(true);
+                    this.playerBox.setVisible(true);
+                    this.pieceBox.setVisible(true);
                     reloadPlayerConfig();
                 } catch (ServiceNotInitializedException | GameConfigNotFoundException e) {
                     LOGGER.log(Level.SEVERE, e.getMessage());
                 }
             } else {
                 this.delete.setVisible(false);
+                this.playerBox.setVisible(false);
+                this.btnPiecePosition.setVisible(false);
+                this.btnSave.setVisible(false);
+                this.pieceBox.setVisible(false);
             }
         });
         reloadConfigs();
@@ -94,14 +107,16 @@ public class GameConfiguratorController extends GridPane {
     }
 
     public void saveConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException, IOException {
-        if (differentPlayer.isSelected()) {
-            LOGGER.log(Level.INFO, "Overriding Player2 Conf with Player1 Conf");
-            Player p1 = config.getPlayers().get(playerOptions.get(0));
-            Player p2 = config.getPlayers().get(playerOptions.get(1));
-            p2.setPieceConfigs(p1.getPieceConfigs());
-            p2.setStartingPosition(p1.getStartingPositions());
+        if (config != null) {
+            if (differentPlayer.isSelected()) {
+                LOGGER.log(Level.INFO, "Overriding Player2 Conf with Player1 Conf");
+                Player p1 = config.getPlayers().get(playerOptions.get(0));
+                Player p2 = config.getPlayers().get(playerOptions.get(1));
+                p2.setPieceConfigs(p1.getPieceConfigs());
+                p2.setStartingPosition(p1.getStartingPositions());
+            }
+            ConfigFileService.saveGameConfig(config.getConfigName(), config);
         }
-        ConfigFileService.saveGameConfig(config.getConfigName(), config);
     }
 
     public void reloadConfigs() throws ServiceNotInitializedException {
@@ -113,23 +128,24 @@ public class GameConfiguratorController extends GridPane {
     }
 
     public void changeStartingPositions(MouseEvent mouseEvent) {
-        FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.PiecePositionDialog.getPath()));
-        Parent root1 = null;
-        try {
-            root1 = fxmlLoader.load();
-        } catch (IOException e) {
-            LOGGER.log(Level.SEVERE, e.getMessage());
+        if (this.config != null) {
+            FXMLLoader fxmlLoader = new FXMLLoader(App.class.getClassLoader().getResource(ViewType.PiecePositionDialog.getPath()));
+            Parent root1 = null;
+            try {
+                root1 = fxmlLoader.load();
+            } catch (IOException e) {
+                LOGGER.log(Level.SEVERE, e.getMessage());
+            }
+            ((PiecePositionDialogController) fxmlLoader.getController()).setMainWindow(this);
+            ((PiecePositionDialogController) fxmlLoader.getController()).setPlayer(this.playerConfig);
+
+            Popup popup = new Popup();
+            ((PiecePositionDialogController) fxmlLoader.getController()).setPopUp(popup);
+            popup.getContent().add(root1);
+            cssBody.setDisable(true);
+            popup.show(delete.getScene().getWindow());
+            popup.getScene().setOnKeyPressed(Event::consume);
         }
-        ((PiecePositionDialogController) fxmlLoader.getController()).setMainWindow(this);
-        ((PiecePositionDialogController) fxmlLoader.getController()).setPlayer(this.playerConfig);
-
-        Popup popup = new Popup();
-        ((PiecePositionDialogController) fxmlLoader.getController()).setPopUp(popup);
-        popup.getContent().add(root1);
-        cssBody.setDisable(true);
-        popup.show(delete.getScene().getWindow());
-        popup.getScene().setOnKeyPressed(Event::consume);
-
     }
 
     public void deleteConfig(MouseEvent mouseEvent) throws ServiceNotInitializedException {

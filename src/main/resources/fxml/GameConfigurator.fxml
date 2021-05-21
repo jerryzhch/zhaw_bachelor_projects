@@ -17,15 +17,14 @@
                 delete Config
             </Button>
         </HBox>
-        <HBox fx:id="playerBox">
+        <HBox fx:id="playerBox" visible="false">
             <CheckBox fx:id="differentPlayer" selected="true">
                 equality
             </CheckBox>
             <ComboBox fx:id="playerSelect" visible="false"></ComboBox>
         </HBox>
 
-        <HBox fx:id="pieceBox">
-            <!--Tables Suck-->
+        <HBox fx:id="pieceBox" visible="false">
             <GridPane fx:id="pieceTable" minWidth="700.00" maxWidth="700.00">
                 <columnConstraints>
                     <ColumnConstraints hgrow="SOMETIMES" percentWidth="15.0"/>
@@ -42,13 +41,13 @@
 
 
         <HBox>
-            <Button onMouseClicked="#changeStartingPositions">
+            <Button onMouseClicked="#changeStartingPositions" fx:id="btnPiecePosition" visible="false">
                 Change Starting Positions
             </Button>
         </HBox>
 
         <HBox>
-            <Button onMouseClicked="#saveConfig">
+            <Button onMouseClicked="#saveConfig" fx:id="btnSave" visible="false">
                 Save
             </Button>
         </HBox>
