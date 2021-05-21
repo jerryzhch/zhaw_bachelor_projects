@@ -2,33 +2,75 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.layout.*?>
 <?import javafx.scene.control.Label?>
-<GridPane prefHeight="400.0" prefWidth="800.0"
-          fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.GameCreationDialogController"
-          xmlns="http://javafx.com/javafx/11.0.1"
-          xmlns:fx="http://javafx.com/fxml/1">
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
 
-    <HBox GridPane.rowIndex="1" GridPane.columnIndex="0">
-        <Label>Game Config:</Label>
-        <ComboBox fx:id="configSelection">
+<GridPane id="GrdGameCreation" fx:id="GrdGameCreation" minHeight="292.0" minWidth="400.0" prefHeight="300.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ch.zhaw.pm3.checkmates.fxcontrollers.GameCreationDialogController">
+   <GridPane prefWidth="674.0" GridPane.rowIndex="1">
+     <columnConstraints>
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+     </columnConstraints>
+     <rowConstraints>
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+     </rowConstraints>
+      <children>
+           <ComboBox fx:id="configSelection" prefHeight="40.0" prefWidth="125.0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
 
         </ComboBox>
-    </HBox>
-
-    <HBox GridPane.rowIndex="2" GridPane.columnIndex="0" fx:id="startingPlayerBox" visible="false">
-        <Label>Starting Player:</Label>
-        <ComboBox fx:id="startingPlayer">
+           <Label prefHeight="40.0" prefWidth="200.0" styleClass="gameCreationLabel" text="Game Config:" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">Game Config:</Label>
+      </children>
+   </GridPane>
+   <GridPane fx:id="startingPlayerBox" visible="false" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+     <columnConstraints>
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+     </columnConstraints>
+     <rowConstraints>
+       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+     </rowConstraints>
+      <children>
+           <Label prefHeight="40.0" prefWidth="200.0" styleClass="gameCreationLabel" GridPane.halignment="RIGHT" GridPane.valignment="CENTER">Starting Player:</Label>
+           <ComboBox fx:id="startingPlayer" prefHeight="40.0" prefWidth="125.0" GridPane.columnIndex="1" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
         </ComboBox>
-    </HBox>
-
-    <HBox style="-fx-padding: 5;" GridPane.rowIndex="6" GridPane.columnIndex="0">
-        <Button fx:id="startGame" style="-fx-padding: 5;" onMouseClicked="#btnStartGameClick">
+      </children>
+   </GridPane>
+   <GridPane GridPane.rowIndex="3">
+     <columnConstraints>
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+     </columnConstraints>
+     <rowConstraints>
+       <RowConstraints minHeight="10.0" prefHeight="70.0" vgrow="SOMETIMES" />
+     </rowConstraints>
+      <children>
+         <AnchorPane prefHeight="200.0" prefWidth="200.0">
+            <children>
+                 <Button id="startGame" fx:id="startGame" onMouseClicked="#btnStartGameClick" prefHeight="100.0" prefWidth="400.0" style="-fx-padding: 5;" styleClass="buttonBox">
             Start Game
         </Button>
-
-        <Button fx:id="cancel" onMouseClicked="#btnCancelClick" style="-fx-padding: 5;">
+            </children>
+         </AnchorPane>
+         <AnchorPane prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
+            <children>
+         
+                    <Button id="cancel" fx:id="cancel" onMouseClicked="#btnCancelClick" prefHeight="100.0" prefWidth="400.0" style="-fx-padding: 5;" styleClass="buttonBox">
             Cancel
         </Button>
-    </HBox>
+            </children>
+         </AnchorPane>
+      </children>
+   </GridPane>
+   <columnConstraints>
+      <ColumnConstraints minWidth="800.0" />
+   </columnConstraints>
+   <rowConstraints>
+      <RowConstraints maxHeight="49.0" minHeight="0.0" prefHeight="0.0" />
+      <RowConstraints maxHeight="126.0" minHeight="52.0" prefHeight="100.0" />
+      <RowConstraints maxHeight="134.0" minHeight="30.0" prefHeight="100.0" />
+      <RowConstraints maxHeight="400.0" minHeight="87.0" prefHeight="100.0" />
+   </rowConstraints>
 </GridPane>
