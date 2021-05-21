@@ -39,7 +39,6 @@
         </HBox>
 
         <HBox fx:id="pieceBox" alignment="CENTER" visible="false">
-            <!--Tables Suck-->
             <GridPane fx:id="pieceTable" maxWidth="700.00" minWidth="700.00">
                 <columnConstraints>
                     <ColumnConstraints hgrow="SOMETIMES" percentWidth="15.0" />
@@ -53,7 +52,6 @@
                 </columnConstraints>
             </GridPane>
         </HBox>
-
 
         <HBox alignment="CENTER">
             <Button fx:id="btnPiecePosition" visible="false" onMouseClicked="#changeStartingPositions" prefHeight="40.0" styleClass="buttonBox">
