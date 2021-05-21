@@ -5,9 +5,11 @@ import ch.zhaw.pm3.checkmates.fxcontrollers.GameModeSelectionController;
 import ch.zhaw.pm3.checkmates.services.ConfigFileService;
 import ch.zhaw.pm3.checkmates.utils.ViewLoader;
 import javafx.application.Application;
+import javafx.event.EventHandler;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 
 import java.util.Objects;
 import java.util.logging.Level;
@@ -61,6 +63,7 @@ public class App extends Application {
 
             //Displaying the contents of the stage
             primaryStage.show();
+            primaryStage.setOnCloseRequest(we -> LOGGER.log(Level.INFO, "Closing Chess Ultimate"));
         } catch (Exception e) {
             LOGGER.log(Level.SEVERE, e.getMessage());
         }
