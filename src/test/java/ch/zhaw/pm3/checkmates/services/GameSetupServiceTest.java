@@ -10,9 +10,8 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 class GameSetupServiceTest {
 
-    //TODO Fix
     @Test
-    public void createNewGameTest() {
+    public void testCreateNewGame() {
         int id = GameSetupService.createNewGame();
         ChessGameLogic game = GameSetupService.getGame(id);
 
