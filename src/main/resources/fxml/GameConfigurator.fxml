@@ -28,7 +28,7 @@
             <Insets />
          </VBox.margin>
         </HBox>
-        <HBox fx:id="playerBox" alignment="CENTER">
+        <HBox fx:id="playerBox" alignment="CENTER" visible="false">
             <CheckBox fx:id="differentPlayer" selected="true">
                 equality
             </CheckBox>
@@ -38,7 +38,7 @@
             </HBox.margin></ComboBox>
         </HBox>
 
-        <HBox fx:id="pieceBox" alignment="CENTER">
+        <HBox fx:id="pieceBox" alignment="CENTER" visible="false">
             <!--Tables Suck-->
             <GridPane fx:id="pieceTable" maxWidth="700.00" minWidth="700.00">
                 <columnConstraints>
@@ -56,7 +56,7 @@
 
 
         <HBox alignment="CENTER">
-            <Button id="btnChangePositions" onMouseClicked="#changeStartingPositions" prefHeight="40.0" styleClass="buttonBox">
+            <Button fx:id="btnPiecePosition" visible="false" onMouseClicked="#changeStartingPositions" prefHeight="40.0" styleClass="buttonBox">
                 Change Starting Positions
             </Button>
          <VBox.margin>
@@ -65,7 +65,7 @@
         </HBox>
 
         <HBox alignment="CENTER">
-            <Button id="btnSave" onMouseClicked="#saveConfig" prefHeight="40.0" prefWidth="80.0" styleClass="buttonBox">
+            <Button fx:id="btnSave" visible="false" onMouseClicked="#saveConfig" prefHeight="40.0" prefWidth="80.0" styleClass="buttonBox">
                 Save
             </Button>
          <VBox.margin>
