@@ -1,2 +1,2 @@
-# MOBA2-Hausarbeit-SEP
-MOBA2 Hausarbeit SEP (FS2021)
+# MOBA2-Hausarbeit
+MOBA2 Hausarbeit (FS2021)
