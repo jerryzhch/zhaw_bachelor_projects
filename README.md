@@ -1,1 +1,1 @@
-# WBE HS21 Praktikumsabgabe von Agboola Jeremiah
+# WBE HS21 Praktikumsabgaben von Agboola Jeremiah
