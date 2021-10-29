@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import ch.zhaw.moba1.memotrack.databinding.FragmentLoginBinding
 
 class LoginFragment : Fragment() { //inherit from Fragment
+    // TODO: Implement this
     private var _binding: FragmentLoginBinding? = null
     private val binding get() = _binding!!
 
