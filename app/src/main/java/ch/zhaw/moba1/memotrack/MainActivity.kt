@@ -10,7 +10,6 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import android.view.Menu
 import android.view.MenuItem
 import ch.zhaw.moba1.memotrack.databinding.ActivityMainBinding
-import ch.zhaw.moba1.memotrack.ui.login.LoginFragment
 
 class MainActivity : AppCompatActivity() {
 
