@@ -1,11 +1,15 @@
 package ch.zhaw.moba1.memotrack
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import ch.zhaw.moba1.memotrack.adapter.GameButtonAdapter
 import ch.zhaw.moba1.memotrack.databinding.FragmentGameBinding
+
 
 class GameFragment : Fragment() { //inherit from Fragment
     private lateinit var _binding: FragmentGameBinding
@@ -22,5 +26,31 @@ class GameFragment : Fragment() { //inherit from Fragment
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        Thread.sleep(25)
+        // data to populate the RecyclerView with
+        val data = arrayOf(
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16"
+        )
+
+        binding.buttonGrid.adapter = GameButtonAdapter(data)
+        binding.buttonGrid.layoutManager = LinearLayoutManager(requireContext())
+
+
     }
 }
