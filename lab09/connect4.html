@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vier gewinnt</title>
+
+    <style>
+      div {
+        box-sizing: border-box;
+      }
+
+      .board {
+        width: 84vw;
+        margin: auto;
+        outline: 1px solid black;
+      }
+
+      .board .field {
+        border: 1px solid black;
+        width: 12vw;
+        height: 12vw;
+        float: left;
+      }
+
+      .board .field .piece {
+        width: 10vw;
+        height: 10vw;
+        border-radius: 50%;
+        margin: 1vw;
+      }
+      .board .field .blue {
+        background-color: blue;
+      }
+      .board .field .red {
+        background-color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="board"></div>
+    <!--
+      <div class="field"><div class="blue piece"></div></div>
+    -->
+  </body>
+  <script>
+    let state = {
+      board: [
+        ['', '', '', '', '', '', ''],
+        ['', '', '', '', '', '', ''],
+        ['', '', '', '', '', '', ''],
+        ['', '', '', '', '', '', ''],
+        ['', '', '', '', '', '', ''],
+        ['', '', '', '', '', '', ''],
+        ['', '', '', '', '', '', ''],
+      ],
+      turn: 'blue',
+    };
+    const board = document.querySelector('.board');
+    const colorOptions = ['r', 'b', 'd'];
+    function showBoard(state) {
+      board.innerHTML = '';
+      state.board.forEach((row) => {
+        row.forEach((field) => {
+          let color = '';
+          if (field == 'r') {
+            color = 'red';
+          } else if (field == 'b') {
+            color = 'blue';
+          }
+          board.appendChild(elt('div', { class: 'field' }));
+        });
+      });
+    }
+    function elt(type, attrs, ...children) {
+      let node = document.createElement(type);
+      for (a in attrs) {
+        node.setAttribute(a, attrs[a]);
+      }
+      for (let child of children) {
+        if (typeof child != 'string') node.appendChild(child);
+        else node.appendChild(document.createTextNode(child));
+      }
+
+      node.addEventListener('click', (e) => {
+        const clickedField = e.currentTarget;
+        const childOfField = clickedField.children[0];
+        const newPiece = document.createElement('div');
+        if (childOfField == undefined) {
+          newPiece.setAttribute('class', 'blue piece');
+          clickedField.appendChild(newPiece);
+        } else {
+          if (childOfField.classList.contains('blue')) {
+            newPiece.setAttribute('class', 'red piece');
+            clickedField.innerHTML = '';
+            clickedField.appendChild(newPiece);
+          } else {
+            newPiece.setAttribute('class', 'blue piece');
+            clickedField.innerHTML = '';
+            clickedField.appendChild(newPiece);
+          }
+        }
+      });
+      return node;
+    }
+    function getRandomInt(min, max) {
+      min = Math.ceil(min);
+      max = Math.floor(max);
+      return Math.floor(Math.random() * (max - min)) + min;
+    }
+    showBoard(state);
+  </script>
+</html>
