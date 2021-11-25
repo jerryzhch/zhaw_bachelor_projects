@@ -1,12 +1,12 @@
 package ch.zhaw.moba1.memotrack
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import ch.zhaw.moba1.memotrack.adapter.GameButtonAdapter
 import ch.zhaw.moba1.memotrack.databinding.FragmentGameBinding
 
@@ -14,6 +14,7 @@ import ch.zhaw.moba1.memotrack.databinding.FragmentGameBinding
 class GameFragment : Fragment() { //inherit from Fragment
     private lateinit var _binding: FragmentGameBinding
     private val binding get() = _binding!!
+    var adapter: GameButtonAdapter? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -47,10 +48,9 @@ class GameFragment : Fragment() { //inherit from Fragment
             "15",
             "16"
         )
-
-        binding.buttonGrid.adapter = GameButtonAdapter(data)
-        binding.buttonGrid.layoutManager = LinearLayoutManager(requireContext())
-
-
+        this.binding.gameButtonGrid.layoutManager =
+            GridLayoutManager(requireContext(), 4, RecyclerView.VERTICAL, false)
+        adapter = GameButtonAdapter(requireContext(), data)
+        this.binding.gameButtonGrid.adapter = adapter
     }
 }
