@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import ch.zhaw.moba1.memotrack.databinding.FragmentMainMenuBinding
 
 class MainMenuFragment : Fragment() { //inherit from Fragment
@@ -20,4 +21,33 @@ class MainMenuFragment : Fragment() { //inherit from Fragment
     }
     override fun onViewCreated(view: View,savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
-    }}
+        initSwitchToGameFragment()
+        initSwitchToStatsFragment()
+        initSwitchToSettingsFragment()
+        initSwitchToLoginFragment()
+    }
+
+    private fun initSwitchToGameFragment(){
+        binding.startButton.setOnClickListener {
+            findNavController().navigate(R.id.action_mainMenuFragment_to_gameFragment)
+        }
+    }
+
+    private fun initSwitchToStatsFragment(){
+        binding.statsButton.setOnClickListener {
+            findNavController().navigate(R.id.action_mainMenuFragment_to_statsFragment)
+        }
+    }
+
+    private fun initSwitchToSettingsFragment(){
+        binding.settingsButton.setOnClickListener {
+            findNavController().navigate(R.id.action_mainMenuFragment_to_settingsFragment)
+        }
+    }
+
+    private fun initSwitchToLoginFragment(){
+        binding.signOutButton.setOnClickListener {
+            findNavController().navigate(R.id.action_mainMenuFragment_to_loginFragment)
+        }
+    }
+}

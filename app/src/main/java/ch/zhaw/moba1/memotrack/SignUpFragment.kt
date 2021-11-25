@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import ch.zhaw.moba1.memotrack.databinding.FragmentSignUpBinding
 
 class SignUpFragment : Fragment() { //inherit from Fragment
@@ -20,4 +21,19 @@ class SignUpFragment : Fragment() { //inherit from Fragment
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?){
         super.onViewCreated(view, savedInstanceState)
-    }}
+        initSwitchToMainMenuFragment()
+        initSwitchToLoginFragment()
+    }
+
+    private fun initSwitchToMainMenuFragment(){
+        binding.signUpButton.setOnClickListener {
+            findNavController().navigate(R.id.action_signUpFragment_to_mainMenuFragment)
+        }
+    }
+
+    private fun initSwitchToLoginFragment(){
+        binding.backToLoginTextView.setOnClickListener {
+            findNavController().navigate(R.id.action_signUpFragment_to_loginFragment)
+        }
+    }
+}
