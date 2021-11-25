@@ -1,10 +1,10 @@
 package ch.zhaw.moba1.memotrack
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import ch.zhaw.moba1.memotrack.databinding.FragmentLoginBinding
 
 class LoginFragment : Fragment() { //inherit from Fragment
