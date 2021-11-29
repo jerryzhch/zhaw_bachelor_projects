@@ -1,6 +1,7 @@
 package ch.zhaw.moba1.memotrack
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -51,6 +52,15 @@ class GameFragment : Fragment() { //inherit from Fragment
         this.binding.gameButtonGrid.layoutManager =
             GridLayoutManager(requireContext(), 4, RecyclerView.VERTICAL, false)
         adapter = GameButtonAdapter(requireContext(), data)
+        adapter!!.setClickListener(object : GameButtonAdapter.ItemClickListener {
+            override fun onItemClick(view: View?, position: Int) {
+                Log.d("TAG", "onItemClick position: $position")
+            }
+
+            override fun onItemLongClick(view: View?, position: Int) {
+                Log.d("TAG", "onItemLongClick pos = $position")
+            }
+        })
         this.binding.gameButtonGrid.adapter = adapter
     }
 }

@@ -1,6 +1,7 @@
 package ch.zhaw.moba1.memotrack.adapter
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -35,15 +36,22 @@ class GameButtonAdapter internal constructor(context: Context?, data: Array<Stri
 
     // stores and recycles views as they are scrolled off screen
     inner class ViewHolder internal constructor(itemView: View) : RecyclerView.ViewHolder(itemView),
-        View.OnClickListener {
+        View.OnClickListener, View.OnLongClickListener {
         var myTextView: TextView
-        override fun onClick(view: View?) {
-            if (mClickListener != null) mClickListener!!.onItemClick(view, getAdapterPosition())
-        }
 
         init {
-            myTextView = itemView.findViewById(R.id.gameButton)
             itemView.setOnClickListener(this)
+            itemView.setOnLongClickListener(this)
+            myTextView = itemView.findViewById(R.id.gameButton)
+        }
+
+        override fun onClick(view: View?) {
+            mClickListener!!.onItemClick(view, adapterPosition)
+        }
+
+        override fun onLongClick(view: View?): Boolean {
+            mClickListener!!.onItemLongClick(view, adapterPosition);
+            return false;
         }
     }
 
@@ -53,13 +61,14 @@ class GameButtonAdapter internal constructor(context: Context?, data: Array<Stri
     }
 
     // allows clicks events to be caught
-    fun setClickListener(itemClickListener: ItemClickListener?) {
+    fun setClickListener(itemClickListener: ItemClickListener) {
         mClickListener = itemClickListener
     }
 
     // parent activity will implement this method to respond to click events
     interface ItemClickListener {
         fun onItemClick(view: View?, position: Int)
+        fun onItemLongClick(view: View?, position: Int)
     }
 
     // data is passed into the constructor
