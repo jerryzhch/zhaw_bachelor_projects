@@ -1,7 +1,6 @@
 package ch.zhaw.moba1.memotrack
 
 import android.os.Bundle
-import android.text.TextUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -29,7 +28,7 @@ class LoginFragment : Fragment() { //inherit from Fragment
 
     private fun initSwitchToMainMenuFragment(){
         binding.signInButton.setOnClickListener {
-            if(!loginAndPasswordFieldsAreEmpty()){
+            if(!loginOrPasswordFieldsAreEmpty()){
                 if(loginInformationIsCorrect()){
                     findNavController().navigate(R.id.action_loginFragment_to_mainMenuFragment)
                 }else{
@@ -41,7 +40,7 @@ class LoginFragment : Fragment() { //inherit from Fragment
         }
     }
 
-    private fun loginAndPasswordFieldsAreEmpty(): Boolean {
+    private fun loginOrPasswordFieldsAreEmpty(): Boolean {
         return binding.username.text.isEmpty() || binding.password.text.isEmpty()
     }
 

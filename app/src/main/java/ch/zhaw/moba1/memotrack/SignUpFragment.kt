@@ -8,7 +8,6 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import ch.zhaw.moba1.memotrack.databinding.FragmentSignUpBinding
-import java.io.Console
 
 class SignUpFragment : Fragment() { //inherit from Fragment
     private var _binding: FragmentSignUpBinding? = null
@@ -29,7 +28,7 @@ class SignUpFragment : Fragment() { //inherit from Fragment
 
     private fun initSwitchToMainMenuFragment(){
         binding.signUpButton.setOnClickListener {
-            if(!loginPasswordAndConfirmPasswordFieldsAreEmpty()){
+            if(!loginPasswordOrConfirmPasswordFieldsAreEmpty()){
                 when {
                     loginInformationIsCorrect() -> {
                         findNavController().navigate(R.id.action_signUpFragment_to_mainMenuFragment)
@@ -47,7 +46,7 @@ class SignUpFragment : Fragment() { //inherit from Fragment
         }
     }
 
-    private fun loginPasswordAndConfirmPasswordFieldsAreEmpty(): Boolean {
+    private fun loginPasswordOrConfirmPasswordFieldsAreEmpty(): Boolean {
         return binding.username.text.isEmpty() || binding.password.text.isEmpty() || binding.confirmPassword.toString().isEmpty()
     }
 
