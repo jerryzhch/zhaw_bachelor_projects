@@ -29,8 +29,6 @@ class LoginFragment : Fragment() { //inherit from Fragment
 
     private fun initSwitchToMainMenuFragment(){
         binding.signInButton.setOnClickListener {
-            println("Login and Password Fields are empty " + loginAndPasswordFieldsAreEmpty())
-
             if(!loginAndPasswordFieldsAreEmpty()){
                 if(loginInformationIsCorrect()){
                     findNavController().navigate(R.id.action_loginFragment_to_mainMenuFragment)
