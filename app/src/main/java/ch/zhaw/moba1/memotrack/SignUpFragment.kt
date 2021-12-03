@@ -4,9 +4,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import ch.zhaw.moba1.memotrack.databinding.FragmentSignUpBinding
+import java.io.Console
 
 class SignUpFragment : Fragment() { //inherit from Fragment
     private var _binding: FragmentSignUpBinding? = null
@@ -27,8 +29,39 @@ class SignUpFragment : Fragment() { //inherit from Fragment
 
     private fun initSwitchToMainMenuFragment(){
         binding.signUpButton.setOnClickListener {
-            findNavController().navigate(R.id.action_signUpFragment_to_mainMenuFragment)
+            if(!loginPasswordAndConfirmPasswordFieldsAreEmpty()){
+                when {
+                    loginInformationIsCorrect() -> {
+                        findNavController().navigate(R.id.action_signUpFragment_to_mainMenuFragment)
+                    }
+                    usernameExists() -> {
+                        Toast.makeText(context, "Username already exists!", Toast.LENGTH_LONG).show()
+                    }
+                    !passwordEqualsConfirmPassword() -> {
+                        Toast.makeText(context, "Password not equal confirm password!", Toast.LENGTH_LONG).show()
+                    }
+                }
+            }else{
+                Toast.makeText(context, "Enter username, password and confirm password!", Toast.LENGTH_LONG).show()
+            }
         }
+    }
+
+    private fun loginPasswordAndConfirmPasswordFieldsAreEmpty(): Boolean {
+        return binding.username.text.isEmpty() || binding.password.text.isEmpty() || binding.confirmPassword.toString().isEmpty()
+    }
+
+    private fun loginInformationIsCorrect(): Boolean{
+        return !usernameExists() && passwordEqualsConfirmPassword()
+    }
+
+    private fun usernameExists(): Boolean{
+        //TODO: implement this function when Fatih is done with his part.
+        return false
+    }
+
+    private fun passwordEqualsConfirmPassword(): Boolean{
+        return binding.password.text.toString() == binding.confirmPassword.text.toString()
     }
 
     private fun initSwitchToLoginFragment(){
