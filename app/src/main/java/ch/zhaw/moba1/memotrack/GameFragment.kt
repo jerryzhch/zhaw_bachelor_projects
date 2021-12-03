@@ -15,6 +15,7 @@ import ch.zhaw.moba1.memotrack.databinding.FragmentGameBinding
 class GameFragment : Fragment() { //inherit from Fragment
     private lateinit var _binding: FragmentGameBinding
     private val binding get() = _binding!!
+    private var letPlayerClick = false
     var adapter: GameButtonAdapter? = null
 
     override fun onCreateView(
@@ -54,13 +55,18 @@ class GameFragment : Fragment() { //inherit from Fragment
         adapter = GameButtonAdapter(requireContext(), data)
         adapter!!.setClickListener(object : GameButtonAdapter.ItemClickListener {
             override fun onItemClick(view: View?, position: Int) {
-                Log.d("TAG", "onItemClick position: $position")
+                if (letPlayerClick) {
+                    Log.d("TAG", "onItemClick position: $position")
+                }
             }
 
             override fun onItemLongClick(view: View?, position: Int) {
-                Log.d("TAG", "onItemLongClick pos = $position")
+                if (letPlayerClick) {
+                    Log.d("TAG", "onItemLongClick pos = $position")
+                }
             }
         })
         this.binding.gameButtonGrid.adapter = adapter
+        letPlayerClick = true
     }
 }

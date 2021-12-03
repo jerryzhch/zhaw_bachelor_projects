@@ -1,7 +1,6 @@
 package ch.zhaw.moba1.memotrack.adapter
 
 import android.content.Context
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,7 +25,8 @@ class GameButtonAdapter internal constructor(context: Context?, data: Array<Stri
 
     // binds the data to the TextView in each cell
     override fun onBindViewHolder(@NonNull holder: ViewHolder, position: Int) {
-        holder.myTextView.setText(mData[position])
+        holder.gameButton.setText(mData[position])
+        holder.onClick(holder.itemView)
     }
 
     // total number of cells
@@ -37,12 +37,12 @@ class GameButtonAdapter internal constructor(context: Context?, data: Array<Stri
     // stores and recycles views as they are scrolled off screen
     inner class ViewHolder internal constructor(itemView: View) : RecyclerView.ViewHolder(itemView),
         View.OnClickListener, View.OnLongClickListener {
-        var myTextView: TextView
+        var gameButton: TextView
 
         init {
-            itemView.setOnClickListener(this)
-            itemView.setOnLongClickListener(this)
-            myTextView = itemView.findViewById(R.id.gameButton)
+            gameButton = itemView.findViewById(R.id.gameButton)
+            gameButton.setOnClickListener(this)
+            gameButton.setOnLongClickListener(this)
         }
 
         override fun onClick(view: View?) {
