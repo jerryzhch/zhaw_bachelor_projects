@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import ch.zhaw.moba1.memotrack.adapter.GameButtonAdapter
 import ch.zhaw.moba1.memotrack.databinding.FragmentGameBinding
+import kotlin.math.pow
 
 
 class GameFragment : Fragment() { //inherit from Fragment
@@ -44,25 +45,9 @@ class GameFragment : Fragment() { //inherit from Fragment
         super.onViewCreated(view, savedInstanceState)
 
         Thread.sleep(25)
-        // data to populate the RecyclerView with
-        val data = arrayOf(
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "10",
-            "11",
-            "12",
-            "13",
-            "14",
-            "15",
-            "16"
-        )
+        // data to populate the RecyclerView with for square grid creation
+        var data = Array(spanCount.toDouble().pow(2).toInt()) { "${it + 1}" }
+
         this.binding.gameButtonGrid.layoutManager =
             GridLayoutManager(requireContext(), spanCount, RecyclerView.VERTICAL, false)
         adapter = GameButtonAdapter(requireContext(), data)
