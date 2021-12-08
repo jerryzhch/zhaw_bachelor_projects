@@ -9,7 +9,6 @@ import android.widget.TextView
 import androidx.annotation.NonNull
 import androidx.recyclerview.widget.RecyclerView
 import ch.zhaw.moba1.memotrack.R
-import org.w3c.dom.Text
 
 
 class GameButtonAdapter internal constructor(context: Context?, data: Array<String>) :

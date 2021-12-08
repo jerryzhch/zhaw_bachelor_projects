@@ -1,11 +1,13 @@
 package ch.zhaw.moba1.memotrack
 
-import android.content.Context
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
@@ -19,8 +21,15 @@ class GameFragment : Fragment() { //inherit from Fragment
     private val binding get() = _binding!!
     private var letPlayerClick = false
     private val spanCount = 4
-    private var currentLevel = 3
+    private var currentLevel = 1
+    private var toAllPurpleTimeThreshold: Long = 200
+    private var trackedButtonSequence = mutableListOf<Int>()
+    private var t1: Long = 0
+    private var t2: Long = 0
+    private var timeUsed: Long = 0
+    private var buttonSequence = mutableListOf<Int>()
     var adapter: GameButtonAdapter? = null
+    val handler: Handler = Handler(Looper.getMainLooper())
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -61,7 +70,21 @@ class GameFragment : Fragment() { //inherit from Fragment
             override fun onItemClick(view: View?, position: Int, gameButton: TextView) {
                 if (letPlayerClick) {
                     gameButton.setBackgroundResource(R.drawable.rounded_corner_clicked)
-                    Log.d("TAG", "GameButton: $position pressed")
+                    trackedButtonSequence.add(position)
+                    Log.d("TAG", "GameButton: ${position + 1} pressed")
+                    handler.postDelayed({
+                        purpleAllButtons()
+                    }, toAllPurpleTimeThreshold)
+                    if (trackedButtonSequence.size == buttonSequence.size) {
+                        if (giveFeedback()) {
+                            t2 = System.currentTimeMillis()
+                            timeUsed = t2 - t1
+                            currentLevel++;
+                            trackedButtonSequence = mutableListOf()
+                            buttonSequence = mutableListOf()
+                        }
+                        toggleGame()
+                    }
                 }
             }
 
@@ -74,21 +97,68 @@ class GameFragment : Fragment() { //inherit from Fragment
         })
         this.binding.gameButtonGrid.adapter = adapter
         binding.startGame.setOnClickListener {
-            startGame()
+            toggleGame()
         }
     }
 
-    fun startGame() {
-        var randomNumbers = mutableListOf((1..16).shuffled())
-        for (i in 0..currentLevel) {
-            val randomId = randomNumbers.first()[0]
-            randomNumbers = mutableListOf((1..16).shuffled())
+    private fun toggleGame() {
+        letPlayerClick = false
+        this.binding.startGame.visibility = View.INVISIBLE
+        this.binding.task.text = "Memorise Pattern..."
+        this.binding.levelText.text = "Level $currentLevel"
+        var randomNumbers = mutableListOf((0..15).shuffled())[0]
 
-            (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[3].text = "h"
-            (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[randomId].setBackgroundResource(R.drawable.rounded_corner_clicked)
-            Thread.sleep(500)
-            (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[randomId].setBackgroundResource(R.drawable.rounded_corner)
+        var randomButton: Button? = null
+        var randomButtonBefore: Button?
+        for ((index, _) in (0..currentLevel).withIndex()) {
+            if (randomNumbers.isEmpty()) {
+                randomNumbers = mutableListOf((0..15).shuffled())[0]
+            }
+            val randomId = randomNumbers.first()
+            buttonSequence.add(randomId)
+            randomNumbers = randomNumbers.drop(1)
+            Log.i("Number", "$randomId")
+            Log.i("Size", "${randomNumbers.size}")
+            handler.postDelayed({
+                if (index > 0) {
+                    randomButtonBefore = randomButton
+                    randomButtonBefore!!.setBackgroundResource(R.drawable.rounded_corner)
+                }
+                randomButton =
+                    (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[randomId] as Button
+                randomButton!!.setBackgroundResource(R.drawable.rounded_corner_clicked)
+                (this.binding.gameButtonGrid.adapter as GameButtonAdapter).notifyItemChanged(
+                    randomId, randomButton
+                )
+                (this.binding.gameButtonGrid.adapter as GameButtonAdapter).notifyItemChanged(
+                    randomId, randomButton
+                )
+                if (index == currentLevel) {
+                    purpleAllButtons()
+                    buttonSequence = buttonSequence.dropLast(1) as MutableList<Int>
+                    this.binding.task.text = "Replicate Pattern..."
+                    letPlayerClick = true
+                    trackedButtonSequence = mutableListOf()
+                    t1 = System.currentTimeMillis()
+                }
+            }, (1000 * index.inc()).toLong())
         }
-        letPlayerClick=true
+    }
+
+    private fun purpleAllButtons() {
+        (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection.map {
+            it.setBackgroundResource(
+                R.drawable.rounded_corner
+            )
+        }
+    }
+
+    private fun giveFeedback(): Boolean {
+        if (trackedButtonSequence.equals(buttonSequence)) {
+            Log.i("giveFeedback", "Well done")
+            return true
+        }
+        Log.i("giveFeedback", "You've failed")
+        return false
     }
 }
