@@ -4,15 +4,18 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.TextView
 import androidx.annotation.NonNull
 import androidx.recyclerview.widget.RecyclerView
 import ch.zhaw.moba1.memotrack.R
+import org.w3c.dom.Text
 
 
 class GameButtonAdapter internal constructor(context: Context?, data: Array<String>) :
     RecyclerView.Adapter<GameButtonAdapter.ViewHolder?>() {
     private val mData: Array<String>
+    val buttonCollection: ArrayList<TextView>
     private val mInflater: LayoutInflater
     private var mClickListener: ItemClickListener? = null
 
@@ -26,7 +29,7 @@ class GameButtonAdapter internal constructor(context: Context?, data: Array<Stri
     // binds the data to the TextView in each cell
     override fun onBindViewHolder(@NonNull holder: ViewHolder, position: Int) {
         holder.gameButton.setText(mData[position])
-        holder.onClick(holder.itemView)
+        //holder.onClick(holder.itemView)
     }
 
     // total number of cells
@@ -37,20 +40,21 @@ class GameButtonAdapter internal constructor(context: Context?, data: Array<Stri
     // stores and recycles views as they are scrolled off screen
     inner class ViewHolder internal constructor(itemView: View) : RecyclerView.ViewHolder(itemView),
         View.OnClickListener, View.OnLongClickListener {
-        var gameButton: TextView
+        var gameButton: Button
 
         init {
             gameButton = itemView.findViewById(R.id.gameButton)
             gameButton.setOnClickListener(this)
             gameButton.setOnLongClickListener(this)
+            buttonCollection.add(gameButton)
         }
 
         override fun onClick(view: View?) {
-            mClickListener!!.onItemClick(view, adapterPosition)
+            mClickListener!!.onItemClick(view, adapterPosition, gameButton)
         }
 
         override fun onLongClick(view: View?): Boolean {
-            mClickListener!!.onItemLongClick(view, adapterPosition);
+            mClickListener!!.onItemLongClick(view, adapterPosition, gameButton)
             return false;
         }
     }
@@ -67,13 +71,14 @@ class GameButtonAdapter internal constructor(context: Context?, data: Array<Stri
 
     // parent activity will implement this method to respond to click events
     interface ItemClickListener {
-        fun onItemClick(view: View?, position: Int)
-        fun onItemLongClick(view: View?, position: Int)
+        fun onItemClick(view: View?, position: Int, gameButton: TextView)
+        fun onItemLongClick(view: View?, position: Int, gameButton: TextView)
     }
 
     // data is passed into the constructor
     init {
         mInflater = LayoutInflater.from(context)
         mData = data
+        buttonCollection = ArrayList(mData.size)
     }
 }

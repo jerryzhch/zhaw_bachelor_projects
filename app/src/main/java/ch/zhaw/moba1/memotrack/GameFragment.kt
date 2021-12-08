@@ -1,10 +1,12 @@
 package ch.zhaw.moba1.memotrack
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -16,6 +18,8 @@ class GameFragment : Fragment() { //inherit from Fragment
     private lateinit var _binding: FragmentGameBinding
     private val binding get() = _binding!!
     private var letPlayerClick = false
+    private val spanCount = 4
+    private var currentLevel = 3
     var adapter: GameButtonAdapter? = null
 
     override fun onCreateView(
@@ -51,22 +55,40 @@ class GameFragment : Fragment() { //inherit from Fragment
             "16"
         )
         this.binding.gameButtonGrid.layoutManager =
-            GridLayoutManager(requireContext(), 4, RecyclerView.VERTICAL, false)
+            GridLayoutManager(requireContext(), spanCount, RecyclerView.VERTICAL, false)
         adapter = GameButtonAdapter(requireContext(), data)
         adapter!!.setClickListener(object : GameButtonAdapter.ItemClickListener {
-            override fun onItemClick(view: View?, position: Int) {
+            override fun onItemClick(view: View?, position: Int, gameButton: TextView) {
                 if (letPlayerClick) {
-                    Log.d("TAG", "onItemClick position: $position")
+                    gameButton.setBackgroundResource(R.drawable.rounded_corner_clicked)
+                    Log.d("TAG", "GameButton: $position pressed")
                 }
             }
 
-            override fun onItemLongClick(view: View?, position: Int) {
+            override fun onItemLongClick(view: View?, position: Int, gameButton: TextView) {
                 if (letPlayerClick) {
-                    Log.d("TAG", "onItemLongClick pos = $position")
+                    gameButton.setBackgroundResource(R.drawable.rounded_corner)
+                    Log.d("TAG", "GameButton: $position long-pressed")
                 }
             }
         })
         this.binding.gameButtonGrid.adapter = adapter
-        letPlayerClick = true
+        binding.startGame.setOnClickListener {
+            startGame()
+        }
+    }
+
+    fun startGame() {
+        var randomNumbers = mutableListOf((1..16).shuffled())
+        for (i in 0..currentLevel) {
+            val randomId = randomNumbers.first()[0]
+            randomNumbers = mutableListOf((1..16).shuffled())
+
+            (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[3].text = "h"
+            (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[randomId].setBackgroundResource(R.drawable.rounded_corner_clicked)
+            Thread.sleep(500)
+            (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[randomId].setBackgroundResource(R.drawable.rounded_corner)
+        }
+        letPlayerClick=true
     }
 }
