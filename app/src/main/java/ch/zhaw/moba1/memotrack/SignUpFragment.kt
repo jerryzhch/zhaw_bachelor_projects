@@ -65,7 +65,7 @@ class SignUpFragment : Fragment() { //inherit from Fragment
 
     private fun initSwitchToLoginFragment(){
         binding.backToLoginTextView.setOnClickListener {
-            findNavController().navigate(R.id.action_signUpFragment_to_loginFragment)
+            findNavController().navigateUp()
         }
     }
 }
