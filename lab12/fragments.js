@@ -13,8 +13,6 @@ let start_state = {
 let stateSeq = [start_state];
 
 function showBoard() {
-  console.log('-- loading board');
-
   //  Components
   //
   const App = () => [Board, { board: stateSeq[stateSeq.length - 1].board }];
@@ -65,7 +63,6 @@ function getNextPlayer() {
 }
 
 function insertPiece(index) {
-  console.log('-- insert piece at :', index);
   try {
     let { i, j } = calcToBeInsertedIndex(index);
     let next = getNextPlayer();
@@ -78,7 +75,7 @@ function insertPiece(index) {
       )
     );
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
 
   showBoard();
