@@ -71,7 +71,10 @@ class GameFragment : Fragment() { //inherit from Fragment
                             currentLevel++;
                         }
                         trackedButtonSequence = mutableListOf()
-                        toggleGame()
+                        binding.tries.text = tries.toString()
+                        handler.postDelayed({
+                            toggleGame()
+                        }, 1000)
                     }
                 }
             }
@@ -212,13 +215,13 @@ class GameFragment : Fragment() { //inherit from Fragment
     private fun giveFeedback(): Boolean {
         if (trackedButtonSequence == buttonSequence) {
             tries = 1
-            this.binding.tries.text = tries.toString()
             Log.i("giveFeedback", "Well done")
+            this.binding.task.text = "Well done!"
             return true
         }
         Log.i("giveFeedback", "You've failed")
-        tries.inc()
-        this.binding.tries.text = tries.toString()
+        this.binding.task.text = "Try Again!"
+        tries++
 
         return false
     }
