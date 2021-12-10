@@ -25,10 +25,12 @@ class GameFragment : Fragment() { //inherit from Fragment
     private var currentLevel = 1
     private var toAllPurpleTimeThreshold: Long = 200
     private var trackedButtonSequence = mutableListOf<Int>()
+    private var buttonSequence = mutableListOf<Int>().toMutableList()
     private var t1: Long = 0
     private var t2: Long = 0
     private var timeUsed: Long = 0
-    private var buttonSequence = mutableListOf<Int>()
+    private var tries = 1
+    private lateinit var gameMode: GameMode;
     var adapter: GameButtonAdapter? = null
     val handler: Handler = Handler(Looper.getMainLooper())
 
@@ -46,12 +48,13 @@ class GameFragment : Fragment() { //inherit from Fragment
 
         Thread.sleep(25)
         // data to populate the RecyclerView with for square grid creation
-        var data = Array(spanCount.toDouble().pow(2).toInt()) { "${it + 1}" }
+        val data = Array(spanCount.toDouble().pow(2).toInt()) { "${it + 1}" }
 
         this.binding.gameButtonGrid.layoutManager =
             GridLayoutManager(requireContext(), spanCount, RecyclerView.VERTICAL, false)
         adapter = GameButtonAdapter(requireContext(), data)
-        adapter!!.setClickListener(object : GameButtonAdapter.ItemClickListener {
+        adapter!!.setClickListener(object :
+            GameButtonAdapter.ItemClickListener { // click handler for each game button
             override fun onItemClick(view: View?, position: Int, gameButton: TextView) {
                 if (letPlayerClick) {
                     gameButton.setBackgroundResource(R.drawable.rounded_corner_clicked)
@@ -64,16 +67,20 @@ class GameFragment : Fragment() { //inherit from Fragment
                         if (giveFeedback()) {
                             t2 = System.currentTimeMillis()
                             timeUsed = t2 - t1
+                            binding.timer.text = "${timeUsed.toString()} ms"
                             currentLevel++;
-                            trackedButtonSequence = mutableListOf()
-                            buttonSequence = mutableListOf()
                         }
+                        trackedButtonSequence = mutableListOf()
                         toggleGame()
                     }
                 }
             }
 
-            override fun onItemLongClick(view: View?, position: Int, gameButton: TextView) {
+            override fun onItemLongClick(
+                view: View?,
+                position: Int,
+                gameButton: TextView
+            ) { // TODO: to be removed
                 if (letPlayerClick) {
                     gameButton.setBackgroundResource(R.drawable.rounded_corner)
                     Log.d("TAG", "GameButton: $position long-pressed")
@@ -82,51 +89,115 @@ class GameFragment : Fragment() { //inherit from Fragment
         })
         this.binding.gameButtonGrid.adapter = adapter
         binding.startGame.setOnClickListener {
+            it.visibility = View.INVISIBLE
+            buttonSequence = mutableListOf()
+            trackedButtonSequence = mutableListOf()
+
+            binding.progressiveMode.visibility = View.VISIBLE
+            binding.randomMode.visibility = View.VISIBLE
+        }
+        binding.randomMode.setOnClickListener {
+            gameMode = GameMode.RANDOM
+            binding.gameModeText.text = GameMode.RANDOM.toString()
+            hideGameModeButtons()
             toggleGame()
         }
+        binding.progressiveMode.setOnClickListener {
+            gameMode = GameMode.PROGRESSIVE
+            binding.gameModeText.text = GameMode.PROGRESSIVE.toString()
+            hideGameModeButtons()
+            toggleGame()
+        }
+
+    }
+
+    private fun hideGameModeButtons() {
+        binding.progressiveMode.visibility = View.INVISIBLE
+        binding.randomMode.visibility = View.INVISIBLE
     }
 
     private fun toggleGame() {
         letPlayerClick = false
-        this.binding.startGame.visibility = View.INVISIBLE
         this.binding.task.text = "Memorise Pattern..."
         this.binding.levelText.text = "Level $currentLevel"
         var randomNumbers = mutableListOf((0..15).shuffled())[0]
 
         var randomButton: Button? = null
         var randomButtonBefore: Button?
-        for ((index, _) in (0..currentLevel).withIndex()) {
-            if (randomNumbers.isEmpty()) {
-                randomNumbers = mutableListOf((0..15).shuffled())[0]
+
+        if (gameMode.equals(GameMode.PROGRESSIVE)) {
+            if (currentLevel == 1) buttonSequence = mutableListOf()
+            for (i in buttonSequence.size..currentLevel) {
+                if (randomNumbers.isEmpty()) {
+                    randomNumbers = mutableListOf((0..15).shuffled())[0]
+                }
+                val randomId = randomNumbers.first()
+                buttonSequence.add(randomId)
+                randomNumbers = randomNumbers.drop(1)
+                Log.i("Number", "$randomId")
             }
-            val randomId = randomNumbers.first()
-            buttonSequence.add(randomId)
-            randomNumbers = randomNumbers.drop(1)
-            Log.i("Number", "$randomId")
-            Log.i("Size", "${randomNumbers.size}")
-            handler.postDelayed({
-                if (index > 0) {
-                    randomButtonBefore = randomButton
-                    randomButtonBefore!!.setBackgroundResource(R.drawable.rounded_corner)
+            for (index in (0..currentLevel)) {
+                handler.postDelayed({
+                    if (index > 0) {
+                        randomButtonBefore = randomButton
+                        randomButtonBefore!!.setBackgroundResource(R.drawable.rounded_corner)
+                    }
+                    randomButton =
+                        (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[buttonSequence[index]] as Button
+                    randomButton!!.setBackgroundResource(R.drawable.rounded_corner_clicked)
+                    (this.binding.gameButtonGrid.adapter as GameButtonAdapter).notifyItemChanged(
+                        buttonSequence[index], randomButton
+                    )
+                    (this.binding.gameButtonGrid.adapter as GameButtonAdapter).notifyItemChanged(
+                        buttonSequence[index], randomButton
+                    )
+                    if (index == currentLevel) {
+                        purpleAllButtons()
+                        buttonSequence = buttonSequence.dropLast(1).toMutableList()
+                        this.binding.task.text = "Replicate Pattern..."
+                        letPlayerClick = true
+                        trackedButtonSequence = mutableListOf()
+                        t1 = System.currentTimeMillis()
+                    }
+                }, (1000 * index.inc()).toLong())
+
+            }
+        } else if (gameMode.equals(GameMode.RANDOM)) {
+            buttonSequence = mutableListOf()
+            for ((index, _) in (0..currentLevel).withIndex()) {
+                if (randomNumbers.isEmpty()) {
+                    randomNumbers = mutableListOf((0..15).shuffled())[0]
                 }
-                randomButton =
-                    (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[randomId] as Button
-                randomButton!!.setBackgroundResource(R.drawable.rounded_corner_clicked)
-                (this.binding.gameButtonGrid.adapter as GameButtonAdapter).notifyItemChanged(
-                    randomId, randomButton
-                )
-                (this.binding.gameButtonGrid.adapter as GameButtonAdapter).notifyItemChanged(
-                    randomId, randomButton
-                )
-                if (index == currentLevel) {
-                    purpleAllButtons()
-                    buttonSequence = buttonSequence.dropLast(1) as MutableList<Int>
-                    this.binding.task.text = "Replicate Pattern..."
-                    letPlayerClick = true
-                    trackedButtonSequence = mutableListOf()
-                    t1 = System.currentTimeMillis()
-                }
-            }, (1000 * index.inc()).toLong())
+                val randomId = randomNumbers.first()
+                buttonSequence.add(randomId)
+                randomNumbers = randomNumbers.drop(1)
+                Log.i("Number", "$randomId")
+
+
+                handler.postDelayed({
+                    if (index > 0) {
+                        randomButtonBefore = randomButton
+                        randomButtonBefore!!.setBackgroundResource(R.drawable.rounded_corner)
+                    }
+                    randomButton =
+                        (this.binding.gameButtonGrid.adapter as GameButtonAdapter).buttonCollection[randomId] as Button
+                    randomButton!!.setBackgroundResource(R.drawable.rounded_corner_clicked)
+                    (this.binding.gameButtonGrid.adapter as GameButtonAdapter).notifyItemChanged(
+                        randomId, randomButton
+                    )
+                    (this.binding.gameButtonGrid.adapter as GameButtonAdapter).notifyItemChanged(
+                        randomId, randomButton
+                    )
+                    if (index == currentLevel) {
+                        purpleAllButtons()
+                        buttonSequence = buttonSequence.dropLast(1) as MutableList<Int>
+                        this.binding.task.text = "Replicate Pattern..."
+                        letPlayerClick = true
+                        trackedButtonSequence = mutableListOf()
+                        t1 = System.currentTimeMillis()
+                    }
+                }, (1000 * index.inc()).toLong())
+            }
         }
     }
 
@@ -139,11 +210,22 @@ class GameFragment : Fragment() { //inherit from Fragment
     }
 
     private fun giveFeedback(): Boolean {
-        if (trackedButtonSequence.equals(buttonSequence)) {
+        if (trackedButtonSequence == buttonSequence) {
+            tries = 1
+            this.binding.tries.text = tries.toString()
             Log.i("giveFeedback", "Well done")
             return true
         }
         Log.i("giveFeedback", "You've failed")
+        tries.inc()
+        this.binding.tries.text = tries.toString()
+
         return false
     }
+
+    enum class GameMode(s: String) {
+        PROGRESSIVE("Progressive Mode"), RANDOM("Random Mode");
+
+    }
+
 }
