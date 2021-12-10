@@ -90,7 +90,7 @@
         android:shadowColor="@color/memoTrack_shadow_color"
         android:shadowDy="10"
         android:shadowRadius="10"
-        android:text="Sign Out"
+        android:text="Sign out"
         android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="@color/memoTrack_text_color"

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import ch.zhaw.moba1.memotrack.databinding.FragmentLoginBinding
@@ -28,8 +29,25 @@ class LoginFragment : Fragment() { //inherit from Fragment
 
     private fun initSwitchToMainMenuFragment(){
         binding.signInButton.setOnClickListener {
-            findNavController().navigate(R.id.action_loginFragment_to_mainMenuFragment)
+            if(!loginOrPasswordFieldsAreEmpty()){
+                if(loginInformationIsCorrect()){
+                    findNavController().navigate(R.id.action_loginFragment_to_mainMenuFragment)
+                }else{
+                    Toast.makeText(context, "Sign in failed!", Toast.LENGTH_LONG).show()
+                }
+            }else{
+                Toast.makeText(context, "Enter username and password!", Toast.LENGTH_LONG).show()
+            }
         }
+    }
+
+    private fun loginOrPasswordFieldsAreEmpty(): Boolean {
+        return binding.username.text.isEmpty() || binding.password.text.isEmpty()
+    }
+
+    private fun loginInformationIsCorrect(): Boolean{
+        //TODO: implement this function when Fatih is done with his part.
+        return true
     }
 
     private fun initSwitchToSignUpFragment(){
