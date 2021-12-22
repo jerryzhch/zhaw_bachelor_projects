@@ -1,6 +1,7 @@
 package ch.zhaw.moba1.memotrack
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,10 +9,12 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import ch.zhaw.moba1.memotrack.databinding.FragmentSignUpBinding
+import com.google.firebase.auth.FirebaseAuth
 
 class SignUpFragment : Fragment() { //inherit from Fragment
     private var _binding: FragmentSignUpBinding? = null
     private val binding get() = _binding!!
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -27,14 +30,14 @@ class SignUpFragment : Fragment() { //inherit from Fragment
     }
 
     private fun initSwitchToMainMenuFragment(){
+        auth = FirebaseAuth.getInstance()
+
         binding.signUpButton.setOnClickListener {
             if(!loginPasswordOrConfirmPasswordFieldsAreEmpty()){
                 when {
                     loginInformationIsCorrect() -> {
-                        findNavController().navigate(R.id.action_signUpFragment_to_mainMenuFragment)
-                    }
-                    usernameExists() -> {
-                        Toast.makeText(context, "Username already exists!", Toast.LENGTH_LONG).show()
+                        // TODO: I think Manu wanted me to put registration in here
+                        registerUser(auth, binding.username.text.toString(), binding.password.text.toString())
                     }
                     !passwordEqualsConfirmPassword() -> {
                         Toast.makeText(context, "Password not equal confirm password!", Toast.LENGTH_LONG).show()
@@ -46,17 +49,24 @@ class SignUpFragment : Fragment() { //inherit from Fragment
         }
     }
 
+    private fun registerUser(auth: FirebaseAuth, username: String, password: String){
+        auth.createUserWithEmailAndPassword(username, password).addOnCompleteListener(requireActivity()) { task ->
+            if (task.isSuccessful) {
+                Log.i("SIGNUP", auth.currentUser?.email.toString())
+                findNavController().navigate(R.id.action_signUpFragment_to_mainMenuFragment)
+            } else {
+                // If sign in fails, display a message to the user.
+                Toast.makeText(context, task.exception?.message.toString(), Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     private fun loginPasswordOrConfirmPasswordFieldsAreEmpty(): Boolean {
         return binding.username.text.isEmpty() || binding.password.text.isEmpty() || binding.confirmPassword.toString().isEmpty()
     }
 
     private fun loginInformationIsCorrect(): Boolean{
-        return !usernameExists() && passwordEqualsConfirmPassword()
-    }
-
-    private fun usernameExists(): Boolean{
-        //TODO: implement this function when Fatih is done with his part.
-        return false
+        return passwordEqualsConfirmPassword()
     }
 
     private fun passwordEqualsConfirmPassword(): Boolean{
