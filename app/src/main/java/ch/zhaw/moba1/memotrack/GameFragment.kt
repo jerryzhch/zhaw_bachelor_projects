@@ -14,12 +14,16 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import ch.zhaw.moba1.memotrack.adapter.GameButtonAdapter
 import ch.zhaw.moba1.memotrack.databinding.FragmentGameBinding
+import ch.zhaw.moba1.memotrack.utils.Score
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlin.math.pow
 
 
 class GameFragment : Fragment() { //inherit from Fragment
     private lateinit var _binding: FragmentGameBinding
     private val binding get() = _binding!!
+    private val gson = Gson()
     private var letPlayerClick = false
     private val spanCount = 4
     private var currentLevel = 1
@@ -30,6 +34,7 @@ class GameFragment : Fragment() { //inherit from Fragment
     private var t2: Long = 0
     private var timeUsed: Long = 0
     private var tries = 1
+    private var scoreProtocol = mutableListOf<Score>()
     private lateinit var gameMode: GameMode;
     var adapter: GameButtonAdapter? = null
     val handler: Handler = Handler(Looper.getMainLooper())
@@ -64,11 +69,19 @@ class GameFragment : Fragment() { //inherit from Fragment
                         purpleAllButtons()
                     }, toAllPurpleTimeThreshold)
                     if (trackedButtonSequence.size == buttonSequence.size) {
-                        if (giveFeedback()) {
+                        if (giveFeedback()) { // check if player replicated pattern correctly
                             t2 = System.currentTimeMillis()
                             timeUsed = t2 - t1
+                            scoreProtocol.add(Score(currentLevel, tries, timeUsed))
+                            val scoreArray = gson.toJson(scoreProtocol) // store as json from kotlin object
+                            val arrayScoreType = object : TypeToken<Array<Score>>() {}.type
+                            val scoreAsObject : Array<Score> = gson.fromJson(scoreArray,arrayScoreType) // get from json to kotlin object
+                            Log.i("scoreArray", scoreAsObject.toString())
                             binding.timer.text = "${timeUsed.toString()} ms"
                             currentLevel++;
+                            tries = 1
+                        } else {
+                            tries++
                         }
                         trackedButtonSequence = mutableListOf()
                         binding.tries.text = tries.toString()
@@ -83,11 +96,11 @@ class GameFragment : Fragment() { //inherit from Fragment
                 view: View?,
                 position: Int,
                 gameButton: TextView
-            ) { // TODO: to be removed
-                if (letPlayerClick) {
-                    gameButton.setBackgroundResource(R.drawable.rounded_corner)
-                    Log.d("TAG", "GameButton: $position long-pressed")
-                }
+            ) {
+//                if (letPlayerClick) {
+//                    gameButton.setBackgroundResource(R.drawable.rounded_corner)
+//                    Log.d("TAG", "GameButton: $position long-pressed")
+//                }
             }
         })
         this.binding.gameButtonGrid.adapter = adapter
@@ -214,14 +227,12 @@ class GameFragment : Fragment() { //inherit from Fragment
 
     private fun giveFeedback(): Boolean {
         if (trackedButtonSequence == buttonSequence) {
-            tries = 1
             Log.i("giveFeedback", "Well done")
             this.binding.task.text = "Well done!"
             return true
         }
         Log.i("giveFeedback", "You've failed")
         this.binding.task.text = "Try Again!"
-        tries++
 
         return false
     }
