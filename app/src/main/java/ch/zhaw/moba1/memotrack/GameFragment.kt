@@ -14,16 +14,19 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import ch.zhaw.moba1.memotrack.adapter.GameButtonAdapter
 import ch.zhaw.moba1.memotrack.databinding.FragmentGameBinding
+import ch.zhaw.moba1.memotrack.utils.GlobalObjects
+import ch.zhaw.moba1.memotrack.utils.GlobalObjects.Companion.gson
 import ch.zhaw.moba1.memotrack.utils.Score
-import com.google.gson.Gson
-import com.google.gson.reflect.TypeToken
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.ktx.database
+import com.google.firebase.ktx.Firebase
 import kotlin.math.pow
 
 
 class GameFragment : Fragment() { //inherit from Fragment
     private lateinit var _binding: FragmentGameBinding
     private val binding get() = _binding!!
-    private val gson = Gson()
     private var letPlayerClick = false
     private val spanCount = 4
     private var currentLevel = 1
@@ -36,6 +39,12 @@ class GameFragment : Fragment() { //inherit from Fragment
     private var tries = 1
     private var scoreProtocol = mutableListOf<Score>()
     private lateinit var gameMode: GameMode;
+    var database =
+        Firebase.database("https://memotrack-project-default-rtdb.europe-west1.firebasedatabase.app")
+
+
+    private lateinit var playerRef: DatabaseReference
+
     var adapter: GameButtonAdapter? = null
     val handler: Handler = Handler(Looper.getMainLooper())
 
@@ -54,13 +63,20 @@ class GameFragment : Fragment() { //inherit from Fragment
      */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val playerEmail = FirebaseAuth.getInstance().currentUser?.email?.replace(".", "%")
+        playerRef = GlobalObjects.databaseRef.getReference("players/${playerEmail}")
 
         Thread.sleep(25)
         // data to populate the RecyclerView with for square grid creation
         val data = Array(spanCount.toDouble().pow(2).toInt()) { "${it + 1}" }
 
         this.binding.gameButtonGrid.layoutManager =
-            GridLayoutManager(requireContext(), spanCount, RecyclerView.VERTICAL, false) // set button view
+            GridLayoutManager(
+                requireContext(),
+                spanCount,
+                RecyclerView.VERTICAL,
+                false
+            ) // set button view
         adapter = GameButtonAdapter(requireContext(), data)
         adapter!!.setClickListener(object : // set click listener for each button
             GameButtonAdapter.ItemClickListener { // click handler for each game button
@@ -79,12 +95,9 @@ class GameFragment : Fragment() { //inherit from Fragment
                             scoreProtocol.add(Score(currentLevel, tries, timeUsed))
                             val scoreArray =
                                 gson.toJson(scoreProtocol) // store as json from kotlin object
-                            val arrayScoreType = object : TypeToken<Array<Score>>() {}.type
-                            val scoreAsObject: Array<Score> = gson.fromJson(
-                                scoreArray,
-                                arrayScoreType
-                            ) // get from json to kotlin object
-                            Log.i("scoreArray", scoreAsObject.toString())
+                            playerRef.child("stats")
+                                .setValue(scoreArray) // store player stats to DB
+
                             binding.timer.text = "${timeUsed.toString()} ms"
                             currentLevel++;
                             tries = 1
@@ -164,7 +177,7 @@ class GameFragment : Fragment() { //inherit from Fragment
                     randomNumbers.drop(1) // always remove first array element to ensure that path does not consists of same button that are adjacent
                 Log.i("Button Number", "${randomId + 1}")
             }
-            for (index in (0 .. currentLevel)) { //  Visualise path
+            for (index in (0..currentLevel)) { //  Visualise path
                 handler.postDelayed({ // handler needed for individual displaying of buttons in the right order
                     randomButtonBefore = randomButton
                     randomButtonBefore?.setBackgroundResource(R.drawable.rounded_corner)
