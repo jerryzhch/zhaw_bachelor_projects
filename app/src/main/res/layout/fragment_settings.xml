@@ -30,7 +30,7 @@
         android:id="@+id/updatePasswordButton"
         android:layout_width="230dp"
         android:layout_height="48dp"
-        android:layout_marginBottom="144dp"
+        android:layout_marginTop="28dp"
         android:background="@drawable/custom_button_login"
         android:shadowColor="@color/memoTrack_shadow_color"
         android:shadowDy="10"
@@ -40,12 +40,10 @@
         android:textAllCaps="false"
         android:textColor="@color/memoTrack_text_color"
         android:textSize="24sp"
-        app:layout_constraintBottom_toTopOf="@+id/deleteButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/confirmPassword"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintTop_toBottomOf="@+id/confirmPassword" />
 
     <TextView
         android:id="@+id/memoTrackTextView"
@@ -70,8 +68,7 @@
         android:id="@+id/deleteButton"
         android:layout_width="250dp"
         android:layout_height="50dp"
-        android:layout_marginTop="28dp"
-        android:layout_marginBottom="40dp"
+        android:layout_marginBottom="10dp"
         android:background="@drawable/custom_button_login"
         android:shadowColor="@color/memoTrack_shadow_color"
         android:shadowDy="10"
@@ -84,7 +81,9 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.496"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/updatePasswordButton"
+        app:layout_constraintVertical_bias="0.784" />
 
     <EditText
         android:id="@+id/username"
@@ -110,7 +109,7 @@
         android:id="@+id/password"
         android:layout_width="300dp"
         android:layout_height="48dp"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="28dp"
         android:background="@drawable/custom_login_field"
         android:drawableStart="@drawable/ic_lock"
         android:drawablePadding="10dp"
@@ -130,6 +129,7 @@
         android:id="@+id/confirmPassword"
         android:layout_width="300dp"
         android:layout_height="48dp"
+        android:layout_marginTop="28dp"
         android:background="@drawable/custom_login_field"
         android:drawableStart="@drawable/ic_lock"
         android:drawablePadding="10dp"
@@ -139,12 +139,10 @@
         android:paddingLeft="10dp"
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintHorizontal_bias="0.495"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/password"
-        app:layout_constraintVertical_bias="0.069"
         app:layout_constraintWidth_percent=".8" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
