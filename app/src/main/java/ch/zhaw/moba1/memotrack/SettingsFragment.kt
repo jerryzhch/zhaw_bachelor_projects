@@ -55,6 +55,9 @@ class SettingsFragment : Fragment() { //inherit from Fragment
                             Toast.makeText(context, "Password updated.", Toast.LENGTH_LONG).show()
                             Log.d("UPDATE-PASSWORD", "User password updated.")
                         }
+                        else{
+                            Toast.makeText(context, task.exception?.message.toString(), Toast.LENGTH_LONG).show()
+                        }
                     }
             } else {
                 Toast.makeText(context, "Password not equal confirm password!", Toast.LENGTH_LONG)
@@ -70,6 +73,9 @@ class SettingsFragment : Fragment() { //inherit from Fragment
                     if (task.isSuccessful) {
                         Toast.makeText(context, "Email address updated.", Toast.LENGTH_LONG).show()
                         Log.d("UPDATE-EMAIL", "User email address updated.")
+                    }
+                    else{
+                        Toast.makeText(context, task.exception?.message.toString(), Toast.LENGTH_LONG).show()
                     }
                 }
         }
