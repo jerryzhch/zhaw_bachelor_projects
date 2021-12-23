@@ -8,14 +8,18 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import ch.zhaw.moba1.memotrack.databinding.FragmentStatsBinding
 import ch.zhaw.moba1.memotrack.utils.GlobalObjects
-import ch.zhaw.moba1.memotrack.utils.GlobalObjects.Companion.gson
 import ch.zhaw.moba1.memotrack.utils.Player
-import ch.zhaw.moba1.memotrack.utils.Score
+import ch.zhaw.moba1.memotrack.utils.PlayerInfo
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import com.google.firebase.database.ktx.getValue
 import com.google.gson.reflect.TypeToken
 
 class StatsFragment : Fragment() { //inherit from Fragment
     private var _binding: FragmentStatsBinding? = null
     private val binding get() = _binding!!
+    private lateinit var pp: PlayerInfo
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -29,17 +33,24 @@ class StatsFragment : Fragment() { //inherit from Fragment
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val arrayScoreType = object : TypeToken<Array<Player>>() {}.type
+        val postReference = GlobalObjects.databaseRef.getReference("players")
+        val postListener = object : ValueEventListener {
+            override fun onDataChange(dataSnapshot: DataSnapshot) {
+                // Get Post object and use the values to update the UI
+                val post = dataSnapshot.getValue<PlayerInfo>()
+                Log.i("t", post.toString())
+                if (post != null) {
+                    pp = post
+                }
+                // ...
+            }
 
-
-        GlobalObjects.databaseRef.getReference("players").get().addOnSuccessListener {
-            Log.i("firebase", "Got value ${it.value}")
-            val scoreAsObject: Array<Player> = gson.fromJson(
-                "["+it.value.toString()+"]",
-                arrayScoreType
-            ) // get from json to kotlin object
-            Log.i("scoreArray", scoreAsObject.toString())
-        }.addOnFailureListener {
-            Log.e("firebase", "Error getting data", it)
+            override fun onCancelled(databaseError: DatabaseError) {
+                // Getting Post failed, log a message
+                Log.w("TAG", "loadPost:onCancelled", databaseError.toException())
+            }
         }
+        postReference.addValueEventListener(postListener)
+
     }
 }
