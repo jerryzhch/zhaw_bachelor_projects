@@ -76,6 +76,7 @@ class SettingsFragment : Fragment() { //inherit from Fragment
                     }
                     else{
                         Toast.makeText(context, task.exception?.message.toString(), Toast.LENGTH_LONG).show()
+                        binding.username.setText(user.email.toString())
                     }
                 }
         }
