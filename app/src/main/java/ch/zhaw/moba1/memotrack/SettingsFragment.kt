@@ -74,20 +74,40 @@ class SettingsFragment : Fragment() { //inherit from Fragment
 
     private fun addUpdateEmailButtonListener(user: FirebaseUser?) {
         binding.updateEmailButton.setOnClickListener {
-            user!!.updateEmail(binding.username.text.toString())
-                .addOnCompleteListener { task ->
-                    if (task.isSuccessful) {
-                        Toast.makeText(context, "Email address updated.", Toast.LENGTH_LONG).show()
-                        Log.d("UPDATE-EMAIL", "User email address updated.")
-                    } else {
-                        Toast.makeText(
-                            context,
-                            task.exception?.message.toString(),
-                            Toast.LENGTH_LONG
-                        ).show()
-                        binding.username.setText(user.email.toString())
+            // get db data from previous mail
+            var userData: Any? = null
+            val prevDatabaseRefOfUser =
+                GlobalObjects.databaseRef.getReference("players/${user?.email?.replace(".", "%")}")
+            prevDatabaseRefOfUser.get().addOnSuccessListener { it ->
+                userData = it.value
+                val newMail = binding.username.text.toString()
+                user!!.updateEmail(newMail)
+                    .addOnCompleteListener { task ->
+                        if (task.isSuccessful) {
+                            // delete data on old Database Red
+                            prevDatabaseRefOfUser.setValue(null)
+                            Toast.makeText(context, "Email address updated.", Toast.LENGTH_LONG)
+                                .show()
+                            Log.d("UPDATE-EMAIL", "User email address updated.")
+                            // Set new Database Ref with stored values
+                            GlobalObjects.databaseRef.getReference(
+                                "players/${
+                                    newMail.replace(
+                                        ".",
+                                        "%"
+                                    )
+                                }"
+                            ).setValue(userData)
+                        } else {
+                            Toast.makeText(
+                                context,
+                                task.exception?.message.toString(),
+                                Toast.LENGTH_LONG
+                            ).show()
+                            binding.username.setText(user.email.toString())
+                        }
                     }
-                }
+            }
         }
     }
 
