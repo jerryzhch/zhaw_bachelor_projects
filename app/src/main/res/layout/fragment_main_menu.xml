@@ -1,14 +1,104 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainMenuFrameLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainMenuFragment">
 
-    <!-- TODO: Update blank fragment layout -->
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:id="@+id/memoTrackTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="cursive"
+        android:shadowColor="@color/memoTrack_shadow_color"
+        android:shadowDy="10"
+        android:shadowRadius="10"
+        android:text="MemoTrack"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@color/memoTrack_text_color"
+        android:textSize="60sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.174" />
 
-</FrameLayout>
+    <Button
+        android:id="@+id/startButton"
+        android:layout_width="250dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="84dp"
+        android:background="@drawable/custom_button_login"
+        android:shadowColor="@color/memoTrack_shadow_color"
+        android:shadowDy="10"
+        android:shadowRadius="10"
+        android:text="Start"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@color/memoTrack_text_color"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/memoTrackTextView" />
+
+    <Button
+        android:id="@+id/statsButton"
+        android:layout_width="250dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/custom_button_login"
+        android:shadowColor="@color/memoTrack_shadow_color"
+        android:shadowDy="10"
+        android:shadowRadius="10"
+        android:text="Stats"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@color/memoTrack_text_color"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.503"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/startButton" />
+
+    <Button
+        android:id="@+id/settingsButton"
+        android:layout_width="250dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/custom_button_login"
+        android:shadowColor="@color/memoTrack_shadow_color"
+        android:shadowDy="10"
+        android:shadowRadius="10"
+        android:text="Settings"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@color/memoTrack_text_color"
+        android:textSize="24sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/statsButton" />
+
+    <Button
+        android:id="@+id/signOutButton"
+        android:layout_width="250dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/custom_button_login"
+        android:shadowColor="@color/memoTrack_shadow_color"
+        android:shadowDy="10"
+        android:shadowRadius="10"
+        android:text="Sign out"
+        android:textAlignment="center"
+        android:textAllCaps="false"
+        android:textColor="@color/memoTrack_text_color"
+        android:textSize="24sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/settingsButton"
+        app:layout_constraintVertical_bias="0.0" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
