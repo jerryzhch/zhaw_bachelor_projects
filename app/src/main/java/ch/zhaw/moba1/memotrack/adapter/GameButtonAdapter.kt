@@ -42,7 +42,7 @@ class GameButtonAdapter internal constructor(context: Context?, data: Array<Stri
         var gameButton: Button
 
         init {
-            gameButton = itemView.findViewById(R.id.gameButton)
+            gameButton = itemView.findViewById(R.id.player)
             gameButton.setOnClickListener(this)
             gameButton.setOnLongClickListener(this)
             buttonCollection.add(gameButton)

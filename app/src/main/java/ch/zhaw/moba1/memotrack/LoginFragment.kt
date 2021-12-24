@@ -1,6 +1,7 @@
 package ch.zhaw.moba1.memotrack
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,11 +9,13 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import ch.zhaw.moba1.memotrack.databinding.FragmentLoginBinding
+import com.google.firebase.auth.FirebaseAuth
 
 class LoginFragment : Fragment() { //inherit from Fragment
     // TODO: Implement this
     private var _binding: FragmentLoginBinding? = null
     private val binding get() = _binding!!
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -28,13 +31,11 @@ class LoginFragment : Fragment() { //inherit from Fragment
     }
 
     private fun initSwitchToMainMenuFragment(){
+        auth = FirebaseAuth.getInstance()
+
         binding.signInButton.setOnClickListener {
             if(!loginOrPasswordFieldsAreEmpty()){
-                if(loginInformationIsCorrect()){
-                    findNavController().navigate(R.id.action_loginFragment_to_mainMenuFragment)
-                }else{
-                    Toast.makeText(context, "Sign in failed!", Toast.LENGTH_LONG).show()
-                }
+                loginUser(auth, binding.username.text.toString(), binding.password.text.toString())
             }else{
                 Toast.makeText(context, "Enter username and password!", Toast.LENGTH_LONG).show()
             }
@@ -45,9 +46,19 @@ class LoginFragment : Fragment() { //inherit from Fragment
         return binding.username.text.isEmpty() || binding.password.text.isEmpty()
     }
 
-    private fun loginInformationIsCorrect(): Boolean{
+    private fun loginUser(auth: FirebaseAuth, username: String, password: String) {
         //TODO: implement this function when Fatih is done with his part.
-        return true
+        auth.signInWithEmailAndPassword(username, password)
+            .addOnCompleteListener(requireActivity()) { task ->
+                if (task.isSuccessful) {
+                    Log.i("LOGIN", auth.currentUser?.email.toString())
+                    findNavController().navigate(R.id.action_loginFragment_to_mainMenuFragment)
+                } else {
+                    // If sign in fails, display a message to the user.
+                    Toast.makeText(context, task.exception?.message.toString(),
+                        Toast.LENGTH_SHORT).show()
+                }
+            }
     }
 
     private fun initSwitchToSignUpFragment(){

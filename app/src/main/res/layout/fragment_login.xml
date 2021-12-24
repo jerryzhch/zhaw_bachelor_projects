@@ -47,7 +47,7 @@
         android:background="@drawable/custom_login_field"
         android:drawableStart="@drawable/ic_person"
         android:drawablePadding="10dp"
-        android:hint="Username"
+        android:hint="Email"
         android:inputType="text"
         android:minHeight="48dp"
         android:paddingLeft="10dp"

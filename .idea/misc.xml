@@ -5,6 +5,12 @@
       <map>
         <entry key="..\:/Users/fatih/Documents/GitHub/Memotrack-Project/app/src/main/res/layout/fragment_first.xml" value="0.1793478260869565" />
         <entry key="..\:/Users/fatih/Documents/GitHub/Memotrack-Project/app/src/main/res/menu/menu_main.xml" value="0.25416666666666665" />
+        <entry key="..\:/Users/jerry/Documents/GitHub/Memotrack-Project/app/src/main/res/layout/fragment_game.xml" value="0.1" />
+        <entry key="..\:/Users/jerry/Documents/GitHub/Memotrack-Project/app/src/main/res/layout/fragment_settings.xml" value="0.16197916666666667" />
+        <entry key="..\:/Users/jerry/Documents/GitHub/Memotrack-Project/app/src/main/res/layout/fragment_sign_up.xml" value="0.16197916666666667" />
+        <entry key="..\:/Users/jerry/Documents/GitHub/Memotrack-Project/app/src/main/res/layout/fragment_stats.xml" value="0.25" />
+        <entry key="..\:/Users/jerry/Documents/GitHub/Memotrack-Project/app/src/main/res/layout/gamebutton_cell.xml" value="0.16197916666666667" />
+        <entry key="..\:/Users/jerry/Documents/GitHub/Memotrack-Project/app/src/main/res/layout/statsrow_cell.xml" value="0.33" />
         <entry key="..\:/Users/jerry/github/Memotrack-Project/app/src/main/res/layout/fragment_game.xml" value="0.22447916666666667" />
         <entry key="..\:/Users/jerry/github/Memotrack2/app/src/main/res/layout/content_main.xml" value="0.12771739130434784" />
         <entry key="..\:/Users/jerry/github/Memotrack2/app/src/main/res/layout/fragment_login.xml" value="0.1" />
