@@ -1,5 +1,6 @@
 package ch.zhaw.moba1.memotrack
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -20,9 +21,10 @@ import com.google.firebase.database.ktx.getValue
 class StatsFragment : Fragment() { //inherit from Fragment
     private var _binding: FragmentStatsBinding? = null
     private val binding get() = _binding!!
-    private lateinit var pp: List<Score>
+    private lateinit var postListener: ValueEventListener
     private lateinit var playersMap: HashMap<String, List<Score>>
     private var playersRanking = mutableListOf<Pair<String, Long>>()
+    private val postReference = GlobalObjects.databaseRef.getReference("players")
     var adapter: StatsAdapter? = null
 
     override fun onCreateView(
@@ -36,12 +38,12 @@ class StatsFragment : Fragment() { //inherit from Fragment
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val postReference = GlobalObjects.databaseRef.getReference("players")
 
-        val postListener = object : ValueEventListener {
+        postListener = object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // Get Post object and use the values to update the UI
                 playersMap = HashMap()
+                playersRanking = emptyArray<Pair<String, Long>>().toMutableList()
                 val players = dataSnapshot.getValue<Map<String, PlayerInfo>>()
                 players?.forEach {
                     val playerMail = it.key.replace("%", ".")
@@ -71,6 +73,10 @@ class StatsFragment : Fragment() { //inherit from Fragment
         postReference.addValueEventListener(postListener)
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        postReference.removeEventListener(postListener)
+    }
     fun sortListPairAscending(list: List<Pair<String, Long>>): MutableList<Pair<String, Long>> {
         return list.sortedWith(compareBy { it.second }).toMutableList()
     }
