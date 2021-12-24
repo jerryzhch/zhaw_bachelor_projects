@@ -16,13 +16,10 @@ import ch.zhaw.moba1.memotrack.adapter.GameButtonAdapter
 import ch.zhaw.moba1.memotrack.databinding.FragmentGameBinding
 import ch.zhaw.moba1.memotrack.utils.GlobalObjects
 import ch.zhaw.moba1.memotrack.utils.GlobalObjects.Companion.gson
-import ch.zhaw.moba1.memotrack.utils.Player
 import ch.zhaw.moba1.memotrack.utils.PlayerInfo
 import ch.zhaw.moba1.memotrack.utils.Score
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.ktx.database
-import com.google.firebase.ktx.Firebase
 import kotlin.math.pow
 
 
@@ -40,10 +37,7 @@ class GameFragment : Fragment() { //inherit from Fragment
     private var timeUsed: Long = 0
     private var tries = 1
     private var scoreProtocol = mutableListOf<Score>()
-    private lateinit var gameMode: GameMode;
-    var database =
-        Firebase.database("https://memotrack-project-default-rtdb.europe-west1.firebasedatabase.app")
-
+    private lateinit var gameMode: GameMode
 
     private lateinit var playerRef: DatabaseReference
 
@@ -95,8 +89,6 @@ class GameFragment : Fragment() { //inherit from Fragment
                             t2 = System.currentTimeMillis()
                             timeUsed = t2 - t1
                             scoreProtocol.add(Score(currentLevel, tries, timeUsed))
-                            val scoreArray =
-                                gson.toJson(scoreProtocol) // store as json from kotlin object
                             playerRef.setValue(
                                 PlayerInfo(scoreProtocol.toList())
                             ) // store player stats to DB

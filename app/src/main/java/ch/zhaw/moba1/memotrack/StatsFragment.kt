@@ -6,20 +6,24 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import ch.zhaw.moba1.memotrack.adapter.StatsAdapter
 import ch.zhaw.moba1.memotrack.databinding.FragmentStatsBinding
 import ch.zhaw.moba1.memotrack.utils.GlobalObjects
-import ch.zhaw.moba1.memotrack.utils.Player
 import ch.zhaw.moba1.memotrack.utils.PlayerInfo
+import ch.zhaw.moba1.memotrack.utils.Score
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 import com.google.firebase.database.ktx.getValue
-import com.google.gson.reflect.TypeToken
 
 class StatsFragment : Fragment() { //inherit from Fragment
     private var _binding: FragmentStatsBinding? = null
     private val binding get() = _binding!!
-    private lateinit var pp: PlayerInfo
+    private lateinit var pp: List<Score>
+    private lateinit var playersMap: HashMap<String, List<Score>>
+    private var playersRanking = mutableListOf<Pair<String, Long>>()
+    var adapter: StatsAdapter? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -32,17 +36,31 @@ class StatsFragment : Fragment() { //inherit from Fragment
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val arrayScoreType = object : TypeToken<Array<Player>>() {}.type
         val postReference = GlobalObjects.databaseRef.getReference("players")
+
         val postListener = object : ValueEventListener {
             override fun onDataChange(dataSnapshot: DataSnapshot) {
                 // Get Post object and use the values to update the UI
-                val post = dataSnapshot.getValue<PlayerInfo>()
-                Log.i("t", post.toString())
-                if (post != null) {
-                    pp = post
+                playersMap = HashMap()
+                val players = dataSnapshot.getValue<Map<String, PlayerInfo>>()
+                players?.forEach {
+                    val playerMail = it.key.replace("%", ".")
+                    var weightedAvg = 0L
+                    it.value.stats?.forEach { score ->
+                        weightedAvg += score.time!! / score.level!!
+                    }
+                    weightedAvg = it.value.stats?.let { it1 -> weightedAvg.div(it1.size) }!!
+
+                    playersRanking.add(Pair(playerMail, weightedAvg))
                 }
-                // ...
+                playersRanking =
+                    sortListPairAscending(playersRanking)
+                binding.statsGrid.layoutManager = LinearLayoutManager(requireContext())
+                adapter = StatsAdapter(
+                    requireContext(),
+                    playersRanking
+                )
+                binding.statsGrid.adapter = adapter
             }
 
             override fun onCancelled(databaseError: DatabaseError) {
@@ -51,6 +69,9 @@ class StatsFragment : Fragment() { //inherit from Fragment
             }
         }
         postReference.addValueEventListener(postListener)
+    }
 
+    fun sortListPairAscending(list: List<Pair<String, Long>>): MutableList<Pair<String, Long>> {
+        return list.sortedWith(compareBy { it.second }).toMutableList()
     }
 }
