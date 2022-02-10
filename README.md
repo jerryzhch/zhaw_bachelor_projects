@@ -1,11 +1,39 @@
 # PM4 (Software Projekt 4)
 
-## FS2021
+### Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und Link zu Github eintragen.
 
+## FS2022 (Add new projects here)
+
+### Klasse it20a_zh
+Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
+
+
+### Klasse it20a_win
+Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
+
+
+### Klasse it20b_win
+Dozent Matthias Bachmann (bacn)
+
+
+### Klasse it19ta_zh
+Dozent Daniel Liebhart (lieh)
+
+### Klasse it19tb_win
+Dozent Daniel Liebhart (lieh)
+
+### Klasse it19tb_zh
+Dozent Patrick Baumgartner (bamc)
+
+### Klasse it19ta_win
+Dozent Patrick Baumgartner (bamc)
+
+
+## FS2021 (Do NOT change!)
 ### Klasse it19a_zh 
 Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
 
-Jedes Team: Bitte Projektname, kurzer Beschrieb, Teammitglieder inkl. Mail und Link zu Github eintragen.
+
 
 ### Raycaster FPS mit dediziertem Multiplayer
 
