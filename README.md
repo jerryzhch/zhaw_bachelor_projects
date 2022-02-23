@@ -9,24 +9,37 @@ Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
 
 
 ### Klasse it20a_win
-Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
+Dozent Andreas Meier (meea) / Teaching Assistent Roland Mosimann (mosn)
 
 
 ### Klasse it20b_win
-Dozent Matthias Bachmann (bacn)
+Dozent Matthias Bachmann (bacn) / Teaching Assistent Gerald Perellano (pero)
 
 
 ### Klasse it19ta_zh
-Dozent Daniel Liebhart (lieh)
+Dozent Daniel Liebhart (lieh) / Teaching Assistent Nicolas Ganz (gann)
+
 
 ### Klasse it19tb_win
-Dozent Daniel Liebhart (lieh)
+Dozent Daniel Liebhart (lieh) / Teaching Assistent Nicolas Ganz (gann)
+
 
 ### Klasse it19tb_zh
-Dozent Patrick Baumgartner (bamc)
+Dozent Patrick Baumgartner (bamc) / Teaching Assistent Christian Birchler (birc)
+
 
 ### Klasse it19ta_win
-Dozent Patrick Baumgartner (bamc)
+Dozent Patrick Baumgartner (bamc) / Teaching Assistent Christian Birchler (birc)
+
+
+
+
+
+
+
+
+
+
 
 
 ## FS2021 (Do NOT change!)
