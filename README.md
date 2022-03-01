@@ -22,6 +22,14 @@ Recruiting Plattform für IT-Branche.
 | Name | Kürzel | E-Mail |
 | - | - | - |
 | Tenzin Samdrup Langdun | langdten | langdten@students.zhaw.ch |
+| Martin Oswald | oswalma5 | oswalma5@students.zhaw.ch |
+| Joo Ho Park | parkjoo1 | parkjoo1@students.zhaw.ch |
+| Luca Neyer | neyerluc | neyerluc@students.zhaw.ch |
+| Renée Villiger | villiren | villiren@students.zhaw.ch |
+| Stella Damdin | damdiste | damdiste@students.zhaw.ch |
+| Cakir Beyeler | beyelcak | beyelcak@students.zhaw.ch |
+| Valentin Kleisner | kleisval | kleisval@students.zhaw.ch |
+| Thomas Good | goodtho | goodtho@students.zhaw.ch |
 
 ### Klasse it20a_win
 Dozent Andreas Meier (meea) / Teaching Assistent Roland Mosimann (mosn)
