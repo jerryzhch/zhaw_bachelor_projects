@@ -7,6 +7,28 @@
 ### Klasse it20a_zh
 Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
 
+### Rogue Like PvE
+
+Description
+
+#### GitHub Links
+
+- [Repo](WIP)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Lars Rupp | rupplar | rupplar@students.zhaw.ch |
+| Michel Hasen | hasmic02 | hasmic02@students.zhaw.ch |
+| Till Peyer | peyertil | peyertil@students.zhaw.ch |
+| Tomas Milata | milatom | milatom@students.zhaw.ch |
+| Dominic Akeret | akeredom | akeredom@students.zhaw.ch |
+| Amine Soussi | soussami | soussami@students.zhaw.ch |
+| Tim Kunze | kutim002 | kutim002@students.zhaw.ch |
+| Mauro Gemperle | gempemau | gempemau@students.zhaw.ch |
+| Nicolas Baiges | baigenic | baigenic@students.zhaw.ch |
+
 ### getter.ch - Recruiting Plattform
 
 Recruiting Plattform für IT-Branche.
