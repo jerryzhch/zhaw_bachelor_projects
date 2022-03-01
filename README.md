@@ -7,6 +7,21 @@
 ### Klasse it20a_zh
 Dozent Andreas Meier (meea) / Teaching Assistent Gerald Perellano (pero)
 
+### getter.ch - Recruiting Plattform
+
+Recruiting Plattform für IT-Branche.
+
+#### GitHub Links
+
+- [Organisation](https://github.com/tlangdun/getter)
+- [Repo: Client](https://github.com/tlangdun/getter/tree/main/client)
+- [Repo: Server](https://console.firebase.google.com/)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Tenzin Samdrup Langdun | langdten | langdten@students.zhaw.ch |
 
 ### Klasse it20a_win
 Dozent Andreas Meier (meea) / Teaching Assistent Roland Mosimann (mosn)
