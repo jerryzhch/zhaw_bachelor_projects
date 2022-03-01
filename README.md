@@ -14,8 +14,8 @@ Recruiting Plattform für IT-Branche.
 #### GitHub Links
 
 - [Organisation](https://github.com/tlangdun/getter)
-- [Repo: Client](https://github.com/tlangdun/getter/tree/main/client)
-- [Repo: Server](https://console.firebase.google.com/)
+- [Repo: Client (invitation only)](https://github.com/tlangdun/getter/tree/main/client)
+- [Firebase Backend (invitation only)](https://console.firebase.google.com/)
 
 #### Teammitglieder
 
