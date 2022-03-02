@@ -52,6 +52,7 @@ Recruiting Plattform für IT-Branche.
 | Cakir Beyeler | beyelcak | beyelcak@students.zhaw.ch |
 | Valentin Kleisner | kleisval | kleisval@students.zhaw.ch |
 | Thomas Good | goodtho | goodtho@students.zhaw.ch |
+| Halil Sino | sinohal | sinohal@students.zhaw.ch |
 
 ### Klasse it20a_win
 Dozent Andreas Meier (meea) / Teaching Assistent Roland Mosimann (mosn)
