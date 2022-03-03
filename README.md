@@ -121,6 +121,27 @@ A management app.
 |Cabernard Nino|cabernin|cabernin@students.ch|
 |Lalic Dejan|lalicde1|lalicde1@students.ch|
 
+### VANFAN
+
+A social media app for Vanlifers.
+
+#### GitHub Links
+
+- [Organisation]()
+- [Repository]()
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+|Nando Erni|erninan|erninan@students.zhaw.ch|
+|Dario Haas|haasdar|haasdar@students.zhaw.ch|
+|Roger Wetter|wettero1|wettero1@students.zhaw.ch|
+|Timo Nigg|niggtim|niggtim@students.zhaw.ch|
+|Alain Michienzi|michiala|michiala@students.zhaw.ch|
+|Jan Ledergerber|lederjan|lederjan@students.zhaw.ch|
+|Ramon Imper|impram01|impram01@students.zhaw.ch|
+
 
 ### Klasse it20b_win
 Dozent Matthias Bachmann (bacn) / Teaching Assistent Gerald Perellano (pero)
