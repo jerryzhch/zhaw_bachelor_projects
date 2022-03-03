@@ -78,6 +78,27 @@ A proxy application between APIs.
 |Silvan Flum|flumsil1|flumsil1@students.zhaw.ch|
 |Felix Saaro|saarofel|saarofel@students.zhaw.ch|
 
+### NanoFinder
+
+Desktop Application to detect Nanoparticles in a liquid sample
+
+#### GitHub Links
+
+- [Organisation]()
+- [Repository]()
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+|Maurice Hostettler|hosmau01|hosmau01@students.zhaw.ch|
+|Nikola Petkovic|petkonik|petkonik@students.zhaw.ch|
+|Pascal Isliker|islikpas|islikpas@students.zhaw.ch|
+|Nicholas Mayone|mayonnic|mayonnic@students.zhaw.ch|
+|Annika Salzmann|salzmann|salzmann@students.zhaw.ch|
+|Markus Ferber|ferbemar|ferbemar@students.zhaw.ch|
+|Pascal Kunz|kunpas01|kunpas01@students.ch|
+|Marc Savoie|savoimar|savoimar@students.zhaw.ch|
 
 ### Klasse it20b_win
 Dozent Matthias Bachmann (bacn) / Teaching Assistent Gerald Perellano (pero)
