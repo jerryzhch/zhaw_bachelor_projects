@@ -63,8 +63,8 @@ A proxy application between APIs.
 
 #### GitHub Links
 
-- [Organisation]()
-- [Repository]()
+- [Organisation](https://github.com/Agile-Waterfall-Inc)
+- [Repository](https://github.com/Agile-Waterfall-Inc/DTaaS)
 
 #### Teammitglieder
 
