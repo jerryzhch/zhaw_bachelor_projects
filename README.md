@@ -57,6 +57,27 @@ Recruiting Plattform für IT-Branche.
 ### Klasse it20a_win
 Dozent Andreas Meier (meea) / Teaching Assistent Roland Mosimann (mosn)
 
+### Data Transformation as a Service - DTaaS
+
+A proxy application between APIs.
+
+#### GitHub Links
+
+- [Organisation]()
+- [Repository]()
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+|Lukas Boner|bonerluk|bonerluk@students.zhaw.ch|
+|Lukas Jans|jansluk|jansluk@students.zhaw.ch|
+|Manuel Geissmann|geiman01|geiman01@students.zhaw.ch|
+|Valentin Huber|huberval|huberval@students.zhaw.ch|
+|Niklas van der Heide|vandenik|vandenik@students.zhaw.ch|
+|Silvan Flum|flumsil1|flumsil1@students.zhaw.ch|
+|Felix Saaro|saarofel|saarofel@students.zhaw.ch|
+
 
 ### Klasse it20b_win
 Dozent Matthias Bachmann (bacn) / Teaching Assistent Gerald Perellano (pero)
