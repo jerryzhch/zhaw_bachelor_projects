@@ -100,6 +100,28 @@ Desktop Application to detect Nanoparticles in a liquid sample
 |Pascal Kunz|kunpas01|kunpas01@students.ch|
 |Marc Savoie|savoimar|savoimar@students.zhaw.ch|
 
+### SauNah Verwaltungsapp
+
+A management app.
+
+#### GitHub Links
+
+- [Organisation]()
+- [Repository]()
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+|Stutz Aline|stutzali|stutzali@students.zhaw.ch|
+|Scherrer Marcel|schmar01|schmar01@students.ch|
+|Indermühle Dave|inderdav|inderdav@students.ch|
+|Siegenthaler Timo|siegetim|siegetim@students.ch|
+|Schuhmacher Simon|schuhsim|schuhsim@students.ch|
+|Cabernard Nino|cabernin|cabernin@students.ch|
+|Lalic Dejan|lalicde1|lalicde1@students.ch|
+
+
 ### Klasse it20b_win
 Dozent Matthias Bachmann (bacn) / Teaching Assistent Gerald Perellano (pero)
 
