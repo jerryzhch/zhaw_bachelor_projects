@@ -162,8 +162,25 @@ Dozent Patrick Baumgartner (bamc) / Teaching Assistent Christian Birchler (birc)
 ### Klasse it19ta_win
 Dozent Patrick Baumgartner (bamc) / Teaching Assistent Christian Birchler (birc)
 
+### DigitalSurvey
 
+Auftragsverwaltung mit Geografischer Darstellung auf einer Karte (Projektmanagement).
 
+#### Links
+
+- [Repo](https://github.com/??)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+| Järmann Nicolas | jaermnic | jaermnic@students.zhaw.ch |
+| Delic Aldin | delicald | delicald@students.zhaw.ch |
+| Frei Florian | freiflo1 | freiflo1@students.zhaw.ch |
+| Thür Adrian | thueradr | thueradr@students.zhaw.ch |
+| Flury Namo | flurynam | flurynam@students.zhaw.ch |
+| Stasiak Thorvin | stasitho | stasitho@students.zhaw.ch |
+| Columpsi Luca | columluc | columluc@students.zhaw.ch |
 
 
 
