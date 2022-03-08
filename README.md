@@ -82,10 +82,9 @@ A proxy application between APIs.
 
 Desktop Application to detect Nanoparticles in a liquid sample
 
-#### GitHub Links
+#### GitHub Link
 
-- [Organisation]()
-- [Repository]()
+- [Repository](https://github.zhaw.ch/PM4-IT20aWIN/NanoFinder)
 
 #### Teammitglieder
 
