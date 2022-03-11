@@ -176,6 +176,7 @@ Eine eigene Cloud
 
 - [Organisation](https://github.zhaw.ch/PM4-Organization)
 - [Repository](https://github.zhaw.ch/PM4-Organization/MiniCloud)
+- [Jira Board](https://zhawpm4.atlassian.net/jira/software/projects/PM4/boards/1)
 
 #### Teammitglieder
 
