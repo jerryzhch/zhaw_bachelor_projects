@@ -145,6 +145,29 @@ A social media app for Vanlifers.
 ### Klasse it20b_win
 Dozent Matthias Bachmann (bacn) / Teaching Assistent Gerald Perellano (pero)
 
+### Lernoase
+
+Eine Lernapp.
+
+#### GitHub Links
+
+- [Organisation](https://github.zhaw.ch/IT20b-PM4-Lern-Nomaden)
+- [Repository](https://github.zhaw.ch/IT20b-PM4-Lern-Nomaden)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+|Michael Häseler|haesemic|haesemic@students.zhaw.ch|
+|Marcel Christen|chrism01|chrism01@students.zhaw.ch|
+|Celina Homa|homacel|homacel@students.zhaw.ch|
+|Geiger Jérôme|geigejer|geigejer@students.zhaw.ch|
+|Sven Meyenberger|meyensve|meyensve@students.zhaw.ch|
+|Weder Martial|wederma4|wederma4@students.zhaw.ch|
+|Oliva Lucas|olivaluc|olivaluc@students.zhaw.ch|
+|Nicca Lucian|niccaluc|niccaluc@students.zhaw.ch|
+|Deplazes Niclas|deplanic|deplanic@students.zhaw.ch|
+
 
 ### Klasse it19ta_zh
 Dozent Daniel Liebhart (lieh) / Teaching Assistent Nicolas Ganz (gann)
