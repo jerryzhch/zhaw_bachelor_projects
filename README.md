@@ -168,6 +168,29 @@ Eine Lernapp.
 |Nicca Lucian|niccaluc|niccaluc@students.zhaw.ch|
 |Deplazes Niclas|deplanic|deplanic@students.zhaw.ch|
 
+### Mini Cloud
+
+Eine eigene Cloud
+
+#### GitHub Links
+
+- [Organisation](https://github.zhaw.ch/PM4-Organization)
+- [Repository](https://github.zhaw.ch/PM4-Organization/MiniCloud)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+|Hochreutener Luca|hochrlu1|hochrlu1@students.zhaw.ch|
+|Koller Robin|kollerob|kollerob@students.zhaw.ch|
+|Marchand Rafael|marchraf|marchraf@students.zhaw.ch|
+|Arigbabu Jessica|arigbjes|arigbjes@students.zhaw.ch|
+|Nguyen Duc Luan|nguyeduc|nguyeduc@students.zhaw.ch|
+|Witschi Florian|witscflo|witscflo@students.zhaw.ch|
+|Kabagöz Dogukan|kabagdog|kabagdog@students.zhaw.ch|
+|Ortiz Rafael Miguel|ortizraf|ortizraf@students.zhaw.ch|
+|Stern Benjamin |sternben|sternben@students.zhaw.ch|
+
 
 ### Klasse it19ta_zh
 Dozent Daniel Liebhart (lieh) / Teaching Assistent Nicolas Ganz (gann)
