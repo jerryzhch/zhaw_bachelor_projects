@@ -204,6 +204,29 @@ Dozent Daniel Liebhart (lieh) / Teaching Assistent Nicolas Ganz (gann)
 ### Klasse it19tb_zh
 Dozent Patrick Baumgartner (bamc) / Teaching Assistent Christian Birchler (birc)
 
+### Paton
+
+Revolutionierung der Arbeitsweise von Pflegefachpersonen 
+
+#### Space Links
+
+- [Organisation](https://paton.jetbrains.space/)
+- [Repository](https://paton.jetbrains.space/p/paton/repositories)
+- [Team Board](https://paton.jetbrains.space/p/paton/issue-boards)
+
+#### Teammitglieder
+
+| Name | Kürzel | E-Mail |
+| - | - | - |
+|Jeremiah Agboola|agboojer|agboojer@students.zhaw.ch|
+|Dennis Baumli|baumlden|baumlden@students.zhaw.ch|
+|Sebastian Brunner|brunnse2|brunnse2@students.zhaw.ch|
+|Patrick Egli|eglipat3|eglipat3@students.zhaw.ch|
+|Karim Ibrahim|ibrahkar|ibrahkar@students.zhaw.ch|
+|Tichaona Matthew Machivenyika|machitic|machitic@students.zhaw.ch|
+|Fabia Müller|muellfa5|muellfa5@students.zhaw.ch|
+|Remo Senekowitsch|senekrem|senekrem@students.zhaw.ch|
+
 
 ### Klasse it19ta_win
 Dozent Patrick Baumgartner (bamc) / Teaching Assistent Christian Birchler (birc)
