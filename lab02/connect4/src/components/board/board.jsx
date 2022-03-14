@@ -127,9 +127,28 @@ const Board = () => {
     }
   };
 
+  const resetGame = () => {
+    setBoardState({
+      board: [
+        ["", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", ""],
+      ],
+      next: "b",
+    })
+  }
+
   initBoard(6, 7);
 
-  return <div className="board">{showBoard(handleClick, boardState.board)}</div>;
+  return (
+    <>
+      <button onClick={resetGame}>Reset Game</button>
+      <div className="board">{showBoard(handleClick, boardState.board)}</div>
+    </>
+  );
 };
 
 export default Board;
