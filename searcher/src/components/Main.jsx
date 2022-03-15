@@ -4,7 +4,7 @@ import "./Main.css";
 
 import SearchPage from "../pages/search/SearchPage";
 import ResultPage from "../pages/result/ResultPage";
-import DetailPage from "../pages/DetailPage";
+import DetailPage from "../pages/detail/DetailPage";
 
 const Main = () => {
   return (
