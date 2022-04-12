@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import Divider from "@mui/material/Divider";
@@ -9,8 +9,26 @@ import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Button from "@mui/material/Button";
 import "./ResultPage.css";
+import { useEffect } from "react";
 
 const Result = () => {
+  let { searchtext } = useParams();
+  useEffect(() => {
+    async function fetchData() {
+      const [norris, quotes, images] = await Promise.all([
+        await fetch(`https://api.chucknorris.io/jokes/random`),
+        await fetch(`https://api.quotable.io/random?tags=${searchtext}`),
+        await fetch(`https//imsea.herokuapp.com/api/1?q=${searchtext}`, { mode: "no-cors" }),
+      ]);
+      const jsonRes = await quotes.json();
+      const jsonRes2 = await norris.json();
+      const jsonRes3 = await images.text();
+      console.log(jsonRes);
+      console.log(jsonRes2);
+      console.log(jsonRes3);
+    }
+    fetchData();
+  });
   return (
     <>
       <AppBar position="sticky">
