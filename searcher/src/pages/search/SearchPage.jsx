@@ -9,8 +9,6 @@ import { $ } from "dom7";
 const Search = () => {
   const [searchText, setSearchText] = React.useState("");
 
-
-
   const handleChange = (event) => {
     setSearchText(event.target.value);
   };
@@ -23,9 +21,10 @@ const Search = () => {
         }}
       >
         <TextField onChange={handleChange} margin="normal" autoFocus required fullWidth id="outlined-basic" label="Enter Search Query" variant="outlined" />
-        <Link to={`/result/${searchText}`}>
-          <Button variant="contained">Start Search</Button>
-        </Link>
+
+        <Button href={`/result/${searchText}`} disabled={searchText.length == 0} variant="contained">
+          Start Search
+        </Button>
       </Box>
     </div>
   );

@@ -10,6 +10,13 @@ import Toolbar from "@mui/material/Toolbar";
 import Button from "@mui/material/Button";
 import "./ResultPage.css";
 import { useEffect } from "react";
+import { createApi } from "unsplash-js";
+
+const api = createApi({
+  // Don't forget to set your access token here!
+  // See https://unsplash.com/developers
+  accessKey: "REDACTED_API_KEY",
+});
 
 const Result = () => {
   let { searchtext } = useParams();
@@ -17,15 +24,21 @@ const Result = () => {
     async function fetchData() {
       const [norris, quotes, images] = await Promise.all([
         await fetch(`https://api.chucknorris.io/jokes/random`),
-        await fetch(`https://api.quotable.io/random?tags=${searchtext}`),
-        await fetch(`https//imsea.herokuapp.com/api/1?q=${searchtext}`, { mode: "no-cors" }),
+        await fetch(`https://api.quotable.io/search/quotes?query=${searchtext}`),
+        await api.search
+          .getPhotos({ query: searchtext, orientation: "landscape" })
+          .then((result) => {
+            return result;
+          })
+          .catch(() => {
+            console.log("something went wrong!");
+          }),
       ]);
       const jsonRes = await quotes.json();
       const jsonRes2 = await norris.json();
-      const jsonRes3 = await images.text();
       console.log(jsonRes);
       console.log(jsonRes2);
-      console.log(jsonRes3);
+      console.log(images.response.results);
     }
     fetchData();
   });
