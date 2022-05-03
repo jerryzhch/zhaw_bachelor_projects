@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
@@ -19,7 +19,12 @@ const api = createApi({
 });
 
 const Result = () => {
-  let { searchtext } = useParams();
+  const { searchtext } = useParams();
+  const [images, setImages] = useState(null);
+  const [quotes, setQuotes] = useState(null);
+  const [norris, setNorris] = useState(null);
+  const [useQuotes, setUseQuotes] = useState(false);
+
   useEffect(() => {
     async function fetchData() {
       const [norris, quotes, images] = await Promise.all([
@@ -34,14 +39,20 @@ const Result = () => {
             console.log("something went wrong!");
           }),
       ]);
-      const jsonRes = await quotes.json();
-      const jsonRes2 = await norris.json();
-      console.log(jsonRes);
-      console.log(jsonRes2);
-      console.log(images.response.results);
+      const quotesResult = await quotes.json();
+      const norrisResult = await norris.json();
+      const imagesResult = images.response.results;
+
+      setQuotes(quotesResult.results);
+      setNorris(norrisResult);
+      setImages(imagesResult);
+      setUseQuotes(quotesResult.count <= imagesResult.length);
+      console.log(quotesResult);
+      console.log(imagesResult.length);
+      console.log(imagesResult);
     }
     fetchData();
-  });
+  }, []);
   return (
     <>
       <AppBar position="sticky">
@@ -56,145 +67,46 @@ const Result = () => {
       </AppBar>
       <div className="result-page">
         <List sx={{ width: "100%" }}>
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Brunch this weekend?"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Ali Connors
-                  </Typography>
-                  {" — I'll be in your neighborhood doing errands this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Brunch this weekend?"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Ali Connors
-                  </Typography>
-                  {" — I'll be in your neighborhood doing errands this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Brunch this weekend?"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Ali Connors
-                  </Typography>
-                  {" — I'll be in your neighborhood doing errands this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Brunch this weekend?"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Ali Connors
-                  </Typography>
-                  {" — I'll be in your neighborhood doing errands this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Brunch this weekend?"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Ali Connors
-                  </Typography>
-                  {" — I'll be in your neighborhood doing errands this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Brunch this weekend?"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Ali Connors
-                  </Typography>
-                  {" — I'll be in your neighborhood doing errands this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Brunch this weekend?"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Ali Connors
-                  </Typography>
-                  {" — I'll be in your neighborhood doing errands this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Brunch this weekend?"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Ali Connors
-                  </Typography>
-                  {" — I'll be in your neighborhood doing errands this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Summer BBQ"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    to Scott, Alex, Jennifer
-                  </Typography>
-                  {" — Wish I could come, but I'm out of town this…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
-          <Divider component="li" />
-          <ListItem alignItems="flex-start" component={Link} to={"/result/detail"}>
-            <ListItemText
-              primary="Oui Oui"
-              secondary={
-                <React.Fragment>
-                  <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                    Sandra Adams
-                  </Typography>
-                  {" — Do you have Paris recommendations? Have you ever…"}
-                </React.Fragment>
-              }
-            />
-          </ListItem>
+          {!useQuotes &&
+            images &&
+            images.map((image) => (
+              <>
+                <ListItem key={image.id} alignItems="flex-start" component={Link} to={"/result/detail"}>
+                  <ListItemText
+                    primary={"Result " + (images.indexOf(image) + 1)}
+                    secondary={
+                      <React.Fragment>
+                        <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
+                          Ali Connors
+                        </Typography>
+                        {" — I'll be in your neighborhood doing errands this…"}
+                      </React.Fragment>
+                    }
+                  />
+                </ListItem>
+                <Divider key={`${image.id}-div`} component="li" />
+              </>
+            ))}
+          {useQuotes &&
+            quotes &&
+            quotes.map((quote) => (
+              <>
+                <ListItem key={quote.id} alignItems="flex-start" component={Link} to={"/result/detail"}>
+                  <ListItemText
+                    primary={"Result " + (quotes.indexOf(quote) + 1)}
+                    secondary={
+                      <React.Fragment>
+                        <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
+                          Ali Connors
+                        </Typography>
+                        {" — I'll be in your neighborhood doing errands this…"}
+                      </React.Fragment>
+                    }
+                  />
+                </ListItem>
+                <Divider key={`${quote.id}-div`} component="li" />
+              </>
+            ))}
         </List>
       </div>
     </>
