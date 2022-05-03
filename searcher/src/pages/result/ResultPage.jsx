@@ -11,6 +11,8 @@ import Button from "@mui/material/Button";
 import "./ResultPage.css";
 import { useEffect } from "react";
 import { createApi } from "unsplash-js";
+import { useBetween } from "use-between";
+import { useImages, useQuotes } from "../../utils/use-between";
 
 const api = createApi({
   // Don't forget to set your access token here!
@@ -20,10 +22,11 @@ const api = createApi({
 
 const Result = () => {
   const { searchtext } = useParams();
-  const [images, setImages] = useState(null);
-  const [quotes, setQuotes] = useState(null);
+  const { images, setImages } = useBetween(useImages);
+  const { quotes, setQuotes } = useBetween(useQuotes);
   const [norris, setNorris] = useState(null);
-  const [useQuotes, setUseQuotes] = useState(false);
+  const [iterateQuotes, setIterateQuotes] = useState(false);
+  const [foundResult, setFoundResult] = useState(false);
 
   useEffect(() => {
     async function fetchData() {
@@ -43,13 +46,14 @@ const Result = () => {
       const norrisResult = await norris.json();
       const imagesResult = images.response.results;
 
-      setQuotes(quotesResult.results);
-      setNorris(norrisResult);
-      setImages(imagesResult);
-      setUseQuotes(quotesResult.count <= imagesResult.length);
       console.log(quotesResult);
       console.log(imagesResult.length);
       console.log(imagesResult);
+      setQuotes(quotesResult.results);
+      setNorris(norrisResult);
+      setImages(imagesResult);
+      setIterateQuotes(quotesResult.count <= imagesResult.length);
+      setFoundResult(quotesResult.cound > 0);
     }
     fetchData();
   }, []);
@@ -67,46 +71,59 @@ const Result = () => {
       </AppBar>
       <div className="result-page">
         <List sx={{ width: "100%" }}>
-          {!useQuotes &&
+          {(foundResult &&
+            !iterateQuotes &&
             images &&
             images.map((image) => (
-              <>
-                <ListItem key={image.id} alignItems="flex-start" component={Link} to={"/result/detail"}>
+              <React.Fragment key={quotes[images.indexOf(image)].id}>
+                <ListItem alignItems="flex-start" component={Link} to={`/result/${searchtext}/${images.indexOf(image)}`}>
                   <ListItemText
                     primary={"Result " + (images.indexOf(image) + 1)}
                     secondary={
                       <React.Fragment>
                         <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                          Ali Connors
+                          {quotes[images.indexOf(image)].author}
                         </Typography>
-                        {" — I'll be in your neighborhood doing errands this…"}
                       </React.Fragment>
                     }
                   />
                 </ListItem>
-                <Divider key={`${image.id}-div`} component="li" />
-              </>
-            ))}
-          {useQuotes &&
-            quotes &&
-            quotes.map((quote) => (
-              <>
-                <ListItem key={quote.id} alignItems="flex-start" component={Link} to={"/result/detail"}>
+                <Divider component="li" />
+              </React.Fragment>
+            ))) ||
+            (iterateQuotes &&
+              quotes &&
+              quotes.map((quote) => (
+                <React.Fragment key={quote.id}>
+                  <ListItem alignItems="flex-start" component={Link} to={`/result/${searchtext}/${quotes.indexOf(quote)}`}>
+                    <ListItemText
+                      primary={"Result " + (quotes.indexOf(quote) + 1)}
+                      secondary={
+                        <React.Fragment>
+                          <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
+                            {quote.author}
+                          </Typography>
+                          {/*" — I'll be in your neighborhood doing errands this…"*/}
+                        </React.Fragment>
+                      }
+                    />
+                  </ListItem>
+                  <Divider component="li" />
+                </React.Fragment>
+              ))) || (
+              <React.Fragment>
+                <ListItem alignItems="flex-start">
                   <ListItemText
-                    primary={"Result " + (quotes.indexOf(quote) + 1)}
+                    primary={"nothing was found"}
                     secondary={
                       <React.Fragment>
-                        <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                          Ali Connors
-                        </Typography>
-                        {" — I'll be in your neighborhood doing errands this…"}
+                        <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary"></Typography>
                       </React.Fragment>
                     }
                   />
                 </ListItem>
-                <Divider key={`${quote.id}-div`} component="li" />
-              </>
-            ))}
+              </React.Fragment>
+            )}
         </List>
       </div>
     </>

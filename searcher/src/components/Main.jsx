@@ -12,7 +12,7 @@ const Main = () => {
       <Routes>
         <Route exact path="/" element={<SearchPage />}></Route>
         <Route exact path="/result/:searchtext" element={<ResultPage />}></Route>
-        <Route exact path="/result/detail" element={<DetailPage />}></Route>
+        <Route exact path="/result/:searchtext/:resultId" element={<DetailPage />}></Route>
       </Routes>
     </div>
   );
