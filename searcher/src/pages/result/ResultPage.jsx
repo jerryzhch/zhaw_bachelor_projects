@@ -24,14 +24,12 @@ const Result = () => {
   const { searchtext } = useParams();
   const { images, setImages } = useBetween(useImages);
   const { quotes, setQuotes } = useBetween(useQuotes);
-  const [norris, setNorris] = useState(null);
   const [iterateQuotes, setIterateQuotes] = useState(false);
   const [foundResult, setFoundResult] = useState(false);
 
   useEffect(() => {
     async function fetchData() {
-      const [norris, quotes, images] = await Promise.all([
-        await fetch(`https://api.chucknorris.io/jokes/random`),
+      const [quotes, images] = await Promise.all([
         await fetch(`https://api.quotable.io/search/quotes?query=${searchtext}`),
         await api.search
           .getPhotos({ query: searchtext, orientation: "landscape" })
@@ -43,20 +41,33 @@ const Result = () => {
           }),
       ]);
       const quotesResult = await quotes.json();
-      const norrisResult = await norris.json();
       const imagesResult = images.response.results;
 
-      console.log(quotesResult);
-      console.log(imagesResult.length);
-      console.log(imagesResult);
       setQuotes(quotesResult.results);
-      setNorris(norrisResult);
       setImages(imagesResult);
       setIterateQuotes(quotesResult.count <= imagesResult.length);
-      setFoundResult(quotesResult.cound > 0);
+      setFoundResult(quotesResult.count > 0);
     }
     fetchData();
   }, []);
+
+  const defaultResponseElement = function () {
+    return (
+      <React.Fragment>
+        <ListItem alignItems="flex-start">
+          <ListItemText
+            primary={"nothing was found"}
+            secondary={
+              <React.Fragment>
+                <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary"></Typography>
+              </React.Fragment>
+            }
+          />
+        </ListItem>
+      </React.Fragment>
+    );
+  };
+
   return (
     <>
       <AppBar position="sticky">
@@ -71,26 +82,26 @@ const Result = () => {
       </AppBar>
       <div className="result-page">
         <List sx={{ width: "100%" }}>
-          {(foundResult &&
-            !iterateQuotes &&
-            images &&
-            images.map((image) => (
-              <React.Fragment key={quotes[images.indexOf(image)].id}>
-                <ListItem alignItems="flex-start" component={Link} to={`/result/${searchtext}/${images.indexOf(image)}`}>
-                  <ListItemText
-                    primary={"Result " + (images.indexOf(image) + 1)}
-                    secondary={
-                      <React.Fragment>
-                        <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
-                          {quotes[images.indexOf(image)].author}
-                        </Typography>
-                      </React.Fragment>
-                    }
-                  />
-                </ListItem>
-                <Divider component="li" />
-              </React.Fragment>
-            ))) ||
+          {(!foundResult && defaultResponseElement()) ||
+            (!iterateQuotes &&
+              images &&
+              images.map((image) => (
+                <React.Fragment key={quotes[images.indexOf(image)].id}>
+                  <ListItem alignItems="flex-start" component={Link} to={`/result/${searchtext}/${images.indexOf(image)}`}>
+                    <ListItemText
+                      primary={"Result " + (images.indexOf(image) + 1)}
+                      secondary={
+                        <React.Fragment>
+                          <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary">
+                            {quotes[images.indexOf(image)].author}
+                          </Typography>
+                        </React.Fragment>
+                      }
+                    />
+                  </ListItem>
+                  <Divider component="li" />
+                </React.Fragment>
+              ))) ||
             (iterateQuotes &&
               quotes &&
               quotes.map((quote) => (
@@ -110,20 +121,7 @@ const Result = () => {
                   </ListItem>
                   <Divider component="li" />
                 </React.Fragment>
-              ))) || (
-              <React.Fragment>
-                <ListItem alignItems="flex-start">
-                  <ListItemText
-                    primary={"nothing was found"}
-                    secondary={
-                      <React.Fragment>
-                        <Typography sx={{ display: "inline" }} component="span" variant="body2" color="text.primary"></Typography>
-                      </React.Fragment>
-                    }
-                  />
-                </ListItem>
-              </React.Fragment>
-            )}
+              )))}
         </List>
       </div>
     </>
