@@ -27,7 +27,6 @@ struct SongEntry: Decodable, Identifiable {
 
 struct ContentView: View {
     
-    @State var songs = [SongEntry] ()
     @State var searchQuery: String = "I Prevail"
 
     var body: some View {
