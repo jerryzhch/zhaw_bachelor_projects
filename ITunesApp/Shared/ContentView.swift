@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SongWrapper: Decodable {
-  var results: [SongEntry]		
+  var results: [SongEntry]
 }
 
 struct SongEntry: Decodable, Identifiable {
@@ -26,27 +26,44 @@ struct SongEntry: Decodable, Identifiable {
 }
 
 struct ContentView: View {
-
-  @State var songs = [SongEntry] ()
+    
+    @State var songs = [SongEntry] ()
+    @State var searchQuery: String = "I Prevail"
 
     var body: some View {
-      List(songs) { entry in
-          VStack {
-              Text(entry.collectionName!).frame(maxWidth: .infinity, alignment: .leading)
-              Text(entry.artistName!).frame(maxWidth: .infinity, alignment: .leading)
-          }
-      }.listStyle(PlainListStyle()).onAppear(perform: {
-        songs = loadJson()
-      })
-        Text("Hello, world!")
-            .padding()
+        TextField("Search",text: $searchQuery, onCommit: {
+            Task {
+                await songs = loadJson()
+                print("album was loaded")
+            }
+        })
+        .textFieldStyle(RoundedBorderTextFieldStyle())
+        .padding()
+        List(songs) { entry in
+            HStack {
+                AsyncImage(url: URL(string: entry.artworkUrl100 ?? ""))
+                
+                VStack {
+                    Text(entry.collectionName!).frame(maxWidth: .infinity, alignment: .leading)
+                    Text(entry.artistName!).frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }.listStyle(PlainListStyle()).refreshable {
+            Task {
+                await songs = loadJson()
+                print("albums refreshed")
+            }
+        }
+        .onAppear(perform: {
+            Task {
+                await songs = loadJson()
+            }
+        })
     }
 
-    func loadJson() -> [SongEntry] {
+    func loadJson() async -> [SongEntry] {
       do {
-        let file = Bundle.main.url(forResource: "itunes", withExtension: "json")
-
-        let data = try Data(contentsOf: file!)
+        let data = try await fromUrl()
         let decoder = JSONDecoder()
 
         let decodedData = try decoder.decode(SongWrapper.self, from: data)
@@ -55,8 +72,17 @@ struct ContentView: View {
         fatalError("Couldn't load file from main bundle:\n\(error)")
       }
     }
-}
 
+    func fromUrl() async throws -> Data {
+        let apiUrl = "https://itunes.apple.com/search?term="+searchQuery+"&entity=album"
+        let encodedUrl = apiUrl.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        let url = URL(string: encodedUrl)
+        let urlRequest = URLRequest(url: url!)
+        let(data, response) = try await URLSession.shared.data(for: urlRequest)
+        return data
+        
+    }
+}
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ContentView()
