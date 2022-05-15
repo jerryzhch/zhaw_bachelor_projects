@@ -27,7 +27,8 @@ struct SongEntry: Decodable, Identifiable {
 
 struct ContentView: View {
     
-    @State var searchQuery: String = "I Prevail"
+    @State var songs = [SongEntry] ()
+    @State var searchQuery: String = "Muse"
 
     var body: some View {
         TextField("Search",text: $searchQuery, onCommit: {
