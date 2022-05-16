@@ -12,7 +12,7 @@ struct DetailView: View {
     @State var image : String
     var body: some View {
         VStack{
-            Text("Quote by \(quote.author!)")
+            Text("Quote by \(quote.author!)").font(.system(size: 25, weight: .bold, design: .serif))
             AsyncImage(url: URL(string: image),
                        content: { image in
                            image.resizable()
@@ -24,6 +24,7 @@ struct DetailView: View {
                        }
                        )
             Text(quote.content!)
+            Spacer()
         }
         
     }

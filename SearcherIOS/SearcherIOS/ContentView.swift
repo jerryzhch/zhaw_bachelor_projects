@@ -12,13 +12,13 @@ struct ContentView: View {
     var body: some View {
         NavigationView {
             VStack {
-                TextField("Search", text: $searchQuery, onEditingChanged: {t in}, onCommit:{
-                })
+                TextField("Search", text: $searchQuery)
                     .textFieldStyle(RoundedBorderTextFieldStyle())
                     .padding()
                 NavigationLink(destination: ResultView(searchQuery: searchQuery)){
                     Text("Start Search")
-                }
+                }.disabled(searchQuery.count < 1)
+                Spacer()
             }.navigationTitle("Searcher")
         }
     }

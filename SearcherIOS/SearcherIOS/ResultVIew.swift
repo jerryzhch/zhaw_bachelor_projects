@@ -46,33 +46,35 @@ struct ResultView: View {
     let token = "REDACTED_API_KEY"
     var searchQuery : String
     var body: some View {
+        VStack {
+            Text("Results for \(searchQuery)").lineLimit(1).font(.system(size: 25, weight: .bold, design: .serif))
             List {
+                if (imageContent.count == 0 || authorContent.results.count == 0) {
+                    Text("No entries found")
+                }
                 if (imageContent.count < authorContent.results.count){
                     ForEach(self.imageContent.indices, id: \.self) { index in
                         NavigationLink(destination: DetailView(quote: self.authorContent.results[index], image: self.imageContent[index].urls.full)) {
-                            VStack {
                                 Text(self.authorContent.results[index].author ?? "No Author").font(.system(size: 10)).frame(maxWidth: .infinity, alignment: .leading)
                                 Text("Result \(index+1)").frame(maxWidth: .infinity, alignment: .leading)
-                            }
                         }
                     }
                 } else {
                     ForEach(self.authorContent.results.indices, id: \.self) { index in
                         NavigationLink(destination: DetailView(quote: self.authorContent.results[index], image: self.imageContent[index].urls.full)) {
-                            VStack {
                                 Text(self.authorContent.results[index].author ?? "No Author").frame(maxWidth: .infinity, alignment: .leading)
                                 Text("Result \(index+1)").font(.system(size: 10)).frame(maxWidth: .infinity, alignment: .leading)
-                            }
                         }
                     }
                 }
             }.listStyle(PlainListStyle())
-        .onAppear(perform: {
-            Task {
-                await authorContent = loadJsonQuotes()
-                await loadJsonImages()
-            }
-        })
+            .onAppear(perform: {
+                Task {
+                    await authorContent = loadJsonQuotes()
+                    await loadJsonImages()
+                }
+            })
+        }
         
     }
     func loadJsonQuotes() async -> AuthorEntry {
