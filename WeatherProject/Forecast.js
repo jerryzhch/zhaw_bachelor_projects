@@ -9,14 +9,12 @@ const Forecast = ({ main, description, temp }) => {
       <Text style={styles.bigText}>
         Humidity: {main.humidity},{"\n"}
         Pressure: {main.pressure},{"\n"}
-        Temp max: {main.temp_max}°C,{"\n"}
-        Temp min:
-        {main.temp_min}°C
-        {"\n"}
+        Temp max: {main.temp_max} K,{"\n"}
+        Temp min: {main.temp_min} K{"\n"}
         {"\n"}
       </Text>
       <Text style={styles.mainText}>Current conditions: {description}</Text>
-      <Text style={styles.bigText}>{temp}°C</Text>
+      <Text style={styles.bigText}>{temp} K</Text>
     </View>
   );
 };
