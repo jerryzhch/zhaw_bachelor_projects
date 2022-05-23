@@ -70,6 +70,7 @@ struct ContentView: View {
             case "*":
                 return String(n1 * n2)
             case "/":
+                if (n2 == 0) {return "Division by zero"}
                 return String(n1 / n2)
             default:
                 return String(n1 + n2)

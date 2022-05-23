@@ -49,7 +49,7 @@ struct DetailView: View {
                            content: { image in
                                image.resizable()
                                     .aspectRatio(contentMode: .fit)
-                                    .frame(maxWidth: 500, maxHeight: 500)
+                                    .frame(maxWidth: 100, maxHeight: 100)
                            },
                            placeholder: {
                                ProgressView()
@@ -57,6 +57,7 @@ struct DetailView: View {
                            )
             }
             VStack(alignment: .leading) {
+                List {
                 ForEach(Array(zip(tracks.results.indices, tracks.results)), id: \.0) { index, entry in
                     if(entry.trackName != nil && entry.trackTimeMillis != nil) {
                         HStack {
@@ -67,6 +68,7 @@ struct DetailView: View {
                         }
                     }
                 }
+                }.listStyle(PlainListStyle())
             }.padding()
             Spacer()
         }.onAppear(perform: {
