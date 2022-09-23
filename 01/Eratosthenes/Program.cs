@@ -9,7 +9,7 @@ using System.Drawing;
 /// Autor: Karl Rege (gelöst von agboojer)
 /// </summary>
 
-namespace Erathosthenes
+namespace DN1
 {
     public enum PrimeType { Prime, NotPrime };
 
@@ -51,16 +51,25 @@ namespace Erathosthenes
         }
 
         public List<int> PrimesAsList(PrimeType[] primes)
-        {   
-            return Array.ConvertAll(primes, value => (int)value).ToList();
+        {               
+            var primeList = new List<int>();
+            int counter = 0;
+            for (int i = 2; i < primes.Length; i++)
+            {
+                if (primes[i] == PrimeType.Prime)
+                    primeList.Add(i);
+            }
+            return primeList;
         }
 
         public Dictionary<int, int> PrimesAsDictionary(PrimeType[] primes)
         {
             var primeDictionary = new Dictionary<int, int>();
-            for (var i = 0; i < primes.Count(); i++)
+            int counter = 0;
+            for (int i = 2; i < primes.Length; i++)
             {
-                primeDictionary.Add(i + 1, (int)primes[i]);
+                if (primes[i] == PrimeType.Prime)
+                    primeDictionary[counter++] = i;
             }
             return primeDictionary;
         }
