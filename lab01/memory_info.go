@@ -6,13 +6,13 @@ import (
 	"net/http"
 )
 
-func ProcessorAffinity(w http.ResponseWriter, r *http.Request) {
-	cpuInfo, err := ioutil.ReadFile("/proc/cpuinfo")
+func MemoryInfo(w http.ResponseWriter, r *http.Request) {
+	memInfo, err := ioutil.ReadFile("/proc/meminfo")
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		fmt.Fprint(w, err)
 		return
 	}
 
-	fmt.Fprint(w, string(cpuInfo))
+	fmt.Fprint(w, string(memInfo))
 }
