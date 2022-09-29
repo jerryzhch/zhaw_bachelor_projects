@@ -15,6 +15,9 @@ https://cloud.google.com/functions/pricing
 https://cloud.google.com/functions/quotas
 https://cloud.google.com/functions/docs/configuring/memory
 
+### Auführungsumgebung
+https://cloud.google.com/functions/docs/concepts/execution-environment
+
 
 ### Local Storage
 "Cloud Functions bietet Zugriff auf einen lokalen Datenträgerbereitstellungspunkt (/tmp). Daten, die in dieses als „tmpfs“ bezeichnete Volume geschrieben werden, werden im Arbeitsspeicher gespeichert. Hierfür fällt keine eigene Gebühr an, aber das Schreiben von Daten in den Bereitstellungspunkt /tmp verbraucht für die Funktion bereitgestellte Arbeitsspeicherressourcen."
@@ -73,3 +76,7 @@ See https://cloud.google.com/functions/docs/configuring/memory for more informat
 The average response time of HelloHTTP_2 is better than the one of HelloHTTP. The difference is mainly caused by the load onto the function (HelloHTTP 100 requests in short time, HelloHTTP_2 100 requests over long time [makes pauses between calls]). The HelloHTTP_2 test has a response time anomaly. One request took around 300ms. This was caused by a cold start of an additional function instance.
 
 ![active instances graph HelloHTTP_2](active_instances_hellohttp_2.png)
+
+## E-Bonus: 100 concurrent users
+
+![external network call 100 concurrent users graph](external_network_call_100_concurrent_users.png)
