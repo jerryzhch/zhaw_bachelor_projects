@@ -1,26 +1,31 @@
 # LAB01
+*Authors: Jeremiah Agboola (agboojer), Jason Egger (eggerja1), Severin Zahler (zahlesev)*
+
+In the first Lab of the module Serverless and Cloud-native Application Development (SCAD) we want to take some first steps in setting up and using Cloud Functions, also known as Functions-as-a-Service (FaaS). In a first step, we select a suitable FaaS provider and a programming language to write our functions in. We then deploy a few simple cloud functions to our cloud provider and make a few manual test calls to make sure the functions work as intended. Having achieved this, we proceed to making some specific experiment to gain a better understanding about how these functions work behind the scenes and how they behave when exerted to increased loads.
 
 ## Experiment Setup
+As a cloud provider we decided to select the **Google Cloud Provider (GCP)** as we have already made great experiences when using other cloud / online based Google Products. For this experiment we used the well-established GCP Functions V1 over the more recent Functions V2. The choice for the programming language fell to **Go** as there is already some experience in using Go within our team, and because we excpect good compatibility between the cloud provider and the language support, given that the language was developed by Google.
 
 Cloud Provider: GCP (Functions V1)
 Programming Language: Go
 
-Functions are deployed on eu-west6 (Zurich) and have to be called with HTTPS. 
-The authentication is disabled.
+All of our functions in this experiment session are deployed on the eu-west6 (Zurich) deployment region and are configured to use HTTPS. Function calls can be made directly by URL and without authentication.
 
-### Preise
+## About the Cloud Provider and FaaS capabilities
+
+### Pricing
+For our experiment we were able to use some free educational credits.
 https://cloud.google.com/functions/pricing
 
 ### GCP Limits
 https://cloud.google.com/functions/quotas
 https://cloud.google.com/functions/docs/configuring/memory
 
-### Auführungsumgebung
+### Execution environment
 https://cloud.google.com/functions/docs/concepts/execution-environment
 
-
 ### Local Storage
-"Cloud Functions bietet Zugriff auf einen lokalen Datenträgerbereitstellungspunkt (/tmp). Daten, die in dieses als „tmpfs“ bezeichnete Volume geschrieben werden, werden im Arbeitsspeicher gespeichert. Hierfür fällt keine eigene Gebühr an, aber das Schreiben von Daten in den Bereitstellungspunkt /tmp verbraucht für die Funktion bereitgestellte Arbeitsspeicherressourcen."
+Cloud Functions offer access to a local drive mount point at /tmp. Data which is written to this "tmpfs" volume are stored in the main memory available to the cloud function. While using a local storage does not generate additional costs, the stored amount of data is deducted from the available memory resources of the function.
 
 ## E0: HelloHTTP Baseline
 
