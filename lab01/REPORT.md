@@ -1,5 +1,5 @@
 # LAB01
-*Authors: Jeremiah Agboola (agboojer), Jason Egger (eggerja1), Severin Zahler (zahlesev)*
+*Authors: Jeremiah Agboola (agboojer), Jason Egger (eggerja1), Oriol Gut, (gutori01), Severin Zahler (zahlesev)*
 
 In the first Lab of the module Serverless and Cloud-native Application Development (SCAD) we want to take some first steps in setting up and using Cloud Functions, also known as Functions-as-a-Service (FaaS). In a first step, we select a suitable FaaS provider and a programming language to write our functions in. We then deploy a few simple cloud functions to our cloud provider and make a few manual test calls to make sure the functions work as intended. Having achieved this, we proceed to making some specific experiment to gain a better understanding about how these functions work behind the scenes and how they behave when exerted to increased loads.
 
