@@ -27,26 +27,26 @@ https://cloud.google.com/functions/docs/concepts/execution-environment
 ### Local Storage
 Cloud Functions offer access to a local drive mount point at /tmp. Data which is written to this "tmpfs" volume are stored in the main memory available to the cloud function. While using a local storage does not generate additional costs, the stored amount of data is deducted from the available memory resources of the function.
 
-## E0: HelloHTTP Baseline
+## Experiments
 
-https://europe-west6-scadbuddy.cloudfunctions.net/HelloHTTP
-This is a hello world function which return the string "Hello World". This function is our baseline.
+### E0: HelloHTTP Baseline
+As a baseline "minimal" cloud function we use a simple "Hello World" function, to which we then later can compare functions which perform more or different tasks.
 
-## E5: Usage Pattern
+This cloud function can be manually called at: https://europe-west6-scadbuddy.cloudfunctions.net/HelloHTTP
 
-https://europe-west6-scadbuddy.cloudfunctions.net/HelloHTTP_2
-This is the same function as the previous one. But is being used by the test tool with pauses between the calls.
-The first call is often slower than the subsequent calls. On the first call some initialization (e.g. copy binaries / sources to function instance container, open network connections, etc.) needs to be done which takes time. This is also known as the cold starts.
+### E7: External Network Calls
+In our first experiment we want to find out, by how much the runtime of a function changes, if we execute an external network call within our function. The function we wrote for this purpose takes a URL as parameter, calls that URL and displays the webpage as result of the function. This resembles a reverse proxy.
 
-## E7: External Network Calls
+This cloud function can be manually called at: https://europe-west6-scadbuddy.cloudfunctions.net/ExternalNetworkCall?url=https://zhaw.ch/
 
-https://europe-west6-scadbuddy.cloudfunctions.net/ExternalNetworkCall?url=https://zhaw.ch/
+For the experiment we selected three websites to call within our function:
+- Homepage of the ZHAW https://www.zhaw.ch/
+- Google Search start page https://www.google.ch/
+- A website we developed ourselves in the last semester: PokéOneWeb https://stage.pokeone.guide/p
 
-The function is able to perform external network calls by default. It is possible to configure the network access of a function.
-The performance of the function mainly depends on the external system which is called by the function.
-The function acts more like a reverse proxy in our case.
+We use the tool Apache JMeter (https://jmeter.apache.org/) to call the cloud function with these URLs 100 times each sequentially.
 
-### Performance comparision between different external providers
+#### Performance comparision between different external providers
 
 | Label                       | # Samples | Average | Min | Max  | Std. Dev. | Error % | Throughput | Received KB/sec | Sent KB/sec | Avg. Bytes |
 | --------------------------- | --------- | ------- | --- | ---- | --------- | ------- | ---------- | --------------- | ----------- | ---------- |
@@ -57,14 +57,18 @@ The function acts more like a reverse proxy in our case.
 
 ![external network calls graph](external_network_calls.png)
 
-## E8: Processor Affinity
+We first notice, that the intial calls to the function take significantly longer than all subsequent calls. We interpret this as the Cold Start Problem, where the resources required for the function have to be assigned once first, to make the execution environment of the function ready.
 
-https://europe-west6-scadbuddy.cloudfunctions.net/ProcessorAffinity
+Secondly we see, that the response times of the calls using the PokeOneWeb webpage are very low, and with a few exceptions, are very consistently low. For the outliers in the middle of the experiment we presume that this is yet another cold start, when an additional instance of the function is launched (we investigated this effect in another experiment later on). That the call times for the PokeOneWeb page are the lowest are, after some thought, not surprising: The application is an Angular application, where the initial HTTP call only loads a very small HTML file, with references to further javascript files that contain the "actual" application. Only the load times for the HTML file are counted for the return time of the function.
 
-A function instance has 2 cpu cores available with a clock speed of ~2GHz.
-See https://cloud.google.com/functions/docs/configuring/memory for more information.
+Further on, we notice that the response times for the ZHAW page and the Google page are a bit less consistent. Some "spikes" may be attributed to the launching of new function instances, but mostly we understand that this is due to varying response times of the selected webpages.
 
-## Performance Test Results
+As a conclusion for this experiment we find that the overall runtime of the function itself is very low, and is largely dependant on the response time of the selected webpage, the exception being cold starts of new function instances, where the cloud function has a significant impact on the overall load time.
+
+### E5: Usage Pattern
+
+
+#### Performance Test Results
 
 | Label                        | # Samples | Average | Min | Max | Std. Dev. | Error % | Throughput | Received KB/sec | Sent KB/sec | Avg. Bytes |
 | ---------------------------- | --------- | ------- | --- | --- | --------- | ------- | ---------- | --------------- | ----------- | ---------- |
@@ -82,6 +86,20 @@ The average response time of HelloHTTP_2 is better than the one of HelloHTTP. Th
 
 ![active instances graph HelloHTTP_2](active_instances_hellohttp_2.png)
 
-## E-Bonus: 100 concurrent users
+This is the same function as the previous one. But is being used by the test tool with pauses between the calls.
+The first call is often slower than the subsequent calls. On the first call some initialization (e.g. copy binaries / sources to function instance container, open network connections, etc.) needs to be done which takes time. This is also known as the cold starts.
+
+
+
+### E8: Processor Affinity
+
+https://europe-west6-scadbuddy.cloudfunctions.net/ProcessorAffinity
+
+A function instance has 2 cpu cores available with a clock speed of ~2GHz.
+See https://cloud.google.com/functions/docs/configuring/memory for more information.
+
+
+
+### E-Bonus: 100 concurrent users
 
 ![external network call 100 concurrent users graph](external_network_call_100_concurrent_users.png)
