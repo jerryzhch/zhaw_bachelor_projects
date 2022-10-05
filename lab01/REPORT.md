@@ -55,9 +55,10 @@ We use the tool Apache JMeter (https://jmeter.apache.org/) to call the cloud fun
 | ExternalNetworkCall ZHAW    | 100       | 463     | 408 | 1178 | 83.53     | 0.00%   | 1.95633    | 267.82          | 0.36        | 140184.2   |
 | TOTAL                       | 300       | 247     | 25  | 1178 | 198.32    | 0.00%   | 5.869      | 318.57          | 1.09        | 55583.1    |
 
+#### Graph
 ![external network calls graph](external_network_calls.png)
 
-We first notice, that the intial calls to the function take significantly longer than all subsequent calls. We interpret this as the Cold Start Problem, where the resources required for the function have to be assigned once first, to make the execution environment of the function ready.
+We first notice, that the intial calls to the function take significantly longer than all subsequent calls. We interpret this as the Cold Start Problem, where the resources required (e.g. copy binaries / sources to function instance container, open network connections, etc.) for the function have to be prepared once first, to make the execution environment of the function ready.
 
 Secondly we see, that the response times of the calls using the PokeOneWeb webpage are very low, and with a few exceptions, are very consistently low. For the outliers in the middle of the experiment we presume that this is yet another cold start, when an additional instance of the function is launched (we investigated this effect in another experiment later on). That the call times for the PokeOneWeb page are the lowest are, after some thought, not surprising: The application is an Angular application, where the initial HTTP call only loads a very small HTML file, with references to further javascript files that contain the "actual" application. Only the load times for the HTML file are counted for the return time of the function.
 
@@ -65,8 +66,16 @@ Further on, we notice that the response times for the ZHAW page and the Google p
 
 As a conclusion for this experiment we find that the overall runtime of the function itself is very low, and is largely dependant on the response time of the selected webpage, the exception being cold starts of new function instances, where the cloud function has a significant impact on the overall load time.
 
-### E5: Usage Pattern
+### E8: Processor Affinity
+In this experiment we want to find out some information about the processor(s) that are available to our function. For that we write a cloud function which reads and prints the /proc/cpuinfo file.
 
+This cloud function can be manually called at: https://europe-west6-scadbuddy.cloudfunctions.net/ProcessorAffinity
+
+We find that a function instance has 2 cpu cores available with a clock speed of ~2GHz.
+See https://cloud.google.com/functions/docs/configuring/memory for more information.
+
+### E5: Usage Pattern
+In a third experiment we want to find out, how the response times behave when functions are called multiple times sequentially without any pause in between calls, compared to when pauses are made between calls. To better isolate the different scenarios, we made a copy of the initial HelloHTTP function (https://europe-west6-scadbuddy.cloudfunctions.net/HelloHTTP_2). The initial HelloHTTP function will be called without breaks, the copy, HelloHTTP_2, will be called with short breaks between calls. To get some more data points, we also include the external network call function in the experiment (100 calls without breaks) and the function that reads the CPU configuration file from E8 (also 100 calls without breaks).
 
 #### Performance Test Results
 
@@ -82,24 +91,15 @@ As a conclusion for this experiment we find that the overall runtime of the func
 
 ![response time graph](lab01_response_time_graph.png)
 
-The average response time of HelloHTTP_2 is better than the one of HelloHTTP. The difference is mainly caused by the load onto the function (HelloHTTP 100 requests in short time, HelloHTTP_2 100 requests over long time [makes pauses between calls]). The HelloHTTP_2 test has a response time anomaly. One request took around 300ms. This was caused by a cold start of an additional function instance.
+We observe that the average response time of HelloHTTP_2 is better than the one of HelloHTTP. The difference is mainly caused by the load onto the function (HelloHTTP 100 requests in short time, HelloHTTP_2 100 requests over long time, with pauses between calls. The HelloHTTP_2 test has a response time anomaly. One request took around 300ms. This was most likely again caused by a cold start of an additional function instance. To verify that, we check the logs and graphs of the Google Developer Console:
 
 ![active instances graph HelloHTTP_2](active_instances_hellohttp_2.png)
 
-This is the same function as the previous one. But is being used by the test tool with pauses between the calls.
-The first call is often slower than the subsequent calls. On the first call some initialization (e.g. copy binaries / sources to function instance container, open network connections, etc.) needs to be done which takes time. This is also known as the cold starts.
-
-
-
-### E8: Processor Affinity
-
-https://europe-west6-scadbuddy.cloudfunctions.net/ProcessorAffinity
-
-A function instance has 2 cpu cores available with a clock speed of ~2GHz.
-See https://cloud.google.com/functions/docs/configuring/memory for more information.
-
-
+We find that indeed, at the time we see the spike in response times, a second instance of the function was launched.
 
 ### E-Bonus: 100 concurrent users
+Using Apache JMeter we now execute a scenario, where the number of **concurrent** calls are slowly ramped up, until the load reaches 100 concurrent calls. As a test function we use the external network call function with our own website as target (as we don't want to accidentally DoS-Attack another website). We then check out the Graphs generated by the Google Developer Console to find out how the execution environment of the function behaved over the duration of the experiment.
 
 ![external network call 100 concurrent users graph](external_network_call_100_concurrent_users.png)
+
+We find, that the largest load achieved is around 350 function calls per second. At that time, the cloud provider launched up to 36 parallel function instances, which is nowhere near the maximum possible instance count of 3000. The response times remained below 100ms for 99% of calls, even below 20ms for over 50% of calls.
