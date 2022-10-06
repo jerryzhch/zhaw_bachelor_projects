@@ -1,0 +1,19 @@
+{
+  "cwd": "C:\\Users\\jerry\\Documents\\GitHub\\scad-laboratories\\lab02\\webapp",
+  "type": [
+    "web"
+  ],
+  "name": "Functional Feedback Form",
+  "framework": "react",
+  "template": "blank",
+  "cssPreProcessor": "less",
+  "bundler": "vite",
+  "theming": {
+    "customColor": false,
+    "color": "#007aff",
+    "darkTheme": false,
+    "iconFonts": true,
+    "fillBars": false
+  },
+  "customBuild": false
+}
