@@ -1,12 +1,16 @@
 import { Block, Button, f7, List, ListInput } from 'framework7-react'
 import React, { useEffect, useState } from 'react'
+import { postData } from '../../utils/postMethod'
 
 const FeedbackForm = () => {
   const [feedbackSent, setFeedbackSent] = useState(false)
   const sendFeeback = () => {
     var formData = f7.form.convertToData('#my-form')
     console.log(formData)
-    setFeedbackSent(true)
+    postData(' https://europe-west6-scadbuddy.cloudfunctions.net/FeedbackCreate', formData).then((status) => {
+      console.log(status)
+      setFeedbackSent(true)
+    })
   }
 
   useEffect(() => {
@@ -21,7 +25,7 @@ const FeedbackForm = () => {
       <p>Provide your opinion below</p>
       <form id="my-form">
         <List inset>
-          <ListInput label="Your Name" name="name" type="text" placeholder="Your name" clearButton />
+          <ListInput id="form-name" label="Your Name" name="name" type="text" placeholder="Your name" clearButton />
           <ListInput label="Your Opinion" name="text" floatingLabel type="textarea" resizable placeholder="Your Opinion"></ListInput>
         </List>
       </form>
