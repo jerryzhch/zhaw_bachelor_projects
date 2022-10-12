@@ -1,4 +1,5 @@
 export interface IFeedback {
-  name: string
-  text: string
+  createdAt: string;
+  name: string;
+  text: string;
 }
