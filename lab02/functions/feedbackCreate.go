@@ -1,28 +1,15 @@
 package functions
 
 import (
-	"context"
 	"encoding/json"
 	"log"
 	"net/http"
 	"time"
-
-	"cloud.google.com/go/firestore"
 )
 
-var client *firestore.Client
-var ctx context.Context
-
-func init() {
-	var err error
-	ctx = context.Background()
-	client, err = firestore.NewClient(ctx, "scadbuddy")
-	if err != nil {
-		log.Fatalf("Firestore: %v", err)
-	}
-}
-
 func FeedbackCreate(w http.ResponseWriter, r *http.Request) {
+	setCorsHeader(w)
+
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return
@@ -43,6 +30,7 @@ func FeedbackCreate(w http.ResponseWriter, r *http.Request) {
 
 	feedback.CreateTime = time.Now()
 
+	_, _, err = client.Collection("feedbacks").Add(ctx, feedback)
 	if err != nil {
 		log.Fatalf("Failed adding feedback: %v", err)
 		w.WriteHeader(http.StatusInternalServerError)
