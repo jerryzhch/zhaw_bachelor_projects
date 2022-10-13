@@ -1,5 +1,5 @@
 export interface IAnalytics {
-  total: number
-  averageWordSize: number
-  frequency: number
+  count: number
+  avgWords: number
+  rate: number
 }

@@ -1,3 +1,4 @@
+import axios from 'axios'
 import { Block, Button, Col, Preloader, Row } from 'framework7-react'
 import React, { useState } from 'react'
 import { IAnalytics } from '../../utils/IAnalytics'
@@ -8,9 +9,20 @@ const FeedbackAnalytics = () => {
 
   const getAnalytics = () => {
     setFetchinggAnalytics(true)
-    setAnalytics(undefined)
-    setFetchinggAnalytics(false)
-  }
+
+    axios
+      .get("https://europe-west6-scadbuddy.cloudfunctions.net/FeedbackAnalytics", {
+        auth: {
+          username: "admin",
+          password: "admin",
+        },
+      })
+      .then((response) => {
+        setAnalytics(response.data)
+        setFetchinggAnalytics(false)
+      });
+  };
+  
   return (
     <Block inset strong>
       <Row className="feedback-fetch feedback-analytics">
@@ -26,9 +38,9 @@ const FeedbackAnalytics = () => {
       {fetchingAnalytics && <Preloader></Preloader>}
       {analytics && (
         <>
-          <p>{'Total: ' + analytics.total}</p>
-          <p>{'Average Word Size: ' + analytics.averageWordSize}</p>
-          <p>{'Frequency over 60 minutes: ' + analytics.frequency}</p>
+          <p>{'Total Count: ' + analytics.count}</p>
+          <p>{'Average Word Size: ' + analytics.avgWords}</p>
+          <p>{'Frequency over 60 minutes: ' + analytics.rate}</p>
         </>
       )}
     </Block>

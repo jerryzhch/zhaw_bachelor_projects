@@ -1,8 +1,8 @@
 import React from "react";
 import { Page, Navbar, NavTitle, Block, List, ListInput, Row, Col, Button } from "framework7-react";
 import FeedbackAll from "../components/feedback-all/FeedbackAll";
-import FeedbackAnalytics from "../components/feedback-analytics/feedbackAnalytics";
 import FeedbackForm from "../components/feedbock-form/FeedbackForm";
+import FeedbackAnalytics from "../components/feedback-analytics/FeedbackAnalytics";
 
 const HomePage = () => (
   <Page name="home">
