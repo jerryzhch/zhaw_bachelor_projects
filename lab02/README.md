@@ -12,9 +12,12 @@ The problem with this approach is that the application relies to 100% on this si
 Static content hosting pattern is used for hosting the SPA. Improve cost efficiency of the application.
 https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting
 
-## Links
+### Links
 Frontend: https://scadbuddy.web.app/
 
 Backend Create: https://europe-west6-scadbuddy.cloudfunctions.net/FeedbackCreate
 Backend List: https://europe-west6-scadbuddy.cloudfunctions.net/FeedbackList
 Backend Analytics: https://europe-west6-scadbuddy.cloudfunctions.net/FeedbackAnalytics
+
+### Demo
+![demo screenshot](demo.png)
