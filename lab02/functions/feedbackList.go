@@ -10,6 +10,10 @@ import (
 
 func FeedbackList(w http.ResponseWriter, r *http.Request) {
 	setCorsHeader(w)
+	if r.Method == http.MethodOptions {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
 
 	if r.Header.Get("authorization") == "" || r.Header.Get("authorization") != auth {
 		w.Header().Set("WWW-Authenticate", `Basic realm="restricted", charset="UTF-8"`)

@@ -9,6 +9,10 @@ import (
 
 func FeedbackCreate(w http.ResponseWriter, r *http.Request) {
 	setCorsHeader(w)
+	if r.Method == http.MethodOptions {
+		w.WriteHeader(http.StatusOK)
+		return
+	}
 
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
