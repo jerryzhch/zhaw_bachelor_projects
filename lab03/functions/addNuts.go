@@ -1,0 +1,25 @@
+package p03
+
+var nutFoods []Food = []Food{
+	Food{ Id: 42200500, Name: "Almond butter", },
+	Food{ Id: 42200600, Name: "Almond paste", },
+	Food{ Id: 42100100, Name: "Almonds", },
+	Food{ Id: 42102000, Name: "Brazil nuts", },
+	Food{ Id: 42201000, Name: "Cashew butter", },
+	Food{ Id: 42104000, Name: "Cashews", },
+	Food{ Id: 42105000, Name: "Chestnuts", },
+	Food{ Id: 42106000, Name: "Coconut", },
+	Food{ Id: 42402010, Name: "Coconut cream", },
+	Food{ Id: 42401010, Name: "Coconut milk", },
+	Food{ Id: 42403010, Name: "Coconut water", },
+	Food{ Id: 42107000, Name: "Hazelnuts", },
+	Food{ Id: 42109100, Name: "Macadamia nuts", },
+	Food{ Id: 42110000, Name: "Mixed nuts", },
+	Food{ Id: 42204050, Name: "Peanut sauce", },
+	Food{ Id: 42111000, Name: "Peanuts", },
+	Food{ Id: 42112000, Name: "Pecans", },
+	Food{ Id: 42113000, Name: "Pine nuts", },
+	Food{ Id: 42114130, Name: "Pistachio nuts", },
+	Food{ Id: 41410010, Name: "Soy nuts", },
+	Food{ Id: 42116000, Name: "Walnuts", },
+}

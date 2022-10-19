@@ -1,0 +1,1 @@
+module github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab03/functions
