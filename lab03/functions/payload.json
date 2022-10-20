@@ -1,0 +1,14 @@
+{
+    "chain": "f1-f2-f1|f2&f3|f4-f5",
+    "functionMappings": {
+        "f1": "https://europe-west6-scadbuddy.cloudfunctions.net/F1",
+        "f2": "https://europe-west6-scadbuddy.cloudfunctions.net/F2",
+        "f3": "https://europe-west6-scadbuddy.cloudfunctions.net/F3",
+        "f4": "https://europe-west6-scadbuddy.cloudfunctions.net/F4",
+        "f5": "https://europe-west6-scadbuddy.cloudfunctions.net/F5"
+    },
+    "functionCosts": {
+        "f2": 3
+    },
+    "preWarm": true
+}
