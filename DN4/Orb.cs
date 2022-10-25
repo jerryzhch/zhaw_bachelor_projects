@@ -2,81 +2,61 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 
-namespace DN4
-{
-    public  abstract class Orb
-    {
-        const double G = 30; //6.673e-11
+namespace DN4 {
+  public abstract class Orb {
+    protected const double  G = 30; //6.673e-11
 
-        protected Bitmap bitmap;
-        protected Vektor posNew, pos;
-        protected Vektor v0;
-        protected string name;
-        protected double masse;
+    protected Vector posNew,pos;
+    protected Vector v0;
+    protected string name;
+    protected double mass;
 
-        public Vektor Pos
+    public Vector Pos {
+      get {return pos;}
+    }
+    
+    public Vector Velocity {
+      get {return v0;}
+    }
+    
+    public double Mass { 
+      get {return mass;}
+    }
+    
+    public abstract void Draw(Graphics g);
+    
+    public void Move() {
+      pos = posNew;
+    }
+    
+    public Orb(string name, double x, double y, double vx, double vy, double m) {      
+      pos = new Vector(x,y,0);
+      v0 = new Vector(vx,vy,0);
+      mass = m;
+      this.name = name;
+    }
+    
+    public virtual void CalcPosNew(IList<Orb> space) {
+        Vector a = new (0, 0, 0);
+        foreach (Orb orb in space)
         {
-            get { return pos; }
-        }
-
-        public Vektor Velocity
-        {
-            get { return v0; }
-        }
-
-        public double Mass
-        {
-            get { return masse; }
-        }
-        public abstract void Draw(Graphics g);
-
-        public void Move()
-        {
-            pos = posNew;
-        }
-
-        public Orb(string name, double x, double y, double vx, double vy, double m)
-        {
-            // TODO
-            // bestimme Bitmap aus Resource via Namen
-            bitmap = (Bitmap)Resources.ResourceManager.GetObject(name);
-            bitmap.MakeTransparent(bitmap.GetPixel(1, 1));
-            pos = new Vektor(x, y, 0);
-            v0 = new Vektor(vx, vy, 0);
-            masse = m;
-            this.name = name;
-        }
-
-        public virtual void CalcPosNew(IList<Orb> space)
-        {
-
-            // TODO
-            // berechne neue Beschleunigung (Gesamtbeschleunigung = alle Einzelbeschleunigungen)
-            Vektor a = new Vektor(0, 0, 0);
-            foreach (Orb orb in space)
+            if (orb != this)
             {
-                if (orb != this)
-                {
-                    Vektor d = orb.Pos - pos;
-                    double r = (double)d;
-                    a += (G * orb.Mass / (r * r * r)) * d;
-                }
-                
+                Vector d = orb.Pos - pos;
+                double r = (double)d;
+                a += (G * orb.Mass / (r * r * r)) * d;
             }
 
-            //neue Position berechnen
-            double t = 3;
-            posNew = pos + v0 * t + (t * t) * a;
-            v0 = v0 + t * a;
         }
-
-        public override string ToString()
-        {
-            return name;
-        }
-
-
+      double t=3;
+      posNew = pos + v0*t + (t*t)*a;
+      v0 = v0 + t*a;
     }
+    
+    public override string ToString() {
+      return name;
+    }
+  }
     public struct Vector
     {
         double x, y, z;
@@ -183,8 +163,9 @@ namespace DN4
             return new Vector(x, 0, 0);
         }
 
-        public override string ToString(){
-            return "["+x+" "+y+" "+z+"]";
+        public override string ToString()
+        {
+            return "[" + x + " " + y + " " + z + "]";
         }
         public override bool Equals(object obj)
         {
@@ -211,21 +192,5 @@ namespace DN4
             return HashCode.Combine(x, y, z);
         }
 
-    }
-
-    internal class MainClass
-    {
-        public static void Test()
-        {
-            Vector a = new Vector(1, 2, 3);
-            Vector b = new Vector(4, 5, 6);
-            Vector c = a * b;
-            Console.WriteLine(c);
-        }
-
-        public static void Main(string[] args)
-        {
-            Test();
-        }
     }
 }
