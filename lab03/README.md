@@ -13,4 +13,44 @@ Five cloud functions (we are a group of three) where implemented and made availa
 
 ## 2. Function-based workflow implementation
 
+Our self-implemented Workflow manager (WorkflowController) is available under the URL:
+https://europe-west6-scadbuddy.cloudfunctions.net/ExecuteWorkflow
+
+It accepts a POST method with the following JSON structure (includes sample valid data):
+
+```
+{
+    "chain": "f1-f2-f1|f2&f3|f4-f5",
+    "functionMappings": {
+        "f1": "https://europe-west6-scadbuddy.cloudfunctions.net/F1",
+        "f2": "https://europe-west6-scadbuddy.cloudfunctions.net/F2",
+        "f3": "https://europe-west6-scadbuddy.cloudfunctions.net/F3",
+        "f4": "https://europe-west6-scadbuddy.cloudfunctions.net/F4",
+        "f5": "https://europe-west6-scadbuddy.cloudfunctions.net/F5"
+    },
+    "functionCosts": {
+        "f2": 3
+    },
+    "preWarm": true
+}
+```
+
+chain: Consisting of sequences of function flows that are either to be executed in series ("-") or parallel ("&")
+
+functionMappings: Object denoting which function name, e.g. "f1", belongs to which function url
+
+functionCosts (optional): Assign a function a weight as integer
+
+preWarm: If set true, the workflow executor will fire up all functions once before running according the chain sequences.
+
+Findings: When calling our workflow manager with the parameters shown above, the outcome is the following:
+
+Response Times:
+
+- f1:
+- f2:
+- f3:
+- f4:
+- f5:
+
 ## 3. WMS-based workflow implementation
