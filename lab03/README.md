@@ -45,12 +45,14 @@ preWarm: If set true, the workflow executor will fire up all functions once befo
 
 Findings: When calling our workflow manager with the parameters shown above, the outcome is the following:
 
-Response Times:
+Response Times (without prewarming):
 
-- f1:
-- f2:
+- f1: 416
+- f2: 3320 | 3010
 - f3:
-- f4:
-- f5:
+- f4: 342
+- f5: 289
 
 ## 3. WMS-based workflow implementation
+
+GCP has
