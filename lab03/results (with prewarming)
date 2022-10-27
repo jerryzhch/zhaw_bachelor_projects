@@ -1,0 +1,92 @@
+{
+  "result": {
+    "cost": 0,
+    "steps": [
+      {
+        "f1": "Hello from function f1"
+      },
+      {
+        "f2": "Hello from function f2"
+      },
+      {
+        "f2": "Hello from function f2",
+        "f4": "Hello from function f4"
+      },
+      {
+        "f5": "Hello from function f5"
+      }
+    ]
+  },
+  "stats": [
+    {
+      "function": "f5",
+      "method": "HEAD",
+      "respTime": 396,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f1",
+      "method": "HEAD",
+      "respTime": 350,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f2",
+      "method": "HEAD",
+      "respTime": 325,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f3",
+      "method": "HEAD",
+      "respTime": 288,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f4",
+      "method": "HEAD",
+      "respTime": 309,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f1",
+      "method": "POST",
+      "respTime": 11,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f2",
+      "method": "POST",
+      "respTime": 3012,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f4",
+      "method": "POST",
+      "respTime": 52,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f2",
+      "method": "POST",
+      "respTime": 3012,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f5",
+      "method": "POST",
+      "respTime": 14,
+      "statusCode": 200,
+      "error": ""
+    }
+  ]
+}

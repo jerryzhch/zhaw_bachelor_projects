@@ -35,7 +35,7 @@ It accepts a POST method with the following JSON structure (includes sample vali
 }
 ```
 
-chain: Consisting of sequences of function flows that are either to be executed in series ("-") or parallel ("&")
+chain: Consisting of sequences of function flows that are either to be executed in parallel ("-") or in series ("&"). A "|" between two functions denotes that the workflow manager can choose in between one of them.
 
 functionMappings: Object denoting which function name, e.g. "f1", belongs to which function url
 
@@ -43,16 +43,17 @@ functionCosts (optional): Assign a function a weight as integer
 
 preWarm: If set true, the workflow executor will fire up all functions once before running according the chain sequences.
 
-Findings: When calling our workflow manager with the parameters shown above, the outcome is the following:
+Findings: When calling our workflow manager with the parameters shown above, the outcome can be seen in the results JSON files.
 
-Response Times (without prewarming):
-
-- f1: 416
-- f2: 3320 | 3010
-- f3:
-- f4: 342
-- f5: 289
+On can clearly see, that prewarming the functions has a positive effect. Almost 90% percent of the execution time (== response time) can be saved. "f2" though shows similar results. This has to do with the fact that its cost was set to 2. This value directly controls a timeout or sleep function that increases the response time of the function as the cost value grows.
 
 ## 3. WMS-based workflow implementation
 
-GCP has
+GCP has a very rich worklow syntax. It is close to a fully-fledged programming language including conditions, loops and some standard functions (especially for evaluating strings). Technically, practically anything is possible. (cf. https://cloud.google.com/workflows/docs/reference/syntax/)
+
+Using the YAML "programming logic" has been tedious, GO was more straight forward.
+
+Serialisation and deserialisation of JSON very obscure, we struggled with it a lot that it worked halfway. Certain JSON structures don't seem to be readable at all, e.g. the response of the RNG generator that returns a list of numbers. (Workflow interprets it as a map even though it has no keys...?). Getting a simple workflow up and running although is very easy.
+
+For dynamic workflows, where the process depends strongly on the input, the GCP workflow solution is less suitable. If something like this is necessary in this practical course, it probably makes more sense to work with a "real" programming language.
+For less dynamic workflows, where the process is always similar, these YAML workflows make sense.

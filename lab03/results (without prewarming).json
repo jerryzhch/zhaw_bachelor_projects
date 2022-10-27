@@ -1,0 +1,48 @@
+{
+  "result": {
+    "cost": 0,
+    "steps": [
+      { "f1": "Hello from function f1" },
+      { "f2": "Hello from function f2" },
+      { "f2": "Hello from function f2", "f4": "Hello from function f4" },
+      { "f5": "Hello from function f5" }
+    ]
+  },
+  "stats": [
+    {
+      "function": "f1",
+      "method": "POST",
+      "respTime": 416,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f2",
+      "method": "POST",
+      "respTime": 3320,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f4",
+      "method": "POST",
+      "respTime": 342,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f2",
+      "method": "POST",
+      "respTime": 3010,
+      "statusCode": 200,
+      "error": ""
+    },
+    {
+      "function": "f5",
+      "method": "POST",
+      "respTime": 289,
+      "statusCode": 200,
+      "error": ""
+    }
+  ]
+}
