@@ -1,0 +1,19 @@
+{
+  "cwd": "/Users/jeremiah/Documents/GitHub/scad-laboratories/lab04/longrunner",
+  "type": [
+    "web"
+  ],
+  "name": "Weather App",
+  "framework": "react",
+  "template": "blank",
+  "cssPreProcessor": "less",
+  "bundler": "vite",
+  "theming": {
+    "customColor": false,
+    "color": "#007aff",
+    "darkTheme": false,
+    "iconFonts": true,
+    "fillBars": false
+  },
+  "customBuild": false
+}
