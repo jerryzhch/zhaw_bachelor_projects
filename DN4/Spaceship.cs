@@ -4,6 +4,7 @@ using DN4;
 
 namespace Dn4
 {
+    [Collidable(true)]
     internal class Spaceship : Orb
     {
         Image image;

@@ -46,6 +46,18 @@ namespace Dn4
             }
         }
 
+
+        private void Collide(Orb orb)
+        {
+            object[] attributes = orb.GetType().GetCustomAttributes(typeof(CollidableAttribute), true);
+            CollidableAttribute co = (CollidableAttribute)attributes[0];
+            if (co.GetCollidable())
+            {
+                PlaySound("explosion.wav");
+                orb.Mass = 0;
+                //space.Remove(orb);
+            }
+        }
         private void timer1_Tick(object sender, EventArgs e)
         {
             foreach (Orb orb in celectial_bodies) orb.CalcPosNew(celectial_bodies);

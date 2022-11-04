@@ -2,10 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Drawing;
 
-namespace DN4 {
-  public abstract class Orb {
+namespace DN5
+{
+    public delegate void CollisionHandler(Orb o1);
+    public abstract class Orb {
     protected const double  G = 30; //6.673e-11
 
+    public event CollisionHandler Collision;
+    const double CollisionRange = 15;
     protected Vector posNew,pos;
     protected Vector v0;
     protected string name;
@@ -44,6 +48,17 @@ namespace DN4 {
             {
                 Vector d = orb.Pos - pos;
                 double r = (double)d;
+                if (r <= CollisionRange)
+                {
+                    if (orb.mass < this.mass)
+                        {
+                            Collision(orb);
+                        }
+                    else
+                        {
+                            Collision(this);
+                        }
+                }
                 a += (G * orb.Mass / (r * r * r)) * d;
             }
 
