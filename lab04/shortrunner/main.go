@@ -12,6 +12,7 @@ import (
 
 func main() {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		setCorsHeader(w)
 
 		queryTerms := strings.Split(r.URL.Query().Get("query"), ",")
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   Page,
   Navbar,
@@ -8,9 +8,20 @@ import {
   List,
   Button,
 } from "framework7-react";
-
+const baseUrl = "http://localhost:8081/?query=";
 const HomePage = () => {
   const [disableSendBtn, setDisableSendBtn] = useState(true);
+  const [userInput, setUserInput] = useState<string>("");
+
+  const fetchData = useCallback(() => {
+    fetch(baseUrl + userInput.replace(/, /g, ","), {
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+      },
+    })
+      .then((response) => response.json())
+      .then((data) => console.log(data));
+  }, [userInput]);
   return (
     <Page name="home">
       {/* Top Navbar */}
@@ -31,9 +42,15 @@ const HomePage = () => {
             placeholder="City"
             onInputEmpty={() => setDisableSendBtn(true)}
             onInputNotEmpty={() => setDisableSendBtn(false)}
+            onChange={(val) => setUserInput(val.target.value)}
             clearButton
           ></ListInput>
-          <Button large fill disabled={disableSendBtn}>
+          <Button
+            large
+            fill
+            disabled={disableSendBtn}
+            onClick={() => fetchData()}
+          >
             Send
           </Button>
         </List>
