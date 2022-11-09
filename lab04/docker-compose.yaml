@@ -4,6 +4,7 @@ services:
     build: longrunner
     ports:
       - "8000:80"
+    restart: "always"
   weatherservice:
     build: shortrunner
     ports:
