@@ -21,7 +21,6 @@ type WeatherData = {
 };
 const HomePage = () => {
   const [disableSendBtn, setDisableSendBtn] = useState(true);
-  const [userInput, setUserInput] = useState<string>("");
   const [weatherData, setWeatherData] = useState<WeatherData[]>([]);
   let userIn = "";
 
@@ -59,9 +58,8 @@ const HomePage = () => {
             onInputEmpty={() => setDisableSendBtn(true)}
             onInputNotEmpty={() => setDisableSendBtn(false)}
             onChange={(val) => {
-		userIn = val.target.value
-		}
-	    }
+              userIn = val.target.value;
+            }}
             clearButton
           ></ListInput>
           <Button
