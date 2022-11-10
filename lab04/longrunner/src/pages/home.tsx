@@ -11,7 +11,7 @@ import {
   AccordionContent,
   ListItem,
 } from "framework7-react";
-const baseUrl = "http://localhost:8081/?query=";
+const baseUrl = "http://10.172.0.2:8081/?query=";
 type WeatherData = {
   cityName: string;
   elevation: number;
@@ -23,9 +23,10 @@ const HomePage = () => {
   const [disableSendBtn, setDisableSendBtn] = useState(true);
   const [userInput, setUserInput] = useState<string>("");
   const [weatherData, setWeatherData] = useState<WeatherData[]>([]);
+  let userIn = "";
 
-  const fetchData = useCallback(() => {
-    fetch(baseUrl + userInput.replace(/, /g, ","), {
+  const fetchData = () => {
+    fetch(baseUrl + userIn.replace(/, /g, ","), {
       headers: {
         "Access-Control-Allow-Origin": "*",
       },
@@ -35,7 +36,7 @@ const HomePage = () => {
         console.log(data);
         setWeatherData(data["currentWeatherResults"]);
       });
-  }, [weatherData]);
+  };
 
   return (
     <Page name="home">
@@ -57,7 +58,10 @@ const HomePage = () => {
             placeholder="City"
             onInputEmpty={() => setDisableSendBtn(true)}
             onInputNotEmpty={() => setDisableSendBtn(false)}
-            onChange={(val) => setUserInput(val.target.value)}
+            onChange={(val) => {
+		userIn = val.target.value
+		}
+	    }
             clearButton
           ></ListInput>
           <Button
