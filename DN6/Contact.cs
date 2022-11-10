@@ -29,7 +29,15 @@ namespace DN6
         }
         public String ToVcf()
         {
-            return "";
+            StringBuilder b = new StringBuilder();
+            b.AppendLine("BEGIN:VCARD");
+            b.AppendLine("VERSION:3.0");
+            b.AppendLine($"N;CHARSET=ISO-8859-1:{Name};;;;");
+            b.AppendLine($"FN;CHARSET=ISO-8859-1:{Name}");
+            b.AppendLine("X-ABShowAs:COMPANY");
+            b.AppendLine($"ADR;TYPE=work,pref;CHARSET=ISO-8859-1:;/Brunaupark;Giesshübelstrasse");
+            b.AppendLine("BEGIN:VCARD");
+            return b.ToString();
         }
 
         public override string ToString()
