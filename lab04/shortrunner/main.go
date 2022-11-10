@@ -24,15 +24,11 @@ func main() {
 
 			response, err := http.Get(url)
 			if err != nil {
-				w.WriteHeader(http.StatusInternalServerError)
-				fmt.Fprint(w, "Error occurred when searching for locations.")
 				continue
 			}
 
 			responseData, err := ioutil.ReadAll(response.Body)
 			if err != nil {
-				w.WriteHeader(http.StatusInternalServerError)
-				fmt.Fprint(w, "Error occurred when searching for locations.")
 				continue
 			}
 
@@ -40,8 +36,6 @@ func main() {
 			json.Unmarshal(responseData, &locationSearchResponse)
 
 			if len(locationSearchResponse.Results) == 0 {
-				w.WriteHeader(http.StatusBadRequest)
-				fmt.Fprintf(w, "No search results could be found for query %s.", html.EscapeString(locationSearchResponse.Query))
 				continue
 			}
 
@@ -52,15 +46,11 @@ func main() {
 
 			response, err = http.Get(url)
 			if err != nil {
-				w.WriteHeader(http.StatusInternalServerError)
-				fmt.Fprintf(w, "Error occurred when getting current weather data of %s.", city.Name)
 				continue
 			}
 
 			responseData, err = ioutil.ReadAll(response.Body)
 			if err != nil {
-				w.WriteHeader(http.StatusInternalServerError)
-				fmt.Fprint(w, "Error occurred when searching for locations.")
 				continue
 			}
 
