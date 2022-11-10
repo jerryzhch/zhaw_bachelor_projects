@@ -11,7 +11,7 @@ import {
   AccordionContent,
   ListItem,
 } from "framework7-react";
-const baseUrl = "http://10.172.0.2:8081/?query=";
+const baseUrl = "http://34.65.33.9:8081/?query=";
 type WeatherData = {
   cityName: string;
   elevation: number;
