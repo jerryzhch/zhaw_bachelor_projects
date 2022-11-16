@@ -2,7 +2,6 @@ package main
 
 import (
 	"archive/zip"
-	"encoding/csv"
 	"fmt"
 	"io"
 	"log"
@@ -12,6 +11,7 @@ import (
 	"strings"
 
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/gtfs"
+	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/qcsv"
 )
 
 func main() {
@@ -41,9 +41,79 @@ func downloadLatest() error {
 
 	log.Println("downloaded", size, "bytes")
 
-	Unzip(f.Name(), strings.TrimRight(f.Name(), ".zip"))
+	target := strings.TrimRight(f.Name(), ".zip")
+	Unzip(f.Name(), target)
+
+	UnmarshalFiles(target)
 
 	return nil
+}
+
+func UnmarshalFiles(path string) {
+	var err error
+
+	var agencies []gtfs.Agency
+	err = qcsv.UnmarshalFile(filepath.Join(path, "agency.txt"), &agencies)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d agencies\n", len(agencies))
+
+	var calendars []gtfs.Calendar
+	err = qcsv.UnmarshalFile(filepath.Join(path, "calendar.txt"), &calendars)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d calendars\n", len(calendars))
+
+	var calendarDates []gtfs.CalendarDate
+	err = qcsv.UnmarshalFile(filepath.Join(path, "calendar_dates.txt"), &calendarDates)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d calendarDates\n", len(calendarDates))
+
+	var feedInfos []gtfs.FeedInfo
+	err = qcsv.UnmarshalFile(filepath.Join(path, "feed_info.txt"), &feedInfos)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d feedInfos\n", len(feedInfos))
+
+	var routes []gtfs.Route
+	err = qcsv.UnmarshalFile(filepath.Join(path, "routes.txt"), &routes)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d routes\n", len(routes))
+
+	var stops []gtfs.Stop
+	err = qcsv.UnmarshalFile(filepath.Join(path, "stops.txt"), &stops)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d stops\n", len(stops))
+
+	var stopTimes []gtfs.StopTime
+	err = qcsv.UnmarshalFile(filepath.Join(path, "stop_times.txt"), &stopTimes)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d stopTimes\n", len(stopTimes))
+
+	var transfers []gtfs.Transfer
+	err = qcsv.UnmarshalFile(filepath.Join(path, "transfers.txt"), &transfers)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d transfers\n", len(transfers))
+
+	var trips []gtfs.Trip
+	err = qcsv.UnmarshalFile(filepath.Join(path, "trips.txt"), &trips)
+	if err != nil {
+		log.Fatalln(err)
+	}
+	log.Printf("Loaded %d trips\n", len(trips))
 }
 
 func Unzip(src, dest string) error {
@@ -108,25 +178,4 @@ func Unzip(src, dest string) error {
 	}
 
 	return nil
-}
-
-func ParseAgencies(path string) ([]gtfs.Agency, error) {
-	f, err := os.Open(path)
-	if err != nil {
-		return nil, err
-	}
-
-	r := csv.NewReader(f)
-	for {
-		record, err := r.Read()
-		if err == io.EOF {
-			break
-		}
-
-		if err != nil {
-			return nil, err
-		}
-
-		record
-	}
 }
