@@ -4,7 +4,6 @@ import (
 	"encoding/csv"
 	"errors"
 	"io"
-	"log"
 	"os"
 	"reflect"
 )
@@ -17,42 +16,34 @@ var (
 	ErrNotAString  = errors.New("struct field is not of kind string")
 )
 
-func UnmarshalFile(path string, data any) error {
+func UnmarshalFile(path string, data any) (int, error) {
 	t := reflect.TypeOf(data)
-	arr := reflect.ValueOf(data)
 
 	if t.Kind() != reflect.Ptr {
-		return ErrNotAPointer
+		return 0, ErrNotAPointer
 	}
-
-	arr = arr.Elem()
-
-	log.Println("Kind:", t.Kind())
-	log.Println("Elem:", t.Elem())
 
 	if t.Elem().Kind() != reflect.Slice {
-		return ErrNotASlice
+		return 0, ErrNotASlice
 	}
 
-	tagFieldNameMap := make(map[string]int)
-	for i := 0; i < t.Elem().Elem().NumField(); i++ {
-		field := t.Elem().Elem().Field(i)
+	arr := reflect.ValueOf(data).Elem()
 
-		if field.Type.Kind() != reflect.String {
-			return ErrNotAString
-		}
-
-		tag := field.Tag.Get(tagName)
-		tagFieldNameMap[tag] = i
+	// get struct tag values (csv column names) and create map with the column name
+	// and the index of the field on the struct
+	tagFieldNameMap, err := createTagFieldIndex(t.Elem().Elem())
+	if err != nil {
+		return 0, err
 	}
 
 	f, err := os.Open(path)
 	if err != nil {
-		return err
+		return 0, err
 	}
 
 	recordFieldIndexMap := make(map[int]int)
 	first := true
+	count := 0
 	r := csv.NewReader(f)
 	for {
 		record, err := r.Read()
@@ -61,8 +52,10 @@ func UnmarshalFile(path string, data any) error {
 		}
 
 		if err != nil {
-			return err
+			return 0, err
 		}
+
+		count++
 
 		if first {
 			for i, v := range record {
@@ -83,6 +76,21 @@ func UnmarshalFile(path string, data any) error {
 
 		arr.Set(reflect.Append(arr, elem))
 	}
-	return nil
+	return count, nil
 
+}
+
+func createTagFieldIndex(t reflect.Type) (map[string]int, error) {
+	tagFieldNameMap := make(map[string]int)
+	for i := 0; i < t.NumField(); i++ {
+		field := t.Field(i)
+
+		if field.Type.Kind() != reflect.String {
+			return nil, ErrNotAString
+		}
+
+		tag := field.Tag.Get(tagName)
+		tagFieldNameMap[tag] = i
+	}
+	return tagFieldNameMap, nil
 }
