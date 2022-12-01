@@ -2,15 +2,19 @@ package gtfs
 
 import (
 	"archive/zip"
+	"encoding/gob"
 	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"time"
+
+	_ "github.com/mattn/go-sqlite3"
 
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/qcsv"
 )
@@ -175,4 +179,135 @@ func FromTo(from string, to string) {
 			break
 		}
 	}
+
+	var (
+		tripIndex          = make(map[string]Trip)
+		calendarIndex      = make(map[string]Calendar)
+		calendarDateIndex  = make(map[string]CalendarDate)
+		stopTimeTableIndex = make(map[string][]StopTimeTableEntry)
+	)
+
+	for _, trip := range trips {
+		tripIndex[trip.ID] = trip
+	}
+
+	for _, c := range calendars {
+		calendarIndex[c.ServiceId] = c
+	}
+
+	for _, c := range calendarDates {
+		calendarDateIndex[c.ServiceId] = c
+	}
+
+	for _, st := range stopTimes {
+		trip := tripIndex[st.TripId]
+		if c, ok := calendarIndex[trip.ServiceId]; ok {
+			start, err := time.Parse("20060102", c.StartDate)
+			if err != nil {
+				log.Println(err)
+				continue
+			}
+
+			end, err := time.Parse("20060102", c.EndDate)
+			if err != nil {
+				log.Println(err)
+				continue
+			}
+			arr := st.ArrivalTime
+			arr = strings.Replace(arr, ":", "h", 1)
+			arr = strings.Replace(arr, ":", "m", 1)
+			arr = arr + "s"
+
+			dep := st.DepartureTime
+			dep = strings.Replace(dep, ":", "h", 1)
+			dep = strings.Replace(dep, ":", "m", 1)
+			dep = dep + "s"
+
+			arr2, err := time.ParseDuration(arr)
+			if err != nil {
+				log.Println(err)
+				continue
+			}
+
+			dep2, err := time.ParseDuration(dep)
+			if err != nil {
+				log.Println(err)
+				continue
+			}
+
+			var stopTimeTableEntries []StopTimeTableEntry
+			for start.Before(end) {
+				if (c.Monday == "1" && start.Weekday() == time.Monday) ||
+					(c.Tuesday == "1" && start.Weekday() == time.Tuesday) ||
+					(c.Wednesday == "1" && start.Weekday() == time.Wednesday) ||
+					(c.Thursday == "1" && start.Weekday() == time.Thursday) ||
+					(c.Friday == "1" && start.Weekday() == time.Friday) ||
+					(c.Saturday == "1" && start.Weekday() == time.Saturday) ||
+					(c.Sunday == "1" && start.Weekday() == time.Sunday) {
+					stopTimeTableEntries = append(stopTimeTableEntries, StopTimeTableEntry{
+						StopId:        st.StopId,
+						TripId:        st.TripId,
+						ArrivalTime:   start.Add(arr2),
+						DepartureTime: start.Add(dep2),
+					})
+				}
+				start = start.AddDate(0, 0, 1)
+			}
+
+			sort.Slice(stopTimeTableEntries, func(i, j int) bool {
+				return stopTimeTableEntries[i].DepartureTime.Before(stopTimeTableEntries[j].DepartureTime)
+			})
+
+			os.MkdirAll("timetable", os.ModePerm)
+			f, _ := os.Create("timetable/" + st.StopId + ".bin")
+			encoder := gob.NewEncoder(f)
+			err = encoder.Encode(stopTimeTableEntries)
+			if err != nil {
+				log.Println(err)
+			}
+			f.Close()
+		}
+	}
+
+	start := time.Now()
+	stte := stopTimeTableIndex[f.ID]
+	startIndex := binarySearchNextStopTime(stte)
+	if startIndex < 0 {
+		log.Println("keine verbindung gefunden")
+		return
+	}
+
+	var nextRides []StopTimeTableEntry
+	for i := startIndex; i < len(stte) && i < startIndex+10; i++ {
+		nextRides = append(nextRides, stte[i])
+	}
+
+	for _, stte := range nextRides {
+		fmt.Printf("%+v\n", stte)
+	}
+
+	fmt.Println("Lookup hat", time.Since(start), "gedauert")
+}
+
+func binarySearchNextStopTime(haystack []StopTimeTableEntry) int {
+	var (
+		low  = 0
+		high = len(haystack) - 1
+		now  = time.Now()
+	)
+
+	for low <= high {
+		median := (low + high) / 2
+
+		if (median == 0 && haystack[median].DepartureTime.After(now)) ||
+			(median > 0 && haystack[median].DepartureTime.After(now) && haystack[median-1].DepartureTime.Before(now)) {
+			return median
+		} else if haystack[median].DepartureTime.Before(now) {
+			low = median + 1
+		} else {
+			high = median - 1
+		}
+	}
+
+	return -1
 }

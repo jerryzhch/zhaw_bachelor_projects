@@ -1,5 +1,14 @@
 package gtfs
 
+import "time"
+
+type StopTimeTableEntry struct {
+	StopId        string
+	TripId        string
+	ArrivalTime   time.Time
+	DepartureTime time.Time
+}
+
 type Agency struct {
 	ID       string `csv:"agency_id"`
 	Name     string `csv:"agency_name"`
