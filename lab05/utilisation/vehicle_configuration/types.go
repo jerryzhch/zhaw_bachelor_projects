@@ -7,8 +7,8 @@ type VehicleConfigurationRequest struct {
 }
 
 type VehicleConfiguration struct {
-	Name     string  `json:"name"`
-	Wagons   []Wagon `json:"wagons"`
+	Name   string  `json:"name"`
+	Wagons []Wagon `json:"wagons"`
 }
 
 type Wagon struct {
@@ -17,4 +17,6 @@ type Wagon struct {
 	IsFirstClass           int `json:"isFirstClass"`
 	IsSecondClass          int `json:"isSecondClass"`
 	IsWheelchairAccessible int `json:"isWheelchairAccessible"`
+	CanMoveToNextWagon     int `json:"canMoveToNextWagon"`
+	CanMoveToPreviousWagon int `json:"canMoveToPreviousWagon"`
 }
