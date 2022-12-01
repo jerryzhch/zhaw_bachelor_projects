@@ -1,0 +1,20 @@
+package vehicle_configuration
+
+type VehicleConfigurationRequest struct {
+	LineName     string `json:"lineName"`
+	LineType     string `json:"lineType"`
+	BoardingTime int    `json:"boardingTime"`
+}
+
+type VehicleConfiguration struct {
+	Name     string  `json:"name"`
+	Wagons   []Wagon `json:"wagons"`
+}
+
+type Wagon struct {
+	WagonNumber            int `json:"wagonNumber"`
+	AcceptsPassengers      int `json:"acceptsPassengers"`
+	IsFirstClass           int `json:"isFirstClass"`
+	IsSecondClass          int `json:"isSecondClass"`
+	IsWheelchairAccessible int `json:"isWheelchairAccessible"`
+}
