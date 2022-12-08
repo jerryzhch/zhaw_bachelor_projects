@@ -68,7 +68,9 @@ type Trip struct {
 type StopTime struct {
 	TripId            string `csv:"trip_id"`
 	ArrivalTime       string `csv:"arrival_time"`
+	ArrivalTimeDur    time.Duration
 	DepartureTime     string `csv:"departure_time"`
+	DepartureTimeDur  time.Duration
 	StopId            string `csv:"stop_id"`
 	StopSequence      string `csv:"stop_sequence"`
 	StopHeadsign      string `csv:"stop_headsign"`
