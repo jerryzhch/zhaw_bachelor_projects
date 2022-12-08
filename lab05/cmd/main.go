@@ -13,6 +13,8 @@ func main() {
 		log.Fatalln(err)
 	}
 
+	gtfs.BuildTimetable()
+
 	from := flag.String("from", "", "from stop name")
 	to := flag.String("to", "", "to stop name")
 	flag.Parse()
