@@ -1,7 +1,7 @@
 package gtfs
 
 import (
-	"archive/zip"
+	"database/sql"
 	"encoding/gob"
 	"fmt"
 	"io"
@@ -10,13 +10,15 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
 
-	_ "github.com/mattn/go-sqlite3"
+	_ "github.com/go-sql-driver/mysql"
 
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/qcsv"
+	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/util"
 )
 
 var (
@@ -43,39 +45,170 @@ var (
 	}
 )
 
-func DownloadLatest() error {
-	resp, err := http.Get("https://opentransportdata.swiss/de/dataset/timetable-2022-gtfs2020/permalink")
+const (
+	tmpFolder  = "tmp"
+	gtfsFolder = tmpFolder + "/gtfs-static"
+
+	downloadUrl = "https://opentransportdata.swiss/de/dataset/timetable-2022-gtfs2020/permalink"
+)
+
+type Manager struct {
+	db *sql.DB
+}
+
+func NewManager() *Manager {
+	return &Manager{}
+}
+
+func (m *Manager) Migrate() error {
+	// read sql script
+	init, err := os.ReadFile("init.sql")
+	if err != nil {
+		return err
+	}
+
+	// open database connection with multi statements allowed for migration scripts
+	db, err := sql.Open("mysql", "root:sm0K6U0QDICAj09kWlx7@tcp(EARTH.local:3306)/?multiStatements=true")
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+
+	// execute init script
+	_, err = db.Exec(string(init))
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *Manager) Open() error {
+	db, err := sql.Open("mysql", "root:sm0K6U0QDICAj09kWlx7@tcp(EARTH.local:3306)/")
+	if err != nil {
+		return err
+	}
+	m.db = db
+	return nil
+}
+
+func (m *Manager) Close() error {
+	if m.db != nil {
+		return m.db.Close()
+	}
+	return nil
+}
+
+func (m *Manager) DownloadLatestData() error {
+	resp, err := http.Get(downloadUrl)
 	if err != nil {
 		return err
 	}
 	defer resp.Body.Close()
 
-	f, err := os.CreateTemp("", "gtfs-static-*.zip")
+	err = os.MkdirAll(tmpFolder, os.ModePerm)
+	if err != nil {
+		return err
+	}
+
+	f, err := os.Create(gtfsFolder + ".zip")
 	if err != nil {
 		return err
 	}
 	defer f.Close()
 
-	size, err := io.Copy(f, resp.Body)
+	n, err := io.Copy(f, resp.Body)
 	if err != nil {
 		return err
 	}
 
-	log.Println("downloaded", size, "bytes")
+	log.Printf("manager: downloaded %d bytes from %s\n", n, downloadUrl)
 
-	target := strings.TrimRight(f.Name(), ".zip")
-	Unzip(f.Name(), target)
+	return util.Unzip(f.Name(), gtfsFolder)
+}
 
-	UnmarshalFiles(target)
-
+func (m *Manager) LoadDatabase() error {
+	m.streamFilesToDatabase(gtfsFolder)
 	return nil
 }
 
-func UnmarshalFiles(path string) {
+func (m *Manager) streamFilesToDatabase(path string) {
+	wg := sync.WaitGroup{}
+	wg.Add(9)
+	go streamToDb(&wg, filepath.Join(path, "agency.txt"), m.insertAgencies, 100_000)
+	go streamToDb(&wg, filepath.Join(path, "calendar.txt"), m.insertCalendars, 100_000)
+	go streamToDb(&wg, filepath.Join(path, "calendar_dates.txt"), m.insertCalendarDates, 100_000)
+	go streamToDb(&wg, filepath.Join(path, "feed_info.txt"), m.insertFeedinfos, 100_000)
+	go streamToDb(&wg, filepath.Join(path, "routes.txt"), m.insertRoutes, 100_000)
+	go streamToDb(&wg, filepath.Join(path, "stops.txt"), m.insertStops, 100_000)
+	go streamToDb(&wg, filepath.Join(path, "stop_times.txt"), m.insertStopTimes, 100_000)
+	go streamToDb(&wg, filepath.Join(path, "transfers.txt"), m.insertTransfers, 100_000)
+	go streamToDb(&wg, filepath.Join(path, "trips.txt"), m.insertTrips, 100_000)
+
+	wg.Wait()
+}
+
+func chunker[T any](t chan T, c chan []T, size int) {
+	var tmp []T
+	for st := range t {
+		tmp = append(tmp, st)
+		if len(tmp) >= size {
+			c <- tmp
+			tmp = make([]T, 0)
+		}
+	}
+
+	c <- tmp
+	close(c)
+}
+
+func inserter[T any](wg *sync.WaitGroup, t chan []T, calle func([]T) error) {
+	defer wg.Done()
+	for st := range t {
+		err := calle(st)
+		if err != nil {
+			log.Fatalln(err)
+		}
+	}
+}
+
+func streamToDb[T any](wg *sync.WaitGroup, path string, calle func([]T) error, chunkSize int) {
+	defer wg.Done()
+
+	start := time.Now()
+
+	t := make(chan T, 1000)
+	c := make(chan []T, 1)
+
+	inserterWg := &sync.WaitGroup{}
+	for i := 0; i < 20; i++ {
+		inserterWg.Add(1)
+		go inserter(inserterWg, c, calle)
+	}
+	go chunker(t, c, chunkSize)
+
+	var a T
+	n, err := qcsv.UnmarshalFileStream(path, &a, func(a0 *T) error {
+		t <- *a0
+		return nil
+	})
+
+	close(t)
+
+	inserterWg.Wait()
+
+	if err != nil {
+		log.Fatalln(err)
+	}
+
+	log.Printf("Loaded %d records from %s in %s\n", n, path, time.Since(start))
+}
+
+func (m *Manager) UnmarshalFiles() {
 	wg := sync.WaitGroup{}
 	for fileName, target := range files {
 		wg.Add(1)
-		go UnmarshalFile(&wg, filepath.Join(path, fileName), target)
+		go UnmarshalFile(&wg, filepath.Join(gtfsFolder, fileName), target)
 	}
 
 	wg.Wait()
@@ -92,70 +225,6 @@ func UnmarshalFile(wg *sync.WaitGroup, path string, data any) {
 	}
 
 	log.Printf("Loaded %d records from %s in %s\n", n, path, time.Since(start))
-}
-
-func Unzip(src, dest string) error {
-	r, err := zip.OpenReader(src)
-	if err != nil {
-		return err
-	}
-	defer func() {
-		if err := r.Close(); err != nil {
-			panic(err)
-		}
-	}()
-
-	os.MkdirAll(dest, 0755)
-
-	// Closure to address file descriptors issue with all the deferred .Close() methods
-	extractAndWriteFile := func(f *zip.File) error {
-		rc, err := f.Open()
-		if err != nil {
-			return err
-		}
-		defer func() {
-			if err := rc.Close(); err != nil {
-				panic(err)
-			}
-		}()
-
-		path := filepath.Join(dest, f.Name)
-
-		// Check for ZipSlip (Directory traversal)
-		if !strings.HasPrefix(path, filepath.Clean(dest)+string(os.PathSeparator)) {
-			return fmt.Errorf("illegal file path: %s", path)
-		}
-
-		if f.FileInfo().IsDir() {
-			os.MkdirAll(path, f.Mode())
-		} else {
-			os.MkdirAll(filepath.Dir(path), f.Mode())
-			f, err := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, f.Mode())
-			if err != nil {
-				return err
-			}
-			defer func() {
-				if err := f.Close(); err != nil {
-					panic(err)
-				}
-			}()
-
-			_, err = io.Copy(f, rc)
-			if err != nil {
-				return err
-			}
-		}
-		return nil
-	}
-
-	for _, f := range r.File {
-		err := extractAndWriteFile(f)
-		if err != nil {
-			return err
-		}
-	}
-
-	return nil
 }
 
 func FromTo(from string, to string) {
@@ -310,4 +379,52 @@ func binarySearchNextStopTime(haystack []StopTimeTableEntry) int {
 	}
 
 	return -1
+}
+
+func (m *Manager) Analyze() {
+	var (
+		stopTimeIndexByTrip = make(map[string][]*StopTime)
+		stopTimeIndexByStop = make(map[string][]*StopTime)
+		//nextStopsIndex      = make(map[string][]string)
+	)
+
+	for i := range stopTimes {
+		stopTimeIndexByTrip[stopTimes[i].TripId] = append(stopTimeIndexByTrip[stopTimes[i].TripId], &stopTimes[i])
+		stopTimeIndexByStop[stopTimes[i].StopId] = append(stopTimeIndexByStop[stopTimes[i].StopId], &stopTimes[i])
+	}
+
+	for _, v := range stopTimeIndexByTrip {
+		sort.Slice(v, func(i, j int) bool {
+			seq0, _ := strconv.Atoi(v[i].StopSequence)
+			seq1, _ := strconv.Atoi(v[j].StopSequence)
+			return seq0 < seq1
+		})
+	}
+
+	for _, st := range stopTimeIndexByTrip["576.TA.92-3-B-j22-1.4.H"] {
+		fmt.Printf("%+v\n", st)
+	}
+
+	sts := stopTimeIndexByStop["8590979"]
+	tripsAtStop := make(map[string]bool)
+	for _, st := range sts {
+		tripsAtStop[st.TripId] = true
+	}
+
+	var nextStop string
+	for k := range tripsAtStop {
+		sts := stopTimeIndexByTrip[k]
+		for i, st := range sts {
+			if st.StopId == "8590979" {
+				if len(sts) <= i+1 {
+					continue
+				}
+				nextStop = sts[i+1].StopId
+				goto print
+			}
+		}
+	}
+
+print:
+	fmt.Printf("%s\n", nextStop)
 }
