@@ -3,7 +3,6 @@ package gtfs
 import (
 	"database/sql"
 	"encoding/gob"
-	"fmt"
 	"io"
 	"log"
 	"net/http"
@@ -15,12 +14,8 @@ import (
 	"sync"
 	"time"
 
-<<<<<<< HEAD
-	"github.com/cheggaaa/pb/v3"
-	_ "github.com/mattn/go-sqlite3"
-=======
+	"github.com/cheggaaa/pb"
 	_ "github.com/go-sql-driver/mysql"
->>>>>>> cce63b776d9a24da5c4f433b8a5a18c31d48ee2a
 
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/qcsv"
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/util"
@@ -105,6 +100,11 @@ func (m *Manager) Close() error {
 }
 
 func (m *Manager) DownloadLatestData() error {
+	if _, err := os.Stat(gtfsFolder); err == nil {
+		log.Printf("Skipping download of latest data because directory %s already exists\n", gtfsFolder)
+		return nil
+	}
+
 	resp, err := http.Get(downloadUrl)
 	if err != nil {
 		return err
@@ -408,7 +408,7 @@ func (m *Manager) Analyze() {
 	var (
 		stopTimeIndexByTrip = make(map[string][]*StopTime)
 		stopTimeIndexByStop = make(map[string][]*StopTime)
-		//nextStopsIndex      = make(map[string][]string)
+		nextStopsIndex      = make(map[string][]string)
 	)
 
 	for i := range stopTimes {
@@ -424,30 +424,63 @@ func (m *Manager) Analyze() {
 		})
 	}
 
-	for _, st := range stopTimeIndexByTrip["576.TA.92-3-B-j22-1.4.H"] {
-		fmt.Printf("%+v\n", st)
-	}
-
-	sts := stopTimeIndexByStop["8590979"]
-	tripsAtStop := make(map[string]bool)
-	for _, st := range sts {
-		tripsAtStop[st.TripId] = true
-	}
-
-	var nextStop string
-	for k := range tripsAtStop {
-		sts := stopTimeIndexByTrip[k]
+	for _, sts := range stopTimeIndexByTrip {
 		for i, st := range sts {
-			if st.StopId == "8590979" {
-				if len(sts) <= i+1 {
-					continue
-				}
-				nextStop = sts[i+1].StopId
-				goto print
+			if i+1 >= len(sts) {
+				continue
 			}
+			nextStopsIndex[st.StopId] = append(nextStopsIndex[st.StopId], sts[i+1].StopId)
 		}
 	}
 
-print:
-	fmt.Printf("%s\n", nextStop)
+	var (
+		from = "Winterthur, Oberseen"
+		to   = "Winterthur, Technikum"
+
+		stopFrom Stop
+		stopTo   Stop
+	)
+
+	for _, s := range stops {
+		if s.Name == from {
+			stopFrom = s
+		}
+
+		if s.Name == to {
+			stopTo = s
+		}
+	}
+
+	nextStops := nextStopsIndex[stopFrom.ID]
+	for i, v := range nextStops {
+		v.
+	}
+
+	// 	for _, st := range stopTimeIndexByTrip["576.TA.92-3-B-j22-1.4.H"] {
+	// 		fmt.Printf("%+v\n", st)
+	// 	}
+
+	// 	sts := stopTimeIndexByStop["8590979"]
+	// 	tripsAtStop := make(map[string]bool)
+	// 	for _, st := range sts {
+	// 		tripsAtStop[st.TripId] = true
+	// 	}
+
+	// 	var nextStop string
+	// 	for k := range tripsAtStop {
+	// 		sts := stopTimeIndexByTrip[k]
+	// 		for i, st := range sts {
+	// 			if st.StopId == "8590979" {
+	// 				if len(sts) <= i+1 {
+	// 					continue
+	// 				}
+	// 				nextStop = sts[i+1].StopId
+	// 				goto print
+	// 			}
+	// 		}
+	// 	}
+
+	// print:
+	//
+	//	fmt.Printf("%s\n", nextStop)
 }
