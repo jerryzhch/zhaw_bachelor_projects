@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/cheggaaa/pb"
+	"github.com/dominikbraun/graph"
 	_ "github.com/go-sql-driver/mysql"
 
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/qcsv"
@@ -406,10 +407,17 @@ func binarySearchNextStopTime(haystack []StopTimeTableEntry) int {
 
 func (m *Manager) Analyze() {
 	var (
+		stopIndexByName     = make(map[string][]*Stop)
+		stopIndexById       = make(map[string]*Stop)
 		stopTimeIndexByTrip = make(map[string][]*StopTime)
 		stopTimeIndexByStop = make(map[string][]*StopTime)
-		nextStopsIndex      = make(map[string][]string)
+		//nextStopsIndex      = make(map[string][]string)
 	)
+
+	for i := range stops {
+		stopIndexByName[stops[i].Name] = append(stopIndexByName[stops[i].Name], &stops[i])
+		stopIndexById[stops[i].ID] = &stops[i]
+	}
 
 	for i := range stopTimes {
 		stopTimeIndexByTrip[stopTimes[i].TripId] = append(stopTimeIndexByTrip[stopTimes[i].TripId], &stopTimes[i])
@@ -424,63 +432,106 @@ func (m *Manager) Analyze() {
 		})
 	}
 
+	for _, v := range stopTimeIndexByStop {
+		sort.Slice(v, func(i, j int) bool {
+			dep0, _ := parseTime(v[i].DepartureTime)
+			dep1, _ := parseTime(v[j].DepartureTime)
+			return dep0 < dep1
+		})
+	}
+
+	g := graph.New(graph.StringHash, graph.Weighted())
+	for _, s := range stops {
+		g.AddVertex(s.ID)
+	}
+
 	for _, sts := range stopTimeIndexByTrip {
 		for i, st := range sts {
 			if i+1 >= len(sts) {
 				continue
 			}
-			nextStopsIndex[st.StopId] = append(nextStopsIndex[st.StopId], sts[i+1].StopId)
+
+			parsedDep, err := parseTime(st.DepartureTime)
+			if err != nil {
+				log.Println(err)
+				continue
+			}
+
+			parsedArr, err := parseTime(sts[i+1].ArrivalTime)
+			if err != nil {
+				log.Println(err)
+				continue
+			}
+
+			diff := parsedArr - parsedDep
+
+			g.AddEdge(st.StopId, sts[i+1].StopId, graph.EdgeWeight(int(diff.Seconds())))
+		}
+	}
+
+	for _, t := range transfers {
+		if t.TransferType == "2" {
+			min, err := strconv.Atoi(t.MinTransferTime)
+			if err != nil {
+				continue
+			}
+
+			g.AddEdge(t.FromStopId, t.ToStopId, graph.EdgeWeight(min))
 		}
 	}
 
 	var (
 		from = "Winterthur, Oberseen"
-		to   = "Winterthur, Technikum"
+		to   = "Zürich, Technopark"
 
-		stopFrom Stop
-		stopTo   Stop
+		stopFrom *Stop
+		stopTo   *Stop
 	)
 
-	for _, s := range stops {
-		if s.Name == from {
-			stopFrom = s
-		}
+	stopFrom = stopIndexByName[from][0]
+	stopTo = stopIndexByName[to][0]
 
-		if s.Name == to {
-			stopTo = s
+	path, err := graph.ShortestPath(g, stopFrom.ID, stopTo.ID)
+	if err != nil {
+		log.Fatalln(err)
+	}
+
+	for _, id := range path {
+		s := stopIndexById[id]
+		log.Println(s.ID, s.Name)
+	}
+
+	stopTimes := stopTimeIndexByStop[path[0]]
+	now := time.Now()
+	year, month, day := now.Date()
+	begin := time.Date(year, month, day, 0, 0, 0, 0, now.Location())
+
+	c := 0
+	for _, st := range stopTimes {
+		dep, _ := parseTime(st.DepartureTime)
+		if begin.Add(dep).After(now) {
+			sts := stopTimeIndexByTrip[st.TripId]
+			for _, st2 := range sts {
+				for _, v := range path {
+					if st2.StopId == v {
+						log.Println(st2.DepartureTime)
+					}
+				}
+			}
+			if c >= 5 {
+				break
+			}
+
+			c++
 		}
 	}
 
-	nextStops := nextStopsIndex[stopFrom.ID]
-	for i, v := range nextStops {
-		v.
-	}
+}
 
-	// 	for _, st := range stopTimeIndexByTrip["576.TA.92-3-B-j22-1.4.H"] {
-	// 		fmt.Printf("%+v\n", st)
-	// 	}
+func parseTime(data string) (time.Duration, error) {
+	data = strings.Replace(data, ":", "h", 1)
+	data = strings.Replace(data, ":", "m", 1)
+	data = data + "s"
 
-	// 	sts := stopTimeIndexByStop["8590979"]
-	// 	tripsAtStop := make(map[string]bool)
-	// 	for _, st := range sts {
-	// 		tripsAtStop[st.TripId] = true
-	// 	}
-
-	// 	var nextStop string
-	// 	for k := range tripsAtStop {
-	// 		sts := stopTimeIndexByTrip[k]
-	// 		for i, st := range sts {
-	// 			if st.StopId == "8590979" {
-	// 				if len(sts) <= i+1 {
-	// 					continue
-	// 				}
-	// 				nextStop = sts[i+1].StopId
-	// 				goto print
-	// 			}
-	// 		}
-	// 	}
-
-	// print:
-	//
-	//	fmt.Printf("%s\n", nextStop)
+	return time.ParseDuration(data)
 }
