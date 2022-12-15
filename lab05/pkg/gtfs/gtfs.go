@@ -233,7 +233,7 @@ func UnmarshalFile(wg *sync.WaitGroup, path string, data any) {
 	log.Printf("Loaded %d records from %s in %s\n", n, path, time.Since(start))
 }
 
-func BuildTimetable() {
+func (m *Manager) BuildTimetable() {
 	var (
 		stopTimesIndex    = make(map[string][]StopTime)
 		tripIndex         = make(map[string]Trip)
@@ -265,38 +265,13 @@ func BuildTimetable() {
 			for _, st := range sts {
 				trip := tripIndex[st.TripId]
 				if c, ok := calendarIndex[trip.ServiceId]; ok {
-					start, err := time.Parse("20060102", c.StartDate)
-					if err != nil {
-						log.Println(err)
-						continue
-					}
+					var (
+						start = c.StartDate
+						end   = c.EndDate
 
-					end, err := time.Parse("20060102", c.EndDate)
-					if err != nil {
-						log.Println(err)
-						continue
-					}
-					arr := st.ArrivalTime
-					arr = strings.Replace(arr, ":", "h", 1)
-					arr = strings.Replace(arr, ":", "m", 1)
-					arr = arr + "s"
-
-					dep := st.DepartureTime
-					dep = strings.Replace(dep, ":", "h", 1)
-					dep = strings.Replace(dep, ":", "m", 1)
-					dep = dep + "s"
-
-					arr2, err := time.ParseDuration(arr)
-					if err != nil {
-						log.Println(err)
-						continue
-					}
-
-					dep2, err := time.ParseDuration(dep)
-					if err != nil {
-						log.Println(err)
-						continue
-					}
+						arr = st.ArrivalTime
+						dep = st.DepartureTime
+					)
 
 					for start.Before(end) {
 						if (c.Monday == "1" && start.Weekday() == time.Monday) ||
@@ -309,8 +284,8 @@ func BuildTimetable() {
 							stopTimeTableEntries = append(stopTimeTableEntries, StopTimeTableEntry{
 								StopId:        st.StopId,
 								TripId:        st.TripId,
-								ArrivalTime:   start.Add(arr2),
-								DepartureTime: start.Add(dep2),
+								ArrivalTime:   start.Add(arr),
+								DepartureTime: start.Add(dep),
 							})
 						}
 						start = start.AddDate(0, 0, 1)
@@ -426,16 +401,16 @@ func (m *Manager) Analyze() {
 
 	for _, v := range stopTimeIndexByTrip {
 		sort.Slice(v, func(i, j int) bool {
-			seq0, _ := strconv.Atoi(v[i].StopSequence)
-			seq1, _ := strconv.Atoi(v[j].StopSequence)
+			seq0 := v[i].StopSequence
+			seq1 := v[j].StopSequence
 			return seq0 < seq1
 		})
 	}
 
 	for _, v := range stopTimeIndexByStop {
 		sort.Slice(v, func(i, j int) bool {
-			dep0, _ := parseTime(v[i].DepartureTime)
-			dep1, _ := parseTime(v[j].DepartureTime)
+			dep0 := v[i].DepartureTime
+			dep1 := v[j].DepartureTime
 			return dep0 < dep1
 		})
 	}
@@ -451,19 +426,7 @@ func (m *Manager) Analyze() {
 				continue
 			}
 
-			parsedDep, err := parseTime(st.DepartureTime)
-			if err != nil {
-				log.Println(err)
-				continue
-			}
-
-			parsedArr, err := parseTime(sts[i+1].ArrivalTime)
-			if err != nil {
-				log.Println(err)
-				continue
-			}
-
-			diff := parsedArr - parsedDep
+			diff := sts[i+1].ArrivalTime - st.DepartureTime
 
 			g.AddEdge(st.StopId, sts[i+1].StopId, graph.EdgeWeight(int(diff.Seconds())))
 		}
@@ -506,18 +469,22 @@ func (m *Manager) Analyze() {
 	year, month, day := now.Date()
 	begin := time.Date(year, month, day, 0, 0, 0, 0, now.Location())
 
+	log.Println(begin)
+
 	c := 0
 	for _, st := range stopTimes {
-		dep, _ := parseTime(st.DepartureTime)
-		if begin.Add(dep).After(now) {
+		if begin.Add(st.DepartureTime).After(now) {
 			sts := stopTimeIndexByTrip[st.TripId]
-			for _, st2 := range sts {
-				for _, v := range path {
-					if st2.StopId == v {
-						log.Println(st2.DepartureTime)
+
+			for _, node := range path {
+				for _, st2 := range sts {
+					if st2.StopId == node {
+						log.Printf("%+v", st2)
+						break
 					}
 				}
 			}
+
 			if c >= 5 {
 				break
 			}

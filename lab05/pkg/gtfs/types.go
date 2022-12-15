@@ -66,39 +66,37 @@ type Trip struct {
 }
 
 type StopTime struct {
-	TripId            string `csv:"trip_id"`
-	ArrivalTime       string `csv:"arrival_time"`
-	ArrivalTimeDur    time.Duration
-	DepartureTime     string `csv:"departure_time"`
-	DepartureTimeDur  time.Duration
-	StopId            string `csv:"stop_id"`
-	StopSequence      string `csv:"stop_sequence"`
-	StopHeadsign      string `csv:"stop_headsign"`
-	PickupType        string `csv:"pickup_type"`
-	DropOffType       string `csv:"drop_off_type"`
-	ContinuousPickup  string `csv:"continuous_pickup"`
-	ContinuousDropOff string `csv:"continuous_drop_off"`
-	ShapeDistTraveled string `csv:"shape_dist_traveled"`
-	Timepoint         string `csv:"timepoint"`
+	TripId            string        `csv:"trip_id"`
+	ArrivalTime       time.Duration `csv:"arrival_time"`
+	DepartureTime     time.Duration `csv:"departure_time"`
+	StopId            string        `csv:"stop_id"`
+	StopSequence      int           `csv:"stop_sequence"`
+	StopHeadsign      string        `csv:"stop_headsign"`
+	PickupType        string        `csv:"pickup_type"`
+	DropOffType       string        `csv:"drop_off_type"`
+	ContinuousPickup  string        `csv:"continuous_pickup"`
+	ContinuousDropOff string        `csv:"continuous_drop_off"`
+	ShapeDistTraveled string        `csv:"shape_dist_traveled"`
+	Timepoint         string        `csv:"timepoint"`
 }
 
 type Calendar struct {
-	ServiceId string `csv:"service_id"`
-	Monday    string `csv:"monday"`
-	Tuesday   string `csv:"tuesday"`
-	Wednesday string `csv:"wednesday"`
-	Thursday  string `csv:"thursday"`
-	Friday    string `csv:"friday"`
-	Saturday  string `csv:"saturday"`
-	Sunday    string `csv:"sunday"`
-	StartDate string `csv:"start_date"`
-	EndDate   string `csv:"end_date"`
+	ServiceId string    `csv:"service_id"`
+	Monday    string    `csv:"monday"`
+	Tuesday   string    `csv:"tuesday"`
+	Wednesday string    `csv:"wednesday"`
+	Thursday  string    `csv:"thursday"`
+	Friday    string    `csv:"friday"`
+	Saturday  string    `csv:"saturday"`
+	Sunday    string    `csv:"sunday"`
+	StartDate time.Time `csv:"start_date"`
+	EndDate   time.Time `csv:"end_date"`
 }
 
 type CalendarDate struct {
-	ServiceId     string `csv:"service_id"`
-	Date          string `csv:"date"`
-	ExceptionType string `csv:"exception_type"`
+	ServiceId     string    `csv:"service_id"`
+	Date          time.Time `csv:"date"`
+	ExceptionType string    `csv:"exception_type"`
 }
 
 type Transfer struct {

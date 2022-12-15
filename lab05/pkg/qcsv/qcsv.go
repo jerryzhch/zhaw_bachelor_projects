@@ -6,6 +6,9 @@ import (
 	"io"
 	"os"
 	"reflect"
+	"strconv"
+	"strings"
+	"time"
 )
 
 const tagName = "csv"
@@ -72,13 +75,44 @@ func UnmarshalFile(path string, data any) (int, error) {
 
 		elem := reflect.Indirect(reflect.New(t.Elem().Elem()))
 		for i, v := range record {
-			elem.Field(recordFieldIndexMap[i]).SetString(v)
+			switch elem.Field(recordFieldIndexMap[i]).Interface().(type) {
+			case int:
+				vv, err := strconv.Atoi(v)
+				if err != nil {
+					panic(err)
+				}
+				elem.Field(recordFieldIndexMap[i]).SetInt(int64(vv))
+			case string:
+				elem.Field(recordFieldIndexMap[i]).SetString(v)
+			case time.Duration:
+				dur, err := parseTime(v)
+				if err != nil {
+					panic(err)
+				}
+
+				elem.Field(recordFieldIndexMap[i]).Set(reflect.ValueOf(dur))
+			case time.Time:
+				date, err := time.Parse("20060102", v)
+				if err != nil {
+					panic(err)
+				}
+
+				elem.Field(recordFieldIndexMap[i]).Set(reflect.ValueOf(date))
+			}
 		}
 
 		arr.Set(reflect.Append(arr, elem))
 	}
 	return count, nil
 
+}
+
+func parseTime(data string) (time.Duration, error) {
+	data = strings.Replace(data, ":", "h", 1)
+	data = strings.Replace(data, ":", "m", 1)
+	data = data + "s"
+
+	return time.ParseDuration(data)
 }
 
 func UnmarshalFileStream[T any](path string, val T, calle func(T) error) (int, error) {
@@ -153,10 +187,6 @@ func createTagFieldIndex(t reflect.Type) (map[string]int, error) {
 
 		if tag == "" {
 			continue
-		}
-
-		if field.Type.Kind() != reflect.String {
-			return nil, ErrNotAString
 		}
 
 		tagFieldNameMap[tag] = i

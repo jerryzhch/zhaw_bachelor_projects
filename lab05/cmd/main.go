@@ -9,4 +9,5 @@ func main() {
 	m.DownloadLatestData()
 	m.UnmarshalFiles()
 	m.Analyze()
+	m.BuildTimetable()
 }
