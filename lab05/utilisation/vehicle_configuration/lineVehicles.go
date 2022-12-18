@@ -23,17 +23,17 @@ func getVehicleConfigurationsForTramLine(line string) []VehicleConfiguration {
 	case "3":
 		return []VehicleConfiguration{Tram2000_Be_4_6_Be_2_4(), Cobra_Be_5_6()}
 	case "4":
-		return []VehicleConfiguration{Tram2000_Be_4_6_Be_4_6(), Tram2000_Be_4_6_Be_2_4(), Flexity_Be_6_8()}
+		return []VehicleConfiguration{Tram2000_Be_4_6_Be_2_4(), Tram2000_Be_4_6_Be_4_6(), Flexity_Be_6_8()}
 	case "5":
-		return []VehicleConfiguration{Tram2000_Be_4_6_Be_2_4(), Tram2000_Be_4_8(), Cobra_Be_5_6()}
+		return []VehicleConfiguration{Tram2000_Be_4_8(), Tram2000_Be_4_6_Be_2_4(), Cobra_Be_5_6()}
 	case "6":
 		return []VehicleConfiguration{Tram2000_Be_4_8(), Cobra_Be_5_6()}
 	case "7":
-		return []VehicleConfiguration{Tram2000_Be_4_6_Be_4_6(), Tram2000_Be_4_8_Be_2_4()}
+		return []VehicleConfiguration{Tram2000_Be_4_8_Be_2_4(), Tram2000_Be_4_6_Be_4_6()}
 	case "8":
 		return []VehicleConfiguration{Tram2000_Be_4_6(), Tram2000_Be_4_8()}
 	case "9":
-		return []VehicleConfiguration{Tram2000_Be_4_6_Be_2_4(), Tram2000_Be_4_8(), Cobra_Be_5_6()}
+		return []VehicleConfiguration{Tram2000_Be_4_8(), Tram2000_Be_4_6_Be_2_4(), Cobra_Be_5_6()}
 	case "10":
 		return []VehicleConfiguration{Cobra_Be_5_6()}
 	case "11":
@@ -57,7 +57,7 @@ func getVehicleConfigurationsForTramLine(line string) []VehicleConfiguration {
 func getVehicleConfigurationsForTrainLine(line string) []VehicleConfiguration {
 	switch line {
 	case "S18":
-		return []VehicleConfiguration{FB_Be_4_4(), FB_Be_8_8(), FB_Be_4_6()}
+		return []VehicleConfiguration{FB_Be_4_4(), FB_Be_4_6(), FB_Be_8_8()}
 	default:
 		return []VehicleConfiguration{GenericVehicle()}
 	}

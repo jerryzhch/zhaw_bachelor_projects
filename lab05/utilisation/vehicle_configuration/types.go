@@ -2,8 +2,15 @@ package vehicle_configuration
 
 type VehicleConfigurationRequest struct {
 	LineName     string `json:"lineName"`
-	LineType     string `json:"lineType"`
-	BoardingTime int    `json:"boardingTime"`
+	LineType     int    `json:"lineType"`
+	BoardingTime string `json:"boardingTime"`
+}
+
+type VehicleConfigurationResponse struct {
+	LineName             string               `json:"lineName"`
+	LineType             int                  `json:"lineType"`
+	BoardingTime         string               `json:"boardingTime"`
+	VehicleConfiguration VehicleConfiguration `json:"vehicleConfiguration"`
 }
 
 type VehicleConfiguration struct {
