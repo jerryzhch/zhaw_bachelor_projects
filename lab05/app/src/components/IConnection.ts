@@ -1,5 +1,5 @@
 export interface IConnection {
-  lineType: number;
+  lineType: ILineType;
   lineName: string;
   departureTime: string;
   arrivalTime: string;
@@ -13,3 +13,5 @@ interface IWagonInfo {
   isSecondClass: boolean;
   usageLevel: number;
 }
+
+interface ILineType {}

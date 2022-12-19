@@ -1,8 +1,11 @@
 import { Button, Col, Icon, List, ListInput, Row } from "framework7-react";
 import React, { useCallback, useEffect, useState } from "react";
+import { calcDepartureTime } from "./constants";
 
 const SearchForm = ({ findConnections }) => {
-  const [departureTime, setDepartureTime] = useState<string>();
+  const [departureTime, setDepartureTime] = useState<string>(
+    calcDepartureTime(new Date())
+  );
   const [departure, setDeparture] = useState<string>();
   const [arrivale, setDestination] = useState<string>();
 
@@ -29,7 +32,7 @@ const SearchForm = ({ findConnections }) => {
           onChange={(event) => setDestination(event.target.value)}
         ></ListInput>
         <Row style={{ alignItems: "center" }}>
-          <Col width="60">
+          <Col width="80">
             <List noHairlines style={{ margin: 0 }}>
               <ListInput
                 label="Departure Time"
@@ -45,9 +48,9 @@ const SearchForm = ({ findConnections }) => {
               </ListInput>
             </List>
           </Col>
-          <Col width="40">
+          <Col width="20">
             <Button round fill large onClick={findConnections}>
-              Search
+              <Icon f7="search"></Icon>
             </Button>
           </Col>
         </Row>
