@@ -357,20 +357,22 @@ func FromTo(from string, to string) {
 	// fmt.Println("Lookup hat", time.Since(start), "gedauert")
 }
 
-func binarySearchNextStopTime(haystack []StopTimeTableEntry) int {
+func binarySearchNextStopTime(haystack []*StopTime) int {
 	var (
-		low  = 0
-		high = len(haystack) - 1
-		now  = time.Now()
+		low              = 0
+		high             = len(haystack) - 1
+		now              = time.Now()
+		year, month, day = now.Date()
+		begin            = time.Date(year, month, day, 0, 0, 0, 0, now.Location())
 	)
 
 	for low <= high {
 		median := (low + high) / 2
 
-		if (median == 0 && haystack[median].DepartureTime.After(now)) ||
-			(median > 0 && haystack[median].DepartureTime.After(now) && haystack[median-1].DepartureTime.Before(now)) {
+		if (median == 0 && begin.Add(haystack[median].DepartureTime).After(now)) ||
+			(median > 0 && begin.Add(haystack[median].DepartureTime).After(now) && begin.Add(haystack[median-1].DepartureTime).Before(now)) {
 			return median
-		} else if haystack[median].DepartureTime.Before(now) {
+		} else if begin.Add(haystack[median].DepartureTime).Before(now) {
 			low = median + 1
 		} else {
 			high = median - 1
@@ -471,28 +473,23 @@ func (m *Manager) Analyze() {
 
 	log.Println(begin)
 
-	c := 0
-	for _, st := range stopTimes {
-		if begin.Add(st.DepartureTime).After(now) {
-			sts := stopTimeIndexByTrip[st.TripId]
+	offset := binarySearchNextStopTime(stopTimes)
+	for ; offset < len(stopTimes); offset++ {
+		st := stopTimes[offset]
+		st2 := stopTimeIndexByTrip[st.TripId]
+		for i, st3 := range st2 {
+			if st3 == st {
+				if i+1 > len(st2) {
+					break
+				}
 
-			for _, node := range path {
-				for _, st2 := range sts {
-					if st2.StopId == node {
-						log.Printf("%+v", st2)
-						break
-					}
+				if st2[i+1].StopId == path[1] {
+
 				}
 			}
-
-			if c >= 5 {
-				break
-			}
-
-			c++
 		}
 	}
-
+	log.Printf("%+v\n", stopTimes[offset])
 }
 
 func parseTime(data string) (time.Duration, error) {
