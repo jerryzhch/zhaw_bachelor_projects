@@ -14,7 +14,9 @@ const Connections = ({ connections }: { connections: IConnection[] }) => {
           <Col width={30} className="departure-time">
             19:30
           </Col>
-          <Col width={40}>ETA: 22 min</Col>
+          <Col width={40}>
+            <p style={{ textAlign: "center", margin: 0 }}>ETA: 22 min</p>
+          </Col>
           <Col
             width={30}
             style={{ textAlign: "right" }}
@@ -27,6 +29,50 @@ const Connections = ({ connections }: { connections: IConnection[] }) => {
           <Col></Col>
           <Col></Col>
           <Col></Col>
+        </Row>
+        <Row
+          style={{ justifyContent: "space-evenly" }}
+          className="wagon-display"
+        >
+          <Col
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundImage:
+                "linear-gradient(to bottom, white 70%, rgba(255,0,0,0.7))",
+              borderTop: "1px black solid",
+              height: "100px",
+            }}
+          >
+            A (2.)
+          </Col>
+          <Col
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundImage:
+                "linear-gradient(to bottom, white 50%, rgba(255,0,0,0.7))",
+              borderTop: "1px black solid",
+              height: "100px",
+            }}
+          >
+            B (1.)
+          </Col>
+          <Col
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundImage:
+                "linear-gradient(to bottom, white 20%, rgba(255,0,0,0.7))",
+              borderTop: "1px black solid",
+              height: "100px",
+            }}
+          >
+            C (2.)
+          </Col>
         </Row>
       </Card>
     </List>
