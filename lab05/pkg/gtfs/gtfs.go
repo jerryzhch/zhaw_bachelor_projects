@@ -100,6 +100,44 @@ func (m *Manager) Close() error {
 	return nil
 }
 
+func (m *Manager) SaveState() error {
+	os.MkdirAll("tmp/state/", os.ModePerm)
+
+	for k, v := range files {
+		f, err := os.Create("tmp/state/" + k + ".bin")
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+
+		if err := gob.NewEncoder(f).Encode(v); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (m *Manager) RestoreState() error {
+	log.Println("restoring state")
+
+	bar := pb.StartNew(len(files))
+	defer bar.Finish()
+
+	for k, v := range files {
+		f, err := os.Open("tmp/state/" + k + ".bin")
+		if err != nil {
+			return err
+		}
+		defer f.Close()
+
+		if err := gob.NewDecoder(f).Decode(v); err != nil {
+			return err
+		}
+		bar.Increment()
+	}
+	return nil
+}
+
 func (m *Manager) DownloadLatestData() error {
 	if _, err := os.Stat(gtfsFolder); err == nil {
 		log.Printf("Skipping download of latest data because directory %s already exists\n", gtfsFolder)
@@ -384,12 +422,22 @@ func binarySearchNextStopTime(haystack []*StopTime) int {
 
 func (m *Manager) Analyze() {
 	var (
+		routeIndexById      = make(map[string]*Route)
+		routeIndexByTrip    = make(map[string]*Route)
 		stopIndexByName     = make(map[string][]*Stop)
 		stopIndexById       = make(map[string]*Stop)
 		stopTimeIndexByTrip = make(map[string][]*StopTime)
 		stopTimeIndexByStop = make(map[string][]*StopTime)
 		//nextStopsIndex      = make(map[string][]string)
 	)
+
+	for i := range routes {
+		routeIndexById[routes[i].ID] = &routes[i]
+	}
+
+	for i := range trips {
+		routeIndexByTrip[trips[i].ID] = routeIndexById[trips[i].RouteId]
+	}
 
 	for i := range stops {
 		stopIndexByName[stops[i].Name] = append(stopIndexByName[stops[i].Name], &stops[i])
@@ -417,9 +465,11 @@ func (m *Manager) Analyze() {
 		})
 	}
 
+	meg := NewGraph()
 	g := graph.New(graph.StringHash, graph.Weighted())
 	for _, s := range stops {
 		g.AddVertex(s.ID)
+		meg.AddVertex(s.ID)
 	}
 
 	for _, sts := range stopTimeIndexByTrip {
@@ -431,6 +481,11 @@ func (m *Manager) Analyze() {
 			diff := sts[i+1].ArrivalTime - st.DepartureTime
 
 			g.AddEdge(st.StopId, sts[i+1].StopId, graph.EdgeWeight(int(diff.Seconds())))
+			meg.AddEdge(st.StopId, sts[i+1].StopId, false)
+
+			if r, ok := routeIndexByTrip[st.TripId]; ok {
+				meg.AddRoute(st.StopId, sts[i+1].StopId, r.ID)
+			}
 		}
 	}
 
@@ -442,12 +497,13 @@ func (m *Manager) Analyze() {
 			}
 
 			g.AddEdge(t.FromStopId, t.ToStopId, graph.EdgeWeight(min))
+			meg.AddEdge(t.FromStopId, t.ToStopId, true)
 		}
 	}
 
 	var (
 		from = "Winterthur, Oberseen"
-		to   = "Zürich, Technopark"
+		to   = "Winterthur, Eishalle"
 
 		stopFrom *Stop
 		stopTo   *Stop
@@ -455,6 +511,25 @@ func (m *Manager) Analyze() {
 
 	stopFrom = stopIndexByName[from][0]
 	stopTo = stopIndexByName[to][0]
+
+	pathnew, _ := meg.BestPaths(stopFrom.ID, stopTo.ID)
+	pathWithTrip := map[string]string{}
+	for i := range pathnew {
+		s := stopIndexById[pathnew[i]]
+		log.Println(s.ID, s.Name)
+
+		if i+1 >= len(pathnew) {
+			break
+		}
+
+		routes, transfer := meg.GetRoutes(pathnew[i], pathnew[i+1])
+		if transfer {
+			pathWithTrip[pathnew[i]] = "walking"
+			continue
+		}
+
+		log.Printf("%+v\n", routes)
+	}
 
 	path, err := graph.ShortestPath(g, stopFrom.ID, stopTo.ID)
 	if err != nil {

@@ -1,9 +1,11 @@
 package qcsv
 
 import (
+	"bufio"
 	"encoding/csv"
 	"errors"
 	"io"
+	"log"
 	"os"
 	"reflect"
 	"strconv"
@@ -45,10 +47,19 @@ func UnmarshalFile(path string, data any) (int, error) {
 		return 0, err
 	}
 
+	br := bufio.NewReader(f)
+	rune, _, err := br.ReadRune()
+	if err != nil {
+		log.Fatal(err)
+	}
+	if rune != '\uFEFF' {
+		br.UnreadRune() // Not a BOM -- put the rune back
+	}
+
 	recordFieldIndexMap := make(map[int]int)
 	first := true
 	count := 0
-	r := csv.NewReader(f)
+	r := csv.NewReader(br)
 	for {
 		record, err := r.Read()
 		if err == io.EOF {

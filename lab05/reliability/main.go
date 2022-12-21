@@ -2,7 +2,7 @@ package main
 
 import (
 	"encoding/csv"
-	"fmt"
+	"encoding/gob"
 	"log"
 	"os"
 	"strconv"
@@ -28,6 +28,7 @@ func main() {
 	var (
 		stopLogX = make(map[string][]float64)
 		stopLogY = make(map[string][]float64)
+		stopPred = make(map[string][]float64)
 	)
 
 	for i := range records {
@@ -56,28 +57,46 @@ func main() {
 	}
 
 	for k := range stopLogX {
-		var (
-			degree = 2
-
-			a = Vandermonde(stopLogX[k], degree+1)
-			b = mat.NewDense(len(stopLogY[k]), 1, stopLogY[k])
-			c = mat.NewDense(degree+1, 1, nil)
-		)
-
-		var qr mat.QR
-		qr.Factorize(a)
-
-		const trans = false
-		err := qr.SolveTo(c, trans, b)
-		if err != nil {
-			log.Fatalf("could not solve QR: %+v", err)
-		}
-		fmt.Printf("%.3f\n", mat.Formatted(c))
+		stopPred[k] = polyfit(stopLogX[k], stopLogY[k])
 	}
 
+	model, err := os.Create("tmp/ist/model.bin")
+	if err != nil {
+		log.Fatalln(err)
+	}
+	defer model.Close()
+
+	if err := gob.NewEncoder(model).Encode(stopPred); err != nil {
+		log.Fatalln(err)
+	}
 }
 
-func Vandermonde(a []float64, d int) *mat.Dense {
+func polyfit(x []float64, y []float64) []float64 {
+	if len(x) < 5 || len(y) < 5 {
+		return nil
+	}
+
+	var (
+		degree = 2
+
+		a = vandermonde(x, degree+1)
+		b = mat.NewDense(len(y), 1, y)
+		c = mat.NewDense(degree+1, 1, nil)
+	)
+
+	var qr mat.QR
+	qr.Factorize(a)
+
+	const trans = false
+	err := qr.SolveTo(c, trans, b)
+	if err != nil {
+		log.Fatalf("could not solve QR: %+v", err)
+	}
+
+	return c.RawMatrix().Data
+}
+
+func vandermonde(a []float64, d int) *mat.Dense {
 	x := mat.NewDense(len(a), d, nil)
 	for i := range a {
 		for j, p := 0, 1.0; j < d; j, p = j+1, p*a[i] {
