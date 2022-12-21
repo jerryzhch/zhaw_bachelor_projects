@@ -34,6 +34,9 @@ const Connections = ({ connections }: { connections: IConnection[] }) => {
           style={{ justifyContent: "space-evenly" }}
           className="wagon-display"
         >
+          <Col width={100}>
+            <p style={{ textAlign: "center" }}>Wagon occupacy</p>
+          </Col>
           <Col
             style={{
               display: "flex",
@@ -42,7 +45,7 @@ const Connections = ({ connections }: { connections: IConnection[] }) => {
               backgroundImage:
                 "linear-gradient(to bottom, white 70%, rgba(255,0,0,0.7))",
               borderTop: "1px black solid",
-              height: "100px",
+              height: "50px",
             }}
           >
             A (2.)
@@ -55,7 +58,7 @@ const Connections = ({ connections }: { connections: IConnection[] }) => {
               backgroundImage:
                 "linear-gradient(to bottom, white 50%, rgba(255,0,0,0.7))",
               borderTop: "1px black solid",
-              height: "100px",
+              height: "50px",
             }}
           >
             B (1.)
@@ -68,7 +71,7 @@ const Connections = ({ connections }: { connections: IConnection[] }) => {
               backgroundImage:
                 "linear-gradient(to bottom, white 20%, rgba(255,0,0,0.7))",
               borderTop: "1px black solid",
-              height: "100px",
+              height: "50px",
             }}
           >
             C (2.)
