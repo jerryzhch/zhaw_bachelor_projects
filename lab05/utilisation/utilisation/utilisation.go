@@ -5,12 +5,17 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/helper"
 )
 
 // ......................Hour of day:    0    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18   19   20   21   22   23
 var weekdayBaseUtilisation = []float64{0.2, 0.1, 0.0, 0.0, 0.2, 0.4, 0.9, 1.0, 0.8, 0.6, 0.3, 0.2, 0.7, 0.6, 0.4, 0.3, 0.4, 0.8, 1.0, 0.7, 0.4, 0.4, 0.5, 0.3}
 var weekendBaseUtilisation = []float64{0.4, 0.3, 0.0, 0.0, 0.0, 0.2, 0.4, 0.5, 0.5, 0.4, 0.2, 0.2, 0.3, 0.3, 0.3, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.6, 0.6, 0.5}
+
+func init() {
+	functions.HTTP("GetUtilisation", GetUtilisation)
+}
 
 func GetUtilisation(w http.ResponseWriter, r *http.Request) {
 	if !helper.ValidateHttpGetApiRequest(w, r) {
