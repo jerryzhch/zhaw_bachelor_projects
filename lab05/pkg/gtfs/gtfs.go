@@ -55,6 +55,17 @@ const (
 
 type Manager struct {
 	db *sql.DB
+
+	g graph.Graph[string, string]
+
+	routeIndexById      map[string]*Route
+	routeIndexByTrip    map[string]*Route
+	routeEdgeIndex      map[string]map[string]bool
+	stopIndexByName     map[string][]*Stop
+	stopIndexById       map[string]*Stop
+	stopTimeIndexByTrip map[string][]*StopTime
+	stopTimeIndexByStop map[string][]*StopTime
+	tripIndexById       map[string]*Trip
 }
 
 func NewManager() *Manager {
@@ -420,39 +431,38 @@ func binarySearchNextStopTime(haystack []*StopTime) int {
 	return -1
 }
 
-func (m *Manager) Analyze() {
-	var (
-		routeIndexById      = make(map[string]*Route)
-		routeIndexByTrip    = make(map[string]*Route)
-		routeEdgeIndex      = make(map[string]map[string]bool)
-		stopIndexByName     = make(map[string][]*Stop)
-		stopIndexById       = make(map[string]*Stop)
-		stopTimeIndexByTrip = make(map[string][]*StopTime)
-		stopTimeIndexByStop = make(map[string][]*StopTime)
-		tripIndexById       = make(map[string]*Trip)
-		//nextStopsIndex      = make(map[string][]string)
-	)
+func (m *Manager) BuildIndex() {
+	m.g = graph.New(graph.StringHash, graph.Weighted())
+
+	m.routeIndexById = make(map[string]*Route)
+	m.routeIndexByTrip = make(map[string]*Route)
+	m.routeEdgeIndex = make(map[string]map[string]bool)
+	m.stopIndexByName = make(map[string][]*Stop)
+	m.stopIndexById = make(map[string]*Stop)
+	m.stopTimeIndexByTrip = make(map[string][]*StopTime)
+	m.stopTimeIndexByStop = make(map[string][]*StopTime)
+	m.tripIndexById = make(map[string]*Trip)
 
 	for i := range routes {
-		routeIndexById[routes[i].ID] = &routes[i]
+		m.routeIndexById[routes[i].ID] = &routes[i]
 	}
 
 	for i := range trips {
-		tripIndexById[trips[i].ID] = &trips[i]
-		routeIndexByTrip[trips[i].ID] = routeIndexById[trips[i].RouteId]
+		m.tripIndexById[trips[i].ID] = &trips[i]
+		m.routeIndexByTrip[trips[i].ID] = m.routeIndexById[trips[i].RouteId]
 	}
 
 	for i := range stops {
-		stopIndexByName[stops[i].Name] = append(stopIndexByName[stops[i].Name], &stops[i])
-		stopIndexById[stops[i].ID] = &stops[i]
+		m.stopIndexByName[stops[i].Name] = append(m.stopIndexByName[stops[i].Name], &stops[i])
+		m.stopIndexById[stops[i].ID] = &stops[i]
 	}
 
 	for i := range stopTimes {
-		stopTimeIndexByTrip[stopTimes[i].TripId] = append(stopTimeIndexByTrip[stopTimes[i].TripId], &stopTimes[i])
-		stopTimeIndexByStop[stopTimes[i].StopId] = append(stopTimeIndexByStop[stopTimes[i].StopId], &stopTimes[i])
+		m.stopTimeIndexByTrip[stopTimes[i].TripId] = append(m.stopTimeIndexByTrip[stopTimes[i].TripId], &stopTimes[i])
+		m.stopTimeIndexByStop[stopTimes[i].StopId] = append(m.stopTimeIndexByStop[stopTimes[i].StopId], &stopTimes[i])
 	}
 
-	for _, v := range stopTimeIndexByTrip {
+	for _, v := range m.stopTimeIndexByTrip {
 		sort.Slice(v, func(i, j int) bool {
 			seq0 := v[i].StopSequence
 			seq1 := v[j].StopSequence
@@ -460,7 +470,7 @@ func (m *Manager) Analyze() {
 		})
 	}
 
-	for _, v := range stopTimeIndexByStop {
+	for _, v := range m.stopTimeIndexByStop {
 		sort.Slice(v, func(i, j int) bool {
 			dep0 := v[i].DepartureTime
 			dep1 := v[j].DepartureTime
@@ -468,12 +478,11 @@ func (m *Manager) Analyze() {
 		})
 	}
 
-	g := graph.New(graph.StringHash, graph.Weighted())
 	for _, s := range stops {
-		g.AddVertex(s.ID)
+		m.g.AddVertex(s.ID)
 	}
 
-	for _, sts := range stopTimeIndexByTrip {
+	for _, sts := range m.stopTimeIndexByTrip {
 		for i, st := range sts {
 			if i+1 >= len(sts) {
 				continue
@@ -481,12 +490,12 @@ func (m *Manager) Analyze() {
 
 			diff := sts[i+1].ArrivalTime - st.DepartureTime
 
-			g.AddEdge(st.StopId, sts[i+1].StopId, graph.EdgeWeight(int(diff.Seconds())))
+			m.g.AddEdge(st.StopId, sts[i+1].StopId, graph.EdgeWeight(int(diff.Seconds())))
 
-			if routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId] == nil {
-				routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId] = make(map[string]bool)
+			if m.routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId] == nil {
+				m.routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId] = make(map[string]bool)
 			}
-			routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId][routeIndexByTrip[st.TripId].ID] = true
+			m.routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId][m.routeIndexByTrip[st.TripId].ID] = true
 		}
 	}
 
@@ -497,40 +506,39 @@ func (m *Manager) Analyze() {
 				continue
 			}
 
-			g.AddEdge(t.FromStopId, t.ToStopId, graph.EdgeWeight(min))
+			m.g.AddEdge(t.FromStopId, t.ToStopId, graph.EdgeWeight(min))
 		}
 	}
+}
 
+func (m *Manager) PlanTrip(from, to string) []Connection {
 	var (
-		from = "Winterthur, Oberseen"
-		to   = "Winterthur, Eishalle"
-
 		stopFrom *Stop
 		stopTo   *Stop
 	)
 
-	stopFrom = stopIndexByName[from][0]
-	stopTo = stopIndexByName[to][0]
+	stopFrom = m.stopIndexByName[from][0]
+	stopTo = m.stopIndexByName[to][0]
 
-	path, err := graph.ShortestPath(g, stopFrom.ID, stopTo.ID)
+	path, err := graph.ShortestPath(m.g, stopFrom.ID, stopTo.ID)
 	if err != nil {
 		log.Fatalln(err)
 	}
 
 	for i, id := range path {
-		s := stopIndexById[id]
+		s := m.stopIndexById[id]
 		log.Println(s.ID, s.Name)
 
 		if i+1 >= len(path) {
 			break
 		}
 
-		for id, _ := range routeEdgeIndex[path[i]+"->"+path[i+1]] {
+		for id, _ := range m.routeEdgeIndex[path[i]+"->"+path[i+1]] {
 			log.Println(id)
 		}
 	}
 
-	stopTimes := stopTimeIndexByStop[path[0]]
+	stopTimes := m.stopTimeIndexByStop[path[0]]
 	now := time.Now()
 	year, month, day := now.Date()
 	begin := time.Date(year, month, day, 0, 0, 0, 0, now.Location())
@@ -542,7 +550,7 @@ func (m *Manager) Analyze() {
 	offset := binarySearchNextStopTime(stopTimes)
 	for max := offset + 10; offset < max && offset < len(stopTimes); offset++ {
 		st := stopTimes[offset]
-		stopsByTrip := stopTimeIndexByTrip[st.TripId]
+		stopsByTrip := m.stopTimeIndexByTrip[st.TripId]
 
 		start := 0
 		end := 0
@@ -567,7 +575,7 @@ func (m *Manager) Analyze() {
 
 		startStop := stopsByTrip[start]
 		endStop := stopsByTrip[end]
-		line := routeIndexById[tripIndexById[startStop.TripId].RouteId]
+		line := m.routeIndexById[m.tripIndexById[startStop.TripId].RouteId]
 
 		con := Connection{
 			LineType:             line.Type,
@@ -581,5 +589,5 @@ func (m *Manager) Analyze() {
 		connections = append(connections, con)
 	}
 
-	log.Printf("%+v\n", connections)
+	return connections
 }

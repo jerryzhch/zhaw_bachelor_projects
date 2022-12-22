@@ -11,5 +11,6 @@ func main() {
 	// m.SaveState()
 
 	m.RestoreState()
-	m.Analyze()
+	m.BuildIndex()
+
 }
