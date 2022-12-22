@@ -424,10 +424,12 @@ func (m *Manager) Analyze() {
 	var (
 		routeIndexById      = make(map[string]*Route)
 		routeIndexByTrip    = make(map[string]*Route)
+		routeEdgeIndex      = make(map[string]map[string]bool)
 		stopIndexByName     = make(map[string][]*Stop)
 		stopIndexById       = make(map[string]*Stop)
 		stopTimeIndexByTrip = make(map[string][]*StopTime)
 		stopTimeIndexByStop = make(map[string][]*StopTime)
+		tripIndexById       = make(map[string]*Trip)
 		//nextStopsIndex      = make(map[string][]string)
 	)
 
@@ -436,6 +438,7 @@ func (m *Manager) Analyze() {
 	}
 
 	for i := range trips {
+		tripIndexById[trips[i].ID] = &trips[i]
 		routeIndexByTrip[trips[i].ID] = routeIndexById[trips[i].RouteId]
 	}
 
@@ -465,11 +468,9 @@ func (m *Manager) Analyze() {
 		})
 	}
 
-	meg := NewGraph()
 	g := graph.New(graph.StringHash, graph.Weighted())
 	for _, s := range stops {
 		g.AddVertex(s.ID)
-		meg.AddVertex(s.ID)
 	}
 
 	for _, sts := range stopTimeIndexByTrip {
@@ -481,11 +482,11 @@ func (m *Manager) Analyze() {
 			diff := sts[i+1].ArrivalTime - st.DepartureTime
 
 			g.AddEdge(st.StopId, sts[i+1].StopId, graph.EdgeWeight(int(diff.Seconds())))
-			meg.AddEdge(st.StopId, sts[i+1].StopId, false)
 
-			if r, ok := routeIndexByTrip[st.TripId]; ok {
-				meg.AddRoute(st.StopId, sts[i+1].StopId, r.ID)
+			if routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId] == nil {
+				routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId] = make(map[string]bool)
 			}
+			routeEdgeIndex[st.StopId+"->"+sts[i+1].StopId][routeIndexByTrip[st.TripId].ID] = true
 		}
 	}
 
@@ -497,7 +498,6 @@ func (m *Manager) Analyze() {
 			}
 
 			g.AddEdge(t.FromStopId, t.ToStopId, graph.EdgeWeight(min))
-			meg.AddEdge(t.FromStopId, t.ToStopId, true)
 		}
 	}
 
@@ -512,33 +512,22 @@ func (m *Manager) Analyze() {
 	stopFrom = stopIndexByName[from][0]
 	stopTo = stopIndexByName[to][0]
 
-	pathnew, _ := meg.BestPaths(stopFrom.ID, stopTo.ID)
-	pathWithTrip := map[string]string{}
-	for i := range pathnew {
-		s := stopIndexById[pathnew[i]]
-		log.Println(s.ID, s.Name)
-
-		if i+1 >= len(pathnew) {
-			break
-		}
-
-		routes, transfer := meg.GetRoutes(pathnew[i], pathnew[i+1])
-		if transfer {
-			pathWithTrip[pathnew[i]] = "walking"
-			continue
-		}
-
-		log.Printf("%+v\n", routes)
-	}
-
 	path, err := graph.ShortestPath(g, stopFrom.ID, stopTo.ID)
 	if err != nil {
 		log.Fatalln(err)
 	}
 
-	for _, id := range path {
+	for i, id := range path {
 		s := stopIndexById[id]
 		log.Println(s.ID, s.Name)
+
+		if i+1 >= len(path) {
+			break
+		}
+
+		for id, _ := range routeEdgeIndex[path[i]+"->"+path[i+1]] {
+			log.Println(id)
+		}
 	}
 
 	stopTimes := stopTimeIndexByStop[path[0]]
@@ -548,29 +537,49 @@ func (m *Manager) Analyze() {
 
 	log.Println(begin)
 
+	var connections []Connection
+
 	offset := binarySearchNextStopTime(stopTimes)
-	for ; offset < len(stopTimes); offset++ {
+	for max := offset + 10; offset < max && offset < len(stopTimes); offset++ {
 		st := stopTimes[offset]
-		st2 := stopTimeIndexByTrip[st.TripId]
-		for i, st3 := range st2 {
-			if st3 == st {
-				if i+1 > len(st2) {
-					break
-				}
+		stopsByTrip := stopTimeIndexByTrip[st.TripId]
 
-				if st2[i+1].StopId == path[1] {
-
-				}
+		start := 0
+		end := 0
+		for i, stopByTrip := range stopsByTrip {
+			if stopByTrip == st {
+				start = i
+				break
 			}
 		}
+
+		for i := start; i < len(stopsByTrip); i++ {
+			if path[len(path)-1] == stopsByTrip[i].StopId {
+				end = i
+				break
+			}
+		}
+
+		if end < start {
+			max++
+			continue
+		}
+
+		startStop := stopsByTrip[start]
+		endStop := stopsByTrip[end]
+		line := routeIndexById[tripIndexById[startStop.TripId].RouteId]
+
+		con := Connection{
+			LineType:             line.Type,
+			LineName:             line.ShortName,
+			DepartureTime:        begin.Add(startStop.DepartureTime),
+			ArrivalTime:          begin.Add(endStop.ArrivalTime),
+			EstimatedReliability: 0,
+			Usability:            []string{},
+		}
+
+		connections = append(connections, con)
 	}
-	log.Printf("%+v\n", stopTimes[offset])
-}
 
-func parseTime(data string) (time.Duration, error) {
-	data = strings.Replace(data, ":", "h", 1)
-	data = strings.Replace(data, ":", "m", 1)
-	data = data + "s"
-
-	return time.ParseDuration(data)
+	log.Printf("%+v\n", connections)
 }

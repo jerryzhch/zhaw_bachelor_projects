@@ -117,3 +117,32 @@ type FeedInfo struct {
 	ContactEmail  string `csv:"feed_contact_email"`
 	ContactUrl    string `csv:"feed_contact_url"`
 }
+
+// [
+//
+//	{
+//	    lineType: ENUM int,
+//	    lineName: S18,
+//	    departureTime: 2022-12-09T15:35:34,
+//	    arrivalTime: 2022-12-09T15:35:34,
+//	    estimatedReliability: 4,
+//	    usability: [
+//	        {
+//	        wagonNumber: 3,
+//	        isFirstClass: true / false,
+//	        isSecondClass: true / false,
+//	        usageLevel: 0-12,
+//	        },
+//	        ...
+//	    ]
+//	}
+//
+// ]
+type Connection struct {
+	LineType             string    `json:"line_type,omitempty"`
+	LineName             string    `json:"line_name,omitempty"`
+	DepartureTime        time.Time `json:"departure_time,omitempty"`
+	ArrivalTime          time.Time `json:"arrival_time,omitempty"`
+	EstimatedReliability int       `json:"estimated_reliability,omitempty"`
+	Usability            []string  `json:"usability,omitempty"`
+}
