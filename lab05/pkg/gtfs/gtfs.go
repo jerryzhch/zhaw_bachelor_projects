@@ -66,6 +66,8 @@ type Manager struct {
 	stopTimeIndexByTrip map[string][]*StopTime
 	stopTimeIndexByStop map[string][]*StopTime
 	tripIndexById       map[string]*Trip
+	calIndexByService   map[string]*Calendar
+	calIndexByTrip      map[string]*Calendar
 }
 
 func NewManager() *Manager {
@@ -442,14 +444,21 @@ func (m *Manager) BuildIndex() {
 	m.stopTimeIndexByTrip = make(map[string][]*StopTime)
 	m.stopTimeIndexByStop = make(map[string][]*StopTime)
 	m.tripIndexById = make(map[string]*Trip)
+	m.calIndexByService = make(map[string]*Calendar)
+	m.calIndexByTrip = make(map[string]*Calendar)
 
 	for i := range routes {
 		m.routeIndexById[routes[i].ID] = &routes[i]
 	}
 
+	for i := range calendars {
+		m.calIndexByService[calendars[i].ServiceId] = &calendars[i]
+	}
+
 	for i := range trips {
 		m.tripIndexById[trips[i].ID] = &trips[i]
 		m.routeIndexByTrip[trips[i].ID] = m.routeIndexById[trips[i].RouteId]
+		m.calIndexByTrip[trips[i].ID] = m.calIndexByService[trips[i].ServiceId]
 	}
 
 	for i := range stops {
@@ -550,6 +559,12 @@ func (m *Manager) PlanTrip(from, to string) []Connection {
 	offset := binarySearchNextStopTime(stopTimes)
 	for max := offset + 10; offset < max && offset < len(stopTimes); offset++ {
 		st := stopTimes[offset]
+
+		if !m.tripActive(st.TripId) {
+			max++
+			continue
+		}
+
 		stopsByTrip := m.stopTimeIndexByTrip[st.TripId]
 
 		start := 0
@@ -577,12 +592,14 @@ func (m *Manager) PlanTrip(from, to string) []Connection {
 		endStop := stopsByTrip[end]
 		line := m.routeIndexById[m.tripIndexById[startStop.TripId].RouteId]
 
+		pred, _ := reliability(endStop.StopId)
+
 		con := Connection{
 			LineType:             line.Type,
 			LineName:             line.ShortName,
 			DepartureTime:        begin.Add(startStop.DepartureTime),
 			ArrivalTime:          begin.Add(endStop.ArrivalTime),
-			EstimatedReliability: 0,
+			EstimatedReliability: pred,
 			Usability:            []string{},
 		}
 
@@ -590,4 +607,29 @@ func (m *Manager) PlanTrip(from, to string) []Connection {
 	}
 
 	return connections
+}
+
+func (m *Manager) tripActive(tripId string) bool {
+	now := time.Now()
+	weekday := now.Weekday()
+	cal := m.calIndexByTrip[tripId]
+
+	switch weekday {
+	case time.Monday:
+		return cal.Monday == "1"
+	case time.Tuesday:
+		return cal.Tuesday == "1"
+	case time.Wednesday:
+		return cal.Wednesday == "1"
+	case time.Thursday:
+		return cal.Thursday == "1"
+	case time.Friday:
+		return cal.Friday == "1"
+	case time.Saturday:
+		return cal.Saturday == "1"
+	case time.Sunday:
+		return cal.Sunday == "1"
+	}
+
+	return false
 }
