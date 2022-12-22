@@ -1,4 +1,4 @@
-package vehicle_configuration
+package utilisation
 
 func GetVehicleConfiguarionsForLine(line string, linetype int) []VehicleConfiguration {
 	switch linetype {

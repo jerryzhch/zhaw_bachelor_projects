@@ -1,4 +1,4 @@
-package vehicle_configuration
+package utilisation
 
 func Tram2000_Be_4_6() VehicleConfiguration {
 	return VehicleConfiguration{
