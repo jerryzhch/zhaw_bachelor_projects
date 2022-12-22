@@ -14,7 +14,7 @@ func ValidateHttpGetApiRequest(w http.ResponseWriter, r *http.Request) bool {
 		return false
 	}
 
-	if r.Method != http.MethodGet {
+	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
 		return false
 	}
