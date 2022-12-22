@@ -53,7 +53,7 @@ func GetVehicleConfiguration(w http.ResponseWriter, r *http.Request) {
 
 func selectVehicleConfigurationForBoardingTime(candidates []VehicleConfiguration, boardingTime time.Time) VehicleConfiguration {
 	var usage float64
-	hourOfDay := helper.Max(helper.Min(boardingTime.Local().Hour(), 23), 0)
+	hourOfDay := helper.Bound(boardingTime.Local().Hour(), 0, 23)
 
 	if boardingTime.Weekday() == time.Saturday || boardingTime.Weekday() == time.Sunday {
 		usage = weekendBaseUtilisation[hourOfDay]
