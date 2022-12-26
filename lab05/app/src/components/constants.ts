@@ -1,4 +1,4 @@
-export const baseUrl = "";
+export const baseUrl = "http://localhost:8080/Connections";
 
 export const calcDepartureTime = (date: Date) => {
   const hours = ("0" + date.getHours()).slice(-2);

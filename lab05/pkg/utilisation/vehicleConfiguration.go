@@ -14,7 +14,7 @@ func init() {
 }
 
 func GetVehicleConfiguration(w http.ResponseWriter, r *http.Request) {
-	if !helper.ValidateHttpGetApiRequest(w, r) {
+	if !helper.ValidateHttpPostApiRequest(w, r) {
 		return
 	}
 	helper.SetCorsHeader(w)
@@ -30,15 +30,12 @@ func GetVehicleConfiguration(w http.ResponseWriter, r *http.Request) {
 	// Get possible configs by type/line
 	candidates := GetVehicleConfiguarionsForLine(request.LineName, request.LineType)
 
-	// Select config by time
-	boardingTime, err := time.Parse(time.RFC3339, request.BoardingTime)
-
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 
-	vehicleConfiguration := selectVehicleConfigurationForBoardingTime(candidates, boardingTime)
+	vehicleConfiguration := selectVehicleConfigurationForBoardingTime(candidates, request.BoardingTime)
 
 	// Write response
 	apiResponse := VehicleConfigurationResponse{

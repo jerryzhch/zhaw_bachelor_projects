@@ -5,7 +5,7 @@ import (
 	"os"
 
 	"github.com/GoogleCloudPlatform/functions-framework-go/funcframework"
-	// _ "github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/functions"
+	_ "github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/functions"
 	_ "github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/utilisation"
 )
 

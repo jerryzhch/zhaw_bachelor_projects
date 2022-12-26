@@ -1,6 +1,10 @@
 package gtfs
 
-import "time"
+import (
+	"time"
+
+	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/utilisation"
+)
 
 type StopTimeTableEntry struct {
 	StopId        string
@@ -139,10 +143,10 @@ type FeedInfo struct {
 //
 // ]
 type Connection struct {
-	LineType             string    `json:"line_type,omitempty"`
-	LineName             string    `json:"line_name,omitempty"`
-	DepartureTime        time.Time `json:"departure_time,omitempty"`
-	ArrivalTime          time.Time `json:"arrival_time,omitempty"`
-	EstimatedReliability float64   `json:"estimated_reliability,omitempty"`
-	Usability            []string  `json:"usability,omitempty"`
+	LineType             string                           `json:"line_type,omitempty"`
+	LineName             string                           `json:"line_name,omitempty"`
+	DepartureTime        time.Time                        `json:"departure_time,omitempty"`
+	ArrivalTime          time.Time                        `json:"arrival_time,omitempty"`
+	EstimatedReliability float64                          `json:"estimated_reliability,omitempty"`
+	Usability            *utilisation.UtilisationResponse `json:"usability,omitempty"`
 }

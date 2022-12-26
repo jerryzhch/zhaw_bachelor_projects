@@ -11,14 +11,24 @@ import {
 } from "framework7-react";
 import SearchForm from "../components/SearchForm";
 import Connections from "../components/Connections";
-import { baseUrl } from "../components/constants";
+import { baseUrl, calcDepartureTime } from "../components/constants";
 
 const HomePage = () => {
   const [loadingConnections, setLoadingConnections] = useState<boolean>(false);
 
+  const [departureTime, setDepartureTime] = useState(
+    calcDepartureTime(new Date())
+  );
+  const [departure, setDeparture] = useState("");
+  const [arrivale, setDestination] = useState("");
+
   const findConnections = useCallback(() => {
+    console.log(departure, arrivale)
     setLoadingConnections(true);
-    fetch(baseUrl).then((res) => res.json().then((el) => console.log(el)));
+    fetch(
+      baseUrl +
+        `?von=${departure}&bis=${arrivale}&abfahrtszeit=${departureTime}`
+    ).then((res) => res.json().then((el) => console.log(el)));
   }, []);
 
   return (
@@ -35,7 +45,15 @@ const HomePage = () => {
       </Toolbar>
       {/* Page content */}
       <Block inset>
-        <SearchForm findConnections={findConnections} />
+        <SearchForm
+          findConnections={findConnections}
+          departure={departure}
+          setDeparture={setDeparture}
+          destination={arrivale}
+          setDestination={setDestination}
+          departureTime={departureTime}
+          setDepartureTime={setDepartureTime}
+        />
         <li className="item-divider"></li>
         <Progressbar infinite />
 

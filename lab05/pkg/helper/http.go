@@ -8,7 +8,7 @@ func SetCorsHeader(w http.ResponseWriter) {
 	w.Header().Set("Access-Control-Allow-Headers", "*")
 }
 
-func ValidateHttpGetApiRequest(w http.ResponseWriter, r *http.Request) bool {
+func ValidateHttpPostApiRequest(w http.ResponseWriter, r *http.Request) bool {
 	if r.Method == http.MethodOptions {
 		w.WriteHeader(http.StatusOK)
 		return false

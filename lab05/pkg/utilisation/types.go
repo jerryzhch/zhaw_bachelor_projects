@@ -1,22 +1,24 @@
 package utilisation
 
+import "time"
+
 type VehicleConfigurationRequest struct {
-	LineName     string `json:"lineName"`
-	LineType     int    `json:"lineType"`
-	BoardingTime string `json:"boardingTime"`
+	LineName     string    `json:"lineName"`
+	LineType     int       `json:"lineType"`
+	BoardingTime time.Time `json:"boardingTime"`
 }
 
 type VehicleConfigurationResponse struct {
 	LineName             string               `json:"lineName"`
 	LineType             int                  `json:"lineType"`
-	BoardingTime         string               `json:"boardingTime"`
+	BoardingTime         time.Time            `json:"boardingTime"`
 	VehicleConfiguration VehicleConfiguration `json:"vehicleConfiguration"`
 }
 
 type UtilisationRequest struct {
 	LineName             string               `json:"lineName"`
 	LineType             int                  `json:"lineType"`
-	BoardingTime         string               `json:"boardingTime"`
+	BoardingTime         time.Time            `json:"boardingTime"`
 	VehicleConfiguration VehicleConfiguration `json:"vehicleConfiguration"`
 }
 

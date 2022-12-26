@@ -14,7 +14,7 @@ func init() {
 }
 
 func GetUtilisation(w http.ResponseWriter, r *http.Request) {
-	if !helper.ValidateHttpGetApiRequest(w, r) {
+	if !helper.ValidateHttpPostApiRequest(w, r) {
 		return
 	}
 	helper.SetCorsHeader(w)
@@ -27,17 +27,15 @@ func GetUtilisation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	boardingTime, err := time.Parse(time.RFC3339, request.BoardingTime)
-
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
 
 	var usage float64
-	hourOfDay := helper.Bound(boardingTime.Local().Hour(), 0, 23)
+	hourOfDay := helper.Bound(request.BoardingTime.Local().Hour(), 0, 23)
 
-	if boardingTime.Weekday() == time.Saturday || boardingTime.Weekday() == time.Sunday {
+	if request.BoardingTime.Weekday() == time.Saturday || request.BoardingTime.Weekday() == time.Sunday {
 		usage = weekendBaseUtilisation[hourOfDay]
 	} else {
 		usage = weekdayBaseUtilisation[hourOfDay]
