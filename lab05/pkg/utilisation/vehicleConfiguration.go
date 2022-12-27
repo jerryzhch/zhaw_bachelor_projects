@@ -28,7 +28,7 @@ func GetVehicleConfiguration(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Get possible configs by type/line
-	candidates := GetVehicleConfiguarionsForLine(request.LineName, request.LineType)
+	candidates := GetVehicleConfigurationsForLine(request.LineName, request.LineType)
 
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)

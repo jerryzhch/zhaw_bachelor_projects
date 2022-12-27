@@ -1,6 +1,14 @@
 package utilisation
 
-func GetVehicleConfiguarionsForLine(line string, linetype int) []VehicleConfiguration {
+func GetVehicleConfigurationsForLine(line string, linetype int) []VehicleConfiguration {
+	if linetype >= 100 {
+		return GetVehicleConfigurationsForLineSBB(line, linetype)
+	} else {
+		return GetVehicleConfigurationsForLineZVV(line, linetype)
+	}
+}
+
+func GetVehicleConfigurationsForLineZVV(line string, linetype int) []VehicleConfiguration {
 	switch linetype {
 	case 0, 1:
 		return getVehicleConfigurationsForTramLine(line)
@@ -15,7 +23,23 @@ func GetVehicleConfiguarionsForLine(line string, linetype int) []VehicleConfigur
 	}
 }
 
-// linetype = 0, 1
+func GetVehicleConfigurationsForLineSBB(line string, linetype int) []VehicleConfiguration {
+	mainLineType := linetype / 100 // Truncate SBB line types i.e. 107 => 1
+
+	switch mainLineType {
+	case 1:
+		return getVehicleConfigurationsForTrainLine(line)
+	case 2, 7, 13, 14:
+		return getVehicleConfigurationsForBusLine(line)
+	case 9:
+		return getVehicleConfigurationsForTramLine(line)
+	case 10:
+		return getVehicleConfigurationsForFerryLine(line)
+	default:
+		return []VehicleConfiguration{GenericVehicle()}
+	}
+}
+
 func getVehicleConfigurationsForTramLine(line string) []VehicleConfiguration {
 	switch line {
 	case "2":
@@ -53,17 +77,77 @@ func getVehicleConfigurationsForTramLine(line string) []VehicleConfiguration {
 	}
 }
 
-// linetype = 2, 12
 func getVehicleConfigurationsForTrainLine(line string) []VehicleConfiguration {
 	switch line {
+	case "S2":
+		return []VehicleConfiguration{SBB_RABe_514(), SBB_RABe_514_x2(), SBB_RABe_514_x3()}
+	case "S3":
+		return []VehicleConfiguration{SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S4": // SZU
+		return []VehicleConfiguration{SBB_Re_450(), SBB_Re_450_x2()}
+	case "S5":
+		return []VehicleConfiguration{SBB_RABe_511(), SBB_RABe_511_x2()}
+	case "S6":
+		return []VehicleConfiguration{SBB_RABe_514(), SBB_RABe_514_x2(), SBB_RABe_514_x3()}
+	case "S7":
+		return []VehicleConfiguration{SBB_RABe_514(), SBB_RABe_514_x2(), SBB_RABe_514_x3()}
+	case "S8":
+		return []VehicleConfiguration{SBB_RABe_514(), SBB_RABe_514_x2(), SBB_RABe_514_x3()}
+	case "S9":
+		return []VehicleConfiguration{SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S10": // SZU
+		return []VehicleConfiguration{SZU_Be_510(), SZU_Be_510_x2()}
+	case "S11":
+		return []VehicleConfiguration{SBB_RABe_511(), SBB_RABe_511_x2()}
+	case "S12":
+		return []VehicleConfiguration{SBB_RABe_511(), SBB_RABe_511_x2(), SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S13": // SOB
+		return []VehicleConfiguration{SOB_RABe_526()}
+	case "S14":
+		return []VehicleConfiguration{SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S15":
+		return []VehicleConfiguration{SBB_RABe_511(), SBB_RABe_511_x2(), SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S16":
+		return []VehicleConfiguration{SBB_RABe_514(), SBB_RABe_514_x2(), SBB_RABe_514_x3()}
+	case "S17": // AVA
+		return []VehicleConfiguration{AVA_ABe_4_8()}
 	case "S18":
 		return []VehicleConfiguration{FB_Be_4_4(), FB_Be_4_6(), FB_Be_8_8()}
+	case "S19":
+		return []VehicleConfiguration{SBB_Re_420_HVZ_D()}
+	case "S20":
+		return []VehicleConfiguration{SBB_Re_420_HVZ_D()}
+	case "S21":
+		return []VehicleConfiguration{SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S23":
+		return []VehicleConfiguration{SBB_Re_420_HVZ_D()}
+	case "S24":
+		return []VehicleConfiguration{SBB_RABe_514(), SBB_RABe_514_x2(), SBB_RABe_514_x3(), SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S25":
+		return []VehicleConfiguration{SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S26": // THURBO
+		return []VehicleConfiguration{Thurbo_RABe_526_2_6(), Thurbo_RABe_526_2_6_x2(), Thurbo_RABe_526_2_8(), Thurbo_RABe_526_2_8_x2()}
+	case "S29": // THURBO
+		return []VehicleConfiguration{Thurbo_RABe_526_2_6(), Thurbo_RABe_526_2_6_x2(), Thurbo_RABe_526_2_8(), Thurbo_RABe_526_2_8_x2()}
+	case "S30": // THURBO
+		return []VehicleConfiguration{Thurbo_RABe_526_2_6(), Thurbo_RABe_526_2_6_x2(), Thurbo_RABe_526_2_8(), Thurbo_RABe_526_2_8_x2()}
+	case "S33":
+		return []VehicleConfiguration{SBB_RABe_511(), SBB_RABe_511_x2(), SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
+	case "S35": // THURBO
+		return []VehicleConfiguration{Thurbo_RABe_526_2_6(), Thurbo_RABe_526_2_6_x2(), Thurbo_RABe_526_2_8(), Thurbo_RABe_526_2_8_x2()}
+	case "S36": // THURBO
+		return []VehicleConfiguration{Thurbo_RABe_526_2_6(), Thurbo_RABe_526_2_6_x2(), Thurbo_RABe_526_2_8(), Thurbo_RABe_526_2_8_x2()}
+	case "S40": // SOB
+		return []VehicleConfiguration{SOB_RABe_526()}
+	case "S41": //THURBO
+		return []VehicleConfiguration{Thurbo_RABe_526_2_6(), Thurbo_RABe_526_2_6_x2(), Thurbo_RABe_526_2_8(), Thurbo_RABe_526_2_8_x2()}
+	case "S42":
+		return []VehicleConfiguration{SBB_Re_450(), SBB_Re_450_x2(), SBB_Re_450_x3()}
 	default:
 		return []VehicleConfiguration{GenericVehicle()}
 	}
 }
 
-// linetype = 3, 5, 6, 7, 11
 func getVehicleConfigurationsForBusLine(line string) []VehicleConfiguration {
 	switch line {
 	case "31":
@@ -93,7 +177,6 @@ func getVehicleConfigurationsForBusLine(line string) []VehicleConfiguration {
 	}
 }
 
-// linetype = 4
 func getVehicleConfigurationsForFerryLine(line string) []VehicleConfiguration {
 	return []VehicleConfiguration{GenericVehicle()}
 }
