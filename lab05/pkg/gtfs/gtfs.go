@@ -592,8 +592,8 @@ func (m *Manager) PlanTrip(from, to string) []Connection {
 		endStop := stopsByTrip[end]
 		line := m.routeIndexById[m.tripIndexById[startStop.TripId].RouteId]
 
-		pred, _ := reliability(endStop.StopId)
-		ur, _ := vehicleUtilisation()
+		pred, _ := reliability(endStop.StopId, begin.Add(endStop.ArrivalTime))
+		ur, _ := vehicleUtilisation(line.Type, line.ShortName, begin.Add(startStop.DepartureTime))
 
 		con := Connection{
 			LineType:             line.Type,

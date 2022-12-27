@@ -47,7 +47,7 @@ type Route struct {
 	ShortName         string `csv:"route_short_name"`
 	LongName          string `csv:"route_long_name"`
 	Desc              string `csv:"route_desc"`
-	Type              string `csv:"route_type"`
+	Type              int    `csv:"route_type"`
 	Url               string `csv:"route_url"`
 	Color             string `csv:"route_color"`
 	TextColor         string `csv:"route_text_color"`
@@ -143,7 +143,7 @@ type FeedInfo struct {
 //
 // ]
 type Connection struct {
-	LineType             string                           `json:"line_type,omitempty"`
+	LineType             int                              `json:"line_type,omitempty"`
 	LineName             string                           `json:"line_name,omitempty"`
 	DepartureTime        time.Time                        `json:"departure_time,omitempty"`
 	ArrivalTime          time.Time                        `json:"arrival_time,omitempty"`

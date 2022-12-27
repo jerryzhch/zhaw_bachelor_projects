@@ -6,9 +6,9 @@ import (
 
 func main() {
 	m := gtfs.NewManager()
-	// m.DownloadLatestData()
-	// m.UnmarshalFiles()
-	// m.SaveState()
+	m.DownloadLatestData()
+	m.UnmarshalFiles()
+	m.SaveState()
 
 	m.RestoreState()
 	m.BuildIndex()

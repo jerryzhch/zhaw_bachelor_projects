@@ -26,8 +26,13 @@ func init() {
 
 func Reliability(w http.ResponseWriter, r *http.Request) {
 	stop := r.URL.Query().Get("stop")
+	t, err := time.Parse(time.RFC3339, r.URL.Query().Get("time"))
+	if err != nil {
+		http.Error(w, "invalid query parameter time", http.StatusBadRequest)
+		return
+	}
 
-	hour, min, _ := time.Now().Clock()
+	hour, min, _ := t.Clock()
 	x := float64(hour*60 + min)
 
 	var pred float64

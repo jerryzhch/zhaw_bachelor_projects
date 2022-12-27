@@ -9,11 +9,11 @@ import (
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/utilisation"
 )
 
-func vehicleUtilisation() (*utilisation.UtilisationResponse, error) {
+func vehicleUtilisation(lineType int, lineName string, boardingTime time.Time) (*utilisation.UtilisationResponse, error) {
 	vcr := utilisation.VehicleConfigurationRequest{
-		LineName:     "S18",
-		LineType:     2,
-		BoardingTime: time.Now(),
+		LineName:     lineName,
+		LineType:     lineType,
+		BoardingTime: boardingTime,
 	}
 
 	b := &bytes.Buffer{}

@@ -3,10 +3,11 @@ package gtfs
 import (
 	"encoding/json"
 	"net/http"
+	"time"
 )
 
-func reliability(stopId string) (float64, error) {
-	r, err := http.Get("http://localhost:8081/Reliability?stop=" + stopId)
+func reliability(stopId string, t time.Time) (float64, error) {
+	r, err := http.Get("http://localhost:8081/Reliability?stop=" + stopId + "&time=" + t.Format(time.RFC3339))
 	if err != nil {
 		return 0, err
 	}
