@@ -87,6 +87,12 @@ func UnmarshalFile(path string, data any) (int, error) {
 		elem := reflect.Indirect(reflect.New(t.Elem().Elem()))
 		for i, v := range record {
 			switch elem.Field(recordFieldIndexMap[i]).Interface().(type) {
+			case bool:
+				vv, err := strconv.ParseBool(v)
+				if err != nil {
+					panic(err)
+				}
+				elem.Field(recordFieldIndexMap[i]).SetBool(vv)
 			case int:
 				vv, err := strconv.Atoi(v)
 				if err != nil {

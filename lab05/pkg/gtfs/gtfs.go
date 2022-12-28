@@ -325,13 +325,13 @@ func (m *Manager) BuildTimetable() {
 					)
 
 					for start.Before(end) {
-						if (c.Monday == "1" && start.Weekday() == time.Monday) ||
-							(c.Tuesday == "1" && start.Weekday() == time.Tuesday) ||
-							(c.Wednesday == "1" && start.Weekday() == time.Wednesday) ||
-							(c.Thursday == "1" && start.Weekday() == time.Thursday) ||
-							(c.Friday == "1" && start.Weekday() == time.Friday) ||
-							(c.Saturday == "1" && start.Weekday() == time.Saturday) ||
-							(c.Sunday == "1" && start.Weekday() == time.Sunday) {
+						if (c.Monday && start.Weekday() == time.Monday) ||
+							(c.Tuesday && start.Weekday() == time.Tuesday) ||
+							(c.Wednesday && start.Weekday() == time.Wednesday) ||
+							(c.Thursday && start.Weekday() == time.Thursday) ||
+							(c.Friday && start.Weekday() == time.Friday) ||
+							(c.Saturday && start.Weekday() == time.Saturday) ||
+							(c.Sunday && start.Weekday() == time.Sunday) {
 							stopTimeTableEntries = append(stopTimeTableEntries, StopTimeTableEntry{
 								StopId:        st.StopId,
 								TripId:        st.TripId,
@@ -617,19 +617,19 @@ func (m *Manager) tripActive(tripId string) bool {
 
 	switch weekday {
 	case time.Monday:
-		return cal.Monday == "1"
+		return cal.Monday
 	case time.Tuesday:
-		return cal.Tuesday == "1"
+		return cal.Tuesday
 	case time.Wednesday:
-		return cal.Wednesday == "1"
+		return cal.Wednesday
 	case time.Thursday:
-		return cal.Thursday == "1"
+		return cal.Thursday
 	case time.Friday:
-		return cal.Friday == "1"
+		return cal.Friday
 	case time.Saturday:
-		return cal.Saturday == "1"
+		return cal.Saturday
 	case time.Sunday:
-		return cal.Sunday == "1"
+		return cal.Sunday
 	}
 
 	return false

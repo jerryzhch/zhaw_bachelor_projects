@@ -86,13 +86,13 @@ type StopTime struct {
 
 type Calendar struct {
 	ServiceId string    `csv:"service_id"`
-	Monday    string    `csv:"monday"`
-	Tuesday   string    `csv:"tuesday"`
-	Wednesday string    `csv:"wednesday"`
-	Thursday  string    `csv:"thursday"`
-	Friday    string    `csv:"friday"`
-	Saturday  string    `csv:"saturday"`
-	Sunday    string    `csv:"sunday"`
+	Monday    bool      `csv:"monday"`
+	Tuesday   bool      `csv:"tuesday"`
+	Wednesday bool      `csv:"wednesday"`
+	Thursday  bool      `csv:"thursday"`
+	Friday    bool      `csv:"friday"`
+	Saturday  bool      `csv:"saturday"`
+	Sunday    bool      `csv:"sunday"`
 	StartDate time.Time `csv:"start_date"`
 	EndDate   time.Time `csv:"end_date"`
 }
