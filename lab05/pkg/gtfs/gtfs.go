@@ -17,6 +17,8 @@ import (
 	"github.com/cheggaaa/pb"
 	"github.com/dominikbraun/graph"
 	_ "github.com/go-sql-driver/mysql"
+	"github.com/gomodule/redigo/redis"
+	rg "github.com/redislabs/redisgraph-go"
 
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/qcsv"
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/util"
@@ -518,6 +520,64 @@ func (m *Manager) BuildIndex() {
 			m.g.AddEdge(t.FromStopId, t.ToStopId, graph.EdgeWeight(min))
 		}
 	}
+}
+
+func (m *Manager) BuildDistributedIndex() {
+	conn, _ := redis.Dial("tcp", "localhost:6379")
+	defer conn.Close()
+
+	nodes := make(map[string]*rg.Node)
+
+	g := rg.GraphNew("cis", conn)
+	g.Delete()
+
+	for _, s := range stops {
+		n := &rg.Node{
+			Label: "stop",
+			Properties: map[string]interface{}{
+				"id":   s.ID,
+				"name": s.Name,
+			},
+		}
+
+		g.AddNode(n)
+		nodes[s.ID] = n
+	}
+
+	for _, sts := range m.stopTimeIndexByTrip {
+		for i, st := range sts {
+			if i+1 >= len(sts) {
+				continue
+			}
+
+			edge := rg.Edge{
+				Source:      nodes[st.StopId],
+				Relation:    "trip",
+				Destination: nodes[sts[i+1].StopId],
+			}
+
+			g.AddEdge(&edge)
+		}
+	}
+
+	for _, t := range transfers {
+		if t.TransferType == "2" {
+			// min, err := strconv.Atoi(t.MinTransferTime)
+			// if err != nil {
+			// 	continue
+			// }
+
+			edge := rg.Edge{
+				Source:      nodes[t.FromStopId],
+				Relation:    "transfer",
+				Destination: nodes[t.ToStopId],
+			}
+
+			g.AddEdge(&edge)
+		}
+	}
+
+	g.Commit()
 }
 
 func (m *Manager) PlanTrip(from, to string) []Connection {
