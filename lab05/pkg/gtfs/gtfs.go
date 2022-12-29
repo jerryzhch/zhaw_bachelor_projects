@@ -614,8 +614,15 @@ func (m *Manager) PlanTrip(from, to string) []Connection {
 		endStop := stopsByTrip[end]
 		line := m.routeIndexById[m.tripIndexById[startStop.TripId].RouteId]
 
-		pred, _ := reliability(endStop.StopId, begin.Add(endStop.ArrivalTime))
-		ur, _ := vehicleUtilisation(line.Type, line.ShortName, begin.Add(startStop.DepartureTime))
+		pred, err := reliability(endStop.StopId, begin.Add(endStop.ArrivalTime))
+		if err != nil {
+			log.Println("could not predicate delay", err)
+		}
+
+		ur, err := vehicleUtilisation(line.Type, line.ShortName, begin.Add(startStop.DepartureTime))
+		if err != nil {
+			log.Println("could not get vehicle utilisation", err)
+		}
 
 		con := Connection{
 			LineType:             line.Type,

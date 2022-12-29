@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
@@ -17,6 +18,10 @@ var model []byte
 var coefs map[string][]float64
 
 func init() {
+	if os.Getenv("FUNCTION_TARGET") != "Reliability" {
+		return
+	}
+
 	if err := gob.NewDecoder(bytes.NewReader(model)).Decode(&coefs); err != nil {
 		log.Fatalln(err)
 	}
@@ -25,9 +30,13 @@ func init() {
 }
 
 func Reliability(w http.ResponseWriter, r *http.Request) {
+	log.Println("query param stop:", r.URL.Query().Get("stop"))
+	log.Println("query param time:", r.URL.Query().Get("time"))
+
 	stop := r.URL.Query().Get("stop")
 	t, err := time.Parse(time.RFC3339, r.URL.Query().Get("time"))
 	if err != nil {
+		log.Println("could not parse query paramter time:", err)
 		http.Error(w, "invalid query parameter time", http.StatusBadRequest)
 		return
 	}

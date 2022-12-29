@@ -3,11 +3,12 @@ package gtfs
 import (
 	"encoding/json"
 	"net/http"
+	"net/url"
 	"time"
 )
 
 func reliability(stopId string, t time.Time) (float64, error) {
-	r, err := http.Get("https://europe-west6-scadbuddy.cloudfunctions.net/Reliability?stop=" + stopId + "&time=" + t.Format(time.RFC3339))
+	r, err := http.Get("https://europe-west6-scadbuddy.cloudfunctions.net/Reliability?stop=" + stopId + "&time=" + url.QueryEscape(t.Format(time.RFC3339)))
 	if err != nil {
 		return 0, err
 	}

@@ -3,6 +3,7 @@ package lab05
 import (
 	"encoding/json"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
@@ -11,6 +12,10 @@ import (
 )
 
 func init() {
+	if os.Getenv("FUNCTION_TARGET") != "GetVehicleConfiguration" {
+		return
+	}
+
 	functions.HTTP("GetVehicleConfiguration", GetVehicleConfiguration)
 }
 

@@ -147,6 +147,6 @@ type Connection struct {
 	LineName             string                           `json:"line_name,omitempty"`
 	DepartureTime        time.Time                        `json:"departure_time,omitempty"`
 	ArrivalTime          time.Time                        `json:"arrival_time,omitempty"`
-	EstimatedReliability float64                          `json:"estimated_reliability,omitempty"`
+	EstimatedReliability float64                          `json:"estimated_reliability"`
 	Usability            *utilisation.UtilisationResponse `json:"usability,omitempty"`
 }
