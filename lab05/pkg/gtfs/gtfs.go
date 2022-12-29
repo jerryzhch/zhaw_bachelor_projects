@@ -523,13 +523,18 @@ func (m *Manager) BuildIndex() {
 }
 
 func (m *Manager) BuildDistributedIndex() {
-	conn, _ := redis.Dial("tcp", "localhost:6379")
+	conn, err := redis.Dial("tcp", "localhost:6379")
+	if err != nil {
+		log.Fatalln(err)
+	}
 	defer conn.Close()
 
 	nodes := make(map[string]*rg.Node)
 
 	g := rg.GraphNew("cis", conn)
-	g.Delete()
+	if err := g.Delete(); err != nil {
+		log.Println("could not delete graph cis:", err)
+	}
 
 	for _, s := range stops {
 		n := &rg.Node{
@@ -544,19 +549,51 @@ func (m *Manager) BuildDistributedIndex() {
 		nodes[s.ID] = n
 	}
 
+	for _, t := range trips {
+		n := &rg.Node{
+			Label: "trip",
+			Properties: map[string]interface{}{
+				"id": t.ID,
+			},
+		}
+
+		g.AddNode(n)
+		nodes[t.ID] = n
+	}
+
+	edgeAlreadyExists := make(map[string]bool)
+	// tripEdgeAlreadyExists := make(map[string]bool)
 	for _, sts := range m.stopTimeIndexByTrip {
 		for i, st := range sts {
+			// if !tripEdgeAlreadyExists[st.StopId+"->"+st.TripId] {
+			// 	edge := rg.Edge{
+			// 		Source:      nodes[st.StopId],
+			// 		Relation:    "belongs_to_trip",
+			// 		Destination: nodes[st.TripId],
+			// 	}
+
+			// 	g.AddEdge(&edge)
+
+			// 	tripEdgeAlreadyExists[st.StopId+"->"+st.TripId] = true
+			// }
+
 			if i+1 >= len(sts) {
+				continue
+			}
+
+			if edgeAlreadyExists[st.StopId+"->"+sts[i+1].StopId] {
 				continue
 			}
 
 			edge := rg.Edge{
 				Source:      nodes[st.StopId],
-				Relation:    "trip",
+				Relation:    "next_stop",
 				Destination: nodes[sts[i+1].StopId],
 			}
 
 			g.AddEdge(&edge)
+
+			edgeAlreadyExists[st.StopId+"->"+sts[i+1].StopId] = true
 		}
 	}
 
@@ -577,7 +614,9 @@ func (m *Manager) BuildDistributedIndex() {
 		}
 	}
 
-	g.Commit()
+	if _, err := g.Commit(); err != nil {
+		log.Fatalln("could not commit graph:", err)
+	}
 }
 
 func (m *Manager) PlanTrip(from, to string) []Connection {
