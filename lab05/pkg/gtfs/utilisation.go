@@ -19,7 +19,7 @@ func vehicleUtilisation(lineType int, lineName string, boardingTime time.Time) (
 	b := &bytes.Buffer{}
 	json.NewEncoder(b).Encode(vcr)
 
-	r, err := http.Post("http://localhost:8082/GetVehicleConfiguration", "application/json", b)
+	r, err := http.Post("https://europe-west6-scadbuddy.cloudfunctions.net/GetVehicleConfiguration", "application/json", b)
 	if err != nil {
 		return nil, err
 	}
@@ -33,7 +33,7 @@ func vehicleUtilisation(lineType int, lineName string, boardingTime time.Time) (
 	b = &bytes.Buffer{}
 	json.NewEncoder(b).Encode(ur)
 
-	r, err = http.Post("http://localhost:8083/GetUtilisation", "application/json", b)
+	r, err = http.Post("https://europe-west6-scadbuddy.cloudfunctions.net/GetUtilisation", "application/json", b)
 	if err != nil {
 		return nil, err
 	}
