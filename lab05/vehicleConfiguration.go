@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"time"
+	"log"
 
 	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/helper"
@@ -65,7 +66,7 @@ func selectVehicleConfigurationForBoardingTime(candidates []utilisation.VehicleC
 		usage = utilisation.WeekdayBaseUtilisation[hourOfDay]
 	}
 
-	index := helper.Min(int(float64((len(candidates)+1))*usage), len(candidates))
+	index := helper.Min(int(float64((len(candidates)+1))*usage), len(candidates)-1)
 
 	return candidates[index]
 }

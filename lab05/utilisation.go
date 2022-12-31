@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"os"
 	"time"
+	"log"
 
 	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
 	"github.zhaw.ch/ServerlessBuddies/scad-laboratories/lab05/pkg/helper"
@@ -50,13 +51,18 @@ func GetUtilisation(w http.ResponseWriter, r *http.Request) {
 	maxUsage := usage + 0.3
 	minUsage := usage - 0.3
 
+	offset := 0.0
+	if maxUsage > 1.0 {
+		offset = (maxUsage - 1.0) / 2.0
+	}
+
 	wagonCount := len(request.VehicleConfiguration.Wagons)
 	wagonsWithUtilisations := make([]utilisation.WagonWithUtilisation, wagonCount)
 	for index, element := range request.VehicleConfiguration.Wagons {
 		l2 := 0.5 * float64(wagonCount)
 		endOffset := helper.Min(index, wagonCount-index)
 
-		wagonUsage := helper.BoundF((maxUsage-minUsage)/l2*float64(endOffset), 0.0, 1.0)
+		wagonUsage := helper.BoundF(((maxUsage-minUsage)/l2*float64(endOffset)) + offset, 0.0, 1.0)
 
 		wagonsWithUtilisations[index] = utilisation.WagonWithUtilisation{
 			Wagon:       element,
