@@ -26,6 +26,8 @@ The "Connections" cloud function forms the core of the CIS: Given a start and en
 - A graph is built which is used to efficiently look up the shortest routes. The graph consists of two levels, where in the first level it is determined, which stops are directly connected to each other, and in the second level routes with transfers are modelled.
 - For every stop a timetable is built which lists all departure time per stop. This is used to find multiple connections from a given starting point.
 
+A dump of the project files including the pre-processed data can be downloaded here: [Link to ZHAW Sharepoint](https://zhaw.sharepoint.com/:u:/r/sites/SCADTeam/Freigegebene%20Dokumente/General/lab05-with-tmp-data.tar.gz?csf=1&web=1&e=9oSeY8)
+
 The next couple connections after the current time are shown.
 
 At the current time, the preprocessed data is generated offline and stored as binary files, in a format which is optimized for memory usage and access speed (GOBs, GO-Binaries). However, a lot of work has already been put into moving to more sustainable storage solutions. Most notably, a next iteration will be using the Redis Stack Server to store the generated Graph. That way, we will profit from further optimized memory usage and an in-built cache. Furthermore, given the fast startup times of Redis Stack Server, it would be possible to completely shut down the server when not in use, and start it up only when inquiries arrive.
