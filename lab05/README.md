@@ -2,7 +2,8 @@
 Authors: Jeremiah Agboola (agboojer), Jason Egger (eggerja1), Severin Zahler (zahlesev)
 
 ## Teaser-Flyer
-TODO.
+![Teaser-Flyer](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/a2327e4d95f50ca1686b5b9dfb7f5fd99959acfc/lab05/documentation/flyer.png "Teaser-Flyer")
+[PDF Version](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/main/lab05/clever-cis_flyer.pdf)
 
 ## Pitch-Video / Demo
 TODO.
@@ -35,7 +36,7 @@ Before the ML model was realized using Go, another approach using Python with ke
 
 The reliability cloud function is used for every connection inquiry, to read the matching params from the (small) binary model (given the ID of a stop), and interpolate the resulting expected delay for the requested time.
 
-The code for the model generation is located here: [https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/main/lab05/cmd/genmodel/main.go]
+The code for the model generation is located here: [genmodel/main.go](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/main/lab05/cmd/genmodel/main.go)
 
 #### Usage
 Example request (ID für Zürich Wiedikon):
