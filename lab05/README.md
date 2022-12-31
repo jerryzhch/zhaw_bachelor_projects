@@ -559,5 +559,5 @@ Screenshot of the current stage of the frontend:
 ![Clever CIS Frontend](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/70917c89f0b1d31136751169c37e804489f9fc4e/lab05/documentation/frontend.png "Clever CIS Frontend")
 
 
-## Reflection
-TODO
+## Self-Reflection
+During this project, we were mainly limited by the time frame, to bring all our approaches and ideas to fruition. Especially development and optimization of the connection graph required a very long time, but were nevertheless prioritized for the sustainability benefits. A lot of experimentation was done during the entire project, and multiple approaches were abandoned in favor of better solutions. That process slowed us down on our path of reaching a complete and working application by the end of the project. As we only had a team of three people and were kept very busy by paid work and other demanding modules, the available temporal resources were constrained further.
