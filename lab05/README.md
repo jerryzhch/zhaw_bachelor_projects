@@ -30,6 +30,7 @@ Additionally, the timetable data shall be moved to a relational database, i.e. M
 
 #### Usage
 > Note: Due to time constraints we were not yet able to deploy this function to the cloud.
+
 Example request:
 ```bash
 curl -G 'https://europe-west6-scadbuddy.cloudfunctions.net/Connections' \
@@ -544,6 +545,15 @@ Response:
    ]
 }
 ```
+
+### Frontend
+> Note: Due to time constraints we were not yet able to finish the development of the frontend far enough to demonstrate the application from the user's perspective.
+
+The Frontend is a React App built using Framework7. 
+
+Screenshot of the current stage of the frontend:
+![Clever CIS Frontend](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/70917c89f0b1d31136751169c37e804489f9fc4e/lab05/documentation/frontend.png "Clever CIS Frontend")
+
 
 ## Reflection
 TODO
