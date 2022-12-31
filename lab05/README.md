@@ -20,7 +20,14 @@ TODO.
 - Commands to run locally
 
 ## Realization
+### Connections
+
+
 ### Reliability (Functional Characteristic)
+The reliability function predicts, how many minutes the vehicle will have at the start of the planned trip. This can help to decide between different routes, when one is clearly more reliable than another option.
+For this, a machine learning approach was chosen: The historic data is analyzed for delays, and at which stop and at which time the delays occurred. This raw data is used to train a polynomial regression model (using the Vandermonde method). The resulting model is saved as binary file. The model is generated offline.
+
+For every connection inquiry, the matching params are read from the (small) binary model, and the resulting expected delay interpolated for the requested time.
 
 ### Utilisation (Functional Characteristic)
 Two cloud functions enrich the connection inquiries with information about how high the expected occupancy per wagon is, helping the customer when choosing where to board the train or tram. The two cloud functions are:
