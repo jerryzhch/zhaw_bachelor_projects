@@ -24,10 +24,27 @@ TODO.
 
 
 ### Reliability (Functional Characteristic)
+#### Function description
 The reliability function predicts, how many minutes the vehicle will have at the start of the planned trip. This can help to decide between different routes, when one is clearly more reliable than another option.
 For this, a machine learning approach was chosen: The historic data is analyzed for delays, and at which stop and at which time the delays occurred. This raw data is used to train a polynomial regression model (using the Vandermonde method). The resulting model is saved as binary file. The model is generated offline.
 
-For every connection inquiry, the matching params are read from the (small) binary model, and the resulting expected delay interpolated for the requested time.
+The reliability cloud function is used for every connection inquiry, to read the matching params from the (small) binary model (given the ID of a stop), and interpolate the resulting expected delay for the requested time.
+
+The code for the model generation is located here: [https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/main/lab05/cmd/genmodel/main.go]
+
+#### Usage
+Example request (ID für Zürich Wiedikon):
+```bash
+curl -G -m 70 -X POST 'https://europe-west6-scadbuddy.cloudfunctions.net/Reliability' \
+-d 'stop=8503011' \
+-d 'time=2022-12-30T09:39:14Z' \
+-H "Content-Type: application/json"
+```
+
+Response (delay in minutes):
+```json
+2.473974868903148
+```
 
 ### Utilisation (Functional Characteristic)
 Two cloud functions enrich the connection inquiries with information about how high the expected occupancy per wagon is, helping the customer when choosing where to board the train or tram. The two cloud functions are:
