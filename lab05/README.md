@@ -6,7 +6,7 @@ Authors: Jeremiah Agboola (agboojer), Jason Egger (eggerja1), Severin Zahler (za
 [PDF Version](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/main/lab05/clever-cis_flyer.pdf)
 
 ## Pitch-Video
-![Link to ZHAW Sharepoint](https://zhaw.sharepoint.com/:v:/r/sites/SCADTeam/Freigegebene%20Dokumente/General/clever-cis_pitch.mkv?csf=1&web=1&e=zyuqJc)
+[Link to ZHAW Sharepoint](https://zhaw.sharepoint.com/:v:/r/sites/SCADTeam/Freigegebene%20Dokumente/General/clever-cis_pitch.mkv?csf=1&web=1&e=zyuqJc)
 
 ## Architecture
 ![Architecture Diagram](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/3c5e0265b2be6cc6a30688a3fa581f78bd67aa80/lab05/documentation/architecture.png "Architecture Diagram")
