@@ -39,8 +39,8 @@ curl -m 70 -X POST https://europe-west6-scadbuddy.cloudfunctions.net/GetVehicleC
 -H "Authorization: bearer $(gcloud auth print-identity-token)" \
 -H "Content-Type: application/json" \
 -d '{
-    "LineName": "S16",
-    "LineType": 100,
+    "LineName": "14",
+    "LineType": 900,
     "BoardingTime": "2022-12-30T07:39:14+01:00"
 }'
 ```
@@ -48,17 +48,17 @@ curl -m 70 -X POST https://europe-west6-scadbuddy.cloudfunctions.net/GetVehicleC
 Response:
 ```json
 {
-   "lineName":"S16",
-   "lineType":100,
-   "boardingTime":"0001-01-01T00:00:00Z",
+   "lineName":"14",
+   "lineType":900,
+   "boardingTime":"2022-12-30T07:39:14+01:00",
    "vehicleConfiguration":{
-      "name":"S-Bahn 2000 Einzeltraktion",
+      "name":"Flexity",
       "wagons":[
          {
             "wagonNumber":1,
             "acceptsPassengers":1,
-            "isFirstClass":1,
-            "isSecondClass":0,
+            "isFirstClass":0,
+            "isSecondClass":1,
             "isWheelchairAccessible":1,
             "canMoveToNextWagon":1,
             "canMoveToPreviousWagon":0
@@ -83,6 +83,15 @@ Response:
          },
          {
             "wagonNumber":4,
+            "acceptsPassengers":1,
+            "isFirstClass":0,
+            "isSecondClass":1,
+            "isWheelchairAccessible":1,
+            "canMoveToNextWagon":1,
+            "canMoveToPreviousWagon":1
+         },
+         {
+            "wagonNumber":5,
             "acceptsPassengers":1,
             "isFirstClass":0,
             "isSecondClass":1,
