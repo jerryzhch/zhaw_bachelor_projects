@@ -20,6 +20,9 @@ TODO.
 - Commands to run locally
 
 ## Realization
+### Sustainability (Non-Functional Characteristic)
+Go for model training instead of Python.
+
 ### Connections
 
 
@@ -27,6 +30,8 @@ TODO.
 #### Function description
 The reliability function predicts, how many minutes the vehicle will have at the start of the planned trip. This can help to decide between different routes, when one is clearly more reliable than another option.
 For this, a machine learning approach was chosen: The historic data is analyzed for delays, and at which stop and at which time the delays occurred. This raw data is used to train a polynomial regression model (using the Vandermonde method). The resulting model is saved as binary file. The model is generated offline.
+
+Before the ML model was realized using Go, another approach using Python with keras and Tensorflow was made. However, using Go we achieved a more efficient solution which also gits together better with the rest of the application.
 
 The reliability cloud function is used for every connection inquiry, to read the matching params from the (small) binary model (given the ID of a stop), and interpolate the resulting expected delay for the requested time.
 
@@ -240,7 +245,5 @@ Response:
    ]
 }
 ```
-
-### Sustainability (Non-Functional Characteristic)
 
 ## Reflection
