@@ -41,7 +41,7 @@ curl -m 70 -X POST https://europe-west6-scadbuddy.cloudfunctions.net/GetVehicleC
 -d '{
     "LineName": "S16",
     "LineType": 100,
-    "BaordingTime": "2022-12-30T07:39:14Z"
+    "BoardingTime": "2022-12-30T07:39:14+01:00"
 }'
 ```
 
@@ -107,7 +107,7 @@ curl -m 70 -X POST https://europe-west6-scadbuddy.cloudfunctions.net/Utilisation
 -d '{
     "LineName": "S14",
     "LineType": 100,
-    "BoardingTime": "2022-12-30T07:39:14Z",
+    "BoardingTime": "2022-12-30T07:39:14+01:00",
     "VehicleConfiguration": {
 	"Name": "S-Bahn 1990 Einzeltraktion",
 	"Wagons": [
