@@ -10,28 +10,316 @@ Authors: Jeremiah Agboola (agboojer), Jason Egger (eggerja1), Severin Zahler (za
 
 ## Architecture
 ![Architecture Diagram](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/3c5e0265b2be6cc6a30688a3fa581f78bd67aa80/lab05/documentation/architecture.png "Architecture Diagram")
-### Frontend
-
-### Cloud functions
-
-### Cloud storage
-
-## Setup instructions
-- Prerequisits to run locally
-- Commands to run locally
 
 ## Realization
 ### Sustainability (Non-Functional Characteristic)
+TODO
 Go for model training instead of Python.
 
 ### Connections
+#### Function description
 The "Connections" cloud function forms the core of the CIS: Given a start and end location, the function finds the shortest routes (shortest travel times) and then enriches the found connections with information about reliability and utilisation. The schedule data is preprocessed in two ways:
 - A graph is built which is used to efficiently look up the shortest routes. The graph consists of two levels, where in the first level it is determined, which stops are directly connected to each other, and in the second level routes with transfers are modelled.
 - For every stop a timetable is built which lists all departure time per stop. This is used to find multiple connections from a given starting point.
 
+The next couple connections after the current time are shown.
+
 At the current time, the preprocessed data is generated offline and stored as binary files, in a format which is optimized for memory usage and access speed (GOBs, GO-Binaries). However, a lot of work has already been put into moving to more sustainable storage solutions. Most notably, a next iteration will be using the Redis Stack Server to store the generated Graph. That way, we will profit from further optimized memory usage and an in-built cache. Furthermore, given the fast startup times of Redis Stack Server, it would be possible to completely shut down the server when not in use, and start it up only when inquiries arrive.
 
 Additionally, the timetable data shall be moved to a relational database, i.e. MariaDB, which will offer the possibility to index the entries by date and time, leading to very efficient lookups.
+
+#### Usage
+> Note: Due to time constraints we were not yet able to deploy this function to the cloud.
+Example request:
+```bash
+curl -G 'https://europe-west6-scadbuddy.cloudfunctions.net/Connections' \
+-d 'von=Winterthur,%20Oberseen' \
+-d 'bis=Winterthur,%20Eishalle'
+```
+
+Response:
+```json
+[
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T10:46:00+01:00",
+      "arrival_time":"2022-12-31T10:55:00+01:00",
+      "estimated_reliability":2.4819430409889587,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":1,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            },
+            {
+               "wagon":{
+                  "wagonNumber":2,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":1
+               },
+               "utilisation":0.5999999999999999
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T10:46:00+01:00",
+      "arrival_time":"2022-12-31T10:55:00+01:00",
+      "estimated_reliability":2.4819430409889587,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":1,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            },
+            {
+               "wagon":{
+                  "wagonNumber":2,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":1
+               },
+               "utilisation":0.5999999999999999
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T10:56:00+01:00",
+      "arrival_time":"2022-12-31T11:05:00+01:00",
+      "estimated_reliability":2.5063227745900725,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":1,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            },
+            {
+               "wagon":{
+                  "wagonNumber":2,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":1
+               },
+               "utilisation":0.5999999999999999
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T10:56:00+01:00",
+      "arrival_time":"2022-12-31T11:05:00+01:00",
+      "estimated_reliability":2.5063227745900725,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":1,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            },
+            {
+               "wagon":{
+                  "wagonNumber":2,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":1
+               },
+               "utilisation":0.5999999999999999
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T11:06:00+01:00",
+      "arrival_time":"2022-12-31T11:15:00+01:00",
+      "estimated_reliability":2.5307025086312755,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T11:06:00+01:00",
+      "arrival_time":"2022-12-31T11:15:00+01:00",
+      "estimated_reliability":2.5307025086312755,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T11:16:00+01:00",
+      "arrival_time":"2022-12-31T11:25:00+01:00",
+      "estimated_reliability":2.555082243112567,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T11:16:00+01:00",
+      "arrival_time":"2022-12-31T11:25:00+01:00",
+      "estimated_reliability":2.555082243112567,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T11:26:00+01:00",
+      "arrival_time":"2022-12-31T11:35:00+01:00",
+      "estimated_reliability":2.5794619780339474,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            }
+         ]
+      }
+   },
+   {
+      "line_type":700,
+      "line_name":"3",
+      "departure_time":"2022-12-31T11:26:00+01:00",
+      "arrival_time":"2022-12-31T11:35:00+01:00",
+      "estimated_reliability":2.5794619780339474,
+      "usability":{
+         "wagonsWithUtilisation":[
+            {
+               "wagon":{
+                  "wagonNumber":1,
+                  "acceptsPassengers":1,
+                  "isFirstClass":0,
+                  "isSecondClass":1,
+                  "isWheelchairAccessible":1,
+                  "canMoveToNextWagon":0,
+                  "canMoveToPreviousWagon":0
+               },
+               "utilisation":0
+            }
+         ]
+      }
+   }
+]
+```
 
 ### Reliability (Functional Characteristic)
 #### Function description
@@ -69,6 +357,8 @@ This cloud function supplies close-to-realistic data about which kind of vehicle
 ![Base utilisation chart](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/6692cc451ad861b685867cf42223e31640e7ec53/lab05/documentation/base_utilisation.png "Base utilisation chart")
 
 Additionally, the line type as provided by the ZVV / SBB GTFS data has to be provided in order to distinguish between lines of the same name but different type (i.e. the Zürich tram line "2" vs. the Winterthur bus line "2"). The cloud function supports both the line types used by the SBB (3-4 digits) and the ZVV (1-2 digits) dataset.
+
+For the chosen vehicle, additional data such as wheelchair accessability, wagon type (1st/2nd class or locomotive) is provided.
 
 ##### Usage
 Example request:
@@ -256,3 +546,4 @@ Response:
 ```
 
 ## Reflection
+TODO
