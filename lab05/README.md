@@ -13,7 +13,13 @@ Authors: Jeremiah Agboola (agboojer), Jason Egger (eggerja1), Severin Zahler (za
 
 ## Realization
 ### Sustainability (Non-Functional Characteristic)
-TODO
+Throughout the project, decisions were made in order to optimize the sustainability of Clever CIS.
+
+- Compute Efficiency: The Go language, environment, data and file types are used for their renowned efficiency. Furthermore, a lot of thought and effort was put into how all parts of the application can be made as efficient as possible. Data structures and algorithms were chosen based on their memory and runtime efficiency. Steps to include further improvements have been taken, albeit not yet brough to completion, such as usage of the Redis Stack Server and a relational database (cf. below).
+- Energy efficiency: The runtime-extensive tasks of preprocessing the GTFS data and training of the reliability model are completely decoupled from the inquiry system. This allows to run these tasks at any time, such as that the execution time can be chosen based on the current energy situation, i.e. running it at a point in time, where excess energy is available, or green energy is produced in larger quantities.
+- Greenness: All cloud functions are deployed on the eu-west6 GCloud servers, located in Switzerland. This deployment location is labelled as sustainable by Google. Furthermore, network-based energy usage is reduced, as most customers of this CIS will be also located in Switzerland.
+- Consumption reduction: Google Cloud Functions scale to zero and use up no energy when not in use. A similar principle will be possible once the Redis Stack Server is in operation.
+
 Go for model training instead of Python.
 
 ### Connections
