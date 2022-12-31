@@ -5,8 +5,8 @@ Authors: Jeremiah Agboola (agboojer), Jason Egger (eggerja1), Severin Zahler (za
 ![Teaser-Flyer](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/a2327e4d95f50ca1686b5b9dfb7f5fd99959acfc/lab05/documentation/flyer.png "Teaser-Flyer")
 [PDF Version](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/main/lab05/clever-cis_flyer.pdf)
 
-## Pitch-Video / Demo
-TODO.
+## Pitch-Video
+![Link to ZHAW Sharepoint](https://zhaw.sharepoint.com/:v:/r/sites/SCADTeam/Freigegebene%20Dokumente/General/clever-cis_pitch.mkv?csf=1&web=1&e=zyuqJc)
 
 ## Architecture
 ![Architecture Diagram](https://github.zhaw.ch/ServerlessBuddies/scad-laboratories/blob/3c5e0265b2be6cc6a30688a3fa581f78bd67aa80/lab05/documentation/architecture.png "Architecture Diagram")
@@ -25,12 +25,20 @@ TODO.
 Go for model training instead of Python.
 
 ### Connections
+The "Connections" cloud function forms the core of the CIS: Given a start and end location, the function finds the shortest routes (shortest travel times) and then enriches the found connections with information about reliability and utilisation. The schedule data is preprocessed in two ways:
+- A graph is built which is used to efficiently look up the shortest routes. The graph consists of two levels, where in the first level it is determined, which stops are directly connected to each other, and in the second level routes with transfers are modelled.
+- For every stop a timetable is built which lists all departure time per stop. This is used to find multiple connections from a given starting point.
 
+At the current time, the preprocessed data is generated offline and stored as binary files, in a format which is optimized for memory usage and access speed (GOBs, GO-Binaries). However, a lot of work has already been put into moving to more sustainable storage solutions. Most notably, a next iteration will be using the Redis Stack Server to store the generated Graph. That way, we will profit from further optimized memory usage and an in-built cache. Furthermore, given the fast startup times of Redis Stack Server, it would be possible to completely shut down the server when not in use, and start it up only when inquiries arrive.
+
+Additionally, the timetable data shall be moved to a relational database, i.e. MariaDB, which will offer the possibility to index the entries by date and time, leading to very efficient lookups.
 
 ### Reliability (Functional Characteristic)
 #### Function description
 The reliability function predicts, how many minutes the vehicle will have at the start of the planned trip. This can help to decide between different routes, when one is clearly more reliable than another option.
 For this, a machine learning approach was chosen: The historic data is analyzed for delays, and at which stop and at which time the delays occurred. This raw data is used to train a polynomial regression model (using the Vandermonde method). The resulting model is saved as binary file. The model is generated offline.
+
+While only the stop and the departure time are considered in the model, the various different lines resp. trips are implicitly contained in the model through their typically distinct departure times.
 
 Before the ML model was realized using Go, another approach using Python with keras and Tensorflow was made. However, using Go we achieved a more efficient solution which also gits together better with the rest of the application.
 
