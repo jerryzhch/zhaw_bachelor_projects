@@ -2,7 +2,7 @@ package com.example.demoinitial.service;
 
 import com.example.demoinitial.domain.Person;
 import com.example.demoinitial.web.api.response.PagedPersonsResponse;
-import com.example.demoinitial.repositories.PersonRepository;
+import com.example.demoinitial.repository.PersonRepository;
 import com.example.demoinitial.web.exception.PersonNotFoundException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;

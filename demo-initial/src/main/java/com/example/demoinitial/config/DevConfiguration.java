@@ -1,7 +1,7 @@
 package com.example.demoinitial.config;
 
 import com.example.demoinitial.domain.*;
-import com.example.demoinitial.repositories.*;
+import com.example.demoinitial.repository.*;
 import com.example.demoinitial.utils.HasLogger;
 import jakarta.annotation.PostConstruct;
 import jakarta.transaction.Transactional;
@@ -13,7 +13,6 @@ import org.springframework.data.domain.Sort;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.Properties;
 
 /**
  * Defines a Bean for the dev-Profile

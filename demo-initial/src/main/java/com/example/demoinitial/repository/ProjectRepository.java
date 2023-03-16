@@ -1,4 +1,4 @@
-package com.example.demoinitial.repositories;
+package com.example.demoinitial.repository;
 import com.example.demoinitial.domain.Project;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

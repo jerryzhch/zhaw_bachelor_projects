@@ -1,4 +1,4 @@
-package com.example.demoinitial.repositories;
+package com.example.demoinitial.repository;
 import com.example.demoinitial.domain.Employee;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
