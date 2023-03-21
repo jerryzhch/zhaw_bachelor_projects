@@ -1,0 +1,38 @@
+﻿
+(9854 rows affected)
+Imported Flughafen_Geo
+
+(311985 rows affected)
+Imported Flug
+
+(9854 rows affected)
+Imported Flughafen
+
+(113 rows affected)
+Imported Fluglinie
+
+(9935 rows affected)
+Imported Flugplan
+
+(5583 rows affected)
+Imported Flugzeug
+
+(342 rows affected)
+Imported Flugzeug_Typ
+
+(1000 rows affected)
+Imported Flughafen_Mitarbeiter
+
+(36094 rows affected)
+Imported Passagier
+
+(36094 rows affected)
+Imported Passagierdetails
+
+(4205952 rows affected)
+Imported Wetterdaten
+
+(36604040 rows affected)
+Imported Buchung
+
+Completion time: 2023-03-21T11:50:41.9713820+01:00
