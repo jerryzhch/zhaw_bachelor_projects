@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32922.545
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CoreWCFLibrarySampleServer", "CoreWCFLibrarySample\CoreWCFLibrarySampleServer.csproj", "{FD4E99BA-4BE3-4549-9A98-A1D7123C54A7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CoreWCFLibrarySampleClient2", "CoreWCFLibrarySampleClient2\CoreWCFLibrarySampleClient2.csproj", "{B25A10B0-AEB6-4825-97E3-145320583134}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FD4E99BA-4BE3-4549-9A98-A1D7123C54A7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD4E99BA-4BE3-4549-9A98-A1D7123C54A7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD4E99BA-4BE3-4549-9A98-A1D7123C54A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD4E99BA-4BE3-4549-9A98-A1D7123C54A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B25A10B0-AEB6-4825-97E3-145320583134}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B25A10B0-AEB6-4825-97E3-145320583134}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B25A10B0-AEB6-4825-97E3-145320583134}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B25A10B0-AEB6-4825-97E3-145320583134}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {912FC045-AF45-4BD4-8772-8D839310BA8C}
+	EndGlobalSection
+EndGlobal
