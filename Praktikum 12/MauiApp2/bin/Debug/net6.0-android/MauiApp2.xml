@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MauiApp2</name>
+    </assembly>
+    <members>
+        <member name="T:MauiApp2.ViewModel.BaseViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:MauiApp2.ViewModel.BaseViewModel.IsBusy">
+            <inheritdoc cref="F:MauiApp2.ViewModel.BaseViewModel.isBusy"/>
+        </member>
+        <member name="P:MauiApp2.ViewModel.BaseViewModel.Title">
+            <inheritdoc cref="F:MauiApp2.ViewModel.BaseViewModel.title"/>
+        </member>
+        <member name="T:MauiApp2.ViewModel.TodoDetailsViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:MauiApp2.ViewModel.TodoDetailsViewModel.Todo">
+            <inheritdoc cref="F:MauiApp2.ViewModel.TodoDetailsViewModel.todo"/>
+        </member>
+        <member name="T:MauiApp2.ViewModel.TodosViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="F:MauiApp2.ViewModel.TodosViewModel.getTodosCommand">
+            <summary>The backing field for <see cref="P:MauiApp2.ViewModel.TodosViewModel.GetTodosCommand"/>.</summary>
+        </member>
+        <member name="P:MauiApp2.ViewModel.TodosViewModel.GetTodosCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:MauiApp2.ViewModel.TodosViewModel.GetTodosAsync"/>.</summary>
+        </member>
+        <member name="F:MauiApp2.ViewModel.TodosViewModel.goToDetailsCommand">
+            <summary>The backing field for <see cref="P:MauiApp2.ViewModel.TodosViewModel.GoToDetailsCommand"/>.</summary>
+        </member>
+        <member name="P:MauiApp2.ViewModel.TodosViewModel.GoToDetailsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:MauiApp2.ViewModel.TodosViewModel.GoToDetails(MauiApp2.Model.Todo)"/>.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Todo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Todo" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsNotBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsNotBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Todo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Todo" generated properties.</summary>
+        </member>
+    </members>
+</doc>

@@ -18,8 +18,8 @@
                     <HorizontalStackLayout Padding="10" HorizontalOptions="FillAndExpand" Spacing="10">
                         <CheckBox IsChecked="{Binding IsDone}" VerticalOptions="Start"/>
                         <VerticalStackLayout VerticalOptions="Center">
-                            <Label VerticalOptions="Center" FontSize="16" TextColor="Gray" Text="{Binding Title}"/>
-                            <Label Text="{Binding Category}" FontSize="12" TextColor="Gray"/>
+                            <Label VerticalOptions="Center" FontSize="16" Text="{Binding Title}"/>
+                            <Label Text="{Binding Category}" FontSize="12"/>
                         </VerticalStackLayout>
                     </HorizontalStackLayout>
                 </DataTemplate>
