@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+option csharp_namespace = "DT11_Client";
+
+import "google/protobuf/empty.proto";
+
+package ranking;
+
+service Ranking {
+	rpc AllRankings (google.protobuf.Empty) returns (RankingList);
+}
+
+message RankingList {
+	repeated Competitor Items = 1;
+}
+
+message Competitor {
+	string Name = 1;
+	string Time = 2;
+}

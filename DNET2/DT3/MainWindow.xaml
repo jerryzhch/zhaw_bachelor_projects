@@ -1,0 +1,18 @@
+﻿<Window x:Class="DT3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DT3"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="200" Width="400" MinWidth="250">
+    <Grid>
+        <Button x:Name="GetUrlButton" Content="GetUrl" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Width="75" Click="GetUrlButton_Click"/>
+        <TextBox x:Name="UrlText" Margin="90,10,10,0" TextWrapping="Wrap" VerticalAlignment="Top" Text="{Binding Url}" />
+        <TextBlock x:Name="LoadedBytes" HorizontalAlignment="Left" Margin="10,35,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="100" Background="#FFCFD3D4" Text="{Binding Size}" />
+        <TextBlock x:Name="LoadingTime" HorizontalAlignment="Left" Margin="115,35,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="100" Background="#FFCFD3D4" Text="{Binding Time}" />
+        <ProgressBar x:Name="LoadingProgressBar" Height="10" Margin="10,56,10,0" VerticalAlignment="Top" Maximum="1000" Value="{Binding Time}"/>
+        <TextBlock HorizontalAlignment="Center" Margin="0,71,0,0" TextWrapping="Wrap" VerticalAlignment="Top"><Run Language="en-ch" Text="500 ms"/></TextBlock>
+        <TextBlock Margin="0,71,10,0" TextWrapping="Wrap" VerticalAlignment="Top" TextAlignment="Right" HorizontalAlignment="Right" Width="60"><Run Language="en-ch" Text="10"/><Run Text="00 ms"/></TextBlock>
+    </Grid>
+</Window>
