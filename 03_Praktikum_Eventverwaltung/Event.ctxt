@@ -1,0 +1,13 @@
+#BlueJ class context
+comment0.target=Event
+comment0.text=\r\n\ Write\ a\ description\ of\ class\ Event\ here.\r\n\r\n\ @author\ (your\ name)\r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
+comment1.params=actName\ gage\ vipTickets\ vipPrice\ standTickets\ standPrice\ innerTickets\ innerPrice
+comment1.target=Event(java.lang.String,\ int,\ int,\ int,\ int,\ int,\ int,\ int)
+comment1.text=\r\n\ Constructor\ for\ objects\ of\ class\ Event\r\n
+comment2.params=
+comment2.target=Event()
+comment3.params=category\ amount
+comment3.target=void\ buyTickets(int,\ int)
+comment4.params=
+comment4.target=void\ getInfo()
+numComments=5
