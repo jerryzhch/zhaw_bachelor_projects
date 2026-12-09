@@ -1,0 +1,11 @@
+version: "3.9"
+services:
+  website:
+    build: longrunner
+    ports:
+      - "80:80"
+    restart: "always"
+  weatherservice:
+    build: shortrunner
+    ports:
+      - "8081:8081"

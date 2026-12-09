@@ -1,0 +1,28 @@
+{
+  "cwd": "/Users/jeremiah/Documents/GitHub/scad-laboratories/lab05/app",
+  "type": [
+    "web",
+    "pwa",
+    "capacitor"
+  ],
+  "name": "CleverCIS",
+  "pkg": "ch.scadbuddies.clevercis",
+  "framework": "react",
+  "template": "blank",
+  "cssPreProcessor": "less",
+  "bundler": "vite",
+  "capacitor": {
+    "platforms": [
+      "ios",
+      "android"
+    ]
+  },
+  "theming": {
+    "customColor": true,
+    "color": "#0479cc",
+    "darkTheme": false,
+    "iconFonts": true,
+    "fillBars": false
+  },
+  "customBuild": false
+}

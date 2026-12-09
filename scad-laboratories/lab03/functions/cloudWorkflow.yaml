@@ -1,0 +1,66 @@
+main:
+    params: [input]
+    steps:
+        - init_return_value:
+            assign:
+                - function_exchange: {}
+                - is_first_run: true
+        - split_steps:
+            assign: 
+                - steps: ${text.split(input.chain, "-")}
+        - loop_step:
+            for:
+                value: step
+                in: ${steps}
+                steps:
+                    - init_iteration_variables:
+                        assign:
+                            - function_name: ""
+                            - function_url: ""
+                    - determine_function_to_run:
+                        switch:
+                            - condition: ${text.match_regex(step, "|")}
+                              steps:
+                                    - get_available_functions:
+                                        assign:
+                                            - options: ${text.split(step, "|")}
+                                            - option_count: ${len(options)}
+                                    #- get_random_number:
+                                    #    call: http.get
+                                    #    args:
+                                    #        url: ${"https://www.randomnumberapi.com/api/v1.0/random?min=0&max=" + string(option_count)}
+                                    #    result: rng_result
+                                    - select_random_single_function:
+                                        assign:
+                                            - function_name: ${options[0]}
+                            - condition: true
+                              steps:
+                                    - select_single_function:
+                                        assign:
+                                            - function_name: ${step}
+                    - run_function:
+                        switch:
+                            - condition: ${is_first_run}
+                              steps:
+                                    - update_is_first_run:
+                                        assign:
+                                            - is_first_run: false
+                                    - run_function_with_empty_body:
+                                        call: http.post
+                                        args:
+                                            url: ${input.functionMappings[function_name]}
+                                            body: {}
+                                        result: new_result
+                            - condition: true
+                              steps:
+                                    - run_function_with_previous_result:
+                                        call: http.post
+                                        args:
+                                            url: ${input.functionMappings[function_name]}
+                                            body: ${function_exchange}
+                                        result: new_result
+                    - update_exchange:
+                        assign:
+                            - function_exchange: ${new_result}
+        - return_result:
+            return: ${function_exchange}
