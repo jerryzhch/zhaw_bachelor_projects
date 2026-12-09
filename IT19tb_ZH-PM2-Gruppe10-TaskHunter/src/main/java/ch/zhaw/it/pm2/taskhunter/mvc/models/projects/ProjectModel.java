@@ -1,0 +1,115 @@
+package ch.zhaw.it.pm2.taskhunter.mvc.models.projects;
+
+import ch.zhaw.it.pm2.taskhunter.mvc.models.tasks.TaskModel;
+import javafx.beans.property.SimpleListProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+/**
+ * ProjectModel represents and stores the data of each Project created by Admin User
+ *
+ * @author Agboola, Jeremiah (agboojer)
+ */
+public class ProjectModel {
+    private final SimpleStringProperty projectName;
+    private final SimpleStringProperty projectDescription;
+    private final SimpleStringProperty projectOrganizationKey;
+    private final SimpleStringProperty nameOfProjectManager;
+    private final SimpleObjectProperty<BigDecimal> projectId;
+    private final SimpleListProperty<TaskModel> projectTaskList;
+
+    public ProjectModel(String projectName, String projectDescription, String projectOrganizationKey, String nameOfProjectManager, BigDecimal projectId, List<TaskModel> projectTaskList) {
+        this.projectName = new SimpleStringProperty(projectName);
+        this.projectDescription = new SimpleStringProperty(projectDescription);
+        this.projectOrganizationKey = new SimpleStringProperty(projectOrganizationKey);
+        this.nameOfProjectManager = new SimpleStringProperty(nameOfProjectManager);
+        this.projectId = new SimpleObjectProperty<>(projectId);
+        this.projectTaskList = new SimpleListProperty<>(FXCollections.observableArrayList(projectTaskList));
+    }
+
+    /*
+     * Getter methods
+     * */
+    public String getProjectName() {
+        return projectName.get();
+    }
+
+    public String getProjectDescription() {
+        return projectDescription.get();
+    }
+
+    public String getProjectOrganizationKey() {
+        return projectOrganizationKey.get();
+    }
+
+    public String getProjectManager() {
+        return nameOfProjectManager.get();
+    }
+
+    public BigDecimal getProjectId() {
+        return projectId.get();
+    }
+
+    public ObservableList<TaskModel> getProjectTaskList() {
+        return projectTaskList.get();
+    }
+
+    /*
+     * Properties
+     * */
+    public SimpleStringProperty projectNameProperty() {
+        return projectName;
+    }
+
+    public SimpleStringProperty projectDescriptionProperty() {
+        return projectDescription;
+    }
+
+    public SimpleStringProperty projectOrganizationKeyProperty() {
+        return projectOrganizationKey;
+    }
+
+    public SimpleStringProperty projectManagerProperty() {
+        return nameOfProjectManager;
+    }
+
+    public SimpleObjectProperty<BigDecimal> projectIdProperty() {
+        return projectId;
+    }
+
+    public SimpleListProperty<TaskModel> projectTaskListProperty() {
+        return projectTaskList;
+    }
+
+    /*
+     * The set methods.
+     * */
+    public void setProjectName(String projectName) {
+        this.projectName.set(projectName);
+    }
+
+    public void setProjectDescription(String projectDescription) {
+        this.projectDescription.set(projectDescription);
+    }
+
+    public void setProjectOrganizationKey(String projectOrganizationKey) {
+        this.projectOrganizationKey.set(projectOrganizationKey);
+    }
+
+    public void setProjectManager(String projectManager) {
+        this.nameOfProjectManager.set(projectManager);
+    }
+
+    public void setProjectId(BigDecimal projectId) {
+        this.projectId.set(projectId);
+    }
+
+    public void setProjectTaskList(ObservableList<TaskModel> projectTaskList) {
+        this.projectTaskList.set(projectTaskList);
+    }
+}

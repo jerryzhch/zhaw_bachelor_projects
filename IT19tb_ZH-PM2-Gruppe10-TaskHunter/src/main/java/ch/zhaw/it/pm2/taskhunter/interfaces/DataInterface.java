@@ -1,0 +1,43 @@
+package ch.zhaw.it.pm2.taskhunter.interfaces;
+
+import java.util.Map;
+
+/**
+ * Interface every data service has to implement to interact with the backend.
+ *
+ * @param <O> type of the handled object.
+ * @author Luca Tirabassi (tirabluc)
+ */
+public interface DataInterface<T, O> {
+
+    /**
+     * Gets one single object with the specified id.
+     *
+     * @param id the id to get.
+     * @return returns result.
+     */
+    O get(T id);
+
+    /**
+     * Gets all objects from the backend.
+     *
+     * @return returns a list of all objects from the backend.
+     */
+    Map<T, O> get();
+
+    /**
+     * Inserts one new single object into the backend.
+     *
+     * @param newRec the record to be inserted.
+     * @return returns true if successful.
+     */
+    boolean post(O newRec);
+
+    /**
+     * Update one single object.
+     *
+     * @param record the new updated object.
+     * @return returns true if successful.
+     */
+    boolean put(O record);
+}
