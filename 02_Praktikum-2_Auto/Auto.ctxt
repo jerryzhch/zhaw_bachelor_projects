@@ -1,0 +1,27 @@
+#BlueJ class context
+comment0.target=Auto
+comment0.text=\r\n\ Write\ a\ description\ of\ class\ Auto\ here.\r\n\r\n\ @author\ (Jeremiah\ Agboola)\r\n\ @version\ (23.9.2019)\r\n
+comment1.params=marke\ typ\ litre\ turbo
+comment1.target=Auto(java.lang.String,\ java.lang.String,\ double,\ boolean)
+comment1.text=\r\n\ Constructor\ for\ objects\ of\ class\ Auto\r\n
+comment10.params=change
+comment10.target=void\ changeLager(int)
+comment11.params=
+comment11.target=void\ printInfo()
+comment2.params=check
+comment2.target=java.lang.String\ checkString(java.lang.String)
+comment3.params=check
+comment3.target=double\ checkDouble(double)
+comment4.params=issue
+comment4.target=void\ report(java.lang.String)
+comment5.params=change
+comment5.target=java.lang.String\ changeMarke(java.lang.String)
+comment6.params=change
+comment6.target=java.lang.String\ changeTyp(java.lang.String)
+comment7.params=change
+comment7.target=double\ changeLitre(double)
+comment8.params=check
+comment8.target=boolean\ checkBoolean(boolean)
+comment9.params=change
+comment9.target=java.lang.Boolean\ changeTurbo(java.lang.Boolean)
+numComments=12

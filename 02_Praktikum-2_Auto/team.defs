@@ -1,0 +1,17 @@
+#Mon Sep 30 11:04:30 CEST 2019
+bluej.teamsettings.groupname=
+bluej.teamsettings.ignore1=.*\\.class
+bluej.teamsettings.yourName=Jeremiah Mofoluwaso Ibukun Agboola
+bluej.teamsettings.git.server=github.zhaw.ch
+bluej.teamsettings.yourEmail=agboojer@students.zhaw.ch
+bluej.teamsettings.git.repositoryPrefix=/prog1-kurs/02_Praktikum-2_Auto
+bluej.teamsettings.vcs=git
+bluej.teamsettings.user=agboojer
+bluej.teamsettings.ignore3=team\\.defs
+bluej.teamsettings.ignore2=bluej\\.pkh
+bluej.teamsettings.ignore5=.*\\~
+bluej.teamsettings.ignore4=.*\\.ctxt
+bluej.teamsettings.ignore7=.*\\\#backup
+bluej.teamsettings.ignore6=.*\\\#
+bluej.teamsettings.git.protocol=https
+bluej.teamsettings.ignore8=\\.DS_Store
