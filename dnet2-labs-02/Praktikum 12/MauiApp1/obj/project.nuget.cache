@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "dgSpecHash": "CduAr/6xLf75/aAXFvK76eqdiKnQx/GpSmlB4sYIJv0J/Qd+EoF6rNY1tiHFR6gpcEBIZtLf4Kazs5t1+1XZxw==",
+  "success": false,
+  "projectFilePath": "C:\\Users\\jerry\\Documents\\GitHub\\dnet2-labs-02\\Praktikum 12\\MauiApp1\\MauiApp1.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1012",
+      "level": "Error",
+      "message": "Platform version is not present for one or more target frameworks, even though they have specified a platform: net7.0-ios, net7.0-maccatalyst"
+    }
+  ]
+}

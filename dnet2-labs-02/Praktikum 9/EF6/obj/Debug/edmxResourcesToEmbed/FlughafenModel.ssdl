@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="FlughafenDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Flug">
+    <Key>
+      <PropertyRef Name="Flug_ID" />
+    </Key>
+    <Property Name="Flug_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Flugnr" Type="varchar" MaxLength="8" Nullable="false" />
+    <Property Name="Von" Type="smallint" Nullable="false" />
+    <Property Name="Nach" Type="smallint" Nullable="false" />
+    <Property Name="Abflug" Type="datetime" Nullable="false" />
+    <Property Name="Ankunft" Type="datetime" Nullable="false" />
+    <Property Name="Fluglinie_ID" Type="int" Nullable="false" />
+    <Property Name="Flugzeug_ID" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Flughafen">
+    <Key>
+      <PropertyRef Name="Flughafen_ID" />
+    </Key>
+    <Property Name="Flughafen_ID" Type="smallint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IATA" Type="varchar" MaxLength="3" />
+    <Property Name="ICAO" Type="varchar" MaxLength="4" Nullable="false" />
+    <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Fluglinie">
+    <Key>
+      <PropertyRef Name="Fluglinie_ID" />
+    </Key>
+    <Property Name="Fluglinie_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="IATA" Type="varchar" MaxLength="2" Nullable="false" />
+    <Property Name="Firmenname" Type="varchar" MaxLength="30" />
+    <Property Name="Heimat_Flughafen" Type="smallint" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Flugzeug">
+    <Key>
+      <PropertyRef Name="Flugzeug_ID" />
+    </Key>
+    <Property Name="Flugzeug_ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Kapazitaet" Type="int" Nullable="false" />
+    <Property Name="Typ_ID" Type="int" Nullable="false" />
+    <Property Name="Fluglinie_ID" Type="int" Nullable="false" />
+  </EntityType>
+  <Association Name="Flug_Flug_FK_1">
+    <End Role="Flughafen" Type="Self.Flughafen" Multiplicity="1" />
+    <End Role="Flug" Type="Self.Flug" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flughafen">
+        <PropertyRef Name="Flughafen_ID" />
+      </Principal>
+      <Dependent Role="Flug">
+        <PropertyRef Name="Von" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Flug_Flug_FK_2">
+    <End Role="Flughafen" Type="Self.Flughafen" Multiplicity="1" />
+    <End Role="Flug" Type="Self.Flug" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flughafen">
+        <PropertyRef Name="Flughafen_ID" />
+      </Principal>
+      <Dependent Role="Flug">
+        <PropertyRef Name="Nach" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Flug_Flug_FK_3">
+    <End Role="Fluglinie" Type="Self.Fluglinie" Multiplicity="1" />
+    <End Role="Flug" Type="Self.Flug" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Fluglinie">
+        <PropertyRef Name="Fluglinie_ID" />
+      </Principal>
+      <Dependent Role="Flug">
+        <PropertyRef Name="Fluglinie_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Flug_Flug_FK_4">
+    <End Role="Flugzeug" Type="Self.Flugzeug" Multiplicity="1" />
+    <End Role="Flug" Type="Self.Flug" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flugzeug">
+        <PropertyRef Name="Flugzeug_ID" />
+      </Principal>
+      <Dependent Role="Flug">
+        <PropertyRef Name="Flugzeug_ID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Fluglinie_Fluglinie_FK_1">
+    <End Role="Flughafen" Type="Self.Flughafen" Multiplicity="1" />
+    <End Role="Fluglinie" Type="Self.Fluglinie" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Flughafen">
+        <PropertyRef Name="Flughafen_ID" />
+      </Principal>
+      <Dependent Role="Fluglinie">
+        <PropertyRef Name="Heimat_Flughafen" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="FlughafenDBModelStoreContainer">
+    <EntitySet Name="Flug" EntityType="Self.Flug" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Flughafen" EntityType="Self.Flughafen" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Fluglinie" EntityType="Self.Fluglinie" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Flugzeug" EntityType="Self.Flugzeug" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="Flug_Flug_FK_1" Association="Self.Flug_Flug_FK_1">
+      <End Role="Flughafen" EntitySet="Flughafen" />
+      <End Role="Flug" EntitySet="Flug" />
+    </AssociationSet>
+    <AssociationSet Name="Flug_Flug_FK_2" Association="Self.Flug_Flug_FK_2">
+      <End Role="Flughafen" EntitySet="Flughafen" />
+      <End Role="Flug" EntitySet="Flug" />
+    </AssociationSet>
+    <AssociationSet Name="Flug_Flug_FK_3" Association="Self.Flug_Flug_FK_3">
+      <End Role="Fluglinie" EntitySet="Fluglinie" />
+      <End Role="Flug" EntitySet="Flug" />
+    </AssociationSet>
+    <AssociationSet Name="Flug_Flug_FK_4" Association="Self.Flug_Flug_FK_4">
+      <End Role="Flugzeug" EntitySet="Flugzeug" />
+      <End Role="Flug" EntitySet="Flug" />
+    </AssociationSet>
+    <AssociationSet Name="Fluglinie_Fluglinie_FK_1" Association="Self.Fluglinie_Fluglinie_FK_1">
+      <End Role="Flughafen" EntitySet="Flughafen" />
+      <End Role="Fluglinie" EntitySet="Fluglinie" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

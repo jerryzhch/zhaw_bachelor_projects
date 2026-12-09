@@ -1,0 +1,34 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="MauiApp2.View.TodoDetailsPage" xmlns:viewmodel="clr-namespace:MauiApp2.ViewModel" x:DataType="viewmodel:TodoDetailsViewModel" Title="{Binding Todo.Title}">
+    <ScrollView>
+        <Grid Padding="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Entry Text="{Binding Todo.Title}" FontSize="20" Grid.Row="0" Grid.ColumnSpan="2"/>
+            <Picker Grid.Row="1" Grid.ColumnSpan="2" >
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>Default</x:String>
+                        <x:String>XAML</x:String>
+                        <x:String>MVVM</x:String>
+                        <x:String>Database</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+            <HorizontalStackLayout Grid.Row="2" Grid.Column="0" VerticalOptions="Center" Spacing="20">
+                <Label Text="Is Done" VerticalTextAlignment="Center"/>
+                <CheckBox IsChecked="{Binding Todo.IsDone}" />
+            </HorizontalStackLayout>
+            <DatePicker Date="{Binding Todo.DueDate}" Grid.Row="2" Grid.Column="1"/>
+            <Editor Text="{Binding Todo.Description}" Grid.Row="3" Grid.ColumnSpan="2"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>

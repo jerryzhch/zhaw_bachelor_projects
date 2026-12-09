@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="FlughafenDBModelStoreContainer" CdmEntityContainer="FlughafenDBEntities">
+    <EntitySetMapping Name="Flug">
+      <EntityTypeMapping TypeName="FlughafenDBModel.Flug">
+        <MappingFragment StoreEntitySet="Flug">
+          <ScalarProperty Name="Flug_ID" ColumnName="Flug_ID" />
+          <ScalarProperty Name="Flugnr" ColumnName="Flugnr" />
+          <ScalarProperty Name="Von" ColumnName="Von" />
+          <ScalarProperty Name="Nach" ColumnName="Nach" />
+          <ScalarProperty Name="Abflug" ColumnName="Abflug" />
+          <ScalarProperty Name="Ankunft" ColumnName="Ankunft" />
+          <ScalarProperty Name="Fluglinie_ID" ColumnName="Fluglinie_ID" />
+          <ScalarProperty Name="Flugzeug_ID" ColumnName="Flugzeug_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Flughafen">
+      <EntityTypeMapping TypeName="FlughafenDBModel.Flughafen">
+        <MappingFragment StoreEntitySet="Flughafen">
+          <ScalarProperty Name="Flughafen_ID" ColumnName="Flughafen_ID" />
+          <ScalarProperty Name="IATA" ColumnName="IATA" />
+          <ScalarProperty Name="ICAO" ColumnName="ICAO" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Fluglinie">
+      <EntityTypeMapping TypeName="FlughafenDBModel.Fluglinie">
+        <MappingFragment StoreEntitySet="Fluglinie">
+          <ScalarProperty Name="Fluglinie_ID" ColumnName="Fluglinie_ID" />
+          <ScalarProperty Name="IATA" ColumnName="IATA" />
+          <ScalarProperty Name="Firmenname" ColumnName="Firmenname" />
+          <ScalarProperty Name="Heimat_Flughafen" ColumnName="Heimat_Flughafen" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Flugzeug">
+      <EntityTypeMapping TypeName="FlughafenDBModel.Flugzeug">
+        <MappingFragment StoreEntitySet="Flugzeug">
+          <ScalarProperty Name="Flugzeug_ID" ColumnName="Flugzeug_ID" />
+          <ScalarProperty Name="Kapazitaet" ColumnName="Kapazitaet" />
+          <ScalarProperty Name="Typ_ID" ColumnName="Typ_ID" />
+          <ScalarProperty Name="Fluglinie_ID" ColumnName="Fluglinie_ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

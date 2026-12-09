@@ -1,0 +1,51 @@
+﻿@page "/ranking"
+@using ServiceReference2
+
+<h3>Ranking</h3>
+<PageTitle>Ranking data</PageTitle>
+
+<h1>Ranking data</h1>
+
+<p>This component demonstrates fetching data from a service.</p>
+
+@if (competitors == null)
+{
+    <p><em>Laden ...</em></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Time</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var competitor in competitors)
+        {
+            <tr>
+                <td>@competitor.Name</td>
+                <td>@competitor.Time</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+@code {
+    private List<Competitor>? competitors;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Run(() =>
+        {
+            var client = new RankingServiceClient(RankingServiceClient.EndpointConfiguration.BasicHttpBinding_IRankingService);
+            var rankings = client.RankingList();
+            competitors = new List<Competitor>();
+            foreach (var ranking in rankings)
+            {
+                competitors.Add(new Competitor { Name = ranking.Name, Time = ranking.Time });
+            }
+        });
+    }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "Title": "Create ViewModel",
+    "Description": "Create a ViewModel in the next step to learn MVVM.",
+    "IsDone": true,
+    "Category": "Default",
+    "DueDate": "2023-05-31T00:00:00"
+  },
+  {
+    "Title": "Add Themeing",
+    "Seite": 8,
+    "von": 31,
+    "Description": "Integrate your own theme in the app.",
+    "IsDone": false,
+    "Category": "Default",
+    "DueDate": "2023-05-31T00:00:00"
+  },
+  {
+    "Title": "Add local database",
+    "Description": "Learn how to add a local database.",
+    "IsDone": false,
+    "Category": "Default",
+    "DueDate": "2023-05-31T00:00:00"
+  },
+  {
+    "Title": "My own data",
+    "Description": "This is awesome",
+    "IsDone": false,
+    "Category": "Default",
+    "DueDate": "2024-05-31T00:00:00"
+  }
+]
