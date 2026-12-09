@@ -1,0 +1,27 @@
+package ch.zhaw.pm3.checkmates.models.piece.properties;
+
+/**
+ * This class holds a property of the direction of a chess piece
+ *
+ * @author agboojer
+ */
+public class Direction {
+    private final int x;
+    private final int y;
+
+    public Direction(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    /*
+     * Getter methods
+     * */
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+}

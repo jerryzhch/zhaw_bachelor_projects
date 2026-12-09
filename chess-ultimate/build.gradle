@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id "application"
+    id 'org.openjfx.javafxplugin' version '0.0.8'
+}
+
+group 'ch.zhaw.pm3.checkmates'
+version '1.0-SNAPSHOT'
+
+repositories {
+    jcenter()
+}
+
+dependencies {
+    implementation 'org.jetbrains:annotations:20.1.0'
+    implementation 'com.google.guava:guava:30.1.1-jre'
+    compile 'org.hildan.fxgson:fx-gson:3.1.2'
+
+    // Use JUnit Jupiter API and Mockito for testing.
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.6.0'
+    testImplementation 'org.mockito:mockito-inline:3.7.7'
+
+    // Use JUnit Jupiter Engine for testing.
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.6.0'
+}
+
+test {
+    // Use junit platform for unit tests
+    useJUnitPlatform()
+    reports {
+        junitXml.enabled = false
+        html.enabled = true
+    }
+}
+
+// Configuration for JavaFX plugin
+javafx {
+    version = '11.0.2'
+    modules = ['javafx.controls', 'javafx.fxml']
+}
+
+application {
+    // Define the main class for the application.
+    mainClassName = 'ch.zhaw.pm3.checkmates.App'
+}

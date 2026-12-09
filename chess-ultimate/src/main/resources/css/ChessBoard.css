@@ -1,0 +1,26 @@
+
+.chess-board .side-label.number {
+    -fx-padding: 1px;
+	-fx-font-size: 25px;
+}
+
+.chess-board .side-label.letter {
+    -fx-padding: 1px;
+	 -fx-font-size: 25px;
+}
+
+/*Player Color*/
+.chess-board .chess-field .BLACK {
+    -fx-background-color: black;
+}
+.chess-board .chess-field .WHITE {
+    -fx-background-color: white;
+}
+
+.chess-board .chess-field.movable {
+    -fx-background-color: green !important;
+}
+
+.chess-board .chess-field.attackable {
+    -fx-background-color: red !important;
+}
